@@ -1,12 +1,12 @@
 /*
 #############################################################################################
-# Rocket League SDK (RLSDK) Season 24 (v2.78)
-# Generated with RLSDKGenerator v1.1.5 on 10/21/2026 09:59PM
+# Rocket League SDK (RLSDK) Season 24 (v2.79)
+# Generated with RLSDKGenerator v1.1.5 on 12/13/2026 08:21PM
 # ========================================================================================= #
 # File: Core_classes.hpp
 # ========================================================================================= #
-# Psyonix Build ID: 261013.63066.530866
-# Build Date: Oct 13 2026 18:09:07
+# Psyonix Build ID: 261031.63733.533021
+# Build Date: Oct 31 2026 18:08:23
 # ========================================================================================= #
 # Credits: ItsBranK, TheFeckless, SSLow
 # Links: www.github.com/smallest-cock/RLSDK-Generator, discord.gg/d5ahhQmJbJ
@@ -1633,23 +1633,24 @@ enum class EContentKeyIndex_PrimeUpdate60_2 : uint8_t
 	PrimeUpdate60_1_60ACE2692E9A7A03EF06B23F767D42DF   = 3,
 	PrimeUpdate60_1_091EDC19B6EF38E9286947F523749A43   = 4,
 	PrimeUpdate60_1_00E7AA34ADDFF6D8203EA36B7908E041   = 5,
-	PrimeUpdate60_1_A4B37FEEDD43CBA47E89015612B7FBCF   = 6,
-	PrimeUpdate60_1_EE806804DE532DA03B291E1B15EB548E   = 7,
-	PrimeUpdate60_1_50A0B1FB3CB02D42394E0BF6E2C934F0   = 8,
-	PrimeUpdate60_1_8400D6077BF2DC2064762BA963D8392B   = 9,
-	PrimeUpdate60_1_A95161F4B789DA7668553D75A108040F   = 10,
-	PrimeUpdate60_1_FBEA3A784B2B104419BD34370CD8C875   = 11,
-	PrimeUpdate60_1_D2F0398F9EBCDBDF0BC79FDD1CA8B034   = 12,
-	PrimeUpdate60_1_D6612DFFF6838FD11E21ABED19E40B97   = 13,
-	PrimeUpdate60_1_DA12CD538D4B4F8B2C3B8FF46121511D   = 14,
-	PrimeUpdate60_1_E618F5A758C637971FEA0028B10BA3A7   = 15,
-	PrimeUpdate60_1_8C725F2D9B949DFCFAAED9DFDA492D77   = 16,
-	PrimeUpdate60_1_9540CC986ADFB383D82DBC4B3418453D   = 17,
-	PrimeUpdate60_1_05E6133248B17F41BDECD43C0EBFAF91   = 18,
-	PrimeUpdate60_1_AECF800994621CBF7429D7902CD9B3BF   = 19,
-	PrimeUpdate60_1_9B5639D96D289225B66BB56C80DB7EEC   = 20,
-	PrimeUpdate60_1_F7647FC21B4082ACAE8718EEBEE59AB4   = 21,
-	PrimeUpdate60_1_END                                = 22
+	PrimeUpdate60_1_BBA91D89B0B561C8EBBAE35EAE776EBF   = 6,
+	PrimeUpdate60_1_A4B37FEEDD43CBA47E89015612B7FBCF   = 7,
+	PrimeUpdate60_1_EE806804DE532DA03B291E1B15EB548E   = 8,
+	PrimeUpdate60_1_50A0B1FB3CB02D42394E0BF6E2C934F0   = 9,
+	PrimeUpdate60_1_8400D6077BF2DC2064762BA963D8392B   = 10,
+	PrimeUpdate60_1_A95161F4B789DA7668553D75A108040F   = 11,
+	PrimeUpdate60_1_FBEA3A784B2B104419BD34370CD8C875   = 12,
+	PrimeUpdate60_1_D2F0398F9EBCDBDF0BC79FDD1CA8B034   = 13,
+	PrimeUpdate60_1_D6612DFFF6838FD11E21ABED19E40B97   = 14,
+	PrimeUpdate60_1_DA12CD538D4B4F8B2C3B8FF46121511D   = 15,
+	PrimeUpdate60_1_E618F5A758C637971FEA0028B10BA3A7   = 16,
+	PrimeUpdate60_1_8C725F2D9B949DFCFAAED9DFDA492D77   = 17,
+	PrimeUpdate60_1_9540CC986ADFB383D82DBC4B3418453D   = 18,
+	PrimeUpdate60_1_05E6133248B17F41BDECD43C0EBFAF91   = 19,
+	PrimeUpdate60_1_AECF800994621CBF7429D7902CD9B3BF   = 20,
+	PrimeUpdate60_1_9B5639D96D289225B66BB56C80DB7EEC   = 21,
+	PrimeUpdate60_1_F7647FC21B4082ACAE8718EEBEE59AB4   = 22,
+	PrimeUpdate60_1_END                                = 23
 };
 
 // Enum Core._Types_Generated.EContentKeyIndex_PrimeUpdate60

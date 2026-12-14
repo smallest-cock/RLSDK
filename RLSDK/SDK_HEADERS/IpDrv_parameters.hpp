@@ -1,12 +1,12 @@
 /*
 #############################################################################################
-# Rocket League SDK (RLSDK) Season 24 (v2.78)
-# Generated with RLSDKGenerator v1.1.5 on 10/21/2026 09:59PM
+# Rocket League SDK (RLSDK) Season 24 (v2.79)
+# Generated with RLSDKGenerator v1.1.5 on 12/13/2026 08:21PM
 # ========================================================================================= #
 # File: IpDrv_parameters.hpp
 # ========================================================================================= #
-# Psyonix Build ID: 261013.63066.530866
-# Build Date: Oct 13 2026 18:09:07
+# Psyonix Build ID: 261031.63733.533021
+# Build Date: Oct 31 2026 18:08:23
 # ========================================================================================= #
 # Credits: ItsBranK, TheFeckless, SSLow
 # Links: www.github.com/smallest-cock/RLSDK-Generator, discord.gg/d5ahhQmJbJ
