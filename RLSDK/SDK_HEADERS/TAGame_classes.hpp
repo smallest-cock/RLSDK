@@ -1,12 +1,12 @@
 /*
 #############################################################################################
-# Rocket League SDK (RLSDK) Season 24 (v2.79)
-# Generated with RLSDKGenerator v1.1.5 on 12/13/2026 08:21PM
+# Rocket League SDK (RLSDK) Season 25 (v2.80)
+# Generated with RLSDKGenerator v1.1.5 on 12/15/2026 04:40PM
 # ========================================================================================= #
 # File: TAGame_classes.hpp
 # ========================================================================================= #
-# Psyonix Build ID: 261031.63733.533021
-# Build Date: Oct 31 2026 18:08:23
+# Psyonix Build ID: 261208.8323.537086
+# Build Date: Dec 15 2026 09:33:18
 # ========================================================================================= #
 # Credits: ItsBranK, TheFeckless, SSLow
 # Links: www.github.com/smallest-cock/RLSDK-Generator, discord.gg/d5ahhQmJbJ
@@ -257,13 +257,19 @@
 #define CONST_MaxConcurrentItemCount                      3
 #endif
 #ifndef CONST_MENU_BG_SWITCH_VERSION
-#define CONST_MENU_BG_SWITCH_VERSION                      14
+#define CONST_MENU_BG_SWITCH_VERSION                      15
 #endif
 #ifndef CONST_HttpContentType_1
 #define CONST_HttpContentType_1                           "text/plain"
 #endif
 #ifndef CONST_HttpContentEncoding
 #define CONST_HttpContentEncoding                         "deflate"
+#endif
+#ifndef CONST_BENEATH_SHELL_PRIORITY
+#define CONST_BENEATH_SHELL_PRIORITY                      0
+#endif
+#ifndef CONST_MaxCodeSecondsRemaining
+#define CONST_MaxCodeSecondsRemaining                     600
 #endif
 #ifndef CONST_MaxDisplayStatValue
 #define CONST_MaxDisplayStatValue                         999999
@@ -400,7 +406,8 @@ enum class EDestinationMenuType : uint8_t
 {
 	DMT_MainMenu                                       = 0,
 	DMT_Garage                                         = 1,
-	DMT_END                                            = 2
+	DMT_PascalMainMenu                                 = 2,
+	DMT_END                                            = 3
 };
 
 // Enum TAGame._Types_TA.EControlsVisibilityType
@@ -420,15 +427,6 @@ enum class ESkinType : uint8_t
 	EST_AnimatedPrimaryOnly                            = 2,
 	EST_NonAnimatedPrimaryOnly                         = 3,
 	EST_END                                            = 4
-};
-
-// Enum TAGame._Types_TA.EInfectedType
-enum class EInfectedType : uint8_t
-{
-	InfectedType_NotInfected                           = 0,
-	InfectedType_NormalInfected                        = 1,
-	InfectedType_SpecialInfected                       = 2,
-	InfectedType_END                                   = 3
 };
 
 // Enum TAGame._Types_TA.ETAStatType
@@ -533,8 +531,7 @@ enum class EMainMenuBackground : uint8_t
 	MMBG_Mall                                          = 29,
 	MMBG_Paris                                         = 30,
 	MMBG_FuturaNight                                   = 31,
-	MMBG_ParisSnowy                                    = 32,
-	MMBG_END                                           = 33
+	MMBG_END                                           = 32
 };
 
 // Enum TAGame._Types_TA.EPersonaInfoOrigin
@@ -728,6 +725,15 @@ enum class EEditingType : uint8_t
 	ET_Ball                                            = 1,
 	ET_Car                                             = 2,
 	ET_END                                             = 3
+};
+
+// Enum TAGame._Types_TA.EInfectedType
+enum class EInfectedType : uint8_t
+{
+	InfectedType_NotInfected                           = 0,
+	InfectedType_NormalInfected                        = 1,
+	InfectedType_SpecialInfected                       = 2,
+	InfectedType_END                                   = 3
 };
 
 // Enum TAGame._Types_TA.ERankInfoDisplayType
@@ -939,6 +945,26 @@ enum class EVoteStatus : uint8_t
 	VOTE_Yes                                           = 1,
 	VOTE_No                                            = 2,
 	VOTE_END                                           = 3
+};
+
+// Enum TAGame._Types_TA.EPolicyRemediationSessionState
+enum class EPolicyRemediationSessionState : uint8_t
+{
+	PRSS_Unknown                                       = 0,
+	PRSS_PendingRedemption                             = 1,
+	PRSS_Started                                       = 2,
+	PRSS_Completed                                     = 3,
+	PRSS_Expired                                       = 4,
+	PRSS_END                                           = 5
+};
+
+// Enum TAGame._Types_TA.EPolicyRemediationCodeState
+enum class EPolicyRemediationCodeState : uint8_t
+{
+	PRCS_None                                          = 0,
+	PRCS_Active                                        = 1,
+	PRCS_Used                                          = 2,
+	PRCS_END                                           = 3
 };
 
 // Enum TAGame._Types_TA.EStatEventDisplayLevels
@@ -1880,6 +1906,25 @@ enum class EActivityFeedType : uint8_t
 	AF_END                                             = 11
 };
 
+// Enum TAGame.AdManager_TA.EAdsSource
+enum class EAdsSource : uint8_t
+{
+	AdsSource_None                                     = 0,
+	AdsSource_ArenaAds                                 = 1,
+	AdsSource_StaticData                               = 2,
+	AdsSource_AdService                                = 3,
+	AdsSource_END                                      = 4
+};
+
+// Enum TAGame.AdManager_TA.EMapAdsState
+enum class EMapAdsState : uint8_t
+{
+	MapAds_None                                        = 0,
+	MapAds_Requested                                   = 1,
+	MapAds_Resolved                                    = 2,
+	MapAds_END                                         = 3
+};
+
 // Enum TAGame.AnimNotify_SetBoneVisibility_TA.VisibilityType
 enum class EVisibilityType : uint8_t
 {
@@ -2085,7 +2130,7 @@ enum class EEngagementEventType : uint8_t
 // Enum TAGame.K3SUserPermissions_TA.ERemediationMethod
 enum class ERemediationMethod : uint8_t
 {
-	AGE_VERIFICATION                                   = 0,
+	age_verification                                   = 0,
 	PARENT_VERIFICATION                                = 1,
 	ERemediationMethod_END                             = 2
 };
@@ -2419,9 +2464,11 @@ enum class ESoundStatePriority : uint8_t
 	SSP_Roulette                                       = 10,
 	SSP_AudioPreview                                   = 11,
 	SSP_MusicPreview                                   = 12,
-	SSP_ThirdPartyOverlay                              = 13,
-	SSP_LoadingScreen                                  = 14,
-	SSP_END                                            = 15
+	SSP_ItemVideoPreview                               = 13,
+	SSP_TrailerVideoPreview                            = 14,
+	SSP_ThirdPartyOverlay                              = 15,
+	SSP_LoadingScreen                                  = 16,
+	SSP_END                                            = 17
 };
 
 // Enum TAGame.Replay_TA.EReplayVersion
@@ -3181,7 +3228,7 @@ public:
 };
 
 // Class TAGame.ArenaSoundSettings_TA
-// 0x0108 (0x0060 - 0x0168)
+// 0x0110 (0x0060 - 0x0170)
 class UArenaSoundSettings_TA : public UObject
 {
 public:
@@ -3206,12 +3253,13 @@ public:
 	class UAkSoundCue*                                 OneMinRemaining;                               // 0x00D8 (0x0008) [0x0000000000000001] (CPF_Edit)    
 	class UAkSoundCue*                                 ThirtySecondsRemaining;                        // 0x00E0 (0x0008) [0x0000000000000001] (CPF_Edit)    
 	class UAkSoundCue*                                 OvertimeStart;                                 // 0x00E8 (0x0008) [0x0000000000000001] (CPF_Edit)    
-	class TArray<struct FArenaStatSound>               StatSounds;                                    // 0x00F0 (0x0010) [0x0000000000400041] (CPF_Edit | CPF_EditFixedSize | CPF_NeedCtorLink)
-	class TArray<class UAkSoundCue*>                   CountDownSoundList;                            // 0x0100 (0x0010) [0x0000000000400001] (CPF_Edit | CPF_NeedCtorLink)
-	class TArray<class UAkSoundCue*>                   RoundCountDownSoundList;                       // 0x0110 (0x0010) [0x0000000000400001] (CPF_Edit | CPF_NeedCtorLink)
-	struct FAkEnvironment                              GoalStingerEnvironment;                        // 0x0120 (0x0020) [0x0000000000400001] (CPF_Edit | CPF_NeedCtorLink)
-	struct FAkEnvironment                              LevelDefaultEnvironment;                       // 0x0140 (0x0020) [0x0000000000400001] (CPF_Edit | CPF_NeedCtorLink)
-	class FName                                        ArenaReverbShareset;                           // 0x0160 (0x0008) [0x0000000000000001] (CPF_Edit)    
+	class UAkSoundCue*                                 MatchPoint;                                    // 0x00F0 (0x0008) [0x0000000000000001] (CPF_Edit)    
+	class TArray<struct FArenaStatSound>               StatSounds;                                    // 0x00F8 (0x0010) [0x0000000000400041] (CPF_Edit | CPF_EditFixedSize | CPF_NeedCtorLink)
+	class TArray<class UAkSoundCue*>                   CountDownSoundList;                            // 0x0108 (0x0010) [0x0000000000400001] (CPF_Edit | CPF_NeedCtorLink)
+	class TArray<class UAkSoundCue*>                   RoundCountDownSoundList;                       // 0x0118 (0x0010) [0x0000000000400001] (CPF_Edit | CPF_NeedCtorLink)
+	struct FAkEnvironment                              GoalStingerEnvironment;                        // 0x0128 (0x0020) [0x0000000000400001] (CPF_Edit | CPF_NeedCtorLink)
+	struct FAkEnvironment                              LevelDefaultEnvironment;                       // 0x0148 (0x0020) [0x0000000000400001] (CPF_Edit | CPF_NeedCtorLink)
+	class FName                                        ArenaReverbShareset;                           // 0x0168 (0x0008) [0x0000000000000001] (CPF_Edit)    
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.ArenaSoundSettings_TA"))
@@ -3407,6 +3455,8 @@ public:
 	void OnReceivedPlayerAndPRI();
 	void eventDestroyed();
 	void eventReceivedPlayer();
+	void DebugDrawAllHitboxes();
+	void ShowAllHitboxes(bool optionalBShow);
 	void eventPostBeginPlay();
 	void EventPlayerInputSet();
 	void EventReceivedCurrencyDrop(class APlayerControllerBase_TA* PC, const struct FCurrency& Drop);
@@ -3415,7 +3465,7 @@ public:
 };
 
 // Class TAGame.PlayerController_TA
-// 0x0500 (0x0A38 - 0x0F38)
+// 0x04F0 (0x0A38 - 0x0F28)
 class APlayerController_TA : public APlayerControllerBase_TA
 {
 public:
@@ -3431,9 +3481,10 @@ public:
 	uint32_t                                           bHasPitchedOrRolled : 1;                       // 0x0A6C (0x0004) [0x0000000000000000] [0x00000040] 
 	uint32_t                                           bAirPitchSafetyEnabled : 1;                    // 0x0A6C (0x0004) [0x0000000000000000] [0x00000080] 
 	uint32_t                                           bHoldingBallCamKey : 1;                        // 0x0A6C (0x0004) [0x0001000000002000] [0x00000100] (CPF_Transient)
-	uint32_t                                           bAllowAsymmetricalMute : 1;                    // 0x0A6C (0x0004) [0x0000000000004000] [0x00000200] (CPF_Config)
-	uint32_t                                           bReportedPlayer : 1;                           // 0x0A6C (0x0004) [0x0008004000000000] [0x00000400] (CPF_PrivateWrite)
-	uint32_t                                           bUsePickupPressed : 1;                         // 0x0A6C (0x0004) [0x0001008000000000] [0x00000800] (CPF_ProtectedWrite)
+	uint32_t                                           bHoldingFreeLookKey : 1;                       // 0x0A6C (0x0004) [0x0001000000002000] [0x00000200] (CPF_Transient)
+	uint32_t                                           bAllowAsymmetricalMute : 1;                    // 0x0A6C (0x0004) [0x0000000000004000] [0x00000400] (CPF_Config)
+	uint32_t                                           bReportedPlayer : 1;                           // 0x0A6C (0x0004) [0x0008004000000000] [0x00000800] (CPF_PrivateWrite)
+	uint32_t                                           bUsePickupPressed : 1;                         // 0x0A6C (0x0004) [0x0001008000000000] [0x00001000] (CPF_ProtectedWrite)
 	class FString                                      LoginURL;                                      // 0x0A70 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
 	EVoiceFilter                                       DeprecatedVoiceFilter;                         // 0x0A80 (0x0001) [0x0000000000002000] (CPF_Transient)
 	EChatFilter                                        QuickChatFilter;                               // 0x0A81 (0x0001) [0x0000000000002000] (CPF_Transient)
@@ -3496,49 +3547,45 @@ public:
 	class APRI_TA*                                     PendingViewPRI;                                // 0x0C30 (0x0008) [0x0000000000002000] (CPF_Transient)
 	class UClientConnectionTracker_TA*                 ConnectionTracker;                             // 0x0C38 (0x0008) [0x0000000004082008] (CPF_ExportObject | CPF_Transient | CPF_Component | CPF_EditInline)
 	class UProfileCameraSave_TA*                       CameraSave;                                    // 0x0C40 (0x0008) [0x0000008000002000] (CPF_Transient | CPF_ProtectedWrite)
-	float                                              FreeLookExitAccumulation;                      // 0x0C48 (0x0004) [0x0001000000002000] (CPF_Transient)
-	float                                              FreeLookExitDuration;                          // 0x0C4C (0x0004) [0x0001000000000001] (CPF_Edit)    
-	float                                              FreeLookExitSpeedFloor;                        // 0x0C50 (0x0004) [0x0001000000000001] (CPF_Edit)    
-	uint8_t                                          UnknownData04[0x4];                            // 0x0C54 (0x0004) MISSED OFFSET
-	class UEngineShare_TA*                             EngineShare;                                   // 0x0C58 (0x0008) [0x0000800000000000]               
-	class ANetworkInputBuffer_TA*                      InputBuffer;                                   // 0x0C60 (0x0008) [0x0000000100000020] (CPF_Net | CPF_RepNotify)
-	class UCrossplayConfig_X*                          CrossplayConfig;                               // 0x0C68 (0x0008) [0x0000800000000000]               
-	class FString                                      PlayerReportedMessage;                         // 0x0C70 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
-	class FString                                      PlayerReportedPostGameMessage;                 // 0x0C80 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
-	class FString                                      CheckPlayerReportStatusMessage;                // 0x0C90 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
-	class FString                                      HonorDuelChallengeAlert;                       // 0x0CA0 (0x0010) [0x0001000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
-	class FString                                      HonorDuelBetweenPlayersAlert;                  // 0x0CB0 (0x0010) [0x0001000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
-	class FString                                      HonorDuelChallengeSplitscreenAlert;            // 0x0CC0 (0x0010) [0x0001000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
-	class FString                                      HonorDuelCancelledAlert;                       // 0x0CD0 (0x0010) [0x0001000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
-	struct FVoiceRoomCredentials                       RoomCredentials;                               // 0x0CE0 (0x0030) [0x0001000000400000] (CPF_NeedCtorLink)
-	struct FPrespawnData                               Prespawn;                                      // 0x0D10 (0x001C) [0x0000002100000020] (CPF_Net | CPF_RepNotify | CPF_RepRetry)
-	uint8_t                                          UnknownData05[0x4];                            // 0x0D2C (0x0004) MISSED OFFSET
-	class AFreeplaySessionManager_TA*                  FreeplaySessionManager;                        // 0x0D30 (0x0008) [0x0008000000000020] (CPF_Net)     
-	class AActor*                                      TargettedActor;                                // 0x0D38 (0x0008) [0x0000004000000000] (CPF_PrivateWrite)
-	class ATextChatActor_TA*                           TextChatActor;                                 // 0x0D40 (0x0008) [0x0001004000002020] (CPF_Net | CPF_Transient | CPF_PrivateWrite)
-	class AAntiCheatMessenger_TA*                      AntiCheatMessenger;                            // 0x0D48 (0x0008) [0x0001004000002020] (CPF_Net | CPF_Transient | CPF_PrivateWrite)
-	float                                              PickupButtonPressedSeconds;                    // 0x0D50 (0x0004) [0x0001008000000000] (CPF_ProtectedWrite)
-	float                                              PickupActivationBuffer;                        // 0x0D54 (0x0004) [0x0001008000000000] (CPF_ProtectedWrite)
-	class UGameplaySettingsSave_TA*                    GameplaySettingsSave;                          // 0x0D58 (0x0008) [0x0000008000002000] (CPF_Transient | CPF_ProtectedWrite)
-	float                                              CachedInputPitch;                              // 0x0D60 (0x0004) [0x0000004000002000] (CPF_Transient | CPF_PrivateWrite)
-	float                                              CachedInputYaw;                                // 0x0D64 (0x0004) [0x0000004000002000] (CPF_Transient | CPF_PrivateWrite)
-	class AGameEvent_Soccar_TA*                        SoccarGameEvent;                               // 0x0D68 (0x0008) [0x0000000000000000]               
-	float                                              PresenceUpdateFrequency;                       // 0x0D70 (0x0004) [0x0001000000000002] (CPF_Const)   
-	uint8_t                                          UnknownData06[0x4];                            // 0x0D74 (0x0004) MISSED OFFSET
-	struct FScriptDelegate                             __EventLaunchAccountPicker__Delegate;          // 0x0D78 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventLaunchControllerApplet__Delegate;       // 0x0D98 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventMuteChanged__Delegate;                  // 0x0DB8 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventTrainingEditorActorModified__Delegate;  // 0x0DD8 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventSelectCameraTarget__Delegate;           // 0x0DF8 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventConnectionTrackerAttached__Delegate;    // 0x0E18 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventChatMessage__Delegate;                  // 0x0E38 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventGotChallengedToHonorDuel__Delegate;     // 0x0E58 (0x0020) [0x0001000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventChallengedPlayerToHonorDuel__Delegate;  // 0x0E78 (0x0020) [0x0001000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventHonorDuelAcceptedBetweenPlayers__Delegate;// 0x0E98 (0x0020) [0x0001000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventOverrideInput__Delegate;                // 0x0EB8 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventToggleScoreView__Delegate;              // 0x0ED8 (0x0020) [0x0001000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __bReportedPlayer__ChangeNotify;               // 0x0EF8 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __FreeplaySessionManager__ChangeNotify;        // 0x0F18 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	class UEngineShare_TA*                             EngineShare;                                   // 0x0C48 (0x0008) [0x0000800000000000]               
+	class ANetworkInputBuffer_TA*                      InputBuffer;                                   // 0x0C50 (0x0008) [0x0000000100000020] (CPF_Net | CPF_RepNotify)
+	class UCrossplayConfig_X*                          CrossplayConfig;                               // 0x0C58 (0x0008) [0x0000800000000000]               
+	class FString                                      PlayerReportedMessage;                         // 0x0C60 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
+	class FString                                      PlayerReportedPostGameMessage;                 // 0x0C70 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
+	class FString                                      CheckPlayerReportStatusMessage;                // 0x0C80 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
+	class FString                                      HonorDuelChallengeAlert;                       // 0x0C90 (0x0010) [0x0001000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
+	class FString                                      HonorDuelBetweenPlayersAlert;                  // 0x0CA0 (0x0010) [0x0001000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
+	class FString                                      HonorDuelChallengeSplitscreenAlert;            // 0x0CB0 (0x0010) [0x0001000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
+	class FString                                      HonorDuelCancelledAlert;                       // 0x0CC0 (0x0010) [0x0001000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
+	struct FVoiceRoomCredentials                       RoomCredentials;                               // 0x0CD0 (0x0030) [0x0001000000400000] (CPF_NeedCtorLink)
+	struct FPrespawnData                               Prespawn;                                      // 0x0D00 (0x001C) [0x0000002100000020] (CPF_Net | CPF_RepNotify | CPF_RepRetry)
+	uint8_t                                          UnknownData04[0x4];                            // 0x0D1C (0x0004) MISSED OFFSET
+	class AFreeplaySessionManager_TA*                  FreeplaySessionManager;                        // 0x0D20 (0x0008) [0x0008000000000020] (CPF_Net)     
+	class AActor*                                      TargettedActor;                                // 0x0D28 (0x0008) [0x0000004000000000] (CPF_PrivateWrite)
+	class ATextChatActor_TA*                           TextChatActor;                                 // 0x0D30 (0x0008) [0x0001004000002020] (CPF_Net | CPF_Transient | CPF_PrivateWrite)
+	class AAntiCheatMessenger_TA*                      AntiCheatMessenger;                            // 0x0D38 (0x0008) [0x0001004000002020] (CPF_Net | CPF_Transient | CPF_PrivateWrite)
+	float                                              PickupButtonPressedSeconds;                    // 0x0D40 (0x0004) [0x0001008000000000] (CPF_ProtectedWrite)
+	float                                              PickupActivationBuffer;                        // 0x0D44 (0x0004) [0x0001008000000000] (CPF_ProtectedWrite)
+	class UGameplaySettingsSave_TA*                    GameplaySettingsSave;                          // 0x0D48 (0x0008) [0x0000008000002000] (CPF_Transient | CPF_ProtectedWrite)
+	float                                              CachedInputPitch;                              // 0x0D50 (0x0004) [0x0000004000002000] (CPF_Transient | CPF_PrivateWrite)
+	float                                              CachedInputYaw;                                // 0x0D54 (0x0004) [0x0000004000002000] (CPF_Transient | CPF_PrivateWrite)
+	class AGameEvent_Soccar_TA*                        SoccarGameEvent;                               // 0x0D58 (0x0008) [0x0000000000000000]               
+	float                                              PresenceUpdateFrequency;                       // 0x0D60 (0x0004) [0x0001000000000002] (CPF_Const)   
+	uint8_t                                          UnknownData05[0x4];                            // 0x0D64 (0x0004) MISSED OFFSET
+	struct FScriptDelegate                             __EventLaunchAccountPicker__Delegate;          // 0x0D68 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventLaunchControllerApplet__Delegate;       // 0x0D88 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventMuteChanged__Delegate;                  // 0x0DA8 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventTrainingEditorActorModified__Delegate;  // 0x0DC8 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventSelectCameraTarget__Delegate;           // 0x0DE8 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventConnectionTrackerAttached__Delegate;    // 0x0E08 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventChatMessage__Delegate;                  // 0x0E28 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventGotChallengedToHonorDuel__Delegate;     // 0x0E48 (0x0020) [0x0001000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventChallengedPlayerToHonorDuel__Delegate;  // 0x0E68 (0x0020) [0x0001000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventHonorDuelAcceptedBetweenPlayers__Delegate;// 0x0E88 (0x0020) [0x0001000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventOverrideInput__Delegate;                // 0x0EA8 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventToggleScoreView__Delegate;              // 0x0EC8 (0x0020) [0x0001000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __bReportedPlayer__ChangeNotify;               // 0x0EE8 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __FreeplaySessionManager__ChangeNotify;        // 0x0F08 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.PlayerController_TA"))
@@ -3689,6 +3736,12 @@ public:
 	void TargetSelectNext();
 	void TargetSelectLeft();
 	void TargetSelectRight();
+	void PressFreeLookRecenter();
+	bool FreeLookUsesRecenterKey();
+	bool FreeLookRequiresHeldKey();
+	bool CanFreeLookKeyLeaveBallCam(class UCameraState_LookAtBall_TA* LookAtBall);
+	void ReleaseHoldToFreeLook();
+	void PressHoldToFreeLook();
 	void ReleaseRearCamera();
 	void PressRearCamera();
 	void ReleaseSecondaryCamera();
@@ -3722,7 +3775,7 @@ public:
 	class UProductMetrics_TA* GetProductMetrics();
 	void ReplicateLoadout();
 	void ReplicateFreeLookAnchor(class ACameraSettingsActor_TA* CameraSettings);
-	bool ShouldExitBallCamFromFreeLook(float DeltaTime);
+	bool ShouldExitBallCamFromFreeLook();
 	void NormalizeFreeLookInputForRemote(class UPlayerInput_TA* PlayerInputTA, float& outPitch, float& outYaw);
 	void ReplicateCameraRotation();
 	void SetUsingFreecam(bool bFreecam);
@@ -4157,6 +4210,7 @@ public:
 	void SetCarBounceScale(float NewScale);
 	void SetBallMaxLinearSpeedScale(float InMaxLinearSpeedScale);
 	void SetBallGravityScale(float InBallGravityScale);
+	void ReInitRBPhysIfNotFrozen();
 	void SetBallScale(float NewScale);
 	struct FBallExtraData eventGetExtraData();
 	void eventReplicatedEvent(const class FName& VarName);
@@ -5892,6 +5946,7 @@ public:
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.ChallengeFolder_TA"))
+	void __ChallengeFolder_TA__ShutDown_0x1(class UChallengeFolder_TA* F);
 	bool HasValidChallengeID();
 	class UChallengeFolder_TA* FindFolder(class FString& outFindCodeName);
 	bool HasIncompleteChallenges();
@@ -5904,6 +5959,7 @@ public:
 	void OnChallengeFirstTimeProgress(class UChallenge_TA* Challenge);
 	void HandleImageDownloaded(const class FString& URL, class UTexture2DDynamic* Texture);
 	void RequestImage(const class FString& ImageURL);
+	void ShutDown();
 	void Init();
 };
 
@@ -5963,10 +6019,11 @@ public:
 };
 
 // Class TAGame.ContentConfig_TA
-// 0x0000 (0x0088 - 0x0088)
+// 0x0004 (0x008C - 0x0090)
 class UContentConfig_TA : public UContentConfig_X
 {
 public:
+	uint8_t                                          UnknownData00[0x4];                            // 0x008C (0x0004) MISSED OFFSET
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.ContentConfig_TA"))
@@ -6513,7 +6570,7 @@ public:
 };
 
 // Class TAGame.Errors_TA
-// 0x00E0 (0x0080 - 0x0160)
+// 0x00E8 (0x0080 - 0x0168)
 class UErrors_TA : public UErrorList
 {
 public:
@@ -6545,6 +6602,7 @@ public:
 	class UErrorType*                                  TwoFactorAuthenticationRequired;               // 0x0148 (0x0008) [0x0000000000000002] (CPF_Const)   
 	class UErrorType*                                  MatchHasConcluded;                             // 0x0150 (0x0008) [0x0000000000000002] (CPF_Const)   
 	class UErrorType*                                  InvalidRocketPassPurchase;                     // 0x0158 (0x0008) [0x0000000000000002] (CPF_Const)   
+	class UErrorType*                                  ModifiedProductPackage;                        // 0x0160 (0x0008) [0x0000000000000002] (CPF_Const)   
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.Errors_TA"))
@@ -7052,7 +7110,7 @@ public:
 };
 
 // Class TAGame.FXActor_Car_TA
-// 0x0124 (0x0388 - 0x04AC)
+// 0x012C (0x0388 - 0x04B4)
 class AFXActor_Car_TA : public AFXActor_TA
 {
 public:
@@ -7073,33 +7131,34 @@ public:
 	uint8_t                                          UnknownData01[0x4];                            // 0x03FC (0x0004) MISSED OFFSET
 	class UShakeComponent_X*                           ShakeComponent;                                // 0x0400 (0x0008) [0x0000000004082008] (CPF_ExportObject | CPF_Transient | CPF_Component | CPF_EditInline)
 	class AVehicle_TA*                                 Vehicle;                                       // 0x0408 (0x0008) [0x0000004000002000] (CPF_Transient | CPF_PrivateWrite)
-	uint32_t                                           bThrottle : 1;                                 // 0x0410 (0x0004) [0x0000000000002000] [0x00000001] (CPF_Transient)
-	uint32_t                                           bInAir : 1;                                    // 0x0410 (0x0004) [0x0000000000002000] [0x00000002] (CPF_Transient)
-	uint32_t                                           bBrake : 1;                                    // 0x0410 (0x0004) [0x0000000000002000] [0x00000004] (CPF_Transient)
-	uint32_t                                           bWasBoosting : 1;                              // 0x0410 (0x0004) [0x0000000000002000] [0x00000008] (CPF_Transient)
-	uint32_t                                           bWasBoostFlying : 1;                           // 0x0410 (0x0004) [0x0000000000002000] [0x00000010] (CPF_Transient)
-	uint32_t                                           bWasSuperSonic : 1;                            // 0x0410 (0x0004) [0x0000000000002000] [0x00000020] (CPF_Transient)
-	uint32_t                                           bWasOnWall : 1;                                // 0x0410 (0x0004) [0x0000000000002000] [0x00000040] (CPF_Transient)
-	uint32_t                                           bEnabled : 1;                                  // 0x0410 (0x0004) [0x0000000000000000] [0x00000080] 
-	uint8_t                                          UnknownData02[0x4];                            // 0x0414 (0x0004) MISSED OFFSET
-	class UFXActorEvent_X*                             ThrottleState;                                 // 0x0418 (0x0008) [0x0000000000000000]               
-	class UFXActorEvent_X*                             SuperSonicState;                               // 0x0420 (0x0008) [0x0000000000000000]               
-	class UFXActorEvent_X*                             InAirState;                                    // 0x0428 (0x0008) [0x0000000000000000]               
-	class UFXActorEvent_X*                             BoostState;                                    // 0x0430 (0x0008) [0x0000000000000000]               
-	class UFXActorEvent_X*                             BoostPreviewState;                             // 0x0438 (0x0008) [0x0000000000000000]               
-	class UFXActorEvent_X*                             BoostFlyState;                                 // 0x0440 (0x0008) [0x0000000000000000]               
-	class UFXActorEvent_X*                             OnWallState;                                   // 0x0448 (0x0008) [0x0000000000000000]               
-	class UFXActorEvent_X*                             SuperSonicEndState;                            // 0x0450 (0x0008) [0x0000000000000000]               
-	class UFXActorEvent_X*                             PMCAnimBeginState;                             // 0x0458 (0x0008) [0x0000000000000000]               
-	class UFXActorEvent_X*                             PMCAnimEndState;                               // 0x0460 (0x0008) [0x0000000000000000]               
-	class UPhysicalMaterial*                           ContactPhysMat;                                // 0x0468 (0x0008) [0x0000000000002000] (CPF_Transient)
-	class UPhysicalMaterialProperty_TA*                ContactPhysMatProp;                            // 0x0470 (0x0008) [0x0000000000002000] (CPF_Transient)
-	class FName                                        DefaultPhysMatName;                            // 0x0478 (0x0008) [0x0000000000000002] (CPF_Const)   
-	class TArray<struct FWheelFX>                      WheelEffects;                                  // 0x0480 (0x0010) [0x0000000000482000] (CPF_Transient | CPF_Component | CPF_NeedCtorLink)
-	class UParticleSystem*                             WheelEffectsParticle;                          // 0x0490 (0x0008) [0x0000000000002000] (CPF_Transient)
-	class UCarMeshComponent_TA*                        CarMesh;                                       // 0x0498 (0x0008) [0x0000000004082008] (CPF_ExportObject | CPF_Transient | CPF_Component | CPF_EditInline)
-	class UMaxActorsGroup_TA*                          MaxActorsGroup;                                // 0x04A0 (0x0008) [0x0000000004082008] (CPF_ExportObject | CPF_Transient | CPF_Component | CPF_EditInline)
-	float                                              BoostGlow;                                     // 0x04A8 (0x0004) [0x0000000000002000] (CPF_Transient)
+	class AGameEvent_TA*                               GameEvent;                                     // 0x0410 (0x0008) [0x0000000000002000] (CPF_Transient)
+	uint32_t                                           bThrottle : 1;                                 // 0x0418 (0x0004) [0x0000000000002000] [0x00000001] (CPF_Transient)
+	uint32_t                                           bInAir : 1;                                    // 0x0418 (0x0004) [0x0000000000002000] [0x00000002] (CPF_Transient)
+	uint32_t                                           bBrake : 1;                                    // 0x0418 (0x0004) [0x0000000000002000] [0x00000004] (CPF_Transient)
+	uint32_t                                           bWasBoosting : 1;                              // 0x0418 (0x0004) [0x0000000000002000] [0x00000008] (CPF_Transient)
+	uint32_t                                           bWasBoostFlying : 1;                           // 0x0418 (0x0004) [0x0000000000002000] [0x00000010] (CPF_Transient)
+	uint32_t                                           bWasSuperSonic : 1;                            // 0x0418 (0x0004) [0x0000000000002000] [0x00000020] (CPF_Transient)
+	uint32_t                                           bWasOnWall : 1;                                // 0x0418 (0x0004) [0x0000000000002000] [0x00000040] (CPF_Transient)
+	uint32_t                                           bEnabled : 1;                                  // 0x0418 (0x0004) [0x0000000000000000] [0x00000080] 
+	uint8_t                                          UnknownData02[0x4];                            // 0x041C (0x0004) MISSED OFFSET
+	class UFXActorEvent_X*                             ThrottleState;                                 // 0x0420 (0x0008) [0x0000000000000000]               
+	class UFXActorEvent_X*                             SuperSonicState;                               // 0x0428 (0x0008) [0x0000000000000000]               
+	class UFXActorEvent_X*                             InAirState;                                    // 0x0430 (0x0008) [0x0000000000000000]               
+	class UFXActorEvent_X*                             BoostState;                                    // 0x0438 (0x0008) [0x0000000000000000]               
+	class UFXActorEvent_X*                             BoostPreviewState;                             // 0x0440 (0x0008) [0x0000000000000000]               
+	class UFXActorEvent_X*                             BoostFlyState;                                 // 0x0448 (0x0008) [0x0000000000000000]               
+	class UFXActorEvent_X*                             OnWallState;                                   // 0x0450 (0x0008) [0x0000000000000000]               
+	class UFXActorEvent_X*                             SuperSonicEndState;                            // 0x0458 (0x0008) [0x0000000000000000]               
+	class UFXActorEvent_X*                             PMCAnimBeginState;                             // 0x0460 (0x0008) [0x0000000000000000]               
+	class UFXActorEvent_X*                             PMCAnimEndState;                               // 0x0468 (0x0008) [0x0000000000000000]               
+	class UPhysicalMaterial*                           ContactPhysMat;                                // 0x0470 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class UPhysicalMaterialProperty_TA*                ContactPhysMatProp;                            // 0x0478 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class FName                                        DefaultPhysMatName;                            // 0x0480 (0x0008) [0x0000000000000002] (CPF_Const)   
+	class TArray<struct FWheelFX>                      WheelEffects;                                  // 0x0488 (0x0010) [0x0000000000482000] (CPF_Transient | CPF_Component | CPF_NeedCtorLink)
+	class UParticleSystem*                             WheelEffectsParticle;                          // 0x0498 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class UCarMeshComponent_TA*                        CarMesh;                                       // 0x04A0 (0x0008) [0x0000000004082008] (CPF_ExportObject | CPF_Transient | CPF_Component | CPF_EditInline)
+	class UMaxActorsGroup_TA*                          MaxActorsGroup;                                // 0x04A8 (0x0008) [0x0000000004082008] (CPF_ExportObject | CPF_Transient | CPF_Component | CPF_EditInline)
+	float                                              BoostGlow;                                     // 0x04B0 (0x0004) [0x0000000000002000] (CPF_Transient)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.FXActor_Car_TA"))
@@ -7912,6 +7971,7 @@ public:
 	void UpdateActiveSplitscreenType();
 	void DrawTransition(class UCanvas* Canvas);
 	void NotifyConnectionError(EProgressMessageType MessageType, const class FString& optionalMessage, const class FString& optionalTitle);
+	void ResetLocalPlayerInput();
 	void HandleExternalUIChanged(bool bIsOpening);
 	bool eventInit(class FString& outOutError);
 	void EventNameplateScaleModifierUpdated(class UGameViewportClient_TA* GVC);
@@ -8019,6 +8079,7 @@ public:
 	void SetOwnedDeliverableProducts(class UProductDatabase_TA* ProductDB, class UShopsConfig_TA* InShopConfig, class UProductsConfig_TA* InProductConfig, class UOnlineProductStoreSet_TA* OnlineProductSet, class UCachedUnlockedProducts_TA* OfflineItems);
 	bool IsInjectedProductOwned(class UProductDatabase_TA* ProductDB, int32_t ProductID, class UOnlineProductStoreSet_TA* OnlineProductSet, class UCachedUnlockedProducts_TA* OfflineItems, class TArray<class UClass*>& outAttributesToIgnore);
 	void UpdateInjectedItemsOwnership(class UProductDatabase_TA* ProductDB, class UOnlineProductStoreSet_TA* OnlineProductSet, class UCachedUnlockedProducts_TA* OfflineItems);
+	void SetDeliverablesEquippedByPreviewCar(int32_t PreviewShopItemID, class TArray<struct FProductHashID>& outEquippedHashIDs);
 	bool IsDeliverableSubset(class TArray<struct FShopDeliverable>& outSuperset, class TArray<struct FShopDeliverable>& outSubset);
 	void MarkOwnershipDirty();
 	void ClearLastOwnedCacheTime();
@@ -8044,7 +8105,7 @@ public:
 };
 
 // Class TAGame.GFxData_Shops_TA
-// 0x00E8 (0x0098 - 0x0180)
+// 0x00F8 (0x0098 - 0x0190)
 class UGFxData_Shops_TA : public UGFxDataSingleton_X
 {
 public:
@@ -8061,13 +8122,14 @@ public:
 	float                                              CacheDuration;                                 // 0x0120 (0x0004) [0x0000000000004000] (CPF_Config)  
 	float                                              LastCacheTime;                                 // 0x0124 (0x0004) [0x0000000000002000] (CPF_Transient)
 	class UAsyncTask*                                  ShopTask;                                      // 0x0128 (0x0008) [0x0000000000002000] (CPF_Transient)
-	class UShopMetrics_TA*                             ShopMetrics;                                   // 0x0130 (0x0008) [0x0000000004080008] (CPF_ExportObject | CPF_Component | CPF_EditInline)
-	class UShopTabs_TA*                                ShopTabs;                                      // 0x0138 (0x0008) [0x0000004004080008] (CPF_ExportObject | CPF_Component | CPF_EditInline | CPF_PrivateWrite)
-	class UShopNotificationsManager_TA*                ShopNotificationsManager;                      // 0x0140 (0x0008) [0x0000004000000000] (CPF_PrivateWrite)
-	class UShopCatalogueCacheSave_TA*                  CatalogueCache;                                // 0x0148 (0x0008) [0x0000008000002000] (CPF_Transient | CPF_ProtectedWrite)
-	class UGFxData_BundleShopPreview_TA*               BundlePreview;                                 // 0x0150 (0x0008) [0x0001000000000000]               
-	class UProductsConfig_TA*                          ProductsConfig;                                // 0x0158 (0x0008) [0x0000800000000000]               
-	struct FScriptDelegate                             __EventReceivedShops__Delegate;                // 0x0160 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	class TArray<class UAsyncTask*>                    CatalogueRequests;                             // 0x0130 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
+	class UShopMetrics_TA*                             ShopMetrics;                                   // 0x0140 (0x0008) [0x0000000004080008] (CPF_ExportObject | CPF_Component | CPF_EditInline)
+	class UShopTabs_TA*                                ShopTabs;                                      // 0x0148 (0x0008) [0x0000004004080008] (CPF_ExportObject | CPF_Component | CPF_EditInline | CPF_PrivateWrite)
+	class UShopNotificationsManager_TA*                ShopNotificationsManager;                      // 0x0150 (0x0008) [0x0000004000000000] (CPF_PrivateWrite)
+	class UShopCatalogueCacheSave_TA*                  CatalogueCache;                                // 0x0158 (0x0008) [0x0000008000002000] (CPF_Transient | CPF_ProtectedWrite)
+	class UGFxData_BundleShopPreview_TA*               BundlePreview;                                 // 0x0160 (0x0008) [0x0001000000000000]               
+	class UProductsConfig_TA*                          ProductsConfig;                                // 0x0168 (0x0008) [0x0000800000000000]               
+	struct FScriptDelegate                             __EventReceivedShops__Delegate;                // 0x0170 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.GFxData_Shops_TA"))
@@ -8102,6 +8164,7 @@ public:
 	void Purchase(int32_t CostID, int32_t ShopID, int32_t InDiscountID, int32_t Count, int32_t ExpectedPriceID, int32_t ExpectedPriceAmount, int32_t ExpectedProductCount);
 	void CancelledPurchaseShopItem(int32_t ShopItemID);
 	void OpenedPurchaseShopItem(int32_t ShopItemID);
+	bool GetShopESportTeamColorOverrides(class UOnlineProduct_TA* OnlineProduct, struct FKeyedCarColorOverrides& outOutOverrides);
 	void PreviewShopItem(int32_t ShopItemID);
 	bool GetShopItemIndexesFromID(int32_t ShopID, int32_t ShopItemID, int32_t& outShopIndex, int32_t& outShopItemIndex);
 	void ExitShopPage();
@@ -8123,6 +8186,7 @@ public:
 	void OnGetAllShopsSuccess();
 	void HandleGetShopCataloguesFailed(const class TArray<int32_t>& ShopIDs, class UError* Error);
 	void HandleGetShopCataloguesSuccess(const class TArray<int32_t>& ShopIDs, float RequestStartTime, class TArray<struct FShopCatalogue>& outRequestCatalogues);
+	void TrackCatalogueRequest(class UAsyncTask* Request);
 	void LoadCataloguesByIndex(const class TArray<int32_t>& ShopIndices);
 	void LoadCataloguesByID(const class TArray<int32_t>& ShopIDs);
 	void LoadAllShopCatalogues(int32_t ForcedCatalogueID);
@@ -9239,6 +9303,7 @@ public:
 	static class TArray<struct FMTXProduct> TransformToMTXProductsAndAddToStoreSet(const class TArray<struct FMTXOnlineProductData>& OnlineProductItems, class UOnlineProductStore_TA* OnlineProductStore, class UOnlineProductStoreSet_TA*& outOnlineProductStoreSet);
 	static class TArray<struct FMTXPurchaseInfo> CatalogInfoItemsToPurchaseInfoItems(class UOnlineProductStoreSet_TA* OnlineProductSet, class UCachedUnlockedProducts_TA* OfflineItems, const struct FScriptDelegate& FormatCurrency, const struct FScriptDelegate& OnlineProductToMTXProduct, class TArray<struct FMTCatalogInfo>& outCatalogInfoItems, class UMtxConfig_TA*& outMtxConfig, class UProductsConfig_TA*& outProductsConfig, class UShopsConfig_TA*& outShopConfig);
 	static struct FMTXPurchaseInfo CatalogInfoItemToPurchaseInfoItem(class UProductDatabase_TA* ProductDB, const struct FScriptDelegate& FormatCurrency, const struct FScriptDelegate& OnlineProductToMTXProduct, struct FMTCatalogInfo& outCatalogItem, class UMtxConfig_TA*& outMtxConfig, class UProductsConfig_TA*& outProductsConfig, class UShopsConfig_TA*& outShopConfig);
+	static void SetEquippedByPreviewCar(int32_t PreviewCatalogID, class TArray<struct FMTXPurchaseInfo>& outPurchaseInfos, class TArray<struct FProductHashID>& outEquippedHashIDs);
 	static void UpdateInjectedItemsOwnership(class UProductDatabase_TA* ProductDB, class UOnlineProductStoreSet_TA* OnlineProductSet, class UCachedUnlockedProducts_TA* OfflineItems, class TArray<struct FMTXPurchaseInfo>& outPurchaseInfos, class TArray<class UClass*>& outAttributesToIgnoreForDuplication);
 	static bool CatalogInfoItemHasToBeSkipped(struct FMTCatalogInfo& outCatalogItem);
 	static class TArray<struct FMTXProduct> GetInjectedItems(class UProductDatabase_TA* ProductDB, class UShopsConfig_TA* ShopConfig, class TArray<struct FMTXOnlineProductData>& outItems, class TArray<class FName>& outIgnoredAttributesForDuplication, class TArray<int32_t>& outIgnoreOfflineProductIDs);
@@ -10577,15 +10642,18 @@ public:
 };
 
 // Class TAGame.ProductAssetLoader_TA
-// 0x0018 (0x0060 - 0x0078)
+// 0x0040 (0x0060 - 0x00A0)
 class UProductAssetLoader_TA : public UObject
 {
 public:
 	uint32_t                                           bDebug : 1;                                    // 0x0060 (0x0004) [0x0000000000000001] [0x00000001] (CPF_Edit)
 	uint32_t                                           bLoadingAssetAsync : 1;                        // 0x0060 (0x0004) [0x0000000000002002] [0x00000002] (CPF_Const | CPF_Transient)
 	uint32_t                                           bAssetLoadedThisFrame : 1;                     // 0x0060 (0x0004) [0x0000000000002002] [0x00000004] (CPF_Const | CPF_Transient)
+	uint32_t                                           bModifiedPackageNoticeShown : 1;               // 0x0060 (0x0004) [0x0000000000002000] [0x00000008] (CPF_Transient)
 	uint8_t                                          UnknownData00[0x4];                            // 0x0064 (0x0004) MISSED OFFSET
 	class TArray<struct FAssetLoadRequest>             LoadAssetQueue;                                // 0x0068 (0x0010) [0x0000000000402002] (CPF_Const | CPF_Transient | CPF_NeedCtorLink)
+	class UProduct_TA*                                 PendingSkippedProduct;                         // 0x0078 (0x0008) [0x0000000000002002] (CPF_Const | CPF_Transient)
+	struct FScriptDelegate                             __EventModifiedPackageSkipped__Delegate;       // 0x0080 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.ProductAssetLoader_TA"))
@@ -10600,6 +10668,7 @@ public:
 	class UProductAsset_TA* LoadAssetByName(const class FName& AssetName);
 	class UProductAsset_TA* LoadAsset(int32_t ProductID);
 	static class UProductAssetLoader_TA* GetInstance();
+	void EventModifiedPackageSkipped(class UProduct_TA* Product);
 };
 
 // Class TAGame.ProductAssetReferenceBase_TA
@@ -11219,26 +11288,28 @@ public:
 };
 
 // Class TAGame.ProductDatabase_TA
-// 0x0244 (0x0060 - 0x02A4)
+// 0x0248 (0x0060 - 0x02A8)
 class UProductDatabase_TA : public UObject
 {
 public:
 	class TArray<class UProduct_TA*>                   Products_New;                                  // 0x0060 (0x0010) [0x0000000000420003] (CPF_Edit | CPF_Const | CPF_EditConst | CPF_NeedCtorLink)
 	class TArray<class UProduct_TA*>                   Products_Pristine;                             // 0x0070 (0x0010) [0x0000000000402002] (CPF_Const | CPF_Transient | CPF_NeedCtorLink)
-	class TArray<class UDLCPack_TA*>                   DLCPacks;                                      // 0x0080 (0x0010) [0x0000000000420001] (CPF_Edit | CPF_EditConst | CPF_NeedCtorLink)
-	class TArray<class UDLCPack_TA*>                   DLCPacks_Pristine;                             // 0x0090 (0x0010) [0x0000000000402002] (CPF_Const | CPF_Transient | CPF_NeedCtorLink)
-	class TArray<class UProductAsset_TA*>              AlwaysLoadedAssets;                            // 0x00A0 (0x0010) [0x0000000000420001] (CPF_Edit | CPF_EditConst | CPF_NeedCtorLink)
-	class TArray<struct FBodyToEngineAudioPair>        BodyToEngineAudioMap;                          // 0x00B0 (0x0010) [0x0000000000420001] (CPF_Edit | CPF_EditConst | CPF_NeedCtorLink)
-	class TArray<struct FBodyToEngineAudioPair>        BodyToEngineAudioMap_Pristine;                 // 0x00C0 (0x0010) [0x0000000000402002] (CPF_Const | CPF_Transient | CPF_NeedCtorLink)
-	struct FGarageFolderData                           GarageFolderInfo;                              // 0x00D0 (0x0060) [0x0000000000020001] (CPF_Edit | CPF_EditConst)
-	struct FMap_Mirror                                 ProductNameToProductID;                        // 0x0130 (0x0050) [0x0000000000001002] (CPF_Const | CPF_Native)
-	struct FMap_Mirror                                 ProductNameToProductID_Pristine;               // 0x0180 (0x0050) [0x0000000000003002] (CPF_Const | CPF_Native | CPF_Transient)
-	struct FMap_Mirror                                 RequiredProductToUnlockedProducts;             // 0x01D0 (0x0050) [0x0001000000003000] (CPF_Native | CPF_Transient)
-	struct FMap_Mirror                                 DuplicateToAssetSourceMap;                     // 0x0220 (0x0050) [0x0000000000001002] (CPF_Const | CPF_Native)
-	class TArray<struct FTemporaryProduct>             TemporaryProducts;                             // 0x0270 (0x0010) [0x0000000000406000] (CPF_Transient | CPF_Config | CPF_NeedCtorLink)
-	class TArray<int32_t>                              HydratedKeyIndices;                            // 0x0280 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
-	class TArray<class UObject*>                       CookVaultPackages;                             // 0x0290 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
-	uint32_t                                           bUseQualityToCheckForOnlineProduct : 1;        // 0x02A0 (0x0004) [0x0000000000004000] [0x100000001] (CPF_Config)
+	uint32_t                                           bCookedWithTrimmedProducts : 1;                // 0x0080 (0x0004) [0x0000000000020002] [0x00000001] (CPF_Const | CPF_EditConst)
+	uint32_t                                           bUseQualityToCheckForOnlineProduct : 1;        // 0x0080 (0x0004) [0x0000000000004000] [0x00000002] (CPF_Config)
+	uint8_t                                          UnknownData00[0x4];                            // 0x0084 (0x0004) MISSED OFFSET
+	class TArray<class UDLCPack_TA*>                   DLCPacks;                                      // 0x0088 (0x0010) [0x0000000000420001] (CPF_Edit | CPF_EditConst | CPF_NeedCtorLink)
+	class TArray<class UDLCPack_TA*>                   DLCPacks_Pristine;                             // 0x0098 (0x0010) [0x0000000000402002] (CPF_Const | CPF_Transient | CPF_NeedCtorLink)
+	class TArray<class UProductAsset_TA*>              AlwaysLoadedAssets;                            // 0x00A8 (0x0010) [0x0000000000420001] (CPF_Edit | CPF_EditConst | CPF_NeedCtorLink)
+	class TArray<struct FBodyToEngineAudioPair>        BodyToEngineAudioMap;                          // 0x00B8 (0x0010) [0x0000000000420001] (CPF_Edit | CPF_EditConst | CPF_NeedCtorLink)
+	class TArray<struct FBodyToEngineAudioPair>        BodyToEngineAudioMap_Pristine;                 // 0x00C8 (0x0010) [0x0000000000402002] (CPF_Const | CPF_Transient | CPF_NeedCtorLink)
+	struct FGarageFolderData                           GarageFolderInfo;                              // 0x00D8 (0x0060) [0x0000000000020001] (CPF_Edit | CPF_EditConst)
+	struct FMap_Mirror                                 ProductNameToProductID;                        // 0x0138 (0x0050) [0x0000000000001002] (CPF_Const | CPF_Native)
+	struct FMap_Mirror                                 ProductNameToProductID_Pristine;               // 0x0188 (0x0050) [0x0000000000003002] (CPF_Const | CPF_Native | CPF_Transient)
+	struct FMap_Mirror                                 RequiredProductToUnlockedProducts;             // 0x01D8 (0x0050) [0x0001000000003000] (CPF_Native | CPF_Transient)
+	struct FMap_Mirror                                 DuplicateToAssetSourceMap;                     // 0x0228 (0x0050) [0x0000000000001002] (CPF_Const | CPF_Native)
+	class TArray<struct FTemporaryProduct>             TemporaryProducts;                             // 0x0278 (0x0010) [0x0000000000406000] (CPF_Transient | CPF_Config | CPF_NeedCtorLink)
+	class TArray<int32_t>                              HydratedKeyIndices;                            // 0x0288 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
+	class TArray<class UObject*>                       CookVaultPackages;                             // 0x0298 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.ProductDatabase_TA"))
@@ -11387,6 +11458,7 @@ public:
 	static void AddLogLevel(EProductFilterLogLevel LogLevel, struct FProductFilter& outFilter);
 	static class FString GetFilterLogString(const struct FProductFilter& Filter);
 	static class TArray<struct FProductHashID> GetSortedHashIDs(EProductFilterSortType SortType, class UIdenticalProductCache_TA* IdenticalProductCache, bool bUseShortName, EDuplicatesFilterType DuplicateFilterType, bool bSkipOfflineProducts, class TArray<class UOnlineProduct_TA*>& outOnlineProducts, class TArray<class UProduct_TA*>& outUnlockedProducts, class TArray<int32_t>& outFavoritedHashes, class TArray<struct FProductInstanceID>& outInstanceIDs);
+	static class TArray<int32_t> GetSlotQuantities(struct FProductFilter& outFilter);
 	static class TArray<struct FProductInstanceID> FilterProducts(struct FProductFilter& outFilter, class TArray<struct FProductHashID>& outFilteredProductHashes);
 	static class TArray<class UProduct_TA*> GetDisplayableOfflineProducts(bool optionalBIgnoreLockedProducts, bool optionalBSkipIfOnlineEquivalent, class UIdenticalProductCache_TA* optionalOnlineProductSet, const class TArray<class UClass*>& optionalAttributesToIgnore, class TArray<class UOnlineProduct_TA*>& outOnlineProducts, class TArray<int32_t>& outOfflineProducts);
 };
@@ -11429,6 +11501,8 @@ public:
 	void AddForcedProducts(class UProductAsset_Body_TA* Body);
 	void RemoveIncompatibleProducts(class UProductAsset_Body_TA* Body);
 	void HandleAssetLoaded(const struct FAssetLoadResult& Result);
+	void ReportBodyFailure(const class FName& MetricsID, const class FString& LogLabel, const class FString& Details);
+	void HandleBodyFailed(const struct FAssetLoadResult& Result);
 	void HandleBodyLoaded(const struct FAssetLoadResult& Result);
 	class UProductAsset_TA* AllAssets(class UClass* AssetClass, class UProductAsset_TA*& outAsset);
 	class UProductAsset_TA* GetAsset(class UClass* AssetClass);
@@ -11588,7 +11662,7 @@ public:
 };
 
 // Class TAGame.ProductTemplate_TA
-// 0x00D4 (0x0060 - 0x0134)
+// 0x00E4 (0x0060 - 0x0144)
 class UProductTemplate_TA : public UObject
 {
 public:
@@ -11604,9 +11678,10 @@ public:
 	class TArray<ELicenseGroup>                        ProductIP;                                     // 0x0090 (0x0010) [0x0000000000400001] (CPF_Edit | CPF_NeedCtorLink)
 	class TArray<uint8_t>                              AllowedList;                                   // 0x00A0 (0x0010) [0x0000000000400001] (CPF_Edit | CPF_NeedCtorLink)
 	uint32_t                                           bWhitelistAll : 1;                             // 0x00B0 (0x0004) [0x0000000000000001] [0x00000001] (CPF_Edit)
-	uint32_t                                           bLocalized : 1;                                // 0x00B0 (0x0004) [0x0000000800020001] [0x00000002] (CPF_Edit | CPF_EditConst | CPF_EditorOnly)
-	uint32_t                                           bAutoGenerateDLCPack : 1;                      // 0x00B0 (0x0004) [0x0000000800000001] [0x00000004] (CPF_Edit | CPF_EditorOnly)
-	uint32_t                                           bLicensed : 1;                                 // 0x00B0 (0x0004) [0x0000000000000000] [0x00000008] 
+	uint32_t                                           bRLExclusive : 1;                              // 0x00B0 (0x0004) [0x0000000000000001] [0x00000002] (CPF_Edit)
+	uint32_t                                           bLocalized : 1;                                // 0x00B0 (0x0004) [0x0000000800020001] [0x00000004] (CPF_Edit | CPF_EditConst | CPF_EditorOnly)
+	uint32_t                                           bAutoGenerateDLCPack : 1;                      // 0x00B0 (0x0004) [0x0000000800000001] [0x00000008] (CPF_Edit | CPF_EditorOnly)
+	uint32_t                                           bLicensed : 1;                                 // 0x00B0 (0x0004) [0x0000000000000000] [0x00000010] 
 	uint8_t                                          UnknownData01[0x4];                            // 0x00B4 (0x0004) MISSED OFFSET
 	class TArray<ELicenseGroup>                        IPWhitelist;                                   // 0x00B8 (0x0010) [0x0000000000400001] (CPF_Edit | CPF_NeedCtorLink)
 	class TArray<ELicenseGroup>                        IPBlacklist;                                   // 0x00C8 (0x0010) [0x0000000000400001] (CPF_Edit | CPF_NeedCtorLink)
@@ -11615,7 +11690,8 @@ public:
 	class TArray<EProductTradeRestriction>             TradeRestrictions;                             // 0x0100 (0x0010) [0x0000000000420001] (CPF_Edit | CPF_EditConst | CPF_NeedCtorLink)
 	class TArray<class UProductAttribute_TA*>          Attributes;                                    // 0x0110 (0x0010) [0x0000000004400001] (CPF_Edit | CPF_NeedCtorLink | CPF_EditInline)
 	class FString                                      XELabelKey;                                    // 0x0120 (0x0010) [0x0000000000400001] (CPF_Edit | CPF_NeedCtorLink)
-	int32_t                                            SortPriority;                                  // 0x0130 (0x0004) [0x0000000000000001] (CPF_Edit)    
+	class FString                                      RLExclusiveLabelKey;                           // 0x0130 (0x0010) [0x0000000000400001] (CPF_Edit | CPF_NeedCtorLink)
+	int32_t                                            SortPriority;                                  // 0x0140 (0x0004) [0x0000000000000001] (CPF_Edit)    
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.ProductTemplate_TA"))
@@ -11624,21 +11700,21 @@ public:
 };
 
 // Class TAGame.Product_TA
-// 0x0068 (0x0134 - 0x019C)
+// 0x0068 (0x0144 - 0x01AC)
 class UProduct_TA : public UProductTemplate_TA
 {
 public:
-	uint8_t                                          UnknownData00[0x4];                            // 0x0134 (0x0004) MISSED OFFSET
-	class FName                                        AssetPackageName;                              // 0x0138 (0x0008) [0x0000000000000003] (CPF_Edit | CPF_Const)
-	class FString                                      AssetPath;                                     // 0x0140 (0x0010) [0x0000000000400003] (CPF_Edit | CPF_Const | CPF_NeedCtorLink)
-	uint32_t                                           bReplaced : 1;                                 // 0x0150 (0x0004) [0x0000000000000003] [0x00000001] (CPF_Edit | CPF_Const)
-	uint32_t                                           bPack : 1;                                     // 0x0150 (0x0004) [0x0000000000000003] [0x00000002] (CPF_Edit | CPF_Const)
-	uint8_t                                          UnknownData01[0x4];                            // 0x0154 (0x0004) MISSED OFFSET
-	class FString                                      Label;                                         // 0x0158 (0x0010) [0x0000000000402002] (CPF_Const | CPF_Transient | CPF_NeedCtorLink)
-	class FString                                      AsciiLabel;                                    // 0x0168 (0x0010) [0x0000000000402002] (CPF_Const | CPF_Transient | CPF_NeedCtorLink)
-	class FString                                      LongLabel;                                     // 0x0178 (0x0010) [0x0000000000402002] (CPF_Const | CPF_Transient | CPF_NeedCtorLink)
-	class FString                                      ShortAsciiLabel;                               // 0x0188 (0x0010) [0x0000000000402002] (CPF_Const | CPF_Transient | CPF_NeedCtorLink)
-	int32_t                                            HydratedKeyIndex;                              // 0x0198 (0x0004) [0x0000000000002002] (CPF_Const | CPF_Transient)
+	uint8_t                                          UnknownData00[0x4];                            // 0x0144 (0x0004) MISSED OFFSET
+	class FName                                        AssetPackageName;                              // 0x0148 (0x0008) [0x0000000000000003] (CPF_Edit | CPF_Const)
+	class FString                                      AssetPath;                                     // 0x0150 (0x0010) [0x0000000000400003] (CPF_Edit | CPF_Const | CPF_NeedCtorLink)
+	uint32_t                                           bReplaced : 1;                                 // 0x0160 (0x0004) [0x0000000000000003] [0x00000001] (CPF_Edit | CPF_Const)
+	uint32_t                                           bPack : 1;                                     // 0x0160 (0x0004) [0x0000000000000003] [0x00000002] (CPF_Edit | CPF_Const)
+	uint8_t                                          UnknownData01[0x4];                            // 0x0164 (0x0004) MISSED OFFSET
+	class FString                                      Label;                                         // 0x0168 (0x0010) [0x0000000000402002] (CPF_Const | CPF_Transient | CPF_NeedCtorLink)
+	class FString                                      AsciiLabel;                                    // 0x0178 (0x0010) [0x0000000000402002] (CPF_Const | CPF_Transient | CPF_NeedCtorLink)
+	class FString                                      LongLabel;                                     // 0x0188 (0x0010) [0x0000000000402002] (CPF_Const | CPF_Transient | CPF_NeedCtorLink)
+	class FString                                      ShortAsciiLabel;                               // 0x0198 (0x0010) [0x0000000000402002] (CPF_Const | CPF_Transient | CPF_NeedCtorLink)
+	int32_t                                            HydratedKeyIndex;                              // 0x01A8 (0x0004) [0x0000000000002002] (CPF_Const | CPF_Transient)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.Product_TA"))
@@ -13113,7 +13189,7 @@ public:
 };
 
 // Class TAGame.ShopsConfig_TA
-// 0x014C (0x0078 - 0x01C4)
+// 0x01C0 (0x0078 - 0x0238)
 class UShopsConfig_TA : public UOnlineConfig_X
 {
 public:
@@ -13122,6 +13198,7 @@ public:
 	uint32_t                                           bHideMainMenuButton : 1;                       // 0x007C (0x0004) [0x0000000000000000] [0x00000002] 
 	uint32_t                                           bHidePurchaseEsportToken : 1;                  // 0x007C (0x0004) [0x0000000000000000] [0x00000004] 
 	uint32_t                                           bEnableBundleTabsOfflineItemsInjection : 1;    // 0x007C (0x0004) [0x0000000000000000] [0x00000008] 
+	uint32_t                                           bOverrideDefaultLoadoutCarColors : 1;          // 0x007C (0x0004) [0x0001000000000000] [0x00000010] 
 	class TArray<class FString>                        ShopTypesForOwnedTracking;                     // 0x0080 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
 	class TArray<class FString>                        ShopTypesForItemInjection;                     // 0x0090 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
 	class TArray<int32_t>                              DisallowedBodiesForItemInjection;              // 0x00A0 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
@@ -13131,15 +13208,87 @@ public:
 	class TArray<int32_t>                              DisallowedProductsForBundlePreview;            // 0x0160 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
 	struct FSet_Mirror                                 DisallowedProductsForBundlePreviewSet;         // 0x0170 (0x0050) [0x0001000000003000] (CPF_Native | CPF_Transient)
 	float                                              VFXSoundBundlePreviewDelay;                    // 0x01C0 (0x0004) [0x0001000000000000]               
+	struct FCarColorOverrides                          DefaultBundlePreviewColorOverrides;            // 0x01C4 (0x0040) [0x0001000000000000]               
+	uint8_t                                          UnknownData00[0x4];                            // 0x0204 (0x0004) MISSED OFFSET
+	class TArray<struct FKeyedCarColorOverrides>       ESportTeamColorOverrides;                      // 0x0208 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class TArray<struct FKeyedCarColorOverrides>       ShopCreditBundlePreviewColorOverrides;         // 0x0218 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class TArray<struct FKeyedCarColorOverrides>       ShopMTXBundlePreviewColorOverrides;            // 0x0228 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.ShopsConfig_TA"))
+	static void ApplyColorOverrides(int32_t TeamIndex, struct FLoadoutData& outLoadout, struct FCarColorOverrides& outColorOverrides);
 	void BuildDisallowedBundlePreviewProductsSet();
 	bool IsProductAllowedForBundlePreview(int32_t ProductID);
 	void BuildDisallowedInjectedProductsSets();
 	bool IsProductAllowedForItemInjection(int32_t ProductID);
 	bool IsBodyAllowedForItemInjection(int32_t BodyProductID);
 	void Apply();
+};
+
+// Class TAGame.ShowroomLook_TA
+// 0x0100 (0x0268 - 0x0368)
+class AShowroomLook_TA : public AActor
+{
+public:
+	class ASceneCaptureCubeMapActor*                   ReflectionCapture;                             // 0x0268 (0x0008) [0x0000000000000001] (CPF_Edit)    
+	class UTexture2D*                                  BakedReflectionFaces[6];                       // 0x0270 (0x0030) [0x0000000000000001] (CPF_Edit)    
+	uint32_t                                           bUsesBakedReflection : 1;                      // 0x02A0 (0x0004) [0x0000000000002000] [0x00000001] (CPF_Transient)
+	uint32_t                                           bWarnedCopyFailed : 1;                         // 0x02A0 (0x0004) [0x0000000000002000] [0x00000002] (CPF_Transient)
+	uint32_t                                           bBackgroundUsesBakedWorldReflection : 1;       // 0x02A0 (0x0004) [0x0000000000002000] [0x00000004] (CPF_Transient)
+	uint32_t                                           bWorldHoldStale : 1;                           // 0x02A0 (0x0004) [0x0000000000002000] [0x00000008] (CPF_Transient)
+	uint32_t                                           bActive : 1;                                   // 0x02A0 (0x0004) [0x0000000000002000] [0x00000010] (CPF_Transient)
+	uint32_t                                           bPostProcessOverridden : 1;                    // 0x02A0 (0x0004) [0x0000000000002000] [0x00000020] (CPF_Transient)
+	uint32_t                                           bChainsDeferred : 1;                           // 0x02A0 (0x0004) [0x0000000000002000] [0x00000040] (CPF_Transient)
+	uint32_t                                           bBackgroundChainsKnown : 1;                    // 0x02A0 (0x0004) [0x0000000000002000] [0x00000080] (CPF_Transient)
+	int32_t                                            ReflectionCopiesLeft;                          // 0x02A4 (0x0004) [0x0000000000002000] (CPF_Transient)
+	class UTextureRenderTargetCube*                    WorldReflection;                               // 0x02A8 (0x0008) [0x0000000000000001] (CPF_Edit)    
+	class UTexture2D*                                  BakedWorldReflectionFaces[6];                  // 0x02B0 (0x0030) [0x0000000000000001] (CPF_Edit)    
+	class UWorldReflectionHold_TA*                     WorldHold;                                     // 0x02E0 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class UUIConfig_TA*                                UIConfig;                                      // 0x02E8 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class TArray<class ALight*>                        ShowroomLights;                                // 0x02F0 (0x0010) [0x0000000000400001] (CPF_Edit | CPF_NeedCtorLink)
+	class TArray<class AExponentialHeightFog*>         ShowroomFogs;                                  // 0x0300 (0x0010) [0x0000000000400001] (CPF_Edit | CPF_NeedCtorLink)
+	class UPostProcessChain*                           ShowroomPostProcess;                           // 0x0310 (0x0008) [0x0000000000000001] (CPF_Edit)    
+	float                                              ShowroomRadius;                                // 0x0318 (0x0004) [0x0000000000000001] (CPF_Edit)    
+	float                                              RescanInterval;                                // 0x031C (0x0004) [0x0000000000000001] (CPF_Edit)    
+	float                                              RescanCountdown;                               // 0x0320 (0x0004) [0x0000000000002000] (CPF_Transient)
+	uint8_t                                          UnknownData00[0x4];                            // 0x0324 (0x0004) MISSED OFFSET
+	class TArray<class FString>                        SuppressedComponents;                          // 0x0328 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
+	class TArray<class UPostProcessChain*>             SavedChains;                                   // 0x0338 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
+	class TArray<class UPostProcessChain*>             DeferredChains;                                // 0x0348 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
+	class TArray<class UPostProcessChain*>             BackgroundChains;                              // 0x0358 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.ShowroomLook_TA"))
+	void SetPlayersPostProcess(const class TArray<class UPostProcessChain*>& Chains);
+	void RestoreBackgroundPostProcess();
+	void ApplyShowroomPostProcess();
+	void SetComponentEnabled(class UActorComponent* Component, bool bEnabled);
+	bool IsComponentEnabled(class UActorComponent* Component);
+	void AddGlobalLight(class ULightComponent* LightComp, class TArray<class UActorComponent*>& outFoundComponents);
+	void GetBackgroundComponents(bool optionalBSkipCapturingLevels, class TArray<class UActorComponent*>& outFoundComponents);
+	void RestoreBackground();
+	void SuppressBackground();
+	void SetActive(bool bNewActive);
+	bool IsViewInShowroom();
+	class APlayerController* GetPrimaryPlayerController();
+	void AddRequest(const class TArray<class UPostProcessChain*>& Current, bool bReplaceCurrentChain, class TArray<class UPostProcessChain*>& outResult, class TArray<class UPostProcessChain*>& outChains);
+	bool RequestBackgroundPostProcess(class USequenceOp* Requester, bool bReplaceCurrentChain, class TArray<class UPostProcessChain*>& outChains);
+	void eventTick(float DeltaTime);
+	void eventDestroyed();
+	bool DumpWorldReflection(const class FString& Directory);
+	bool UsesBakedWorldReflection();
+	bool DumpReflection(const class FString& Directory);
+	bool UsesBakedReflection();
+	class UTextureRenderTargetCube* GetReflectionTarget();
+	void GetBakedFaces(bool bWorld, class TArray<class UTexture2D*>& outFaces);
+	void UpdateBakedReflection();
+	void StopLiveCapture();
+	void UpdateWorldReflectionHold();
+	void HandleMainMenuBackgroundChanged();
+	void HandleUIConfigRemoved(class UObject* Obj);
+	void HandleUIConfigAdded(class UObject* Obj);
+	void eventPostBeginPlay();
+	void eventPreBeginPlay();
 };
 
 // Class TAGame.SimpleSpringComponent_TA
@@ -13980,6 +14129,7 @@ public:
 	void HandleAnyPRITeamChanged(class APlayerReplicationInfo* PRI);
 	void ForceRecaptureScene();
 	void NotifyKismetTeamColorChanged();
+	class ATeam_TA* GetColorSourceTeam();
 	void UpdateColors();
 	void SetLogo(int32_t LogoID, bool bSwapColors);
 	class FString GetTeamName();
@@ -14345,6 +14495,7 @@ public:
 	void Pickup(class ACar_TA* Car);
 	void SetupPickupColors(const struct FLinearColor& NewMainColor, const struct FLinearColor& NewSecondaryColor);
 	bool CanPickup(class ACar_TA* Car);
+	void eventPostBeginPlay();
 };
 
 // Class TAGame.VehicleSim_TA
@@ -14659,6 +14810,49 @@ public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.WheelStaticMeshMAT_TA"))
 };
 
+// Class TAGame.WorldReflectionHold_TA
+// 0x0068 (0x0060 - 0x00C8)
+class UWorldReflectionHold_TA : public UObject
+{
+public:
+	class UTextureRenderTargetCube*                    Target;                                        // 0x0060 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class TArray<class UTexture2D*>                    Faces;                                         // 0x0068 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
+	class FString                                      LogName;                                       // 0x0078 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
+	uint32_t                                           bHeld : 1;                                     // 0x0088 (0x0004) [0x0000000000002000] [0x00000001] (CPF_Transient)
+	uint32_t                                           bWarnedCopyFailed : 1;                         // 0x0088 (0x0004) [0x0000000000002000] [0x00000002] (CPF_Transient)
+	uint32_t                                           bWarnedNoCaptures : 1;                         // 0x0088 (0x0004) [0x0000000000002000] [0x00000004] (CPF_Transient)
+	int32_t                                            CopiesLeft;                                    // 0x008C (0x0004) [0x0000000000002000] (CPF_Transient)
+	class TArray<class FString>                        Captures;                                      // 0x0090 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
+	class TArray<class FString>                        HeldCaptures;                                  // 0x00A0 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
+	int32_t                                            CopySurfacesReleaseFrames;                     // 0x00B0 (0x0004) [0x0000000000002000] (CPF_Transient)
+	uint8_t                                          UnknownData00[0x4];                            // 0x00B4 (0x0004) MISSED OFFSET
+	class TArray<class ULevelStreaming*>               VisibleLevels;                                 // 0x00B8 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.WorldReflectionHold_TA"))
+	void ResumeHeldCaptures(class AWorldInfo* WI);
+	void StopCaptures();
+	void FindCaptures(class AWorldInfo* WI);
+	static bool DumpCaptured(class AWorldInfo* WI, class UTextureRenderTargetCube* Cube, const class FString& Directory);
+	void FreeCopySurfaces();
+	bool CopyFaces();
+	void GetVisibleLevels(class AWorldInfo* WI, class TArray<class ULevelStreaming*>& outLevels);
+	bool UpdateVisibleLevels(class AWorldInfo* WI);
+	void Tick(class AWorldInfo* WI);
+	void Rescan(class AWorldInfo* WI);
+	void ShutDown();
+	void Release(class AWorldInfo* WI);
+	void Hold(class AWorldInfo* WI);
+	bool NeedsRescan();
+	bool IsHeld();
+	class UTextureRenderTargetCube* GetTarget();
+	bool Init(class UTextureRenderTargetCube* InTarget, const class FString& InLogName, class TArray<class UTexture2D*>& outInFaces);
+	static bool WriteReflectionFaces(class UTextureRenderTargetCube* Source, const class FString& Directory);
+	static void ReleaseReflectionCopySurfaces();
+	static bool ResolveReflectionSurfaces(class UTextureRenderTargetCube* Cube);
+	static bool CopyReflectionFaces(class UTextureRenderTargetCube* Cube, bool optionalBKeepTargetSurfaces, class TArray<class UTexture2D*>& outBakedFaces);
+};
+
 // Class TAGame.BuildInfo_TA
 // 0x0038 (0x0060 - 0x0098)
 class UBuildInfo_TA : public UObject
@@ -14799,9 +14993,10 @@ public:
 	uint32_t                                           bAnonymizeToOpponents : 1;                     // 0x04A0 (0x0004) [0x0001000100000020] [0x00800000] (CPF_Net | CPF_RepNotify)
 	uint32_t                                           bReceivedAnonymizationSettings : 1;            // 0x04A0 (0x0004) [0x0001004100002020] [0x01000000] (CPF_Net | CPF_Transient | CPF_RepNotify | CPF_PrivateWrite)
 	uint32_t                                           bAutoSkipGoalReplay : 1;                       // 0x04A0 (0x0004) [0x0001004000002000] [0x02000000] (CPF_Transient | CPF_PrivateWrite)
-	uint32_t                                           bIssuedMaxChallenges : 1;                      // 0x04A0 (0x0004) [0x0001008100002020] [0x04000000] (CPF_Net | CPF_Transient | CPF_RepNotify | CPF_ProtectedWrite)
-	uint32_t                                           bEligibleForHonorDuels : 1;                    // 0x04A0 (0x0004) [0x0001000100002020] [0x08000000] (CPF_Net | CPF_Transient | CPF_RepNotify)
-	uint32_t                                           bSupportsCustomScoreboard : 1;                 // 0x04A0 (0x0004) [0x0001000000000000] [0x10000000] 
+	uint32_t                                           bFlipResetDebugLog : 1;                        // 0x04A0 (0x0004) [0x0000004000002000] [0x04000000] (CPF_Transient | CPF_PrivateWrite)
+	uint32_t                                           bIssuedMaxChallenges : 1;                      // 0x04A0 (0x0004) [0x0001008100002020] [0x08000000] (CPF_Net | CPF_Transient | CPF_RepNotify | CPF_ProtectedWrite)
+	uint32_t                                           bEligibleForHonorDuels : 1;                    // 0x04A0 (0x0004) [0x0001000100002020] [0x10000000] (CPF_Net | CPF_Transient | CPF_RepNotify)
+	uint32_t                                           bSupportsCustomScoreboard : 1;                 // 0x04A0 (0x0004) [0x0001000000000000] [0x20000000] 
 	uint8_t                                          UnknownData00[0x4];                            // 0x04A4 (0x0004) MISSED OFFSET
 	class AGameEvent_TA*                               GameEvent;                                     // 0x04A8 (0x0008) [0x0000008000002000] (CPF_Transient | CPF_ProtectedWrite)
 	class AGameEvent_TA*                               ReplicatedGameEvent;                           // 0x04B0 (0x0008) [0x0000004100002020] (CPF_Net | CPF_Transient | CPF_RepNotify | CPF_PrivateWrite)
@@ -15040,6 +15235,7 @@ public:
 	bool ShouldAnonymize(class APRI_TA* ViewerPRI);
 	void SetAnonymizationSettings(bool bInAnonymizeToTeammates, bool bInAnonymizeToOpponents);
 	void ServerSetAnonymizationSettings(bool bInAnonymizeToTeammates, bool bInAnonymizeToOpponents);
+	void ServerSetFlipResetDebugLog(bool bValue);
 	void ServerSetAutoSkipGoalReplay(bool bValue);
 	void SetUserCarPreferences(float NewDodgeThreshold, float NewSteeringSensitivity, float NewAirControlSensitivity);
 	void ServerSetUserCarPreferences(float NewDodgeThreshold, float NewSteeringSensitivity, float NewAirControlSensitivity);
@@ -15385,7 +15581,7 @@ public:
 };
 
 // Class TAGame.Car_TA
-// 0x0410 (0x0910 - 0x0D20)
+// 0x0420 (0x0910 - 0x0D30)
 class ACar_TA : public AVehicle_TA
 {
 public:
@@ -15451,26 +15647,27 @@ public:
 	class FName                                        DoubleJumpKey;                                 // 0x0B10 (0x0008) [0x0000008000002000] (CPF_Transient | CPF_ProtectedWrite)
 	int32_t                                            DodgesRefreshedCounter;                        // 0x0B18 (0x0004) [0x0001008100000020] (CPF_Net | CPF_RepNotify | CPF_ProtectedWrite)
 	uint8_t                                          UnknownData03[0x4];                            // 0x0B1C (0x0004) MISSED OFFSET
-	class AFXActor_X*                                  FlipResetFXActorArchetype;                     // 0x0B20 (0x0008) [0x0001000000000000]               
-	class AFXActor_X*                                  FlipResetFXActor;                              // 0x0B28 (0x0008) [0x0001000000002000] (CPF_Transient)
-	class TArray<struct FDemolishInvulnerability>      DemolishInvulnerabilities;                     // 0x0B30 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
-	class UViralItemFXComponent_TA*                    ViralItemFXComponent;                          // 0x0B40 (0x0008) [0x0001000004080008] (CPF_ExportObject | CPF_Component | CPF_EditInline)
-	class UDrawBoxComponent*                           HitboxDrawComponent;                           // 0x0B48 (0x0008) [0x0001000004082008] (CPF_ExportObject | CPF_Transient | CPF_Component | CPF_EditInline)
-	class TArray<class UDrawCylinderComponent*>        HitboxWheelComponents;                         // 0x0B50 (0x0010) [0x0001000004482008] (CPF_ExportObject | CPF_Transient | CPF_Component | CPF_NeedCtorLink | CPF_EditInline)
-	struct FScriptDelegate                             __EventVehicleSetup__Delegate;                 // 0x0B60 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventBumpedCar__Delegate;                    // 0x0B80 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventDemolished__Delegate;                   // 0x0BA0 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventDemolishedExtended__Delegate;           // 0x0BC0 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventTeamSet__Delegate;                      // 0x0BE0 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventTeamPaintChanged__Delegate;             // 0x0C00 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventHitBall__Delegate;                      // 0x0C20 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventHitCar__Delegate;                       // 0x0C40 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventLanded__Delegate;                       // 0x0C60 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventSuperSonicChanged__Delegate;            // 0x0C80 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventHitWorld__Delegate;                     // 0x0CA0 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventPreparingDemoFX__Delegate;              // 0x0CC0 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventPerformedFlipReset__Delegate;           // 0x0CE0 (0x0020) [0x0001000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __RumblePickups__ChangeNotify;                 // 0x0D00 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	class FString                                      DebugLastFlipResetState;                       // 0x0B20 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
+	class AFXActor_X*                                  FlipResetFXActorArchetype;                     // 0x0B30 (0x0008) [0x0001000000000000]               
+	class AFXActor_X*                                  FlipResetFXActor;                              // 0x0B38 (0x0008) [0x0001000000002000] (CPF_Transient)
+	class TArray<struct FDemolishInvulnerability>      DemolishInvulnerabilities;                     // 0x0B40 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
+	class UViralItemFXComponent_TA*                    ViralItemFXComponent;                          // 0x0B50 (0x0008) [0x0001000004080008] (CPF_ExportObject | CPF_Component | CPF_EditInline)
+	class UDrawBoxComponent*                           HitboxDrawComponent;                           // 0x0B58 (0x0008) [0x0001000004082008] (CPF_ExportObject | CPF_Transient | CPF_Component | CPF_EditInline)
+	class TArray<class UDrawCylinderComponent*>        HitboxWheelComponents;                         // 0x0B60 (0x0010) [0x0001000004482008] (CPF_ExportObject | CPF_Transient | CPF_Component | CPF_NeedCtorLink | CPF_EditInline)
+	struct FScriptDelegate                             __EventVehicleSetup__Delegate;                 // 0x0B70 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventBumpedCar__Delegate;                    // 0x0B90 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventDemolished__Delegate;                   // 0x0BB0 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventDemolishedExtended__Delegate;           // 0x0BD0 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventTeamSet__Delegate;                      // 0x0BF0 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventTeamPaintChanged__Delegate;             // 0x0C10 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventHitBall__Delegate;                      // 0x0C30 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventHitCar__Delegate;                       // 0x0C50 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventLanded__Delegate;                       // 0x0C70 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventSuperSonicChanged__Delegate;            // 0x0C90 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventHitWorld__Delegate;                     // 0x0CB0 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventPreparingDemoFX__Delegate;              // 0x0CD0 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventPerformedFlipReset__Delegate;           // 0x0CF0 (0x0020) [0x0001000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __RumblePickups__ChangeNotify;                 // 0x0D10 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.Car_TA"))
@@ -15499,7 +15696,14 @@ public:
 	class FString GetReplicatedLoadoutString();
 	void eventOnSuperSonicChanged();
 	void RefreshAirDodge();
+	class FString DebugReplayStamp();
 	void eventOnGroundChanged();
+	class FString DebugFlipResetPrefix();
+	bool IsFlipResetDebugLogEnabled();
+	void DebugServerFlipResetStep(float DeltaTime);
+	void DebugRefreshServerFlipResetLog();
+	void DebugLogFlipResetStep();
+	class FString DebugFlipResetStateText(bool bWithSuspension);
 	void FellOutOfWorld();
 	class UNetConnection* GetNetConnection();
 	class APlayerController* GetTopPlayerController();
@@ -15561,6 +15765,7 @@ public:
 	void HandleWheelContactChanged(class UWheel_TA* Wheel);
 	void UpdateWheelHitboxLocations(float DeltaTime);
 	void ClearDrawnHitbox();
+	void DebugUpdateForegroundWheelCircles();
 	void DrawHitbox();
 	void OnConstrained3DChanged();
 	void Set3DConstraint(bool bEnabled);
@@ -16433,7 +16638,7 @@ public:
 };
 
 // Class TAGame.GameEvent_Soccar_TA
-// 0x08C8 (0x08D8 - 0x11A0)
+// 0x0930 (0x08D8 - 0x1208)
 class AGameEvent_Soccar_TA : public AGameEvent_Team_TA
 {
 public:
@@ -16515,7 +16720,8 @@ public:
 	ETieBreakDecision                                  TieBreakDecision;                              // 0x0A38 (0x0001) [0x0008000000002020] (CPF_Net | CPF_Transient)
 	uint8_t                                            ReplicatedScoredOnTeam;                        // 0x0A39 (0x0001) [0x0000004100002020] (CPF_Net | CPF_Transient | CPF_RepNotify | CPF_PrivateWrite)
 	EConnectionQualityState                            ReplicatedServerPerformanceState;              // 0x0A3A (0x0001) [0x0008000000000020] (CPF_Net)     
-	uint8_t                                          UnknownData06[0x5];                            // 0x0A3B (0x0005) MISSED OFFSET
+	EMatchEndReason                                    MatchEndReason;                                // 0x0A3B (0x0001) [0x0009008000002020] (CPF_Net | CPF_Transient | CPF_ProtectedWrite)
+	uint8_t                                          UnknownData06[0x4];                            // 0x0A3C (0x0004) MISSED OFFSET
 	class APRI_TA*                                     MVP;                                           // 0x0A40 (0x0008) [0x0000008000002020] (CPF_Net | CPF_Transient | CPF_ProtectedWrite)
 	class APRI_TA*                                     FastestGoalPlayer;                             // 0x0A48 (0x0008) [0x0000004000002000] (CPF_Transient | CPF_PrivateWrite)
 	class APRI_TA*                                     SlowestGoalPlayer;                             // 0x0A50 (0x0008) [0x0000004000002000] (CPF_Transient | CPF_PrivateWrite)
@@ -16570,49 +16776,54 @@ public:
 	uint8_t                                          UnknownData08[0x4];                            // 0x0C5C (0x0004) MISSED OFFSET
 	class TArray<class APRI_TA*>                       RemovedPRIs;                                   // 0x0C60 (0x0010) [0x0000004000402000] (CPF_Transient | CPF_NeedCtorLink | CPF_PrivateWrite)
 	class UThistleConfig_TA*                           ThistleConfig;                                 // 0x0C70 (0x0008) [0x0000800000000000]               
-	class UWorldCupConfig_TA*                          WorldCupConfig;                                // 0x0C78 (0x0008) [0x0000800000000000]               
-	class FString                                      TimeFormatString;                              // 0x0C80 (0x0010) [0x0001000000400002] (CPF_Const | CPF_NeedCtorLink)
-	class FString                                      ScoreFormatString;                             // 0x0C90 (0x0010) [0x0001000000400002] (CPF_Const | CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventActiveRoundChanged__Delegate;           // 0x0CA0 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventStartNewRound__Delegate;                // 0x0CC0 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventBallAdded__Delegate;                    // 0x0CE0 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventBallRemoved__Delegate;                  // 0x0D00 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventFirstBallHit__Delegate;                 // 0x0D20 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventGoalScored__Delegate;                   // 0x0D40 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventGameTimeUpdated__Delegate;              // 0x0D60 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventOvertimeUpdated__Delegate;              // 0x0D80 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventGameEnded__Delegate;                    // 0x0DA0 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventMatchEnded__Delegate;                   // 0x0DC0 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventFullMatchWinnerDecided__Delegate;       // 0x0DE0 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventEndGameCountDown__Delegate;             // 0x0E00 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventReplayDirectorSet__Delegate;            // 0x0E20 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventGameWinnerSet__Delegate;                // 0x0E40 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventMatchWinnerSet__Delegate;               // 0x0E60 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventPlayerScored__Delegate;                 // 0x0E80 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventReplicatedGoalScored__Delegate;         // 0x0EA0 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventStatFactoryInitialized__Delegate;       // 0x0EC0 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventReplicatedStatEvent__Delegate;          // 0x0EE0 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventMaxScoreChanged__Delegate;              // 0x0F00 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventReplayFinished__Delegate;               // 0x0F20 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventAllowHonorDuelChallengesUpdated__Delegate;// 0x0F40 (0x0020) [0x0001000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventAcceptedHonorDuelChanged__Delegate;     // 0x0F60 (0x0020) [0x0001000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventDisableGoalDelayUpdated__Delegate;      // 0x0F80 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventBallSpawned__Delegate;                  // 0x0FA0 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventBallReset__Delegate;                    // 0x0FC0 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventCountdownStarted__Delegate;             // 0x0FE0 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventReplayPlaybackStateChanged__Delegate;   // 0x1000 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventPodiumSpotlightStarted__Delegate;       // 0x1020 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __bShowIntroScene__ChangeNotify;               // 0x1040 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __bReadyToStartGame__ChangeNotify;             // 0x1060 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __bClubMatch__ChangeNotify;                    // 0x1080 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __bFullClubMatch__ChangeNotify;                // 0x10A0 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __bMatchCreatorAdminEnabled__ChangeNotify;     // 0x10C0 (0x0020) [0x0001000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __bCanDropOnlineRewards__ChangeNotify;         // 0x10E0 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __bAllowHonorDuels__ChangeNotify;              // 0x1100 (0x0020) [0x0001000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __bThistleMatch__ChangeNotify;                 // 0x1120 (0x0020) [0x0001000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __WaitTimeRemaining__ChangeNotify;             // 0x1140 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __TieBreakDecision__ChangeNotify;              // 0x1160 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __ReplicatedServerPerformanceState__ChangeNotify;// 0x1180 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	int32_t                                            MercyGoalDifference;                           // 0x0C78 (0x0004) [0x0009000000000020] (CPF_Net)     
+	int32_t                                            MatchPointTeam;                                // 0x0C7C (0x0004) [0x0009008000002020] (CPF_Net | CPF_Transient | CPF_ProtectedWrite)
+	class UWorldCupConfig_TA*                          WorldCupConfig;                                // 0x0C80 (0x0008) [0x0000800000000000]               
+	class FString                                      TimeFormatString;                              // 0x0C88 (0x0010) [0x0001000000400002] (CPF_Const | CPF_NeedCtorLink)
+	class FString                                      ScoreFormatString;                             // 0x0C98 (0x0010) [0x0001000000400002] (CPF_Const | CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventActiveRoundChanged__Delegate;           // 0x0CA8 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventStartNewRound__Delegate;                // 0x0CC8 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventBallAdded__Delegate;                    // 0x0CE8 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventBallRemoved__Delegate;                  // 0x0D08 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventFirstBallHit__Delegate;                 // 0x0D28 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventGoalScored__Delegate;                   // 0x0D48 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventGameTimeUpdated__Delegate;              // 0x0D68 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventOvertimeUpdated__Delegate;              // 0x0D88 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventGameEnded__Delegate;                    // 0x0DA8 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventMatchEnded__Delegate;                   // 0x0DC8 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventFullMatchWinnerDecided__Delegate;       // 0x0DE8 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventEndGameCountDown__Delegate;             // 0x0E08 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventReplayDirectorSet__Delegate;            // 0x0E28 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventGameWinnerSet__Delegate;                // 0x0E48 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventMatchWinnerSet__Delegate;               // 0x0E68 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventPlayerScored__Delegate;                 // 0x0E88 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventReplicatedGoalScored__Delegate;         // 0x0EA8 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventStatFactoryInitialized__Delegate;       // 0x0EC8 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventReplicatedStatEvent__Delegate;          // 0x0EE8 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventMaxScoreChanged__Delegate;              // 0x0F08 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventReplayFinished__Delegate;               // 0x0F28 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventAllowHonorDuelChallengesUpdated__Delegate;// 0x0F48 (0x0020) [0x0001000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventAcceptedHonorDuelChanged__Delegate;     // 0x0F68 (0x0020) [0x0001000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventDisableGoalDelayUpdated__Delegate;      // 0x0F88 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventBallSpawned__Delegate;                  // 0x0FA8 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventBallReset__Delegate;                    // 0x0FC8 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventCountdownStarted__Delegate;             // 0x0FE8 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventReplayPlaybackStateChanged__Delegate;   // 0x1008 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventPodiumSpotlightStarted__Delegate;       // 0x1028 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __bShowIntroScene__ChangeNotify;               // 0x1048 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __bReadyToStartGame__ChangeNotify;             // 0x1068 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __bClubMatch__ChangeNotify;                    // 0x1088 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __bFullClubMatch__ChangeNotify;                // 0x10A8 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __bMatchCreatorAdminEnabled__ChangeNotify;     // 0x10C8 (0x0020) [0x0001000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __bCanDropOnlineRewards__ChangeNotify;         // 0x10E8 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __bAllowHonorDuels__ChangeNotify;              // 0x1108 (0x0020) [0x0001000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __bThistleMatch__ChangeNotify;                 // 0x1128 (0x0020) [0x0001000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __WaitTimeRemaining__ChangeNotify;             // 0x1148 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __TieBreakDecision__ChangeNotify;              // 0x1168 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __ReplicatedServerPerformanceState__ChangeNotify;// 0x1188 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __MatchEndReason__ChangeNotify;                // 0x11A8 (0x0020) [0x0001000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __MercyGoalDifference__ChangeNotify;           // 0x11C8 (0x0020) [0x0001000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __MatchPointTeam__ChangeNotify;                // 0x11E8 (0x0020) [0x0001000000400000] (CPF_NeedCtorLink)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.GameEvent_Soccar_TA"))
@@ -16668,6 +16879,7 @@ public:
 	struct FUniqueNetId __GameEvent_Soccar_TA__InitWorldCupEvent_0x1(const struct FReservationData& P);
 	bool __GameEvent_Soccar_TA__GetSpawnOrientation_0x1(class AActor* P);
 	bool __GameEvent_Soccar_TA__UpdateTeamScores_0x1(class ATeam_TA* T);
+	bool __GameEvent_Soccar_TA__EndGame_0x1(class ATeam_TA* T);
 	struct FUniqueNetId __GameEvent_Soccar_TA__SendHonorDuelRequest_0x2(class APRI_TA* P);
 	bool __GameEvent_Soccar_TA__SendHonorDuelRequest_0x1(class APRI_TA* P);
 	bool __GameEvent_Soccar_TA__OnMatchEnded_0x1(const struct FReservationData& P);
@@ -16816,6 +17028,10 @@ public:
 	void AddGameBall(class ABall_TA* Ball);
 	void StartNewRound();
 	void CheckForAutoBalance();
+	void UpdateMatchPoint();
+	bool IsMatchPointKickoff();
+	int32_t GetMatchPointTeam();
+	bool IsMercyRuleSatisfied(class ATeam_TA* WinningTeam);
 	bool HasMatchWinner();
 	bool HasWinner(class ATeam_TA*& outWinningTeam);
 	bool ShouldTeamForfeitFromPlayerLeave(class AController* RemovedPlayer, class ATeam_TA* Team);
@@ -16913,7 +17129,7 @@ public:
 };
 
 // Class TAGame.ArenaSoundManager_TA
-// 0x00DC (0x00A4 - 0x0180)
+// 0x00E4 (0x00A4 - 0x0188)
 class UArenaSoundManager_TA : public UActorComponent_X
 {
 public:
@@ -16926,18 +17142,20 @@ public:
 	uint32_t                                           bMatchBegan : 1;                               // 0x00D0 (0x0004) [0x0000000000002000] [0x00000001] (CPF_Transient)
 	uint8_t                                          UnknownData01[0x4];                            // 0x00D4 (0x0004) MISSED OFFSET
 	class AGameEvent_Soccar_TA*                        SoccarGame;                                    // 0x00D8 (0x0008) [0x0000000000002000] (CPF_Transient)
-	class UArenaReflectionsManager_TA*                 ReflectionsManager;                            // 0x00E0 (0x0008) [0x0000000000000000]               
-	class UAkSoundCue*                                 GoalScoreStinger;                              // 0x00E8 (0x0008) [0x0000000000002000] (CPF_Transient)
-	class UProductAsset_MusicStingers_TA*              ActiveStinger;                                 // 0x00F0 (0x0008) [0x0000004000002000] (CPF_Transient | CPF_PrivateWrite)
-	class UArenaSoundConfig_TA*                        Config;                                        // 0x00F8 (0x0008) [0x0000800000000000]               
-	class UStreamerSafeConfig_TA*                      StreamerSafeConfig;                            // 0x0100 (0x0008) [0x0001800000000000]               
-	class AGameEvent_Soccar_TA*                        SoccarEvent;                                   // 0x0108 (0x0008) [0x0000800000000000]               
-	class UArenaSoundEvent_TA*                         NextTimedEvent;                                // 0x0110 (0x0008) [0x0000000000000000]               
-	int32_t                                            TimedEventPlayingID;                           // 0x0118 (0x0004) [0x0000000000000000]               
-	uint8_t                                          UnknownData02[0x4];                            // 0x011C (0x0004) MISSED OFFSET
-	struct FScriptDelegate                             __EventReflectionsManagerSet__Delegate;        // 0x0120 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventActiveStingerUpdated__Delegate;         // 0x0140 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventAnthemSoundStateUpdated__Delegate;      // 0x0160 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	float                                              MatchPointSoundDelay;                          // 0x00E0 (0x0004) [0x0000000000000002] (CPF_Const)   
+	uint8_t                                          UnknownData02[0x4];                            // 0x00E4 (0x0004) MISSED OFFSET
+	class UArenaReflectionsManager_TA*                 ReflectionsManager;                            // 0x00E8 (0x0008) [0x0000000000000000]               
+	class UAkSoundCue*                                 GoalScoreStinger;                              // 0x00F0 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class UProductAsset_MusicStingers_TA*              ActiveStinger;                                 // 0x00F8 (0x0008) [0x0000004000002000] (CPF_Transient | CPF_PrivateWrite)
+	class UArenaSoundConfig_TA*                        Config;                                        // 0x0100 (0x0008) [0x0000800000000000]               
+	class UStreamerSafeConfig_TA*                      StreamerSafeConfig;                            // 0x0108 (0x0008) [0x0001800000000000]               
+	class AGameEvent_Soccar_TA*                        SoccarEvent;                                   // 0x0110 (0x0008) [0x0000800000000000]               
+	class UArenaSoundEvent_TA*                         NextTimedEvent;                                // 0x0118 (0x0008) [0x0000000000000000]               
+	int32_t                                            TimedEventPlayingID;                           // 0x0120 (0x0004) [0x0000000000000000]               
+	uint8_t                                          UnknownData03[0x4];                            // 0x0124 (0x0004) MISSED OFFSET
+	struct FScriptDelegate                             __EventReflectionsManagerSet__Delegate;        // 0x0128 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventActiveStingerUpdated__Delegate;         // 0x0148 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventAnthemSoundStateUpdated__Delegate;      // 0x0168 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.ArenaSoundManager_TA"))
@@ -16981,6 +17199,8 @@ public:
 	bool IsMusicStingersActive();
 	void HandleOvertimeUpdated(class AGameEvent_Soccar_TA* InGameEvent);
 	void HandleStatEvent(class AGameEvent_Soccar_TA* InGameEvent, class UStatEvent_TA* StatEvent);
+	void PlayMatchPointSound();
+	bool ShouldPlayMatchPointSound();
 	void HandleGameStateChanged(class AGameEvent_TA* InGameEvent);
 	void PlaySound(class UAkSoundCue* Sound);
 	void HandlePylonSet();
@@ -17412,91 +17632,91 @@ public:
 };
 
 // Class TAGame.Car_KnockOut_TA
-// 0x0268 (0x0D20 - 0x0F88)
+// 0x0268 (0x0D30 - 0x0F98)
 class ACar_KnockOut_TA : public ACar_TA
 {
 public:
-	class APRI_KnockOut_TA*                            PRI_KO;                                        // 0x0D20 (0x0008) [0x0000004000002000] (CPF_Transient | CPF_PrivateWrite)
-	class FName                                        ReplicatedStateName;                           // 0x0D28 (0x0008) [0x0000000100002020] (CPF_Net | CPF_Transient | CPF_RepNotify)
-	uint8_t                                            ReplicatedStateChanged;                        // 0x0D30 (0x0001) [0x0000000100002020] (CPF_Net | CPF_Transient | CPF_RepNotify)
-	uint8_t                                          UnknownData00[0x3];                            // 0x0D31 (0x0003) MISSED OFFSET
-	struct FImpulseData                                ReplicatedImpulse;                             // 0x0D34 (0x0008) [0x0000000100002020] (CPF_Net | CPF_Transient | CPF_RepNotify)
-	struct FVector                                     HitImpulse;                                    // 0x0D3C (0x000C) [0x0000000000002000] (CPF_Transient)
-	float                                              RespawnImmunityTime;                           // 0x0D48 (0x0004) [0x0000000000000002] (CPF_Const)   
-	float                                              StunTimeHitScale;                              // 0x0D4C (0x0004) [0x0000000000000002] (CPF_Const)   
-	float                                              AttackRadius;                                  // 0x0D50 (0x0004) [0x0000000000000002] (CPF_Const)   
-	float                                              AttackYExtent;                                 // 0x0D54 (0x0004) [0x0000000000000002] (CPF_Const)   
-	float                                              AttackZExtent;                                 // 0x0D58 (0x0004) [0x0000000000000002] (CPF_Const)   
-	float                                              MaxAttackDegrees;                              // 0x0D5C (0x0004) [0x0000000000000002] (CPF_Const)   
-	float                                              DefaultAttackDamage;                           // 0x0D60 (0x0004) [0x0000000000000002] (CPF_Const)   
-	float                                              AttackLingerTime;                              // 0x0D64 (0x0004) [0x0000000000000002] (CPF_Const)   
-	float                                              GrabbingLingerTime;                            // 0x0D68 (0x0004) [0x0000000000000002] (CPF_Const)   
-	float                                              MinGrabTimeBeforeThrow;                        // 0x0D6C (0x0004) [0x0000000000000002] (CPF_Const)   
-	float                                              BlockTime;                                     // 0x0D70 (0x0004) [0x0000000000000002] (CPF_Const)   
-	float                                              GrabThrowTime;                                 // 0x0D74 (0x0004) [0x0000000000000002] (CPF_Const)   
-	float                                              GrabStunTime;                                  // 0x0D78 (0x0004) [0x0000000000000002] (CPF_Const)   
-	float                                              DodgeThrowImpulse;                             // 0x0D7C (0x0004) [0x0000000000000002] (CPF_Const)   
-	float                                              DoubleJumpThrowImpulse;                        // 0x0D80 (0x0004) [0x0000000000000002] (CPF_Const)   
-	float                                              LightGrabTime;                                 // 0x0D84 (0x0004) [0x0000000000000002] (CPF_Const)   
-	float                                              HeavyGrabTime;                                 // 0x0D88 (0x0004) [0x0000000000000002] (CPF_Const)   
-	float                                              AttackHitKnockbackScale;                       // 0x0D8C (0x0004) [0x0000000000000002] (CPF_Const)   
-	float                                              MinHitImpulseSpeed;                            // 0x0D90 (0x0004) [0x0000000000000002] (CPF_Const)   
-	float                                              LightHitImpulseScale;                          // 0x0D94 (0x0004) [0x0000000000000002] (CPF_Const)   
-	float                                              HeavyHitImpulseScale;                          // 0x0D98 (0x0004) [0x0000000000000002] (CPF_Const)   
-	float                                              SuddenKOImpulse;                               // 0x0D9C (0x0004) [0x0000000000000002] (CPF_Const)   
-	float                                              SuddenKOThrowTime;                             // 0x0DA0 (0x0004) [0x0000000000000002] (CPF_Const)   
-	float                                              LightHitPitchDegrees;                          // 0x0DA4 (0x0004) [0x0000000000000002] (CPF_Const)   
-	float                                              HeavyHitPitchDegrees;                          // 0x0DA8 (0x0004) [0x0000000000000002] (CPF_Const)   
-	float                                              SuddenKOHitPitchDegrees;                       // 0x0DAC (0x0004) [0x0000000000000002] (CPF_Const)   
-	float                                              AttackBeginDelay;                              // 0x0DB0 (0x0004) [0x0000000000000002] (CPF_Const)   
-	float                                              HitTime;                                       // 0x0DB4 (0x0004) [0x0000000000000002] (CPF_Const)   
-	float                                              AttackStunTorqueScale;                         // 0x0DB8 (0x0004) [0x0000000000000002] (CPF_Const)   
-	float                                              TradeStunTorqueScale;                          // 0x0DBC (0x0004) [0x0000000000000002] (CPF_Const)   
-	float                                              TradeStunTime;                                 // 0x0DC0 (0x0004) [0x0000000000000002] (CPF_Const)   
-	float                                              TradeStunImpulseScale;                         // 0x0DC4 (0x0004) [0x0000000000000002] (CPF_Const)   
-	float                                              TradeStunPitchDegrees;                         // 0x0DC8 (0x0004) [0x0000000000000002] (CPF_Const)   
-	float                                              ThrowPitchOffset;                              // 0x0DCC (0x0004) [0x0000000000000002] (CPF_Const)   
-	struct FVector                                     GrabAttachOffset;                              // 0x0DD0 (0x000C) [0x0000000000000002] (CPF_Const)   
-	float                                              ThrowBackwardVelocityScale;                    // 0x0DDC (0x0004) [0x0000000000000002] (CPF_Const)   
-	float                                              TradeImpulseSpeed;                             // 0x0DE0 (0x0004) [0x0000000000000002] (CPF_Const)   
-	float                                              TorqueStunBeginDelay;                          // 0x0DE4 (0x0004) [0x0000000000000002] (CPF_Const)   
-	float                                              DamagePointsPerImpulseSpeed;                   // 0x0DE8 (0x0004) [0x0000000000000002] (CPF_Const)   
-	float                                              ThrowVelocityTransferScale;                    // 0x0DEC (0x0004) [0x0000000000000002] (CPF_Const)   
-	uint32_t                                           bAllowAttacksInRespawn : 1;                    // 0x0DF0 (0x0004) [0x0000000000000002] [0x00000001] (CPF_Const)
-	uint32_t                                           bDrawDebug : 1;                                // 0x0DF0 (0x0004) [0x0000000000000002] [0x00000002] (CPF_Const)
-	float                                              GrabFixJumpVelocity;                           // 0x0DF4 (0x0004) [0x0000000000000001] (CPF_Edit)    
-	class UTarget_TA*                                  AttachedTarget;                                // 0x0DF8 (0x0008) [0x000000000408000A] (CPF_Const | CPF_ExportObject | CPF_Component | CPF_EditInline)
-	class TArray<class ACarComponent_TA*>              AttackComponents;                              // 0x0E00 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
-	class ACarComponent_Torque_TA*                     TorqueComponent;                               // 0x0E10 (0x0008) [0x0000000000002000] (CPF_Transient)
-	class TArray<struct FPendingHit>                   TakenHits;                                     // 0x0E18 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
-	class ACar_KnockOut_TA*                            PendingGrabber;                                // 0x0E28 (0x0008) [0x0000004000002000] (CPF_Transient | CPF_PrivateWrite)
-	class ACarComponent_TA*                            UsedAttackComponent;                           // 0x0E30 (0x0008) [0x0000000000002020] (CPF_Net | CPF_Transient)
-	float                                              SuperSonicStartTime;                           // 0x0E38 (0x0004) [0x0000000000002000] (CPF_Transient)
-	float                                              SuperSonicTimeForHeavyAttack;                  // 0x0E3C (0x0004) [0x0000000000000002] (CPF_Const)   
-	float                                              ReturnToSafezoneTime;                          // 0x0E40 (0x0004) [0x0000000000002000] (CPF_Transient)
-	float                                              ThrowMashAlpha;                                // 0x0E44 (0x0004) [0x0000000000002000] (CPF_Transient)
-	class TArray<class APRI_TA*>                       AttackerPRIs;                                  // 0x0E48 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	float                                              ResetAttackPRIDelay;                           // 0x0E58 (0x0004) [0x0000000000000000]               
-	uint8_t                                          UnknownData01[0x4];                            // 0x0E5C (0x0004) MISSED OFFSET
-	class AFXActor_Knockout_Attack_TA*                 FX_AttackArchetype;                            // 0x0E60 (0x0008) [0x0000000000000002] (CPF_Const)   
-	class AFXActor_Knockout_Attack_TA*                 FX_GrabAttackArchetype;                        // 0x0E68 (0x0008) [0x0000000000000002] (CPF_Const)   
-	class AFXActor_TA*                                 FX_HitAttackLightArchetype;                    // 0x0E70 (0x0008) [0x0000000000000002] (CPF_Const)   
-	class AFXActor_TA*                                 FX_HitAttackHeavyArchetype;                    // 0x0E78 (0x0008) [0x0000000000000002] (CPF_Const)   
-	class AFXActor_TA*                                 FX_HitBlockArchetype;                          // 0x0E80 (0x0008) [0x0000000000000002] (CPF_Const)   
-	class AFXActor_TA*                                 FX_GrabHitArchetype;                           // 0x0E88 (0x0008) [0x0000000000000002] (CPF_Const)   
-	class FName                                        DemoSoundAttachmentName;                       // 0x0E90 (0x0008) [0x0000000000000002] (CPF_Const)   
-	class UAkSoundCue*                                 DemoSoundOverride;                             // 0x0E98 (0x0008) [0x0000000000000002] (CPF_Const)   
-	class AStunlock_TA*                                StunlockArchetype;                             // 0x0EA0 (0x0008) [0x0000000000000002] (CPF_Const)   
-	class AStunlock_TA*                                Stunlock;                                      // 0x0EA8 (0x0008) [0x0000000000002000] (CPF_Transient)
-	class AFXActor_Knockout_Attack_TA*                 FX_Attack;                                     // 0x0EB0 (0x0008) [0x0000000000002000] (CPF_Transient)
-	class ACar_KnockOut_TA*                            PendingCarToGrab;                              // 0x0EB8 (0x0008) [0x0000000000002000] (CPF_Transient)
-	class ACar_KnockOut_TA*                            CarPendingThrow;                               // 0x0EC0 (0x0008) [0x0000000000002000] (CPF_Transient)
-	struct FScriptDelegate                             __EventReplicatedStateChanged__Delegate;       // 0x0EC8 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventDamageTaken__Delegate;                  // 0x0EE8 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventBlockTaken__Delegate;                   // 0x0F08 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventGrabbedCarChanged__Delegate;            // 0x0F28 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventGrabbed__Delegate;                      // 0x0F48 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventThrown__Delegate;                       // 0x0F68 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	class APRI_KnockOut_TA*                            PRI_KO;                                        // 0x0D30 (0x0008) [0x0000004000002000] (CPF_Transient | CPF_PrivateWrite)
+	class FName                                        ReplicatedStateName;                           // 0x0D38 (0x0008) [0x0000000100002020] (CPF_Net | CPF_Transient | CPF_RepNotify)
+	uint8_t                                            ReplicatedStateChanged;                        // 0x0D40 (0x0001) [0x0000000100002020] (CPF_Net | CPF_Transient | CPF_RepNotify)
+	uint8_t                                          UnknownData00[0x3];                            // 0x0D41 (0x0003) MISSED OFFSET
+	struct FImpulseData                                ReplicatedImpulse;                             // 0x0D44 (0x0008) [0x0000000100002020] (CPF_Net | CPF_Transient | CPF_RepNotify)
+	struct FVector                                     HitImpulse;                                    // 0x0D4C (0x000C) [0x0000000000002000] (CPF_Transient)
+	float                                              RespawnImmunityTime;                           // 0x0D58 (0x0004) [0x0000000000000002] (CPF_Const)   
+	float                                              StunTimeHitScale;                              // 0x0D5C (0x0004) [0x0000000000000002] (CPF_Const)   
+	float                                              AttackRadius;                                  // 0x0D60 (0x0004) [0x0000000000000002] (CPF_Const)   
+	float                                              AttackYExtent;                                 // 0x0D64 (0x0004) [0x0000000000000002] (CPF_Const)   
+	float                                              AttackZExtent;                                 // 0x0D68 (0x0004) [0x0000000000000002] (CPF_Const)   
+	float                                              MaxAttackDegrees;                              // 0x0D6C (0x0004) [0x0000000000000002] (CPF_Const)   
+	float                                              DefaultAttackDamage;                           // 0x0D70 (0x0004) [0x0000000000000002] (CPF_Const)   
+	float                                              AttackLingerTime;                              // 0x0D74 (0x0004) [0x0000000000000002] (CPF_Const)   
+	float                                              GrabbingLingerTime;                            // 0x0D78 (0x0004) [0x0000000000000002] (CPF_Const)   
+	float                                              MinGrabTimeBeforeThrow;                        // 0x0D7C (0x0004) [0x0000000000000002] (CPF_Const)   
+	float                                              BlockTime;                                     // 0x0D80 (0x0004) [0x0000000000000002] (CPF_Const)   
+	float                                              GrabThrowTime;                                 // 0x0D84 (0x0004) [0x0000000000000002] (CPF_Const)   
+	float                                              GrabStunTime;                                  // 0x0D88 (0x0004) [0x0000000000000002] (CPF_Const)   
+	float                                              DodgeThrowImpulse;                             // 0x0D8C (0x0004) [0x0000000000000002] (CPF_Const)   
+	float                                              DoubleJumpThrowImpulse;                        // 0x0D90 (0x0004) [0x0000000000000002] (CPF_Const)   
+	float                                              LightGrabTime;                                 // 0x0D94 (0x0004) [0x0000000000000002] (CPF_Const)   
+	float                                              HeavyGrabTime;                                 // 0x0D98 (0x0004) [0x0000000000000002] (CPF_Const)   
+	float                                              AttackHitKnockbackScale;                       // 0x0D9C (0x0004) [0x0000000000000002] (CPF_Const)   
+	float                                              MinHitImpulseSpeed;                            // 0x0DA0 (0x0004) [0x0000000000000002] (CPF_Const)   
+	float                                              LightHitImpulseScale;                          // 0x0DA4 (0x0004) [0x0000000000000002] (CPF_Const)   
+	float                                              HeavyHitImpulseScale;                          // 0x0DA8 (0x0004) [0x0000000000000002] (CPF_Const)   
+	float                                              SuddenKOImpulse;                               // 0x0DAC (0x0004) [0x0000000000000002] (CPF_Const)   
+	float                                              SuddenKOThrowTime;                             // 0x0DB0 (0x0004) [0x0000000000000002] (CPF_Const)   
+	float                                              LightHitPitchDegrees;                          // 0x0DB4 (0x0004) [0x0000000000000002] (CPF_Const)   
+	float                                              HeavyHitPitchDegrees;                          // 0x0DB8 (0x0004) [0x0000000000000002] (CPF_Const)   
+	float                                              SuddenKOHitPitchDegrees;                       // 0x0DBC (0x0004) [0x0000000000000002] (CPF_Const)   
+	float                                              AttackBeginDelay;                              // 0x0DC0 (0x0004) [0x0000000000000002] (CPF_Const)   
+	float                                              HitTime;                                       // 0x0DC4 (0x0004) [0x0000000000000002] (CPF_Const)   
+	float                                              AttackStunTorqueScale;                         // 0x0DC8 (0x0004) [0x0000000000000002] (CPF_Const)   
+	float                                              TradeStunTorqueScale;                          // 0x0DCC (0x0004) [0x0000000000000002] (CPF_Const)   
+	float                                              TradeStunTime;                                 // 0x0DD0 (0x0004) [0x0000000000000002] (CPF_Const)   
+	float                                              TradeStunImpulseScale;                         // 0x0DD4 (0x0004) [0x0000000000000002] (CPF_Const)   
+	float                                              TradeStunPitchDegrees;                         // 0x0DD8 (0x0004) [0x0000000000000002] (CPF_Const)   
+	float                                              ThrowPitchOffset;                              // 0x0DDC (0x0004) [0x0000000000000002] (CPF_Const)   
+	struct FVector                                     GrabAttachOffset;                              // 0x0DE0 (0x000C) [0x0000000000000002] (CPF_Const)   
+	float                                              ThrowBackwardVelocityScale;                    // 0x0DEC (0x0004) [0x0000000000000002] (CPF_Const)   
+	float                                              TradeImpulseSpeed;                             // 0x0DF0 (0x0004) [0x0000000000000002] (CPF_Const)   
+	float                                              TorqueStunBeginDelay;                          // 0x0DF4 (0x0004) [0x0000000000000002] (CPF_Const)   
+	float                                              DamagePointsPerImpulseSpeed;                   // 0x0DF8 (0x0004) [0x0000000000000002] (CPF_Const)   
+	float                                              ThrowVelocityTransferScale;                    // 0x0DFC (0x0004) [0x0000000000000002] (CPF_Const)   
+	uint32_t                                           bAllowAttacksInRespawn : 1;                    // 0x0E00 (0x0004) [0x0000000000000002] [0x00000001] (CPF_Const)
+	uint32_t                                           bDrawDebug : 1;                                // 0x0E00 (0x0004) [0x0000000000000002] [0x00000002] (CPF_Const)
+	float                                              GrabFixJumpVelocity;                           // 0x0E04 (0x0004) [0x0000000000000001] (CPF_Edit)    
+	class UTarget_TA*                                  AttachedTarget;                                // 0x0E08 (0x0008) [0x000000000408000A] (CPF_Const | CPF_ExportObject | CPF_Component | CPF_EditInline)
+	class TArray<class ACarComponent_TA*>              AttackComponents;                              // 0x0E10 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
+	class ACarComponent_Torque_TA*                     TorqueComponent;                               // 0x0E20 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class TArray<struct FPendingHit>                   TakenHits;                                     // 0x0E28 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
+	class ACar_KnockOut_TA*                            PendingGrabber;                                // 0x0E38 (0x0008) [0x0000004000002000] (CPF_Transient | CPF_PrivateWrite)
+	class ACarComponent_TA*                            UsedAttackComponent;                           // 0x0E40 (0x0008) [0x0000000000002020] (CPF_Net | CPF_Transient)
+	float                                              SuperSonicStartTime;                           // 0x0E48 (0x0004) [0x0000000000002000] (CPF_Transient)
+	float                                              SuperSonicTimeForHeavyAttack;                  // 0x0E4C (0x0004) [0x0000000000000002] (CPF_Const)   
+	float                                              ReturnToSafezoneTime;                          // 0x0E50 (0x0004) [0x0000000000002000] (CPF_Transient)
+	float                                              ThrowMashAlpha;                                // 0x0E54 (0x0004) [0x0000000000002000] (CPF_Transient)
+	class TArray<class APRI_TA*>                       AttackerPRIs;                                  // 0x0E58 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	float                                              ResetAttackPRIDelay;                           // 0x0E68 (0x0004) [0x0000000000000000]               
+	uint8_t                                          UnknownData01[0x4];                            // 0x0E6C (0x0004) MISSED OFFSET
+	class AFXActor_Knockout_Attack_TA*                 FX_AttackArchetype;                            // 0x0E70 (0x0008) [0x0000000000000002] (CPF_Const)   
+	class AFXActor_Knockout_Attack_TA*                 FX_GrabAttackArchetype;                        // 0x0E78 (0x0008) [0x0000000000000002] (CPF_Const)   
+	class AFXActor_TA*                                 FX_HitAttackLightArchetype;                    // 0x0E80 (0x0008) [0x0000000000000002] (CPF_Const)   
+	class AFXActor_TA*                                 FX_HitAttackHeavyArchetype;                    // 0x0E88 (0x0008) [0x0000000000000002] (CPF_Const)   
+	class AFXActor_TA*                                 FX_HitBlockArchetype;                          // 0x0E90 (0x0008) [0x0000000000000002] (CPF_Const)   
+	class AFXActor_TA*                                 FX_GrabHitArchetype;                           // 0x0E98 (0x0008) [0x0000000000000002] (CPF_Const)   
+	class FName                                        DemoSoundAttachmentName;                       // 0x0EA0 (0x0008) [0x0000000000000002] (CPF_Const)   
+	class UAkSoundCue*                                 DemoSoundOverride;                             // 0x0EA8 (0x0008) [0x0000000000000002] (CPF_Const)   
+	class AStunlock_TA*                                StunlockArchetype;                             // 0x0EB0 (0x0008) [0x0000000000000002] (CPF_Const)   
+	class AStunlock_TA*                                Stunlock;                                      // 0x0EB8 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class AFXActor_Knockout_Attack_TA*                 FX_Attack;                                     // 0x0EC0 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class ACar_KnockOut_TA*                            PendingCarToGrab;                              // 0x0EC8 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class ACar_KnockOut_TA*                            CarPendingThrow;                               // 0x0ED0 (0x0008) [0x0000000000002000] (CPF_Transient)
+	struct FScriptDelegate                             __EventReplicatedStateChanged__Delegate;       // 0x0ED8 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventDamageTaken__Delegate;                  // 0x0EF8 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventBlockTaken__Delegate;                   // 0x0F18 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventGrabbedCarChanged__Delegate;            // 0x0F38 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventGrabbed__Delegate;                      // 0x0F58 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventThrown__Delegate;                       // 0x0F78 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.Car_KnockOut_TA"))
@@ -17952,7 +18172,7 @@ public:
 	int32_t                                            XPUnlockLevel;                                 // 0x00B4 (0x0004) [0x0001000040000000] (CPF_DataBinding)
 	int32_t                                            RepeatLimit;                                   // 0x00B8 (0x0004) [0x0001000040000000] (CPF_DataBinding)
 	uint8_t                                          UnknownData00[0x4];                            // 0x00BC (0x0004) MISSED OFFSET
-	class FString                                      IconURL;                                       // 0x00C0 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      IconUrl;                                       // 0x00C0 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
 	class FString                                      BackgroundURL;                                 // 0x00D0 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
 	class UChallengeReward_TA*                         Rewards;                                       // 0x00E0 (0x0008) [0x0001000000000000]               
 	class TArray<class UChallengeRequirement_TA*>      Requirements;                                  // 0x00E8 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
@@ -18055,7 +18275,7 @@ public:
 };
 
 // Class TAGame.ChallengeManager_TA
-// 0x0150 (0x0060 - 0x01B0)
+// 0x0158 (0x0060 - 0x01B8)
 class UChallengeManager_TA : public UObject
 {
 public:
@@ -18065,16 +18285,19 @@ public:
 	class TArray<class UChallenge_TA*>                 RemovedChallenges;                             // 0x0090 (0x0010) [0x0001004000400000] (CPF_NeedCtorLink | CPF_PrivateWrite)
 	class TArray<int32_t>                              PendingNewChallengeIDs;                        // 0x00A0 (0x0010) [0x0001004000400000] (CPF_NeedCtorLink | CPF_PrivateWrite)
 	class TArray<int32_t>                              PendingRemovedChallengeIDs;                    // 0x00B0 (0x0010) [0x0001004000400000] (CPF_NeedCtorLink | CPF_PrivateWrite)
-	class FString                                      NewChallengesTitle;                            // 0x00C0 (0x0010) [0x0001000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
-	class FString                                      NewChallengesDesc;                             // 0x00D0 (0x0010) [0x0001000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
-	class FString                                      ExpiredChallengesTitle;                        // 0x00E0 (0x0010) [0x0001000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
-	class FString                                      ExpiredChallengesDesc;                         // 0x00F0 (0x0010) [0x0001000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
-	class FString                                      MixedChallengesDesc;                           // 0x0100 (0x0010) [0x0001000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventChallengeAdded__Delegate;               // 0x0110 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventChallengeCompleted__Delegate;           // 0x0130 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventChallengeRewardCollected__Delegate;     // 0x0150 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventChallengeProgressChanged__Delegate;     // 0x0170 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventChallengeMangerStateChanged__Delegate;  // 0x0190 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	uint32_t                                           bApplyingFullResync : 1;                       // 0x00C0 (0x0004) [0x0001000000002000] [0x00000001] (CPF_Transient)
+	uint32_t                                           bFullResyncCompletedAny : 1;                   // 0x00C0 (0x0004) [0x0001000000002000] [0x00000002] (CPF_Transient)
+	uint8_t                                          UnknownData00[0x4];                            // 0x00C4 (0x0004) MISSED OFFSET
+	class FString                                      NewChallengesTitle;                            // 0x00C8 (0x0010) [0x0001000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
+	class FString                                      NewChallengesDesc;                             // 0x00D8 (0x0010) [0x0001000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
+	class FString                                      ExpiredChallengesTitle;                        // 0x00E8 (0x0010) [0x0001000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
+	class FString                                      ExpiredChallengesDesc;                         // 0x00F8 (0x0010) [0x0001000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
+	class FString                                      MixedChallengesDesc;                           // 0x0108 (0x0010) [0x0001000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventChallengeAdded__Delegate;               // 0x0118 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventChallengeCompleted__Delegate;           // 0x0138 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventChallengeRewardCollected__Delegate;     // 0x0158 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventChallengeProgressChanged__Delegate;     // 0x0178 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventChallengeMangerStateChanged__Delegate;  // 0x0198 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.ChallengeManager_TA"))
@@ -18454,7 +18677,7 @@ public:
 };
 
 // Class TAGame.OnlinePlayer_TA
-// 0x01D8 (0x02C8 - 0x04A0)
+// 0x01E0 (0x02C8 - 0x04A8)
 class UOnlinePlayer_TA : public UOnlinePlayer_X
 {
 public:
@@ -18480,19 +18703,20 @@ public:
 	class USettingsSnapshotManager_TA*                 SettingsSnapshotManager;                       // 0x0360 (0x0008) [0x0001000000000000]               
 	struct FUniqueNetId                                StayAsPartyLeaderID;                           // 0x0368 (0x0048) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
 	class UEOSPermissions_TA*                          EOSPermissions;                                // 0x03B0 (0x0008) [0x0000008000000000] (CPF_ProtectedWrite)
-	uint32_t                                           bInCabinedMode : 1;                            // 0x03B8 (0x0004) [0x0000004000000000] [0x00000001] (CPF_PrivateWrite)
-	uint32_t                                           bMainMenuAddedToStage : 1;                     // 0x03B8 (0x0004) [0x0000000000000000] [0x00000002] 
-	uint8_t                                          UnknownData00[0x4];                            // 0x03BC (0x0004) MISSED OFFSET
-	class FString                                      Country;                                       // 0x03C0 (0x0010) [0x0000004000400000] (CPF_NeedCtorLink | CPF_PrivateWrite)
-	class UEpicConfig_X*                               EpicConfig;                                    // 0x03D0 (0x0008) [0x0000800000000000]               
-	class UESportConfig_TA*                            ESportConfig;                                  // 0x03D8 (0x0008) [0x0000800000000000]               
-	class FString                                      InvalidDate;                                   // 0x03E0 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
-	class FString                                      InvalidEmail;                                  // 0x03F0 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventCabinModeSet__Delegate;                 // 0x0400 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventReachedMainMenu__Delegate;              // 0x0420 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventFTECompleted__Delegate;                 // 0x0440 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventFTEModalClosed__Delegate;               // 0x0460 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventMainMenuAddedToStage__Delegate;         // 0x0480 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	class UPolicyRemediationSession_TA*                PolicyRemediationSession;                      // 0x03B8 (0x0008) [0x0001004000000000] (CPF_PrivateWrite)
+	uint32_t                                           bInCabinedMode : 1;                            // 0x03C0 (0x0004) [0x0000004000000000] [0x00000001] (CPF_PrivateWrite)
+	uint32_t                                           bMainMenuAddedToStage : 1;                     // 0x03C0 (0x0004) [0x0000000000000000] [0x00000002] 
+	uint8_t                                          UnknownData00[0x4];                            // 0x03C4 (0x0004) MISSED OFFSET
+	class FString                                      Country;                                       // 0x03C8 (0x0010) [0x0000004000400000] (CPF_NeedCtorLink | CPF_PrivateWrite)
+	class UEpicConfig_X*                               EpicConfig;                                    // 0x03D8 (0x0008) [0x0000800000000000]               
+	class UESportConfig_TA*                            ESportConfig;                                  // 0x03E0 (0x0008) [0x0000800000000000]               
+	class FString                                      InvalidDate;                                   // 0x03E8 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
+	class FString                                      InvalidEmail;                                  // 0x03F8 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventCabinModeSet__Delegate;                 // 0x0408 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventReachedMainMenu__Delegate;              // 0x0428 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventFTECompleted__Delegate;                 // 0x0448 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventFTEModalClosed__Delegate;               // 0x0468 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventMainMenuAddedToStage__Delegate;         // 0x0488 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.OnlinePlayer_TA"))
@@ -18581,7 +18805,7 @@ public:
 };
 
 // Class TAGame.CrowdSoundsBase_TA
-// 0x009C (0x0060 - 0x00FC)
+// 0x00A4 (0x0060 - 0x0104)
 class UCrowdSoundsBase_TA : public UObject
 {
 public:
@@ -18591,11 +18815,12 @@ public:
 	class TArray<struct FCrowdExcitementSounds>        MatchEndCountDown;                             // 0x00B8 (0x0010) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
 	class UAkSoundCue*                                 LowEnergyChant;                                // 0x00C8 (0x0008) [0x0001000000000001] (CPF_Edit)    
 	class UAkSoundCue*                                 OvertimeStart;                                 // 0x00D0 (0x0008) [0x0001000000000001] (CPF_Edit)    
-	class UAkSoundCue*                                 Win;                                           // 0x00D8 (0x0008) [0x0001000000000001] (CPF_Edit)    
-	class UAkSoundCue*                                 Lose;                                          // 0x00E0 (0x0008) [0x0001000000000001] (CPF_Edit)    
-	class UAkSoundCue*                                 Forfeit;                                       // 0x00E8 (0x0008) [0x0001000000000001] (CPF_Edit)    
-	class UAkSoundCue*                                 MatchEndedEncore;                              // 0x00F0 (0x0008) [0x0001000000000001] (CPF_Edit)    
-	float                                              MatchEndedEncoreDelay;                         // 0x00F8 (0x0004) [0x0001000000000001] (CPF_Edit)    
+	class UAkSoundCue*                                 MatchPoint;                                    // 0x00D8 (0x0008) [0x0001000000000001] (CPF_Edit)    
+	class UAkSoundCue*                                 Win;                                           // 0x00E0 (0x0008) [0x0001000000000001] (CPF_Edit)    
+	class UAkSoundCue*                                 Lose;                                          // 0x00E8 (0x0008) [0x0001000000000001] (CPF_Edit)    
+	class UAkSoundCue*                                 Forfeit;                                       // 0x00F0 (0x0008) [0x0001000000000001] (CPF_Edit)    
+	class UAkSoundCue*                                 MatchEndedEncore;                              // 0x00F8 (0x0008) [0x0001000000000001] (CPF_Edit)    
+	float                                              MatchEndedEncoreDelay;                         // 0x0100 (0x0004) [0x0001000000000001] (CPF_Edit)    
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.CrowdSoundsBase_TA"))
@@ -18686,7 +18911,7 @@ public:
 };
 
 // Class TAGame.CrowdSoundManagerBase_TA
-// 0x009C (0x00A4 - 0x0140)
+// 0x00A4 (0x00A4 - 0x0148)
 class UCrowdSoundManagerBase_TA : public UActorComponent_X
 {
 public:
@@ -18697,6 +18922,7 @@ public:
 	uint32_t                                           bInitializedMods : 1;                          // 0x00C0 (0x0004) [0x0001000000002000] [0x00000001] (CPF_Transient)
 	uint32_t                                           bIn0Seconds : 1;                               // 0x00C0 (0x0004) [0x0001000000002000] [0x00000002] (CPF_Transient)
 	uint32_t                                           bLowEnergy : 1;                                // 0x00C0 (0x0004) [0x0001000000002000] [0x00000004] (CPF_Transient)
+	uint32_t                                           bCheckedMatchPointCues : 1;                    // 0x00C0 (0x0004) [0x0001000000002000] [0x00000008] (CPF_Transient)
 	uint8_t                                          UnknownData01[0x4];                            // 0x00C4 (0x0004) MISSED OFFSET
 	class FString                                      DebugLastExcitementSoundValue;                 // 0x00C8 (0x0010) [0x0001000000402000] (CPF_Transient | CPF_NeedCtorLink)
 	float                                              DebugLastExcitementSoundTime;                  // 0x00D8 (0x0004) [0x0001000000002000] (CPF_Transient)
@@ -18706,10 +18932,12 @@ public:
 	float                                              ChantLowEnergyDuration;                        // 0x00EC (0x0004) [0x0001000000002000] (CPF_Transient)
 	class FName                                        LastExcitementState;                           // 0x00F0 (0x0008) [0x0001000000002000] (CPF_Transient)
 	class FName                                        LastTensionState;                              // 0x00F8 (0x0008) [0x0001000000002000] (CPF_Transient)
-	class FString                                      AprilCrowdOverridePath;                        // 0x0100 (0x0010) [0x0001080000400002] (CPF_Const | CPF_NeedCtorLink)
-	struct FVector                                     AprilCrowdLocation;                            // 0x0110 (0x000C) [0x0001000000000000]               
-	uint8_t                                          UnknownData02[0x4];                            // 0x011C (0x0004) MISSED OFFSET
-	struct FScriptDelegate                             __GetSound__Delegate;                          // 0x0120 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	float                                              MatchPointSoundDelay;                          // 0x0100 (0x0004) [0x0001000000000002] (CPF_Const)   
+	uint8_t                                          UnknownData02[0x4];                            // 0x0104 (0x0004) MISSED OFFSET
+	class FString                                      AprilCrowdOverridePath;                        // 0x0108 (0x0010) [0x0001080000400002] (CPF_Const | CPF_NeedCtorLink)
+	struct FVector                                     AprilCrowdLocation;                            // 0x0118 (0x000C) [0x0001000000000000]               
+	uint8_t                                          UnknownData03[0x4];                            // 0x0124 (0x0004) MISSED OFFSET
+	struct FScriptDelegate                             __GetSound__Delegate;                          // 0x0128 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.CrowdSoundManagerBase_TA"))
@@ -18718,6 +18946,8 @@ public:
 	float __CrowdSoundManagerBase_TA__InitModifiers_0x1();
 	void __CrowdSoundManagerBase_TA__HandleGameStateChanged_0x2(class ACrowdActor_TA* C);
 	void __CrowdSoundManagerBase_TA__HandleGameStateChanged_0x1(class ACrowdActor_TA* C);
+	class UAkSoundCue* __CrowdSoundManagerBase_TA__PlayMatchPointSound_0x1(class UCrowdSoundsBase_TA* S);
+	bool __CrowdSoundManagerBase_TA__WillPlayMatchPointCue_0x1(class ACrowdActor_TA* C);
 	class UAkSoundCue* __CrowdSoundManagerBase_TA__HandleOvertimeUpdated_0x1(class UCrowdSoundsBase_TA* S);
 	class UAkSoundCue* __CrowdSoundManagerBase_TA__PlayMatchEndedEncore_0x1(class UCrowdSoundsBase_TA* S);
 	class UAkSoundCue* __CrowdSoundManagerBase_TA__HandleGameWinnerSet_0x3(class UCrowdSoundsBase_TA* S);
@@ -18745,6 +18975,10 @@ public:
 	void PlayMatchEndedEncore();
 	void HandleMatchEnded(class AGameEvent_Soccar_TA* G);
 	void HandleOvertimeUpdated(class AGameEvent_Soccar_TA* InGameEvent);
+	void WarnMissingMatchPointCues();
+	bool WillPlayMatchPointCue();
+	void PlayMatchPointSound();
+	bool ShouldPlayMatchPointSound();
 	void HandleGameStateChanged(class AGameEvent_TA* G);
 	void ClearPendingCrowdFlags();
 	void StopCrowdActorSound(const struct FScriptDelegate& GetSoundDelegate);
@@ -20066,29 +20300,29 @@ public:
 };
 
 // Class TAGame.GameEvent_KnockOut_TA
-// 0x00B0 (0x11A0 - 0x1250)
+// 0x00B0 (0x1208 - 0x12B8)
 class AGameEvent_KnockOut_TA : public AGameEvent_Soccar_TA
 {
 public:
-	uint32_t                                           bFreeForAll : 1;                               // 0x11A0 (0x0004) [0x0000000000000002] [0x00000001] (CPF_Const)
-	int32_t                                            PlayerLives;                                   // 0x11A4 (0x0004) [0x0000004100000020] (CPF_Net | CPF_RepNotify | CPF_PrivateWrite)
-	int32_t                                            PlayersEliminated;                             // 0x11A8 (0x0004) [0x0000004000000000] (CPF_PrivateWrite)
-	uint8_t                                          UnknownData00[0x4];                            // 0x11AC (0x0004) MISSED OFFSET
-	class TArray<class ASpecialPickup_TA*>             PickupArchetypes;                              // 0x11B0 (0x0010) [0x0000000000400001] (CPF_Edit | CPF_NeedCtorLink)
-	class AFXActor_X*                                  PickupFXActor;                                 // 0x11C0 (0x0008) [0x0000000000000001] (CPF_Edit)    
-	float                                              PickupRespawnDelay;                            // 0x11C8 (0x0004) [0x0000000000000001] (CPF_Edit)    
-	uint8_t                                          UnknownData01[0x4];                            // 0x11CC (0x0004) MISSED OFFSET
-	class AFXActor_SafeZone_Knockout_TA*               SafeZone;                                      // 0x11D0 (0x0008) [0x0000000000000000]               
-	class AFXActor_SafeZone_Knockout_TA*               SafeZoneArchetype;                             // 0x11D8 (0x0008) [0x0000000000000000]               
-	class UMessage_TA*                                 ReturnToSafezoneMessage;                       // 0x11E0 (0x0008) [0x0000000000000000]               
-	class UMessage_TA*                                 ReturnedToSafezoneMessage;                     // 0x11E8 (0x0008) [0x0000000000000000]               
-	class UMessage_TA*                                 SafeZoneShrinkingMessage;                      // 0x11F0 (0x0008) [0x0000000000000000]               
-	class UMessage_TA*                                 SafeZoneFinalZoneMessage;                      // 0x11F8 (0x0008) [0x0000000000000000]               
-	class UMessage_TA*                                 OutOfWorldMessage;                             // 0x1200 (0x0008) [0x0000000000000000]               
-	float                                              PodiumSpawnLocationZ;                          // 0x1208 (0x0004) [0x0000000000000020] (CPF_Net)     
-	uint8_t                                          UnknownData02[0x4];                            // 0x120C (0x0004) MISSED OFFSET
-	struct FScriptDelegate                             __EventPlayerStatEvent__Delegate;              // 0x1210 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventEliminationModeChanged__Delegate;       // 0x1230 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	uint32_t                                           bFreeForAll : 1;                               // 0x1208 (0x0004) [0x0000000000000002] [0x00000001] (CPF_Const)
+	int32_t                                            PlayerLives;                                   // 0x120C (0x0004) [0x0000004100000020] (CPF_Net | CPF_RepNotify | CPF_PrivateWrite)
+	int32_t                                            PlayersEliminated;                             // 0x1210 (0x0004) [0x0000004000000000] (CPF_PrivateWrite)
+	uint8_t                                          UnknownData00[0x4];                            // 0x1214 (0x0004) MISSED OFFSET
+	class TArray<class ASpecialPickup_TA*>             PickupArchetypes;                              // 0x1218 (0x0010) [0x0000000000400001] (CPF_Edit | CPF_NeedCtorLink)
+	class AFXActor_X*                                  PickupFXActor;                                 // 0x1228 (0x0008) [0x0000000000000001] (CPF_Edit)    
+	float                                              PickupRespawnDelay;                            // 0x1230 (0x0004) [0x0000000000000001] (CPF_Edit)    
+	uint8_t                                          UnknownData01[0x4];                            // 0x1234 (0x0004) MISSED OFFSET
+	class AFXActor_SafeZone_Knockout_TA*               SafeZone;                                      // 0x1238 (0x0008) [0x0000000000000000]               
+	class AFXActor_SafeZone_Knockout_TA*               SafeZoneArchetype;                             // 0x1240 (0x0008) [0x0000000000000000]               
+	class UMessage_TA*                                 ReturnToSafezoneMessage;                       // 0x1248 (0x0008) [0x0000000000000000]               
+	class UMessage_TA*                                 ReturnedToSafezoneMessage;                     // 0x1250 (0x0008) [0x0000000000000000]               
+	class UMessage_TA*                                 SafeZoneShrinkingMessage;                      // 0x1258 (0x0008) [0x0000000000000000]               
+	class UMessage_TA*                                 SafeZoneFinalZoneMessage;                      // 0x1260 (0x0008) [0x0000000000000000]               
+	class UMessage_TA*                                 OutOfWorldMessage;                             // 0x1268 (0x0008) [0x0000000000000000]               
+	float                                              PodiumSpawnLocationZ;                          // 0x1270 (0x0004) [0x0000000000000020] (CPF_Net)     
+	uint8_t                                          UnknownData02[0x4];                            // 0x1274 (0x0004) MISSED OFFSET
+	struct FScriptDelegate                             __EventPlayerStatEvent__Delegate;              // 0x1278 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventEliminationModeChanged__Delegate;       // 0x1298 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.GameEvent_KnockOut_TA"))
@@ -20314,12 +20548,12 @@ public:
 };
 
 // Class TAGame.MatchRecorder_TA
-// 0x0018 (0x0078 - 0x0090)
+// 0x0018 (0x0088 - 0x00A0)
 class UMatchRecorder_TA : public UMatchRecorder_X
 {
 public:
-	class TArray<class APRI_TA*>                       PRIs;                                          // 0x0078 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	class AGameEvent_Soccar_TA*                        SoccarGame;                                    // 0x0088 (0x0008) [0x0000000000000000]               
+	class TArray<class APRI_TA*>                       PRIs;                                          // 0x0088 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	class AGameEvent_Soccar_TA*                        SoccarGame;                                    // 0x0098 (0x0008) [0x0000000000000000]               
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.MatchRecorder_TA"))
@@ -20328,6 +20562,7 @@ public:
 	void UpdatePlayerData(class APRI_TA* PRI);
 	void Finished();
 	void HandleMatchEnded(class AGameEvent_Soccar_TA* G);
+	void HandleActiveRoundChanged(class AGameEvent_Soccar_TA* G);
 	void HandleMatchStarted(class AGameEvent_TA* G);
 	void HandleJoinTeam(class ATeam_TA* Team, class APRI_TA* Member);
 	void HandleTeamsCreated(class AGameEvent_Team_TA* G);
@@ -20545,6 +20780,7 @@ public:
 	void SalvagePendingFlatbufferSession();
 	void RecordFlatbufferUploadMetric(class UWebRequest_X* Request, int32_t SizeBytes, float StartAppTime, const class FString& FlatbufferMatchGuid);
 	void UploadFlatbuffersSession(const class FString& URL, class TArray<struct FKeyValuePair>& outHeaders);
+	class UBinaryUploader_TA* CreateFlatbufferUploader();
 	void InitFlatbufferUpload(class URPC_GetUploadUrls_TA* RPC, class UMatchData_X* Match, class ARLBot_SessionRecorder_TA* Session);
 	void InitReplayUpload(class URPC_GetUploadUrls_TA* RPC, class UReplay_TA* Replay);
 	void InitMatchLogUpload(class URPC_GetUploadUrls_TA* RPC, class UMatchLog_X* Log);
@@ -21101,7 +21337,8 @@ public:
 	uint32_t                                           bAllowVoiceChat : 1;                           // 0x0178 (0x0004) [0x0001000000000001] [0x00000002] (CPF_Edit)
 	uint32_t                                           bAllowViralItems : 1;                          // 0x0178 (0x0004) [0x0001000000000001] [0x00000004] (CPF_Edit)
 	uint32_t                                           bAllowAnonymize : 1;                           // 0x0178 (0x0004) [0x0001000000000001] [0x00000008] (CPF_Edit)
-	uint32_t                                           bKickOnDuplicateLogin : 1;                     // 0x0178 (0x0004) [0x0000000000000000] [0x00000010] 
+	uint32_t                                           bForceDefaultTeamColors : 1;                   // 0x0178 (0x0004) [0x0000000000000001] [0x00000010] (CPF_Edit)
+	uint32_t                                           bKickOnDuplicateLogin : 1;                     // 0x0178 (0x0004) [0x0000000000000000] [0x00000020] 
 	int32_t                                            DetailsGroup;                                  // 0x017C (0x0004) [0x0000000000000001] (CPF_Edit)    
 	class TArray<struct FTeamColor>                    TeamColors;                                    // 0x0180 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
 	struct FColorOverride                              BallSuperSonicColor;                           // 0x0190 (0x0014) [0x0000000000000000]               
@@ -22583,6 +22820,7 @@ public:
 	void HandleGRIReplicated(class AGRI_X* GRI);
 	void HandleHideWorldUIChanged(class UGameShare_TA* G);
 	void eventDestroyed();
+	void ReleaseMatchMovies();
 	void InitGFxData();
 	void InitGFx();
 	void Init();
@@ -22806,25 +23044,25 @@ public:
 };
 
 // Class TAGame.GameEvent_GameEditor_TA
-// 0x0078 (0x11A0 - 0x1218)
+// 0x0078 (0x1208 - 0x1280)
 class AGameEvent_GameEditor_TA : public AGameEvent_Soccar_TA
 {
 public:
-	class UClass*                                      SaveDataClass;                                 // 0x11A0 (0x0008) [0x0000000000000000]               
-	class USaveData_GameEditor_TA*                     SaveData;                                      // 0x11A8 (0x0008) [0x0000000000000000]               
-	int32_t                                            ActiveRoundNumber;                             // 0x11B0 (0x0004) [0x0000000000000000]               
-	uint8_t                                          UnknownData00[0x4];                            // 0x11B4 (0x0004) MISSED OFFSET
-	class TArray<struct FSpawnArchetypeData>           SpawnableArchetypes;                           // 0x11B8 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	class TArray<class ADynamicSpawnPointMesh_TA*>     CarSpawnPoints;                                // 0x11C8 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	class ADynamicSpawnPointMesh_TA*                   LastUsedSpawnPoint;                            // 0x11D8 (0x0008) [0x0000008000002000] (CPF_Transient | CPF_ProtectedWrite)
-	class AGameEditor_Pawn_TA*                         EditorPawnArchetype;                           // 0x11E0 (0x0008) [0x0000000000000000]               
-	int32_t                                            MaxRounds;                                     // 0x11E8 (0x0004) [0x0000000000000000]               
-	uint8_t                                          UnknownData01[0x4];                            // 0x11EC (0x0004) MISSED OFFSET
-	class TArray<struct FActorHistory>                 UndoHistory;                                   // 0x11F0 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	int32_t                                            HistoryPosition;                               // 0x1200 (0x0004) [0x0000000000000000]               
-	int32_t                                            MaxUndoHistory;                                // 0x1204 (0x0004) [0x0000000000000000]               
-	class AFXActor_X*                                  FXActorArchetype;                              // 0x1208 (0x0008) [0x0000000000000001] (CPF_Edit)    
-	class AFXActor_X*                                  FXActor;                                       // 0x1210 (0x0008) [0x0000008000002000] (CPF_Transient | CPF_ProtectedWrite)
+	class UClass*                                      SaveDataClass;                                 // 0x1208 (0x0008) [0x0000000000000000]               
+	class USaveData_GameEditor_TA*                     SaveData;                                      // 0x1210 (0x0008) [0x0000000000000000]               
+	int32_t                                            ActiveRoundNumber;                             // 0x1218 (0x0004) [0x0000000000000000]               
+	uint8_t                                          UnknownData00[0x4];                            // 0x121C (0x0004) MISSED OFFSET
+	class TArray<struct FSpawnArchetypeData>           SpawnableArchetypes;                           // 0x1220 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	class TArray<class ADynamicSpawnPointMesh_TA*>     CarSpawnPoints;                                // 0x1230 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	class ADynamicSpawnPointMesh_TA*                   LastUsedSpawnPoint;                            // 0x1240 (0x0008) [0x0000008000002000] (CPF_Transient | CPF_ProtectedWrite)
+	class AGameEditor_Pawn_TA*                         EditorPawnArchetype;                           // 0x1248 (0x0008) [0x0000000000000000]               
+	int32_t                                            MaxRounds;                                     // 0x1250 (0x0004) [0x0000000000000000]               
+	uint8_t                                          UnknownData01[0x4];                            // 0x1254 (0x0004) MISSED OFFSET
+	class TArray<struct FActorHistory>                 UndoHistory;                                   // 0x1258 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	int32_t                                            HistoryPosition;                               // 0x1268 (0x0004) [0x0000000000000000]               
+	int32_t                                            MaxUndoHistory;                                // 0x126C (0x0004) [0x0000000000000000]               
+	class AFXActor_X*                                  FXActorArchetype;                              // 0x1270 (0x0008) [0x0000000000000001] (CPF_Edit)    
+	class AFXActor_X*                                  FXActor;                                       // 0x1278 (0x0008) [0x0000008000002000] (CPF_Transient | CPF_ProtectedWrite)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.GameEvent_GameEditor_TA"))
@@ -22904,60 +23142,60 @@ public:
 };
 
 // Class TAGame.GameEvent_TrainingEditor_TA
-// 0x0248 (0x1218 - 0x1460)
+// 0x0248 (0x1280 - 0x14C8)
 class AGameEvent_TrainingEditor_TA : public AGameEvent_GameEditor_TA
 {
 public:
-	float                                              MinRoundTime;                                  // 0x1218 (0x0004) [0x0000000000000000]               
-	float                                              MaxRoundTime;                                  // 0x121C (0x0004) [0x0000000000000000]               
-	uint32_t                                           bNoEditor : 1;                                 // 0x1220 (0x0004) [0x0000000000002000] [0x00000001] (CPF_Transient)
-	uint32_t                                           bDisplayedRedoPenaltyMessage : 1;              // 0x1220 (0x0004) [0x0000000000002000] [0x00000002] (CPF_Transient)
-	uint32_t                                           bUnsavedChanges : 1;                           // 0x1220 (0x0004) [0x0000000000002000] [0x00000004] (CPF_Transient)
-	uint32_t                                           bShouldEndTraining : 1;                        // 0x1220 (0x0004) [0x0000000000002000] [0x00000008] (CPF_Transient)
-	uint32_t                                           bCanRandomizeShot : 1;                         // 0x1220 (0x0004) [0x0000008000002000] [0x00000010] (CPF_Transient | CPF_ProtectedWrite)
-	uint32_t                                           bModifiersUsed : 1;                            // 0x1220 (0x0004) [0x0000008000002000] [0x00000020] (CPF_Transient | CPF_ProtectedWrite)
-	uint32_t                                           bRotationOrVelocityChanged : 1;                // 0x1220 (0x0004) [0x0001000000002000] [0x00000040] (CPF_Transient)
-	int32_t                                            PointsScoredThisRound;                         // 0x1224 (0x0004) [0x0000000000002000] (CPF_Transient)
-	class UGFxModal_X*                                 ResetModal;                                    // 0x1228 (0x0008) [0x0000004000000000] (CPF_PrivateWrite)
-	int32_t                                            ShotAttempt;                                   // 0x1230 (0x0004) [0x0000000000002000] (CPF_Transient)
-	int32_t                                            RedoTotal;                                     // 0x1234 (0x0004) [0x0000000000002000] (CPF_Transient)
-	int32_t                                            GoalieScore;                                   // 0x1238 (0x0004) [0x0000000000002000] (CPF_Transient)
-	EPlayTestType                                      PlayTestType;                                  // 0x123C (0x0001) [0x0000000000002000] (CPF_Transient)
-	uint8_t                                          UnknownData00[0x3];                            // 0x123D (0x0003) MISSED OFFSET
-	class TArray<class AActor*>                        GoalMeshBlockers;                              // 0x1240 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
-	class AActor*                                      GoalMeshBlockerArchetype;                      // 0x1250 (0x0008) [0x0000000000000000]               
-	class USaveData_GameEditor_Training_TA*            TrainingData;                                  // 0x1258 (0x0008) [0x0000000000002000] (CPF_Transient)
-	class FName                                        PrePlaytestState;                              // 0x1260 (0x0008) [0x0000000000002000] (CPF_Transient)
-	float                                              SaveDelayTime;                                 // 0x1268 (0x0004) [0x0000000000000000]               
-	float                                              SaveCooldown;                                  // 0x126C (0x0004) [0x0000000000000000]               
-	class FString                                      TrainingFileName;                              // 0x1270 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
-	class UTrainingEditorNavigationConfig_TA*          TrainingNavigationConfig;                      // 0x1280 (0x0008) [0x0000800000000000]               
-	class UTrainingEditorManipulationConfig_TA*        TrainingManipulationConfig;                    // 0x1288 (0x0008) [0x0000800000000000]               
-	class APlayerController_TA*                        PrimaryPC;                                     // 0x1290 (0x0008) [0x0000800000002000] (CPF_Transient)
-	class UTrainingEditorNavigation_TA*                TrainingNavigator;                             // 0x1298 (0x0008) [0x0001000000002000] (CPF_Transient)
-	class UTrainingEditorMirror_TA*                    TrainingMirror;                                // 0x12A0 (0x0008) [0x0001000000002000] (CPF_Transient)
-	float                                              RestartRoundCooldown;                          // 0x12A8 (0x0004) [0x0000000000000002] (CPF_Const)   
-	uint8_t                                          UnknownData01[0x4];                            // 0x12AC (0x0004) MISSED OFFSET
-	class UCustomTrainingSave_TA*                      CustomTrainingSave;                            // 0x12B0 (0x0008) [0x0000000000002000] (CPF_Transient)
-	class TArray<struct FCachedLocationModifier>       CachedLocationModifiers;                       // 0x12B8 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
-	class TArray<struct FCachedSpeedModifier>          CachedSpeedModifiers;                          // 0x12C8 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
-	int32_t                                            CachedActiveRound;                             // 0x12D8 (0x0004) [0x0000000000002000] (CPF_Transient)
-	int32_t                                            MaxOffsetAttempts;                             // 0x12DC (0x0004) [0x0000000000000002] (CPF_Const)   
-	int32_t                                            DefaultStartingBoostInt;                       // 0x12E0 (0x0004) [0x0001000000000002] (CPF_Const)   
-	float                                              DefaultStartingBoost;                          // 0x12E4 (0x0004) [0x0001000000000002] (CPF_Const)   
-	class FString                                      RotationAndVelocityTutorialName;               // 0x12E8 (0x0010) [0x0001000000400002] (CPF_Const | CPF_NeedCtorLink)
-	class UCarVelocityPreviewComponent_TA*             VelocityPreviewComponent;                      // 0x12F8 (0x0008) [0x0001000004082008] (CPF_ExportObject | CPF_Transient | CPF_Component | CPF_EditInline)
-	struct FScriptDelegate                             __EventRoundStarted__Delegate;                 // 0x1300 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventRoundTimeChanged__Delegate;             // 0x1320 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventRoundChanged__Delegate;                 // 0x1340 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventRoundFinished__Delegate;                // 0x1360 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventPlaytestStarted__Delegate;              // 0x1380 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventUnsavedChanges__Delegate;               // 0x13A0 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventSaveResult__Delegate;                   // 0x13C0 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventRoundAttempted__Delegate;               // 0x13E0 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __FindObjectForTraining__Delegate;             // 0x1400 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventCanRandomizeShotChanged__Delegate;      // 0x1420 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventResetTrainingRound__Delegate;           // 0x1440 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	float                                              MinRoundTime;                                  // 0x1280 (0x0004) [0x0000000000000000]               
+	float                                              MaxRoundTime;                                  // 0x1284 (0x0004) [0x0000000000000000]               
+	uint32_t                                           bNoEditor : 1;                                 // 0x1288 (0x0004) [0x0000000000002000] [0x00000001] (CPF_Transient)
+	uint32_t                                           bDisplayedRedoPenaltyMessage : 1;              // 0x1288 (0x0004) [0x0000000000002000] [0x00000002] (CPF_Transient)
+	uint32_t                                           bUnsavedChanges : 1;                           // 0x1288 (0x0004) [0x0000000000002000] [0x00000004] (CPF_Transient)
+	uint32_t                                           bShouldEndTraining : 1;                        // 0x1288 (0x0004) [0x0000000000002000] [0x00000008] (CPF_Transient)
+	uint32_t                                           bCanRandomizeShot : 1;                         // 0x1288 (0x0004) [0x0000008000002000] [0x00000010] (CPF_Transient | CPF_ProtectedWrite)
+	uint32_t                                           bModifiersUsed : 1;                            // 0x1288 (0x0004) [0x0000008000002000] [0x00000020] (CPF_Transient | CPF_ProtectedWrite)
+	uint32_t                                           bRotationOrVelocityChanged : 1;                // 0x1288 (0x0004) [0x0001000000002000] [0x00000040] (CPF_Transient)
+	int32_t                                            PointsScoredThisRound;                         // 0x128C (0x0004) [0x0000000000002000] (CPF_Transient)
+	class UGFxModal_X*                                 ResetModal;                                    // 0x1290 (0x0008) [0x0000004000000000] (CPF_PrivateWrite)
+	int32_t                                            ShotAttempt;                                   // 0x1298 (0x0004) [0x0000000000002000] (CPF_Transient)
+	int32_t                                            RedoTotal;                                     // 0x129C (0x0004) [0x0000000000002000] (CPF_Transient)
+	int32_t                                            GoalieScore;                                   // 0x12A0 (0x0004) [0x0000000000002000] (CPF_Transient)
+	EPlayTestType                                      PlayTestType;                                  // 0x12A4 (0x0001) [0x0000000000002000] (CPF_Transient)
+	uint8_t                                          UnknownData00[0x3];                            // 0x12A5 (0x0003) MISSED OFFSET
+	class TArray<class AActor*>                        GoalMeshBlockers;                              // 0x12A8 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
+	class AActor*                                      GoalMeshBlockerArchetype;                      // 0x12B8 (0x0008) [0x0000000000000000]               
+	class USaveData_GameEditor_Training_TA*            TrainingData;                                  // 0x12C0 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class FName                                        PrePlaytestState;                              // 0x12C8 (0x0008) [0x0000000000002000] (CPF_Transient)
+	float                                              SaveDelayTime;                                 // 0x12D0 (0x0004) [0x0000000000000000]               
+	float                                              SaveCooldown;                                  // 0x12D4 (0x0004) [0x0000000000000000]               
+	class FString                                      TrainingFileName;                              // 0x12D8 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
+	class UTrainingEditorNavigationConfig_TA*          TrainingNavigationConfig;                      // 0x12E8 (0x0008) [0x0000800000000000]               
+	class UTrainingEditorManipulationConfig_TA*        TrainingManipulationConfig;                    // 0x12F0 (0x0008) [0x0000800000000000]               
+	class APlayerController_TA*                        PrimaryPC;                                     // 0x12F8 (0x0008) [0x0000800000002000] (CPF_Transient)
+	class UTrainingEditorNavigation_TA*                TrainingNavigator;                             // 0x1300 (0x0008) [0x0001000000002000] (CPF_Transient)
+	class UTrainingEditorMirror_TA*                    TrainingMirror;                                // 0x1308 (0x0008) [0x0001000000002000] (CPF_Transient)
+	float                                              RestartRoundCooldown;                          // 0x1310 (0x0004) [0x0000000000000002] (CPF_Const)   
+	uint8_t                                          UnknownData01[0x4];                            // 0x1314 (0x0004) MISSED OFFSET
+	class UCustomTrainingSave_TA*                      CustomTrainingSave;                            // 0x1318 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class TArray<struct FCachedLocationModifier>       CachedLocationModifiers;                       // 0x1320 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
+	class TArray<struct FCachedSpeedModifier>          CachedSpeedModifiers;                          // 0x1330 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
+	int32_t                                            CachedActiveRound;                             // 0x1340 (0x0004) [0x0000000000002000] (CPF_Transient)
+	int32_t                                            MaxOffsetAttempts;                             // 0x1344 (0x0004) [0x0000000000000002] (CPF_Const)   
+	int32_t                                            DefaultStartingBoostInt;                       // 0x1348 (0x0004) [0x0001000000000002] (CPF_Const)   
+	float                                              DefaultStartingBoost;                          // 0x134C (0x0004) [0x0001000000000002] (CPF_Const)   
+	class FString                                      RotationAndVelocityTutorialName;               // 0x1350 (0x0010) [0x0001000000400002] (CPF_Const | CPF_NeedCtorLink)
+	class UCarVelocityPreviewComponent_TA*             VelocityPreviewComponent;                      // 0x1360 (0x0008) [0x0001000004082008] (CPF_ExportObject | CPF_Transient | CPF_Component | CPF_EditInline)
+	struct FScriptDelegate                             __EventRoundStarted__Delegate;                 // 0x1368 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventRoundTimeChanged__Delegate;             // 0x1388 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventRoundChanged__Delegate;                 // 0x13A8 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventRoundFinished__Delegate;                // 0x13C8 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventPlaytestStarted__Delegate;              // 0x13E8 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventUnsavedChanges__Delegate;               // 0x1408 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventSaveResult__Delegate;                   // 0x1428 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventRoundAttempted__Delegate;               // 0x1448 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __FindObjectForTraining__Delegate;             // 0x1468 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventCanRandomizeShotChanged__Delegate;      // 0x1488 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventResetTrainingRound__Delegate;           // 0x14A8 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.GameEvent_TrainingEditor_TA"))
@@ -23087,61 +23325,61 @@ public:
 };
 
 // Class TAGame.GameEvent_Tutorial_TA
-// 0x0278 (0x11A0 - 0x1418)
+// 0x0278 (0x1208 - 0x1480)
 class AGameEvent_Tutorial_TA : public AGameEvent_Soccar_TA
 {
 public:
-	struct FVector                                     TotalFieldExtent;                              // 0x11A0 (0x000C) [0x0000000000000002] (CPF_Const)   
-	int32_t                                            TeamNum;                                       // 0x11AC (0x0004) [0x0000000000000000]               
-	int32_t                                            BallGoalNum;                                   // 0x11B0 (0x0004) [0x0000000000000000]               
-	uint32_t                                           bOnlyScoreInBallGoalNum : 1;                   // 0x11B4 (0x0004) [0x0000000000000000] [0x00000001] 
-	uint32_t                                           bRedoRound : 1;                                // 0x11B4 (0x0004) [0x0000000000000000] [0x00000002] 
-	uint32_t                                           bAllowSuperBoost : 1;                          // 0x11B4 (0x0004) [0x0000000000000000] [0x00000004] 
-	uint32_t                                           bDisplayedRedoPenaltyMessage : 1;              // 0x11B4 (0x0004) [0x0000004000000000] [0x00000008] (CPF_PrivateWrite)
-	uint32_t                                           bShowBoostMeter : 1;                           // 0x11B4 (0x0004) [0x0000000000000000] [0x00000010] 
-	EDifficulty                                        Difficulty;                                    // 0x11B8 (0x0001) [0x0000000000000000]               
-	ERotationType                                      DebugRotationType;                             // 0x11B9 (0x0001) [0x0000000000000000]               
-	uint8_t                                          UnknownData00[0x6];                            // 0x11BA (0x0006) MISSED OFFSET
-	struct FDifficultyInfo                             DifficultyList[3];                             // 0x11C0 (0x0078) [0x0000000000400001] (CPF_Edit | CPF_NeedCtorLink)
-	class TArray<int32_t>                              WaveIndexesLeft;                               // 0x1238 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	float                                              GoalDepth;                                     // 0x1248 (0x0004) [0x0000000000000000]               
-	int32_t                                            GameEventRounds;                               // 0x124C (0x0004) [0x0000000000000001] (CPF_Edit)    
-	float                                              EventStartTime;                                // 0x1250 (0x0004) [0x0000000000000000]               
-	struct FVector                                     BallInitialVelocity;                           // 0x1254 (0x000C) [0x0000000000000000]               
-	int32_t                                            SpawnIndexTypeOverride;                        // 0x1260 (0x0004) [0x0000000000000001] (CPF_Edit)    
-	uint8_t                                          UnknownData01[0x4];                            // 0x1264 (0x0004) MISSED OFFSET
-	class ACannon_TA*                                  Cannon;                                        // 0x1268 (0x0008) [0x0000000000000000]               
-	int32_t                                            WaveIndex;                                     // 0x1270 (0x0004) [0x0000000000002000] (CPF_Transient)
-	int32_t                                            WaveSpawnCount;                                // 0x1274 (0x0004) [0x0000000000002000] (CPF_Transient)
-	int32_t                                            RandomSpawnIndex;                              // 0x1278 (0x0004) [0x0000000000002000] (CPF_Transient)
-	uint8_t                                          UnknownData02[0x4];                            // 0x127C (0x0004) MISSED OFFSET
-	class UTutorial_TA*                                Tutorial;                                      // 0x1280 (0x0008) [0x0000000000000000]               
-	class FString                                      StartMessageArchetype;                         // 0x1288 (0x0010) [0x0000080000400002] (CPF_Const | CPF_NeedCtorLink)
-	struct FVector                                     BallSpawnLocation;                             // 0x1298 (0x000C) [0x0000000000000000]               
-	uint8_t                                          UnknownData03[0x4];                            // 0x12A4 (0x0004) MISSED OFFSET
-	class TArray<struct FCarSpawnData>                 CarSpawns;                                     // 0x12A8 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	int32_t                                            PointsScoredThisRound;                         // 0x12B8 (0x0004) [0x0000000000000000]               
-	int32_t                                            BallSpawnCount;                                // 0x12BC (0x0004) [0x0000000000000000]               
-	float                                              BallBounceScale;                               // 0x12C0 (0x0004) [0x0000000000000000]               
-	uint8_t                                          UnknownData04[0x4];                            // 0x12C4 (0x0004) MISSED OFFSET
-	class ACannon_TA*                                  CannonArchetype;                               // 0x12C8 (0x0008) [0x0000000000000000]               
-	class ADynamicSpawnPoint_TA*                       DynamicSpawnPoint;                             // 0x12D0 (0x0008) [0x0000000000002000] (CPF_Transient)
-	int32_t                                            CurrentDebugStepX;                             // 0x12D8 (0x0004) [0x0000000000000000]               
-	int32_t                                            CurrentDebugStepY;                             // 0x12DC (0x0004) [0x0000000000000000]               
-	int32_t                                            CurrentDebugStepZ;                             // 0x12E0 (0x0004) [0x0000000000000000]               
-	int32_t                                            RedoCount;                                     // 0x12E4 (0x0004) [0x0000004000000000] (CPF_PrivateWrite)
-	int32_t                                            RedoTotal;                                     // 0x12E8 (0x0004) [0x0000004000000000] (CPF_PrivateWrite)
-	uint8_t                                          UnknownData05[0x4];                            // 0x12EC (0x0004) MISSED OFFSET
-	class UGFxModal_X*                                 ResetModal;                                    // 0x12F0 (0x0008) [0x0000004000000000] (CPF_PrivateWrite)
-	struct FFieldSpawnInfo                             BallSpawnInfo;                                 // 0x12F8 (0x003C) [0x0000000000000000]               
-	uint8_t                                          UnknownData06[0x4];                            // 0x1334 (0x0004) MISSED OFFSET
-	struct FScriptDelegate                             __EventRoundFinished__Delegate;                // 0x1338 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventVehicleSetup__Delegate;                 // 0x1358 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventScoreUpdated__Delegate;                 // 0x1378 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventDifficultyUpdated__Delegate;            // 0x1398 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventShowBoostMeterChanged__Delegate;        // 0x13B8 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventUseActionsChanged__Delegate;            // 0x13D8 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventTutorialTipChanged__Delegate;           // 0x13F8 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FVector                                     TotalFieldExtent;                              // 0x1208 (0x000C) [0x0000000000000002] (CPF_Const)   
+	int32_t                                            TeamNum;                                       // 0x1214 (0x0004) [0x0000000000000000]               
+	int32_t                                            BallGoalNum;                                   // 0x1218 (0x0004) [0x0000000000000000]               
+	uint32_t                                           bOnlyScoreInBallGoalNum : 1;                   // 0x121C (0x0004) [0x0000000000000000] [0x00000001] 
+	uint32_t                                           bRedoRound : 1;                                // 0x121C (0x0004) [0x0000000000000000] [0x00000002] 
+	uint32_t                                           bAllowSuperBoost : 1;                          // 0x121C (0x0004) [0x0000000000000000] [0x00000004] 
+	uint32_t                                           bDisplayedRedoPenaltyMessage : 1;              // 0x121C (0x0004) [0x0000004000000000] [0x00000008] (CPF_PrivateWrite)
+	uint32_t                                           bShowBoostMeter : 1;                           // 0x121C (0x0004) [0x0000000000000000] [0x00000010] 
+	EDifficulty                                        Difficulty;                                    // 0x1220 (0x0001) [0x0000000000000000]               
+	ERotationType                                      DebugRotationType;                             // 0x1221 (0x0001) [0x0000000000000000]               
+	uint8_t                                          UnknownData00[0x6];                            // 0x1222 (0x0006) MISSED OFFSET
+	struct FDifficultyInfo                             DifficultyList[3];                             // 0x1228 (0x0078) [0x0000000000400001] (CPF_Edit | CPF_NeedCtorLink)
+	class TArray<int32_t>                              WaveIndexesLeft;                               // 0x12A0 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	float                                              GoalDepth;                                     // 0x12B0 (0x0004) [0x0000000000000000]               
+	int32_t                                            GameEventRounds;                               // 0x12B4 (0x0004) [0x0000000000000001] (CPF_Edit)    
+	float                                              EventStartTime;                                // 0x12B8 (0x0004) [0x0000000000000000]               
+	struct FVector                                     BallInitialVelocity;                           // 0x12BC (0x000C) [0x0000000000000000]               
+	int32_t                                            SpawnIndexTypeOverride;                        // 0x12C8 (0x0004) [0x0000000000000001] (CPF_Edit)    
+	uint8_t                                          UnknownData01[0x4];                            // 0x12CC (0x0004) MISSED OFFSET
+	class ACannon_TA*                                  Cannon;                                        // 0x12D0 (0x0008) [0x0000000000000000]               
+	int32_t                                            WaveIndex;                                     // 0x12D8 (0x0004) [0x0000000000002000] (CPF_Transient)
+	int32_t                                            WaveSpawnCount;                                // 0x12DC (0x0004) [0x0000000000002000] (CPF_Transient)
+	int32_t                                            RandomSpawnIndex;                              // 0x12E0 (0x0004) [0x0000000000002000] (CPF_Transient)
+	uint8_t                                          UnknownData02[0x4];                            // 0x12E4 (0x0004) MISSED OFFSET
+	class UTutorial_TA*                                Tutorial;                                      // 0x12E8 (0x0008) [0x0000000000000000]               
+	class FString                                      StartMessageArchetype;                         // 0x12F0 (0x0010) [0x0000080000400002] (CPF_Const | CPF_NeedCtorLink)
+	struct FVector                                     BallSpawnLocation;                             // 0x1300 (0x000C) [0x0000000000000000]               
+	uint8_t                                          UnknownData03[0x4];                            // 0x130C (0x0004) MISSED OFFSET
+	class TArray<struct FCarSpawnData>                 CarSpawns;                                     // 0x1310 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	int32_t                                            PointsScoredThisRound;                         // 0x1320 (0x0004) [0x0000000000000000]               
+	int32_t                                            BallSpawnCount;                                // 0x1324 (0x0004) [0x0000000000000000]               
+	float                                              BallBounceScale;                               // 0x1328 (0x0004) [0x0000000000000000]               
+	uint8_t                                          UnknownData04[0x4];                            // 0x132C (0x0004) MISSED OFFSET
+	class ACannon_TA*                                  CannonArchetype;                               // 0x1330 (0x0008) [0x0000000000000000]               
+	class ADynamicSpawnPoint_TA*                       DynamicSpawnPoint;                             // 0x1338 (0x0008) [0x0000000000002000] (CPF_Transient)
+	int32_t                                            CurrentDebugStepX;                             // 0x1340 (0x0004) [0x0000000000000000]               
+	int32_t                                            CurrentDebugStepY;                             // 0x1344 (0x0004) [0x0000000000000000]               
+	int32_t                                            CurrentDebugStepZ;                             // 0x1348 (0x0004) [0x0000000000000000]               
+	int32_t                                            RedoCount;                                     // 0x134C (0x0004) [0x0000004000000000] (CPF_PrivateWrite)
+	int32_t                                            RedoTotal;                                     // 0x1350 (0x0004) [0x0000004000000000] (CPF_PrivateWrite)
+	uint8_t                                          UnknownData05[0x4];                            // 0x1354 (0x0004) MISSED OFFSET
+	class UGFxModal_X*                                 ResetModal;                                    // 0x1358 (0x0008) [0x0000004000000000] (CPF_PrivateWrite)
+	struct FFieldSpawnInfo                             BallSpawnInfo;                                 // 0x1360 (0x003C) [0x0000000000000000]               
+	uint8_t                                          UnknownData06[0x4];                            // 0x139C (0x0004) MISSED OFFSET
+	struct FScriptDelegate                             __EventRoundFinished__Delegate;                // 0x13A0 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventVehicleSetup__Delegate;                 // 0x13C0 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventScoreUpdated__Delegate;                 // 0x13E0 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventDifficultyUpdated__Delegate;            // 0x1400 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventShowBoostMeterChanged__Delegate;        // 0x1420 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventUseActionsChanged__Delegate;            // 0x1440 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventTutorialTipChanged__Delegate;           // 0x1460 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.GameEvent_Tutorial_TA"))
@@ -23246,7 +23484,7 @@ public:
 };
 
 // Class TAGame.GameEvent_Tutorial_FreePlay_TA
-// 0x0000 (0x1418 - 0x1418)
+// 0x0000 (0x1480 - 0x1480)
 class AGameEvent_Tutorial_FreePlay_TA : public AGameEvent_Tutorial_TA
 {
 public:
@@ -23751,6 +23989,7 @@ public:
 	class UGFxData_ChallengePage_TA* CreatePage(class UChallengeFolder_TA* Page, class UClass* optionalChallengeFilter);
 	void SetActiveFolder(const class FString& FolderCodeName, EChallengeFilter ChallengeFilter);
 	void HandleChallengesSynced(class UChallengeDefaultManager_TA* ChallengeDefaultManager);
+	void HandleChallengesSyncStarted(class UChallengeDefaultManager_TA* ChallengeDefaultManager);
 	void UpdateRewardsAvailable();
 	void OnChallengeProgressChanged(bool bFullResync);
 	void HandleChallengeProgressChanged(class UChallengeManager_TA* Manager, bool bFullResync);
@@ -25371,7 +25610,7 @@ public:
 };
 
 // Class TAGame.GFxShell_TA
-// 0x01B8 (0x0158 - 0x0310)
+// 0x01C8 (0x0158 - 0x0320)
 class UGFxShell_TA : public UGFxShell_X
 {
 public:
@@ -25398,22 +25637,24 @@ public:
 	class FString                                      PermaBannedMessage;                            // 0x0230 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
 	class FString                                      VoiceChatDisabledTitle;                        // 0x0240 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
 	class TArray<class UGFxModal_X*>                   ActiveModals;                                  // 0x0250 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
-	EProgressMessageType                               PendingMessageType;                            // 0x0260 (0x0001) [0x0000000000002000] (CPF_Transient)
-	uint8_t                                          UnknownData01[0x7];                            // 0x0261 (0x0007) MISSED OFFSET
-	class FString                                      PendingErrorTitle;                             // 0x0268 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
-	class FString                                      PendingErrorMessage;                           // 0x0278 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
-	float                                              LastPsyNetReconnectTime;                       // 0x0288 (0x0004) [0x0000000000002000] (CPF_Transient)
-	uint8_t                                          UnknownData02[0x4];                            // 0x028C (0x0004) MISSED OFFSET
-	class UGFxModal_X*                                 ModalKick;                                     // 0x0290 (0x0008) [0x0000000000002000] (CPF_Transient)
-	class UGFxModal_X*                                 EGSReconnectModal;                             // 0x0298 (0x0008) [0x0000000000002000] (CPF_Transient)
-	class UGFxModal_X*                                 BanModal;                                      // 0x02A0 (0x0008) [0x0000000000002000] (CPF_Transient)
-	class FString                                      BuildEdition;                                  // 0x02A8 (0x0010) [0x0000000040400000] (CPF_NeedCtorLink | CPF_DataBinding)
-	int32_t                                            MAX_CLIENT_OFFSET;                             // 0x02B8 (0x0004) [0x0000000000000002] (CPF_Const)   
-	uint8_t                                          UnknownData03[0x4];                            // 0x02BC (0x0004) MISSED OFFSET
-	class UEOSVoiceManager_TA*                         VoiceManager;                                  // 0x02C0 (0x0008) [0x0001800000000000]               
-	class UEpicConfig_X*                               EpicConfig;                                    // 0x02C8 (0x0008) [0x0000800000000000]               
-	struct FScriptDelegate                             __EventModalOpened__Delegate;                  // 0x02D0 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventModalClosed__Delegate;                  // 0x02F0 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	class UGFxVideoScene_TA*                           VideoScene;                                    // 0x0260 (0x0008) [0x0000008000002000] (CPF_Transient | CPF_ProtectedWrite)
+	EProgressMessageType                               PendingMessageType;                            // 0x0268 (0x0001) [0x0000000000002000] (CPF_Transient)
+	uint8_t                                          UnknownData01[0x7];                            // 0x0269 (0x0007) MISSED OFFSET
+	class FString                                      PendingErrorTitle;                             // 0x0270 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
+	class FString                                      PendingErrorMessage;                           // 0x0280 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
+	float                                              LastPsyNetReconnectTime;                       // 0x0290 (0x0004) [0x0000000000002000] (CPF_Transient)
+	uint8_t                                          UnknownData02[0x4];                            // 0x0294 (0x0004) MISSED OFFSET
+	class UGFxModal_X*                                 ModalKick;                                     // 0x0298 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class UGFxModal_X*                                 EGSReconnectModal;                             // 0x02A0 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class UGFxModal_X*                                 EGSRestartLauncherModal;                       // 0x02A8 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class UGFxModal_X*                                 BanModal;                                      // 0x02B0 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class FString                                      BuildEdition;                                  // 0x02B8 (0x0010) [0x0000000040400000] (CPF_NeedCtorLink | CPF_DataBinding)
+	int32_t                                            MAX_CLIENT_OFFSET;                             // 0x02C8 (0x0004) [0x0000000000000002] (CPF_Const)   
+	uint8_t                                          UnknownData03[0x4];                            // 0x02CC (0x0004) MISSED OFFSET
+	class UEOSVoiceManager_TA*                         VoiceManager;                                  // 0x02D0 (0x0008) [0x0001800000000000]               
+	class UEpicConfig_X*                               EpicConfig;                                    // 0x02D8 (0x0008) [0x0000800000000000]               
+	struct FScriptDelegate                             __EventModalOpened__Delegate;                  // 0x02E0 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventModalClosed__Delegate;                  // 0x0300 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.GFxShell_TA"))
@@ -25422,6 +25663,7 @@ public:
 	void __GFxShell_TA__HandleOnlinePlayerStorageSyncError_0x1(class UGFxModal_X* instance);
 	void __GFxShell_TA__HandleSaveDataLoaded_0x1(class UOnlineStorageSyncManager_TA* instance, class UAsyncTask* Task);
 	void __GFxShell_TA__HandleBanned_0x1(class UGFxModal_X* instance);
+	void __GFxShell_TA__ShowEGSRestartLauncherModal_0x1(class UGFxModal_X* instance);
 	static bool __GFxShell_TA__InitPlaylistSkills_0x1(class UGameSettingPlaylist_X* P);
 	void DebugHitTest(const class FString& triggerMode, bool bShowClassInfo);
 	static class FString ReplaceHtmlEntities(const class FString& Text);
@@ -25455,10 +25697,16 @@ public:
 	class FString GetPrivilegeRestrictionMessage(class UError* FailReason);
 	void HandleCrewUnknownState(class UPsyNetService_CrewUnknownStatus_TA* Service);
 	void HandlePrivilegeCheckRestriction(class UPrivilegeCheck_X* PrivilegeCheck);
+	void ShowEGSRestartLauncherModal(const class FString& Title);
 	void HandleOnlineGameConnectionError(class UError* Error, class UOnlinePlayer_X* optionalOnlinePlayer);
 	void HandlePsyNetDisabled(class UPsyNetConnection_X* Connection);
+	void HandleModifiedPackageSkipped(class UProduct_TA* Product);
 	void HandleBanned(class UOnlinePlayerAuthentication_X* Auth);
 	void HandlePauseChanged();
+	void OnFullscreenVideoFinished(class UGFxVideoScene_TA* Scene);
+	void StopFullscreenVideo();
+	class UGFxVideoScene_TA* OpenFullscreenVideoScene(const class FString& VideoName, bool bLoop, const class FName& UISoundState, bool bBeneathShell);
+	bool PlayFullscreenVideo(const class FString& VideoName, bool optionalBLoop, const class FName& optionalUISoundState, bool optionalBBeneathShell);
 	void PopUISoundState(const class FName& StateName);
 	void PushUISoundState(const class FName& StateName);
 	void CheckoutCompleteFlashNNX();
@@ -25751,7 +25999,6 @@ public:
 	void SendChallengeUpdateMessage(class ULocalPlayer_TA* InLocalPlayer, bool bInCompletedChallenges);
 	void SendXPUpdateMessage(class ULocalPlayer_TA* InLocalPlayer, int32_t InXPLevel);
 	void SendLevelAndChallengesUpdateMessage(class ULocalPlayer_TA* InLocalPlayer, int32_t InXPLevel, bool bInCompletedChallenges, bool bLegacyPlayer, bool bGuestAccount);
-	void OnChallengeComplete(class UChallengeManager_TA* ChallengeManager, class UChallenge_TA* Challenge);
 	void OnChallengesRequiredUpdated(const class TArray<int32_t>& InChallengesRequired);
 	void OnChallengeProgressChanged(class UChallengeManager_TA* ChallengeManager, bool bFullResync);
 	void OnChallengeManagerStateChanged(class UChallengeManager_TA* ChallengeManager);
@@ -26057,6 +26304,7 @@ public:
 	void OnLeaderboardError(const class FString& LeaderboardError);
 	void OnLeaderboardLoaded();
 	void HandleLeaderboardError(class UError* Error);
+	class FString GetTopRankRewardMessage();
 	class TArray<struct FLeaderboardRequestInfo> GetDisplayedRankedLeaderboards();
 	void GetLeaderboard(const class FName& LeaderboardName);
 	void SetShowGlobalLeaderboards(bool bGlobal);
@@ -26519,20 +26767,21 @@ public:
 	bool __GFxData_MenuTree_TA__JumpToParentBranch_0x1(class UMenuTreeNode_TA* N);
 };
 
-// Class TAGame.__GFxData_MTXGarage_TA__HandleTopMenuChange_0x1
+// Class TAGame.__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1
 // 0x0008 (0x0060 - 0x0068)
-class U__GFxData_MTXGarage_TA__HandleTopMenuChange_0x1 : public UObject
+class U__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1 : public UObject
 {
 public:
-	class UGameplaySettingsSave_TA*                    GameplaySettings;                              // 0x0060 (0x0008) [0x0000000000000000]               
+	class USaveData_TA*                                PCSaveData;                                    // 0x0060 (0x0008) [0x0000000000000000]               
 
 public:
-    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.__GFxData_MTXGarage_TA__HandleTopMenuChange_0x1"))
-	void __GFxData_MTXGarage_TA__HandleTopMenuChange_0x1(class UGFxModal_X* instance);
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1"))
+	void __GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x2(const struct FProductInstanceID& KeyInstanceID);
+	void __GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1(const struct FProductInstanceID& InstanceID);
 };
 
 // Class TAGame.GFxData_MTXGarage_TA
-// 0x0358 (0x0098 - 0x03F0)
+// 0x0330 (0x0098 - 0x03C8)
 class UGFxData_MTXGarage_TA : public UGFxDataSingleton_X
 {
 public:
@@ -26558,54 +26807,51 @@ public:
 	class UMtxConfig_TA*                               MtxConfig;                                     // 0x0100 (0x0008) [0x0000808000002001] (CPF_Edit | CPF_Transient | CPF_ProtectedWrite)
 	class UProductsConfig_TA*                          ProductsConfig;                                // 0x0108 (0x0008) [0x0000808000002000] (CPF_Transient | CPF_ProtectedWrite)
 	class UShopsConfig_TA*                             ShopConfig;                                    // 0x0110 (0x0008) [0x0000808000002000] (CPF_Transient | CPF_ProtectedWrite)
-	class UOnlineSystemInterface*                      SystemInterface_Object;                        // 0x0118 (0x0008) [0x0000000000000000] 
-	class UOnlineSystemInterface*                      SystemInterface_Interface;                     // 0x0120 (0x0008) [0x0000000000000000]               
-	class UOnlinePurchaseInterface*                    PurchaseInterface_Object;                      // 0x0128 (0x0008) [0x0000000000000000] 
-	class UOnlinePurchaseInterface*                    PurchaseInterface_Interface;                   // 0x0130 (0x0008) [0x0000000000000000]               
-	class UPsyNetConnection_X*                         PsyNetConnection;                              // 0x0138 (0x0008) [0x0000000000000000]               
-	class FString                                      RegionRestrictedOpenCrate;                     // 0x0140 (0x0010) [0x0001000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
-	class UOnlineProductStoreSet_TA*                   OnlineProductStoreSet;                         // 0x0150 (0x0008) [0x0000000004082008] (CPF_ExportObject | CPF_Transient | CPF_Component | CPF_EditInline)
-	class FString                                      RightOfWithdrawalTitle;                        // 0x0158 (0x0010) [0x0000000040408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink | CPF_DataBinding)
-	class FString                                      RightOfWithdrawalShopBody;                     // 0x0168 (0x0010) [0x0000000040408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink | CPF_DataBinding)
-	class FString                                      RightOfWithdrawalRocketPassBody;               // 0x0178 (0x0010) [0x0000000040408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink | CPF_DataBinding)
-	class FString                                      RightOfWithdrawalRocketPassTierBody;           // 0x0188 (0x0010) [0x0000000040408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink | CPF_DataBinding)
-	class FString                                      RightOfWithdrawalBlueprintBody;                // 0x0198 (0x0010) [0x0000000040408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink | CPF_DataBinding)
-	class FString                                      JapaneseDisclaimerBody;                        // 0x01A8 (0x0010) [0x0000000040408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink | CPF_DataBinding)
-	class FString                                      VirtualCurrencyDisclaimerBody;                 // 0x01B8 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
-	class FString                                      RealPriceText;                                 // 0x01C8 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
-	class FString                                      RightOfWithdrawalCallToActionConfirmation;     // 0x01D8 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
-	class FString                                      RealPriceDisclaimerBody;                       // 0x01E8 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
-	class FString                                      NoExactPacksRealPriceDisclaimerBody;           // 0x01F8 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
-	class FString                                      DualCurrencyRealPriceText;                     // 0x0208 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
-	class FString                                      DualCurrencyRealPriceDisclaimerBody;           // 0x0218 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
-	class FString                                      DualCurrencyNoExactPacksRealPriceDisclaimerBody;// 0x0228 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
-	class FString                                      OfferInformationText;                          // 0x0238 (0x0010) [0x0000000040408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink | CPF_DataBinding)
-	class FString                                      ExactPackExplainerText;                        // 0x0248 (0x0010) [0x0000000040408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink | CPF_DataBinding)
-	class FString                                      ExactPackLabelText;                            // 0x0258 (0x0010) [0x0000000040408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink | CPF_DataBinding)
-	class FString                                      QuickDropModalTitle;                           // 0x0268 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
-	class FString                                      QuickDropModalDescription;                     // 0x0278 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
-	class FName                                        ManageInventoryScreenName;                     // 0x0288 (0x0008) [0x0000000000000002] (CPF_Const)   
-	class FName                                        QuickDropTutorial;                             // 0x0290 (0x0008) [0x0000000000000002] (CPF_Const)   
-	class FString                                      RealPriceArgumentVCAmount;                     // 0x0298 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
-	class FString                                      RealPriceArgumentFormattedRCPrice;             // 0x02A8 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
-	class FString                                      RightOfWithdrawalArgumentCost;                 // 0x02B8 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
-	class FString                                      RightOfWithdrawalArgumentItemName;             // 0x02C8 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
-	class FString                                      RightOfWithdrawalArgumentUser;                 // 0x02D8 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
-	class FString                                      DualCurrencyRealPrice1;                        // 0x02E8 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
-	class FString                                      DualCurrencyRealPrice2;                        // 0x02F8 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
-	class FString                                      DualCurrencyString;                            // 0x0308 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
-	class TArray<class UMTXGarageCatalogCache_TA*>     CatalogCache;                                  // 0x0318 (0x0010) [0x0000004000402000] (CPF_Transient | CPF_NeedCtorLink | CPF_PrivateWrite)
-	class TArray<struct FMTXPurchaseInfo>              CatalogItems;                                  // 0x0328 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
-	class TArray<struct FMTCatalogInfo>                CombinedCatalogInfoItems;                      // 0x0338 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
-	class TArray<struct FPriceInfo>                    PriceInfoItems;                                // 0x0348 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
-	class UOnlinePlayer_TA*                            OnlinePlayer;                                  // 0x0358 (0x0008) [0x0000004000002000] (CPF_Transient | CPF_PrivateWrite)
-	class TArray<class USonyPricingInfo_TA*>           SonyPricingInfo;                               // 0x0360 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
-	class USonyPricingInfoConfig_TA*                   SonyPricingInfoConfig;                         // 0x0370 (0x0008) [0x0000808000002000] (CPF_Transient | CPF_ProtectedWrite)
-	class UCountryConfig_TA*                           CountryConfig;                                 // 0x0378 (0x0008) [0x0000800000000000]               
-	class FString                                      ActiveCurrency;                                // 0x0380 (0x0010) [0x0000004000402000] (CPF_Transient | CPF_NeedCtorLink | CPF_PrivateWrite)
-	struct FScriptDelegate                             __EventCatalogReady__Delegate;                 // 0x0390 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventMTXPurchaseSuccess__Delegate;           // 0x03B0 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __TimeoutDelegateType__Delegate;               // 0x03D0 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	class UPascalConfig_TA*                            PascalConfig;                                  // 0x0118 (0x0008) [0x0000808000002000] (CPF_Transient | CPF_ProtectedWrite)
+	class UOnlineSystemInterface*                      SystemInterface_Object;                        // 0x0120 (0x0008) [0x0000000000000000] 
+	class UOnlineSystemInterface*                      SystemInterface_Interface;                     // 0x0128 (0x0008) [0x0000000000000000]               
+	class UOnlinePurchaseInterface*                    PurchaseInterface_Object;                      // 0x0130 (0x0008) [0x0000000000000000] 
+	class UOnlinePurchaseInterface*                    PurchaseInterface_Interface;                   // 0x0138 (0x0008) [0x0000000000000000]               
+	class UPsyNetConnection_X*                         PsyNetConnection;                              // 0x0140 (0x0008) [0x0000000000000000]               
+	class FString                                      RegionRestrictedOpenCrate;                     // 0x0148 (0x0010) [0x0001000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
+	class UOnlineProductStoreSet_TA*                   OnlineProductStoreSet;                         // 0x0158 (0x0008) [0x0000000004082008] (CPF_ExportObject | CPF_Transient | CPF_Component | CPF_EditInline)
+	class FString                                      RightOfWithdrawalTitle;                        // 0x0160 (0x0010) [0x0000000040408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink | CPF_DataBinding)
+	class FString                                      RightOfWithdrawalShopBody;                     // 0x0170 (0x0010) [0x0000000040408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink | CPF_DataBinding)
+	class FString                                      RightOfWithdrawalRocketPassBody;               // 0x0180 (0x0010) [0x0000000040408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink | CPF_DataBinding)
+	class FString                                      RightOfWithdrawalRocketPassTierBody;           // 0x0190 (0x0010) [0x0000000040408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink | CPF_DataBinding)
+	class FString                                      RightOfWithdrawalBlueprintBody;                // 0x01A0 (0x0010) [0x0000000040408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink | CPF_DataBinding)
+	class FString                                      JapaneseDisclaimerBody;                        // 0x01B0 (0x0010) [0x0000000040408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink | CPF_DataBinding)
+	class FString                                      VirtualCurrencyDisclaimerBody;                 // 0x01C0 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
+	class FString                                      RealPriceText;                                 // 0x01D0 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
+	class FString                                      RightOfWithdrawalCallToActionConfirmation;     // 0x01E0 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
+	class FString                                      RealPriceDisclaimerBody;                       // 0x01F0 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
+	class FString                                      NoExactPacksRealPriceDisclaimerBody;           // 0x0200 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
+	class FString                                      DualCurrencyRealPriceText;                     // 0x0210 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
+	class FString                                      DualCurrencyRealPriceDisclaimerBody;           // 0x0220 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
+	class FString                                      DualCurrencyNoExactPacksRealPriceDisclaimerBody;// 0x0230 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
+	class FString                                      OfferInformationText;                          // 0x0240 (0x0010) [0x0000000040408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink | CPF_DataBinding)
+	class FString                                      ExactPackExplainerText;                        // 0x0250 (0x0010) [0x0000000040408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink | CPF_DataBinding)
+	class FString                                      ExactPackLabelText;                            // 0x0260 (0x0010) [0x0000000040408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink | CPF_DataBinding)
+	class FString                                      RealPriceArgumentVCAmount;                     // 0x0270 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
+	class FString                                      RealPriceArgumentFormattedRCPrice;             // 0x0280 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
+	class FString                                      RightOfWithdrawalArgumentCost;                 // 0x0290 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
+	class FString                                      RightOfWithdrawalArgumentItemName;             // 0x02A0 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
+	class FString                                      RightOfWithdrawalArgumentUser;                 // 0x02B0 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
+	class FString                                      DualCurrencyRealPrice1;                        // 0x02C0 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
+	class FString                                      DualCurrencyRealPrice2;                        // 0x02D0 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
+	class FString                                      DualCurrencyString;                            // 0x02E0 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
+	class TArray<class UMTXGarageCatalogCache_TA*>     CatalogCache;                                  // 0x02F0 (0x0010) [0x0000004000402000] (CPF_Transient | CPF_NeedCtorLink | CPF_PrivateWrite)
+	class TArray<struct FMTXPurchaseInfo>              CatalogItems;                                  // 0x0300 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
+	class TArray<struct FMTCatalogInfo>                CombinedCatalogInfoItems;                      // 0x0310 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
+	class TArray<struct FPriceInfo>                    PriceInfoItems;                                // 0x0320 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
+	class UOnlinePlayer_TA*                            OnlinePlayer;                                  // 0x0330 (0x0008) [0x0000004000002000] (CPF_Transient | CPF_PrivateWrite)
+	class TArray<class USonyPricingInfo_TA*>           SonyPricingInfo;                               // 0x0338 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
+	class USonyPricingInfoConfig_TA*                   SonyPricingInfoConfig;                         // 0x0348 (0x0008) [0x0000808000002000] (CPF_Transient | CPF_ProtectedWrite)
+	class UCountryConfig_TA*                           CountryConfig;                                 // 0x0350 (0x0008) [0x0000800000000000]               
+	class FString                                      ActiveCurrency;                                // 0x0358 (0x0010) [0x0000004000402000] (CPF_Transient | CPF_NeedCtorLink | CPF_PrivateWrite)
+	struct FScriptDelegate                             __EventCatalogReady__Delegate;                 // 0x0368 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventMTXPurchaseSuccess__Delegate;           // 0x0388 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __TimeoutDelegateType__Delegate;               // 0x03A8 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.GFxData_MTXGarage_TA"))
@@ -26628,6 +26874,9 @@ public:
 	int32_t __GFxData_MTXGarage_TA__HandlePsynetConfirmPurchase_0x1(int32_t A, int32_t B);
 	void HandleMTXErrorType(class UErrorType* InErrorType);
 	void HandleMTXError(class UError* Error);
+	void HandlePascalRejection(class UError* Error);
+	void ShowPascalModal();
+	bool IsPascalOn();
 	void OnExitDisplay();
 	void SetDisplayProduct(const struct FProductHashID& HashID);
 	void ProductRevealExit();
@@ -26672,7 +26921,6 @@ public:
 	void HandleUnlockContainersResponse(class URPC_MicroTransactions_UnlockContainer_TA* RPC);
 	void UnlockContainerFailed();
 	void UnlockContainers(const struct FProductHashID& ContainerHashID, const class TArray<struct FProductHashID>& KeyHashIDs);
-	void HandleTopMenuChange(const class FName& PrevMenu, const class FName& TopMenu, bool bClearingStack);
 	bool AnyKeyRestricted(class TArray<class UOnlineProduct_TA*>& outKeyProducts);
 	class TArray<struct FProductHashID> GetTradeHoldSortedKeys(bool bIsAscending);
 	class TArray<struct FProductHashID> GetDecryptorHashIDs();
@@ -26704,19 +26952,6 @@ public:
 	void TimeoutDelegateType();
 	void EventMTXPurchaseSuccess(class TArray<struct FOnlineProductData>& outProducts);
 	void EventCatalogReady(const struct FMTXPurchaseInfo& Info, EMTXCatalogCategory Category);
-};
-
-// Class TAGame.__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1
-// 0x0008 (0x0060 - 0x0068)
-class U__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1 : public UObject
-{
-public:
-	class USaveData_TA*                                PCSaveData;                                    // 0x0060 (0x0008) [0x0000000000000000]               
-
-public:
-    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1"))
-	void __GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x2(const struct FProductInstanceID& KeyInstanceID);
-	void __GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1(const struct FProductInstanceID& InstanceID);
 };
 
 // Class TAGame.__GFxData_MTXGarage_TA__RevealContainerUnlocks_0x1
@@ -28237,6 +28472,7 @@ public:
 	struct FLoadoutData GetData();
 	static void ApplyCompatibleAttributeProducts(int32_t ProductID, struct FLoadoutData& outData);
 	static void ApplyRequiredProducts(int32_t ProductID, struct FLoadoutData& outData);
+	static void CopyChangedProductsToOnlineProducts(struct FLoadoutData& outData, class TArray<int32_t>& outOldProducts);
 	static void ValidateForcedProducts(int32_t TeamIndex, struct FLoadoutData& outData);
 	static bool IsCustomFinishDisabled(class UProductAsset_Body_TA* BodyAsset, class UProductAsset_Skin_TA* SkinAsset);
 	static bool IsTeamFinishDisabled(class UProductAsset_Body_TA* BodyAsset, class UProductAsset_Skin_TA* SkinAsset);
@@ -28257,7 +28493,7 @@ public:
 };
 
 // Class TAGame.GFxData_Products_TA
-// 0x0170 (0x0098 - 0x0208)
+// 0x0180 (0x0098 - 0x0218)
 class UGFxData_Products_TA : public UGFxDataSingleton_X
 {
 public:
@@ -28294,7 +28530,8 @@ public:
 	uint32_t                                           bIsArchived : 1;                               // 0x0138 (0x0004) [0x0000000040000000] [0x00008000] (CPF_DataBinding)
 	uint32_t                                           bCanArchive : 1;                               // 0x0138 (0x0004) [0x0000000040000000] [0x00010000] (CPF_DataBinding)
 	uint32_t                                           bIsXETradeLocked : 1;                          // 0x0138 (0x0004) [0x0000000040000000] [0x00020000] (CPF_DataBinding)
-	uint32_t                                           bDebugLoadingProducts : 1;                     // 0x0138 (0x0004) [0x0000000000000001] [0x00040000] (CPF_Edit)
+	uint32_t                                           bRLExclusive : 1;                              // 0x0138 (0x0004) [0x0000000040000000] [0x00040000] (CPF_DataBinding)
+	uint32_t                                           bDebugLoadingProducts : 1;                     // 0x0138 (0x0004) [0x0000000000000001] [0x00080000] (CPF_Edit)
 	struct FColor                                      ProductPaintColor;                             // 0x013C (0x0004) [0x0000000040000000] (CPF_DataBinding)
 	class FString                                      ProductPaintColorName;                         // 0x0140 (0x0010) [0x0000000040400000] (CPF_NeedCtorLink | CPF_DataBinding)
 	EProductQuality                                    ProductQuality;                                // 0x0150 (0x0001) [0x0000000040000000] (CPF_DataBinding)
@@ -28307,17 +28544,18 @@ public:
 	class FString                                      XEShopDescriptionText;                         // 0x0170 (0x0010) [0x0000000040400000] (CPF_NeedCtorLink | CPF_DataBinding)
 	class FString                                      XEBlueprintDescriptionText;                    // 0x0180 (0x0010) [0x0000000040400000] (CPF_NeedCtorLink | CPF_DataBinding)
 	class FString                                      XEDescriptionText;                             // 0x0190 (0x0010) [0x0000000040400000] (CPF_NeedCtorLink | CPF_DataBinding)
-	int32_t                                            ProductTradeInQuantity;                        // 0x01A0 (0x0004) [0x0000000040000000] (CPF_DataBinding)
-	int32_t                                            SchematicResources;                            // 0x01A4 (0x0004) [0x0000000040000000] (CPF_DataBinding)
-	class UGFxProductAttributeMap_TA*                  AttributeMap;                                  // 0x01A8 (0x0008) [0x0000000004400009] (CPF_Edit | CPF_ExportObject | CPF_NeedCtorLink | CPF_EditInline)
-	class FString                                      AttributeTables;                               // 0x01B0 (0x0010) [0x0000000040400000] (CPF_NeedCtorLink | CPF_DataBinding)
-	class TArray<class UProduct_TA*>                   NewProducts;                                   // 0x01C0 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	class UProductsFavoriteSave_TA*                    FavoriteSave;                                  // 0x01D0 (0x0008) [0x0000000000002000] (CPF_Transient)
-	class UProductsArchiveSave_TA*                     ArchiveSave;                                   // 0x01D8 (0x0008) [0x0000000000002000] (CPF_Transient)
-	class UProfileLoadoutSave_TA*                      LoadoutSave;                                   // 0x01E0 (0x0008) [0x0000000000002000] (CPF_Transient)
-	class TArray<class UClass*>                        DynamicThumbnailsIgnorableOnlinePaintedProducts;// 0x01E8 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
-	class UMtxConfig_TA*                               MtxConfig;                                     // 0x01F8 (0x0008) [0x0000800000000001] (CPF_Edit)    
-	class UProductsConfig_TA*                          ProductsConfig;                                // 0x0200 (0x0008) [0x0000800000000001] (CPF_Edit)    
+	class FString                                      RLExclusiveDescriptionText;                    // 0x01A0 (0x0010) [0x0000000040400000] (CPF_NeedCtorLink | CPF_DataBinding)
+	int32_t                                            ProductTradeInQuantity;                        // 0x01B0 (0x0004) [0x0000000040000000] (CPF_DataBinding)
+	int32_t                                            SchematicResources;                            // 0x01B4 (0x0004) [0x0000000040000000] (CPF_DataBinding)
+	class UGFxProductAttributeMap_TA*                  AttributeMap;                                  // 0x01B8 (0x0008) [0x0000000004400009] (CPF_Edit | CPF_ExportObject | CPF_NeedCtorLink | CPF_EditInline)
+	class FString                                      AttributeTables;                               // 0x01C0 (0x0010) [0x0000000040400000] (CPF_NeedCtorLink | CPF_DataBinding)
+	class TArray<class UProduct_TA*>                   NewProducts;                                   // 0x01D0 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	class UProductsFavoriteSave_TA*                    FavoriteSave;                                  // 0x01E0 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class UProductsArchiveSave_TA*                     ArchiveSave;                                   // 0x01E8 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class UProfileLoadoutSave_TA*                      LoadoutSave;                                   // 0x01F0 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class TArray<class UClass*>                        DynamicThumbnailsIgnorableOnlinePaintedProducts;// 0x01F8 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
+	class UMtxConfig_TA*                               MtxConfig;                                     // 0x0208 (0x0008) [0x0000800000000001] (CPF_Edit)    
+	class UProductsConfig_TA*                          ProductsConfig;                                // 0x0210 (0x0008) [0x0000800000000001] (CPF_Edit)    
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.GFxData_Products_TA"))
@@ -28869,7 +29107,7 @@ public:
 };
 
 // Class TAGame.GFxData_Settings_TA
-// 0x0390 (0x0098 - 0x0428)
+// 0x03B8 (0x0098 - 0x0450)
 class UGFxData_Settings_TA : public UGFxDataSingleton_X
 {
 public:
@@ -28892,84 +29130,91 @@ public:
 	struct FProfileSliderLimits                        FreeplayBoostFillDelayLimits;                  // 0x0154 (0x000C) [0x0000000000000001] (CPF_Edit)    
 	struct FProfileSliderLimits                        PickupActivationBufferLimits;                  // 0x0160 (0x000C) [0x0001000000000001] (CPF_Edit)    
 	struct FProfileSliderLimits                        ControllerFreeLookDeadzoneLimits;              // 0x016C (0x000C) [0x0001000000000001] (CPF_Edit)    
-	struct FProfileSliderLimits                        VehicleLocationModifierLimits;                 // 0x0178 (0x000C) [0x0000000000000001] (CPF_Edit)    
-	struct FProfileSliderLimits                        VehicleRotationModifierLimits;                 // 0x0184 (0x000C) [0x0000000000000001] (CPF_Edit)    
-	struct FProfileSliderLimits                        BallSpeedModifierLimits;                       // 0x0190 (0x000C) [0x0000000000000001] (CPF_Edit)    
-	struct FProfileSliderLimits                        BallLocationModifierLimits;                    // 0x019C (0x000C) [0x0000000000000001] (CPF_Edit)    
-	struct FProfileSliderLimits                        BallHeightModifierLimits;                      // 0x01A8 (0x000C) [0x0000000000000001] (CPF_Edit)    
-	struct FProfileSliderLimits                        RestartRoundInputDelayLimits;                  // 0x01B4 (0x000C) [0x0000000000000001] (CPF_Edit)    
-	struct FProfileSliderLimits                        TrainingStartingBoostLimits;                   // 0x01C0 (0x000C) [0x0001000000000001] (CPF_Edit)    
-	struct FProfileSliderLimits                        MaxMatchmakingDelayLimits;                     // 0x01CC (0x000C) [0x0001000000000001] (CPF_Edit)    
-	class FString                                      LoadingString;                                 // 0x01D8 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
-	class USettingsMenuConfig_TA*                      SettingsConfig;                                // 0x01E8 (0x0008) [0x0000800000000000]               
-	class UFreeplayConfig_TA*                          FreeplayConfig;                                // 0x01F0 (0x0008) [0x0000800000000000]               
-	class UItemShopNotificationsConfig_TA*             ItemShopNotificationsConfig;                   // 0x01F8 (0x0008) [0x0000800000000000]               
-	class FString                                      ShowBindingsModal_ErrorMessage;                // 0x0200 (0x0010) [0x0001000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
-	class UGFxData_UserSetting_TA*                     CrossplaySetting;                              // 0x0210 (0x0008) [0x0000000000000000]               
-	class TArray<class UGFxData_UserSetting_TA*>       UserSettings;                                  // 0x0218 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
-	class FString                                      OldResolution;                                 // 0x0228 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
-	class FString                                      OldWindowMode;                                 // 0x0238 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
-	uint32_t                                           OldVSync : 1;                                  // 0x0248 (0x0004) [0x0000000000002000] [0x00000001] (CPF_Transient)
-	uint32_t                                           bSettingRenderDetail : 1;                      // 0x0248 (0x0004) [0x0000000000002000] [0x00000002] (CPF_Transient)
-	uint32_t                                           bSettingCameraPreset : 1;                      // 0x0248 (0x0004) [0x0000000000002000] [0x00000004] (CPF_Transient)
-	uint32_t                                           IsCurrentResolutionNative : 1;                 // 0x0248 (0x0004) [0x0000000000000000] [0x00000008] 
-	uint8_t                                          UnknownData00[0x4];                            // 0x024C (0x0004) MISSED OFFSET
-	class UProfile_TA*                                 Profile;                                       // 0x0250 (0x0008) [0x0000000000002000] (CPF_Transient)
-	class USaveData_TA*                                SaveData;                                      // 0x0258 (0x0008) [0x0000000000002000] (CPF_Transient)
-	class UGameViewportClient_X*                       Viewport;                                      // 0x0260 (0x0008) [0x0000000000002000] (CPF_Transient)
-	class UUserSettingObserver_TA*                     SettingObserver;                               // 0x0268 (0x0008) [0x0001000004080009] (CPF_Edit | CPF_ExportObject | CPF_Component | CPF_EditInline)
-	class USoundSettingsSave_TA*                       SoundSave;                                     // 0x0270 (0x0008) [0x0000000000002000] (CPF_Transient)
-	class USoundSettingsControllerSave_TA*             SoundSaveController;                           // 0x0278 (0x0008) [0x0000000000002000] (CPF_Transient)
-	class UGameplaySettingsSave_TA*                    GameplaySave;                                  // 0x0280 (0x0008) [0x0000000000002000] (CPF_Transient)
-	class UProfileGameplaySave_TA*                     ProfileGameplaySave;                           // 0x0288 (0x0008) [0x0000000000002000] (CPF_Transient)
-	class UNetworkSave_TA*                             NetworkSave;                                   // 0x0290 (0x0008) [0x0000000000002000] (CPF_Transient)
-	class UConnectionQualitySave_TA*                   ConnectionQualitySave;                         // 0x0298 (0x0008) [0x0000000000002000] (CPF_Transient)
-	class UProfileCameraSave_TA*                       ProfileCameraSave;                             // 0x02A0 (0x0008) [0x0000000000002000] (CPF_Transient)
-	class UProfileGamepadSave_TA*                      GamepadSave;                                   // 0x02A8 (0x0008) [0x0000000000002000] (CPF_Transient)
-	class UVideoSettingsSave_TA*                       VideoSave;                                     // 0x02B0 (0x0008) [0x0000000000002000] (CPF_Transient)
-	class UMusicPlayerSave_TA*                         MusicSave;                                     // 0x02B8 (0x0008) [0x0000000000002000] (CPF_Transient)
-	class UProfileControlsSave_TA*                     ProfileControlsSave;                           // 0x02C0 (0x0008) [0x0000000000002000] (CPF_Transient)
-	class UNotificationSave_TA*                        NotificationSave;                              // 0x02C8 (0x0008) [0x0000000000002000] (CPF_Transient)
-	class UEpicAccountSave_TA*                         EpicAccountSave;                               // 0x02D0 (0x0008) [0x0000000000002000] (CPF_Transient)
-	class UEOSVoiceSettingsSave_TA*                    VoiceSettingsSave;                             // 0x02D8 (0x0008) [0x0001000000002000] (CPF_Transient)
-	class UOnlineFreeplaySettingsSave_TA*              OnlineFreeplaySave;                            // 0x02E0 (0x0008) [0x0001000000002000] (CPF_Transient)
-	class UCustomTrainingSave_TA*                      CustomTrainingSave;                            // 0x02E8 (0x0008) [0x0000000000002000] (CPF_Transient)
-	class UGFxData_UserSetting_TA*                     SteamInputSettings;                            // 0x02F0 (0x0008) [0x0001000000002000] (CPF_Transient)
-	int32_t                                            ControllerCount;                               // 0x02F8 (0x0004) [0x0001000000002000] (CPF_Transient)
-	uint8_t                                          UnknownData01[0x4];                            // 0x02FC (0x0004) MISSED OFFSET
-	class FString                                      DefaultDeviceString;                           // 0x0300 (0x0010) [0x0001000000400002] (CPF_Const | CPF_NeedCtorLink)
-	class FString                                      PermissionLevelNotHighEnoughError;             // 0x0310 (0x0010) [0x0001000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
-	class FString                                      TradePermissionNotHighEnoughError;             // 0x0320 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
-	class FString                                      WarnCrossPlatformTournament;                   // 0x0330 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
-	class FString                                      WarnCrossPlatformTournamentAndParty;           // 0x0340 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
-	class FString                                      DisableAndLeave;                               // 0x0350 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
-	class FString                                      WarnChangingScheduleRegion;                    // 0x0360 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
-	class UGFxData_UserSetting_TA*                     ResolutionSetting;                             // 0x0370 (0x0008) [0x0000000000000000]               
-	class FString                                      DraggedScreenResolutionLabel;                  // 0x0378 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	class FString                                      DraggedScreenResolutionValue;                  // 0x0388 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	class FString                                      HitboxVisualTutorial;                          // 0x0398 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
-	class FString                                      SpeedGraphTutorial;                            // 0x03A8 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
-	class UGFxData_UserSetting_TA*                     FreelookCameraKBMSetting;                      // 0x03B8 (0x0008) [0x0001000000000000]               
-	class UGFxData_UserSetting_TA*                     CameraFreeLookSmoothingKBMSetting;             // 0x03C0 (0x0008) [0x0001000000000000]               
-	class UGFxData_UserSetting_TA*                     CameraAccelRateKBMSetting;                     // 0x03C8 (0x0008) [0x0001000000000000]               
-	class UGFxData_UserSetting_TA*                     CameraDecelRateKBMSetting;                     // 0x03D0 (0x0008) [0x0001000000000000]               
-	class UGFxData_UserSetting_TA*                     FreeLookSpeedKBMSetting;                       // 0x03D8 (0x0008) [0x0001000000000000]               
-	class UGFxData_UserSetting_TA*                     FreelookCameraControllerSetting;               // 0x03E0 (0x0008) [0x0001000000000000]               
-	class UGFxData_UserSetting_TA*                     CameraFreeLookSmoothingControllerSetting;      // 0x03E8 (0x0008) [0x0001000000000000]               
-	class UGFxData_UserSetting_TA*                     CameraAccelRateControllerSetting;              // 0x03F0 (0x0008) [0x0001000000000000]               
-	class UGFxData_UserSetting_TA*                     CameraDecelRateControllerSetting;              // 0x03F8 (0x0008) [0x0001000000000000]               
-	class UGFxData_UserSetting_TA*                     FreeLookSpeedControllerSetting;                // 0x0400 (0x0008) [0x0001000000000000]               
-	class UGFxData_UserSetting_TA*                     BallcamModeSetting;                            // 0x0408 (0x0008) [0x0001000000000000]               
-	class UGFxData_UserSetting_TA*                     CrosshairScaleSetting;                         // 0x0410 (0x0008) [0x0001000000000000]               
-	class UGFxData_UserSetting_TA*                     CrosshairOpacitySetting;                       // 0x0418 (0x0008) [0x0001000000000000]               
-	class UGFxData_UserSetting_TA*                     CrosshairTypeSetting;                          // 0x0420 (0x0008) [0x0001000000000000]               
+	struct FProfileSliderLimits                        MouseFreeLookSafetyLimits;                     // 0x0178 (0x000C) [0x0001000000000001] (CPF_Edit)    
+	struct FProfileSliderLimits                        VehicleLocationModifierLimits;                 // 0x0184 (0x000C) [0x0000000000000001] (CPF_Edit)    
+	struct FProfileSliderLimits                        VehicleRotationModifierLimits;                 // 0x0190 (0x000C) [0x0000000000000001] (CPF_Edit)    
+	struct FProfileSliderLimits                        BallSpeedModifierLimits;                       // 0x019C (0x000C) [0x0000000000000001] (CPF_Edit)    
+	struct FProfileSliderLimits                        BallLocationModifierLimits;                    // 0x01A8 (0x000C) [0x0000000000000001] (CPF_Edit)    
+	struct FProfileSliderLimits                        BallHeightModifierLimits;                      // 0x01B4 (0x000C) [0x0000000000000001] (CPF_Edit)    
+	struct FProfileSliderLimits                        RestartRoundInputDelayLimits;                  // 0x01C0 (0x000C) [0x0000000000000001] (CPF_Edit)    
+	struct FProfileSliderLimits                        TrainingStartingBoostLimits;                   // 0x01CC (0x000C) [0x0001000000000001] (CPF_Edit)    
+	struct FProfileSliderLimits                        MaxMatchmakingDelayLimits;                     // 0x01D8 (0x000C) [0x0001000000000001] (CPF_Edit)    
+	uint8_t                                          UnknownData00[0x4];                            // 0x01E4 (0x0004) MISSED OFFSET
+	class FString                                      LoadingString;                                 // 0x01E8 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
+	class USettingsMenuConfig_TA*                      SettingsConfig;                                // 0x01F8 (0x0008) [0x0000800000000000]               
+	class UFreeplayConfig_TA*                          FreeplayConfig;                                // 0x0200 (0x0008) [0x0000800000000000]               
+	class UItemShopNotificationsConfig_TA*             ItemShopNotificationsConfig;                   // 0x0208 (0x0008) [0x0000800000000000]               
+	class FString                                      ShowBindingsModal_ErrorMessage;                // 0x0210 (0x0010) [0x0001000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
+	class UGFxData_UserSetting_TA*                     CrossplaySetting;                              // 0x0220 (0x0008) [0x0000000000000000]               
+	class TArray<class UGFxData_UserSetting_TA*>       UserSettings;                                  // 0x0228 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
+	class FString                                      OldResolution;                                 // 0x0238 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
+	class FString                                      OldWindowMode;                                 // 0x0248 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
+	uint32_t                                           OldVSync : 1;                                  // 0x0258 (0x0004) [0x0000000000002000] [0x00000001] (CPF_Transient)
+	uint32_t                                           bSettingRenderDetail : 1;                      // 0x0258 (0x0004) [0x0000000000002000] [0x00000002] (CPF_Transient)
+	uint32_t                                           bSettingCameraPreset : 1;                      // 0x0258 (0x0004) [0x0000000000002000] [0x00000004] (CPF_Transient)
+	uint32_t                                           IsCurrentResolutionNative : 1;                 // 0x0258 (0x0004) [0x0000000000000000] [0x00000008] 
+	uint8_t                                          UnknownData01[0x4];                            // 0x025C (0x0004) MISSED OFFSET
+	class UProfile_TA*                                 Profile;                                       // 0x0260 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class USaveData_TA*                                SaveData;                                      // 0x0268 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class UGameViewportClient_X*                       Viewport;                                      // 0x0270 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class UUserSettingObserver_TA*                     SettingObserver;                               // 0x0278 (0x0008) [0x0001000004080009] (CPF_Edit | CPF_ExportObject | CPF_Component | CPF_EditInline)
+	class USoundSettingsSave_TA*                       SoundSave;                                     // 0x0280 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class USoundSettingsControllerSave_TA*             SoundSaveController;                           // 0x0288 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class UGameplaySettingsSave_TA*                    GameplaySave;                                  // 0x0290 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class UProfileGameplaySave_TA*                     ProfileGameplaySave;                           // 0x0298 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class UNetworkSave_TA*                             NetworkSave;                                   // 0x02A0 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class UConnectionQualitySave_TA*                   ConnectionQualitySave;                         // 0x02A8 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class UProfileCameraSave_TA*                       ProfileCameraSave;                             // 0x02B0 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class UProfileGamepadSave_TA*                      GamepadSave;                                   // 0x02B8 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class UVideoSettingsSave_TA*                       VideoSave;                                     // 0x02C0 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class UMusicPlayerSave_TA*                         MusicSave;                                     // 0x02C8 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class UProfileControlsSave_TA*                     ProfileControlsSave;                           // 0x02D0 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class UNotificationSave_TA*                        NotificationSave;                              // 0x02D8 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class UEpicAccountSave_TA*                         EpicAccountSave;                               // 0x02E0 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class UEOSVoiceSettingsSave_TA*                    VoiceSettingsSave;                             // 0x02E8 (0x0008) [0x0001000000002000] (CPF_Transient)
+	class UOnlineFreeplaySettingsSave_TA*              OnlineFreeplaySave;                            // 0x02F0 (0x0008) [0x0001000000002000] (CPF_Transient)
+	class UCustomTrainingSave_TA*                      CustomTrainingSave;                            // 0x02F8 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class UAerialTargetsSave_TA*                       AerialTargetsSave;                             // 0x0300 (0x0008) [0x0001000000002000] (CPF_Transient)
+	class UGFxData_UserSetting_TA*                     SteamInputSettings;                            // 0x0308 (0x0008) [0x0001000000002000] (CPF_Transient)
+	int32_t                                            ControllerCount;                               // 0x0310 (0x0004) [0x0001000000002000] (CPF_Transient)
+	uint8_t                                          UnknownData02[0x4];                            // 0x0314 (0x0004) MISSED OFFSET
+	class FString                                      DefaultDeviceString;                           // 0x0318 (0x0010) [0x0001000000400002] (CPF_Const | CPF_NeedCtorLink)
+	class FString                                      PermissionLevelNotHighEnoughError;             // 0x0328 (0x0010) [0x0001000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
+	class FString                                      TradePermissionNotHighEnoughError;             // 0x0338 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
+	class FString                                      WarnCrossPlatformTournament;                   // 0x0348 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
+	class FString                                      WarnCrossPlatformTournamentAndParty;           // 0x0358 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
+	class FString                                      DisableAndLeave;                               // 0x0368 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
+	class FString                                      WarnChangingScheduleRegion;                    // 0x0378 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
+	class UGFxData_UserSetting_TA*                     ResolutionSetting;                             // 0x0388 (0x0008) [0x0000000000000000]               
+	class FString                                      DraggedScreenResolutionLabel;                  // 0x0390 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	class FString                                      DraggedScreenResolutionValue;                  // 0x03A0 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	class FString                                      HitboxVisualTutorial;                          // 0x03B0 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
+	class FString                                      SpeedGraphTutorial;                            // 0x03C0 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
+	class UGFxData_UserSetting_TA*                     FreelookCameraKBMSetting;                      // 0x03D0 (0x0008) [0x0001000000000000]               
+	class UGFxData_UserSetting_TA*                     CameraFreeLookSmoothingKBMSetting;             // 0x03D8 (0x0008) [0x0001000000000000]               
+	class UGFxData_UserSetting_TA*                     CameraAccelRateKBMSetting;                     // 0x03E0 (0x0008) [0x0001000000000000]               
+	class UGFxData_UserSetting_TA*                     CameraDecelRateKBMSetting;                     // 0x03E8 (0x0008) [0x0001000000000000]               
+	class UGFxData_UserSetting_TA*                     FreeLookSpeedKBMSetting;                       // 0x03F0 (0x0008) [0x0001000000000000]               
+	class UGFxData_UserSetting_TA*                     FreelookCameraControllerSetting;               // 0x03F8 (0x0008) [0x0001000000000000]               
+	class UGFxData_UserSetting_TA*                     CameraFreeLookSmoothingControllerSetting;      // 0x0400 (0x0008) [0x0001000000000000]               
+	class UGFxData_UserSetting_TA*                     CameraAccelRateControllerSetting;              // 0x0408 (0x0008) [0x0001000000000000]               
+	class UGFxData_UserSetting_TA*                     CameraDecelRateControllerSetting;              // 0x0410 (0x0008) [0x0001000000000000]               
+	class UGFxData_UserSetting_TA*                     FreeLookSpeedControllerSetting;                // 0x0418 (0x0008) [0x0001000000000000]               
+	class UGFxData_UserSetting_TA*                     BallcamModeSetting;                            // 0x0420 (0x0008) [0x0001000000000000]               
+	class UGFxData_UserSetting_TA*                     DisableFreeLookInBallCamSetting;               // 0x0428 (0x0008) [0x0001000000000000]               
+	class UGFxData_UserSetting_TA*                     MouseFreeLookSafetySetting;                    // 0x0430 (0x0008) [0x0001000000000000]               
+	class UGFxData_UserSetting_TA*                     CrosshairScaleSetting;                         // 0x0438 (0x0008) [0x0001000000000000]               
+	class UGFxData_UserSetting_TA*                     CrosshairOpacitySetting;                       // 0x0440 (0x0008) [0x0001000000000000]               
+	class UGFxData_UserSetting_TA*                     CrosshairTypeSetting;                          // 0x0448 (0x0008) [0x0001000000000000]               
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.GFxData_Settings_TA"))
+	void __GFxData_Settings_TA__InitCameraSettings_0x12(class UGFxData_UserSetting_TA* Setting, float Value);
+	float __GFxData_Settings_TA__InitCameraSettings_0x11(class UGFxData_UserSetting_TA* instance);
 	void __GFxData_Settings_TA__InitCameraSettings_0x10(class UGFxData_UserSetting_TA* Setting, float Value);
 	float __GFxData_Settings_TA__InitCameraSettings_0xf(class UGFxData_UserSetting_TA* instance);
-	void __GFxData_Settings_TA__InitCameraSettings_0xe(class UGFxData_UserSetting_TA* Setting, float Value);
-	float __GFxData_Settings_TA__InitCameraSettings_0xd(class UGFxData_UserSetting_TA* instance);
+	void __GFxData_Settings_TA__InitCameraSettings_0xe(class UGFxData_UserSetting_TA* Setting, bool Value);
+	bool __GFxData_Settings_TA__InitCameraSettings_0xd(class UGFxData_UserSetting_TA* instance);
 	void __GFxData_Settings_TA__InitCameraSettings_0xc(class UGFxData_UserSetting_TA* Setting, bool Value);
 	bool __GFxData_Settings_TA__InitCameraSettings_0xb(class UGFxData_UserSetting_TA* instance);
 	void __GFxData_Settings_TA__InitCameraSettings_0xa(class UGFxData_UserSetting_TA* Setting, float Value);
@@ -29026,6 +29271,9 @@ public:
 	float GetControllerFreeLookDeadzone(class UGFxData_UserSetting_TA* UserSetting);
 	void SetControllerDeadzone(class UGFxData_UserSetting_TA* UserSetting, float Value);
 	float GetControllerDeadzone(class UGFxData_UserSetting_TA* UserSetting);
+	void UpdateMouseFreeLookSafetyEnabled(class UPlayerInput_X* PlayerInput);
+	void SetMouseFreeLookSafety(class UGFxData_UserSetting_TA* UserSetting, float Value);
+	float GetMouseFreeLookSafety(class UGFxData_UserSetting_TA* UserSetting);
 	void SetMouseSensitivity(class UGFxData_UserSetting_TA* UserSetting, float Value);
 	float GetMouseSensitivity(class UGFxData_UserSetting_TA* UserSetting);
 	void SetAirControlSensitivity(class UGFxData_UserSetting_TA* UserSetting, float Value);
@@ -29143,6 +29391,9 @@ public:
 	class FString GetOnlineFreeplayGoalResetType(class UGFxData_UserSetting_TA* UserSetting);
 	void SetOnlineFreeplayBoost(class UGFxData_UserSetting_TA* UserSetting, const class FString& Value);
 	class FString GetOnlineFreeplayBoost(class UGFxData_UserSetting_TA* UserSetting);
+	void RefreshAerialTargetsBoostSetting();
+	void SetAerialTargetsBoostFillType(class UGFxData_UserSetting_TA* UserSetting, const class FString& Value);
+	class FString GetAerialTargetsBoostFillType(class UGFxData_UserSetting_TA* UserSetting);
 	void SetFreeplayBoostFillType(class UGFxData_UserSetting_TA* UserSetting, const class FString& Value);
 	class FString GetFreeplayBoostFillType(class UGFxData_UserSetting_TA* UserSetting);
 	void SetPartyChatFilter(class UGFxData_UserSetting_TA* UserSetting, const class FString& Value);
@@ -29170,6 +29421,11 @@ public:
 	void CreateStatGraphs();
 	void InitInterfaceSettings();
 	void InitChatSettings();
+	void HandleVoicePermissionsSet(ERequestResolvedStatus Status);
+	void RecordSettingsFeatureAccessIfUnblocked(bool bIsFeatureEnabled);
+	void HandleChatPermissionsSet(ERequestResolvedStatus Status);
+	void RefreshChatFilterSetting(const class FName& Id, const class FString& LabelPrefix, bool bHasTeamFilter, EChatPermissionLevel Level, EChatPermissionLevel DefaultLevel, bool bEnabled);
+	void PopulateChatFilterValues(class UGFxData_UserSetting_TA* Setting, const class FString& LabelPrefix, bool bHasTeamFilter, EChatPermissionLevel Level, EChatPermissionLevel DefaultLevel);
 	void OnCabinedModeChanged();
 	void HandleCabinedModeChanged(class UOnlinePlayer_TA* OnlinePlayer);
 	void SetChatPermissionDefault(EChatPermissionLevel InLevel, class UGFxData_UserSetting_TA*& outInSetting);
@@ -29210,6 +29466,7 @@ public:
 	void SetAutoCamDistance(class UGFxData_UserSetting_TA* UserSetting, float Value);
 	void SetAutoCamFOV(class UGFxData_UserSetting_TA* UserSetting, float Value);
 	float GetAutoCamFOV(class UGFxData_UserSetting_TA* UserSetting);
+	void UpdateDisableFreeLookInBallCamEnabled(class UGFxShell_X* InShell);
 	void HandleBallCamModeChanged();
 	void SetBallcamMode(class UGFxData_UserSetting_TA* UserSetting, const class FString& Value);
 	class FString GetBallcamMode(class UGFxData_UserSetting_TA* UserSetting);
@@ -29643,18 +29900,22 @@ public:
 };
 
 // Class TAGame.GFxData_StartMenu_TA
-// 0x003C (0x0098 - 0x00D4)
+// 0x006C (0x0098 - 0x0104)
 class UGFxData_StartMenu_TA : public UGFxDataSingleton_X
 {
 public:
 	class UOnlineGame_X*                               OnlineGame;                                    // 0x0098 (0x0008) [0x0000800000000001] (CPF_Edit)    
 	class FString                                      SigningInText;                                 // 0x00A0 (0x0010) [0x0000000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
-	class UGFxModal_X*                                 SignInModal;                                   // 0x00B0 (0x0008) [0x0000000000002000] (CPF_Transient)
-	int32_t                                            ClickedControllerIndex;                        // 0x00B8 (0x0004) [0x0000004000002000] (CPF_Transient | CPF_PrivateWrite)
-	uint8_t                                          UnknownData00[0x4];                            // 0x00BC (0x0004) MISSED OFFSET
-	class UOnlinePlayerInterface*                      PlayerInterfaceAwaiting_Object;                // 0x00C0 (0x0008) [0x0000000000002000] (CPF_Transient)
-	class UOnlinePlayerInterface*                      PlayerInterfaceAwaiting_Interface;             // 0x00C8 (0x0008) [0x0000000000002000] (CPF_Transient)
-	uint32_t                                           bSkipLogin : 1;                                // 0x00D0 (0x0004) [0x0000000000002000] [0x00000001] (CPF_Transient)
+	class FString                                      StartupVideoName;                              // 0x00B0 (0x0010) [0x0000000000404000] (CPF_Config | CPF_NeedCtorLink)
+	class FName                                        StartupVideosShownKey;                         // 0x00C0 (0x0008) [0x0000000000000002] (CPF_Const)   
+	class FString                                      StartupVideoListDelim;                         // 0x00C8 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
+	class UGFxModal_X*                                 SignInModal;                                   // 0x00D8 (0x0008) [0x0000000000002000] (CPF_Transient)
+	int32_t                                            ClickedControllerIndex;                        // 0x00E0 (0x0004) [0x0000004000002000] (CPF_Transient | CPF_PrivateWrite)
+	uint8_t                                          UnknownData00[0x4];                            // 0x00E4 (0x0004) MISSED OFFSET
+	class UGFxVideoScene_TA*                           StartupVideoScene;                             // 0x00E8 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class UOnlinePlayerInterface*                      PlayerInterfaceAwaiting_Object;                // 0x00F0 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class UOnlinePlayerInterface*                      PlayerInterfaceAwaiting_Interface;             // 0x00F8 (0x0008) [0x0000000000002000] (CPF_Transient)
+	uint32_t                                           bSkipLogin : 1;                                // 0x0100 (0x0004) [0x0000000000002000] [0x00000001] (CPF_Transient)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.GFxData_StartMenu_TA"))
@@ -29669,6 +29930,9 @@ public:
 	void OnLoginCancelled();
 	void OnLoginFailed();
 	void HandleLoginCancelled();
+	bool IsEpicGamesStoreBuild();
+	void ContinueOffline(int32_t ControllerIndex, class UOnlinePlayer_X* OnlinePlayer);
+	bool HasEpicGamesStoreLoginFailed(class UOnlinePlayer_X* OnlinePlayer);
 	void HandlePrimaryPlayerLoginFailed(uint8_t PlayerNum, EOnlineServerConnectionStatus ErrorCode);
 	void HandlePrimaryPlayerLoginChange(uint8_t PlayerNum);
 	void ClearPrimaryPlayerLoginDelegates(uint8_t PlayerNum);
@@ -29679,6 +29943,16 @@ public:
 	void CreateOnlinePlayerStorageSyncTaskAndModal(class USaveData_TA* SaveData);
 	bool SyncOnlineData();
 	void ProgressToMainMenu();
+	void OnStartupVideoFinished();
+	void HandleStartupVideoFinished(class UGFxVideoScene_TA* Scene);
+	class UStartupVideoMetrics_TA* GetMetrics();
+	void CloseStartupVideo();
+	bool IsStartupVideoPlaying();
+	void StopStartupVideo();
+	void MarkStartupVideoSeen(class UUISavedValues_TA* SavedValues, const class FString& VideoName);
+	bool HasSeenStartupVideo(class UUISavedValues_TA* SavedValues, const class FString& VideoName);
+	class TArray<class FString> GetSeenStartupVideos(class UUISavedValues_TA* SavedValues);
+	bool PlayStartupVideo();
 	void TitleScreenClicked(int32_t ControllerIndex);
 	void OnKonamiCode();
 	void eventOnRemoved();
@@ -29975,7 +30249,7 @@ class UGFxData_TourBracketMatchDetails_TA : public UGFxDataSingleton_X
 public:
 	uint64_t                                           TournamentID;                                  // 0x0098 (0x0008) [0x0000000000000000]               
 	int32_t                                            MatchID;                                       // 0x00A0 (0x0004) [0x0000000000000000]               
-	float                                              PollIntervalSeconds;                           // 0x00A4 (0x0004) [0x0000000000000000]               
+	float                                              pollIntervalSeconds;                           // 0x00A4 (0x0004) [0x0000000000000000]               
 	class UAsyncTask*                                  GetMatchDetailsTask;                           // 0x00A8 (0x0008) [0x0000000000002000] (CPF_Transient)
 	class UOnlineGameTournaments_TA*                   Tournaments;                                   // 0x00B0 (0x0008) [0x0000800000000001] (CPF_Edit)    
 
@@ -31861,6 +32135,7 @@ public:
 	class TArray<struct FMTXProduct> __MTXGarageCatalogCache_TA__CatalogResponseCoreLogic_0x2(const class TArray<struct FMTXOnlineProductData>& OnlineProductItems);
 	class FString __MTXGarageCatalogCache_TA__CatalogResponseCoreLogic_0x1(int32_t Price);
 	void MarkInjectedProductsOwnershipDirty();
+	void SetProductsEquippedByPreviewCar(int32_t PreviewCatalogID, class TArray<struct FProductHashID>& outEquippedHashIDs);
 	void UpdateInjectedProductsOwnership();
 	void HandleGetPriceInfoComplete(const class FName& ProductName, const class FString& Price, const class FString& DiscountPrice, int32_t DiscountPercentage, bool bExit);
 	void HandleSinglePlatformPriceInfoRequestComplete(const class FName& ProductName, const class FString& Price, const class FString& DiscountPrice, int32_t DiscountPercentage);
@@ -33064,46 +33339,53 @@ public:
 };
 
 // Class TAGame.PlayerInput_TA
-// 0x0068 (0x04C8 - 0x0530)
+// 0x0080 (0x04C0 - 0x0540)
 class UPlayerInput_TA : public UPlayerInput_X
 {
 public:
-	float                                              GamepadLookScale;                              // 0x04C8 (0x0004) [0x0000000000004000] (CPF_Config)  
-	float                                              aTargetSelect;                                 // 0x04CC (0x0004) [0x0000000000000004] (CPF_Input)   
-	float                                              TargetSelectDeadZone;                          // 0x04D0 (0x0004) [0x0000000000000000]               
-	uint32_t                                           bTargetSelected : 1;                           // 0x04D4 (0x0004) [0x0000000000000000] [0x00000001] 
-	uint32_t                                           bDemoSpawnSelectHeld : 1;                      // 0x04D4 (0x0004) [0x0000000000000000] [0x00000002] 
-	uint32_t                                           bIsUsingMouseSteer : 1;                        // 0x04D4 (0x0004) [0x0000000000002000] [0x00000004] (CPF_Transient)
-	uint32_t                                           bIsUsingMouseThrottle : 1;                     // 0x04D4 (0x0004) [0x0000000000002000] [0x00000008] (CPF_Transient)
-	uint32_t                                           bIsUsingPositiveMouseAirYaw : 1;               // 0x04D4 (0x0004) [0x0000000000002000] [0x00000010] (CPF_Transient)
-	uint32_t                                           bIsUsingNegativeMouseAirYaw : 1;               // 0x04D4 (0x0004) [0x0000000000002000] [0x00000020] (CPF_Transient)
-	uint32_t                                           bIsUsingPositiveMouseAirPitch : 1;             // 0x04D4 (0x0004) [0x0000000000002000] [0x00000040] (CPF_Transient)
-	uint32_t                                           bIsUsingNegativeMouseAirPitch : 1;             // 0x04D4 (0x0004) [0x0000000000002000] [0x00000080] (CPF_Transient)
-	uint32_t                                           bIsUsingPositiveMouseAirRoll : 1;              // 0x04D4 (0x0004) [0x0000000000002000] [0x00000100] (CPF_Transient)
-	uint32_t                                           bIsUsingNegativeMouseAirRoll : 1;              // 0x04D4 (0x0004) [0x0000000000002000] [0x00000200] (CPF_Transient)
-	float                                              aPositiveYaw;                                  // 0x04D8 (0x0004) [0x0000000000002004] (CPF_Input | CPF_Transient)
-	float                                              aNegativeYaw;                                  // 0x04DC (0x0004) [0x0000000000002004] (CPF_Input | CPF_Transient)
-	float                                              aPositivePitch;                                // 0x04E0 (0x0004) [0x0000000000002004] (CPF_Input | CPF_Transient)
-	float                                              aNegativePitch;                                // 0x04E4 (0x0004) [0x0000000000002004] (CPF_Input | CPF_Transient)
-	float                                              aPositiveRoll;                                 // 0x04E8 (0x0004) [0x0000000000002004] (CPF_Input | CPF_Transient)
-	float                                              aNegativeRoll;                                 // 0x04EC (0x0004) [0x0000000000002004] (CPF_Input | CPF_Transient)
-	float                                              aLookRoll;                                     // 0x04F0 (0x0004) [0x0000000000002004] (CPF_Input | CPF_Transient)
-	uint8_t                                            bRoll;                                         // 0x04F4 (0x0001) [0x0000000000002004] (CPF_Input | CPF_Transient)
-	uint8_t                                            bPitch;                                        // 0x04F5 (0x0001) [0x0000000000002004] (CPF_Input | CPF_Transient)
-	uint8_t                                          UnknownData00[0x2];                            // 0x04F6 (0x0002) MISSED OFFSET
-	float                                              aDemoSpawnSelect;                              // 0x04F8 (0x0004) [0x0000000000000004] (CPF_Input)   
-	float                                              DemoSpawnSelectThreshold;                      // 0x04FC (0x0004) [0x0000000000000000]               
-	float                                              aLookDown;                                     // 0x0500 (0x0004) [0x0000000000000004] (CPF_Input)   
-	float                                              aTurnRight;                                    // 0x0504 (0x0004) [0x0000000000000004] (CPF_Input)   
-	float                                              aTurnLeft;                                     // 0x0508 (0x0004) [0x0000000000000004] (CPF_Input)   
-	float                                              aFreeLookUp;                                   // 0x050C (0x0004) [0x0001000000000004] (CPF_Input)   
-	float                                              aFreeLookDown;                                 // 0x0510 (0x0004) [0x0001000000000004] (CPF_Input)   
-	float                                              aFreeLookRight;                                // 0x0514 (0x0004) [0x0001000000000004] (CPF_Input)   
-	float                                              aFreeLookLeft;                                 // 0x0518 (0x0004) [0x0001000000000004] (CPF_Input)   
-	float                                              aMouseForward;                                 // 0x051C (0x0004) [0x0000000000000004] (CPF_Input)   
-	float                                              aMouseStrafe;                                  // 0x0520 (0x0004) [0x0000000000000004] (CPF_Input)   
-	float                                              aDodgeForward;                                 // 0x0524 (0x0004) [0x0000000000000004] (CPF_Input)   
-	class UProfile_TA*                                 Profile;                                       // 0x0528 (0x0008) [0x0000000000000000]               
+	float                                              GamepadLookScale;                              // 0x04C0 (0x0004) [0x0000000000004000] (CPF_Config)  
+	float                                              aTargetSelect;                                 // 0x04C4 (0x0004) [0x0000000000000004] (CPF_Input)   
+	float                                              TargetSelectDeadZone;                          // 0x04C8 (0x0004) [0x0000000000000000]               
+	uint32_t                                           bTargetSelected : 1;                           // 0x04CC (0x0004) [0x0000000000000000] [0x00000001] 
+	uint32_t                                           bDemoSpawnSelectHeld : 1;                      // 0x04CC (0x0004) [0x0000000000000000] [0x00000002] 
+	uint32_t                                           bPassedMouseFreeLookSafety : 1;                // 0x04CC (0x0004) [0x0001004000002000] [0x00000004] (CPF_Transient | CPF_PrivateWrite)
+	uint32_t                                           bIsUsingMouseSteer : 1;                        // 0x04CC (0x0004) [0x0000000000002000] [0x00000008] (CPF_Transient)
+	uint32_t                                           bIsUsingMouseThrottle : 1;                     // 0x04CC (0x0004) [0x0000000000002000] [0x00000010] (CPF_Transient)
+	uint32_t                                           bIsUsingPositiveMouseAirYaw : 1;               // 0x04CC (0x0004) [0x0000000000002000] [0x00000020] (CPF_Transient)
+	uint32_t                                           bIsUsingNegativeMouseAirYaw : 1;               // 0x04CC (0x0004) [0x0000000000002000] [0x00000040] (CPF_Transient)
+	uint32_t                                           bIsUsingPositiveMouseAirPitch : 1;             // 0x04CC (0x0004) [0x0000000000002000] [0x00000080] (CPF_Transient)
+	uint32_t                                           bIsUsingNegativeMouseAirPitch : 1;             // 0x04CC (0x0004) [0x0000000000002000] [0x00000100] (CPF_Transient)
+	uint32_t                                           bIsUsingPositiveMouseAirRoll : 1;              // 0x04CC (0x0004) [0x0000000000002000] [0x00000200] (CPF_Transient)
+	uint32_t                                           bIsUsingNegativeMouseAirRoll : 1;              // 0x04CC (0x0004) [0x0000000000002000] [0x00000400] (CPF_Transient)
+	float                                              aPositiveYaw;                                  // 0x04D0 (0x0004) [0x0000000000002004] (CPF_Input | CPF_Transient)
+	float                                              aNegativeYaw;                                  // 0x04D4 (0x0004) [0x0000000000002004] (CPF_Input | CPF_Transient)
+	float                                              aPositivePitch;                                // 0x04D8 (0x0004) [0x0000000000002004] (CPF_Input | CPF_Transient)
+	float                                              aNegativePitch;                                // 0x04DC (0x0004) [0x0000000000002004] (CPF_Input | CPF_Transient)
+	float                                              aPositiveRoll;                                 // 0x04E0 (0x0004) [0x0000000000002004] (CPF_Input | CPF_Transient)
+	float                                              aNegativeRoll;                                 // 0x04E4 (0x0004) [0x0000000000002004] (CPF_Input | CPF_Transient)
+	float                                              aLookRoll;                                     // 0x04E8 (0x0004) [0x0000000000002004] (CPF_Input | CPF_Transient)
+	uint8_t                                            bRoll;                                         // 0x04EC (0x0001) [0x0000000000002004] (CPF_Input | CPF_Transient)
+	uint8_t                                            bPitch;                                        // 0x04ED (0x0001) [0x0000000000002004] (CPF_Input | CPF_Transient)
+	uint8_t                                          UnknownData00[0x2];                            // 0x04EE (0x0002) MISSED OFFSET
+	float                                              aDemoSpawnSelect;                              // 0x04F0 (0x0004) [0x0000000000000004] (CPF_Input)   
+	float                                              DemoSpawnSelectThreshold;                      // 0x04F4 (0x0004) [0x0000000000000000]               
+	float                                              aLookDown;                                     // 0x04F8 (0x0004) [0x0000000000000004] (CPF_Input)   
+	float                                              aTurnRight;                                    // 0x04FC (0x0004) [0x0000000000000004] (CPF_Input)   
+	float                                              aTurnLeft;                                     // 0x0500 (0x0004) [0x0000000000000004] (CPF_Input)   
+	float                                              aFreeLookUp;                                   // 0x0504 (0x0004) [0x0001000000000004] (CPF_Input)   
+	float                                              aFreeLookDown;                                 // 0x0508 (0x0004) [0x0001000000000004] (CPF_Input)   
+	float                                              aFreeLookRight;                                // 0x050C (0x0004) [0x0001000000000004] (CPF_Input)   
+	float                                              aFreeLookLeft;                                 // 0x0510 (0x0004) [0x0001000000000004] (CPF_Input)   
+	float                                              GamepadFreeLookDeadzone;                       // 0x0514 (0x0004) [0x0001000000004000] (CPF_Config)  
+	float                                              MouseFreeLookSafety;                           // 0x0518 (0x0004) [0x0001000000000000]               
+	float                                              MouseFreeLookSpeedFloor;                       // 0x051C (0x0004) [0x0001000000000001] (CPF_Edit)    
+	float                                              MouseFreeLookIdleResetTime;                    // 0x0520 (0x0004) [0x0001000000000001] (CPF_Edit)    
+	float                                              MouseFreeLookMoveTime;                         // 0x0524 (0x0004) [0x0001004000002000] (CPF_Transient | CPF_PrivateWrite)
+	float                                              MouseFreeLookIdleTime;                         // 0x0528 (0x0004) [0x0001004000002000] (CPF_Transient | CPF_PrivateWrite)
+	float                                              aMouseForward;                                 // 0x052C (0x0004) [0x0000000000000004] (CPF_Input)   
+	float                                              aMouseStrafe;                                  // 0x0530 (0x0004) [0x0000000000000004] (CPF_Input)   
+	float                                              aDodgeForward;                                 // 0x0534 (0x0004) [0x0000000000000004] (CPF_Input)   
+	class UProfile_TA*                                 Profile;                                       // 0x0538 (0x0008) [0x0000000000000000]               
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.PlayerInput_TA"))
@@ -33130,6 +33412,10 @@ public:
 	void HandleSetBindingsToUserBindings(class UPlayerInput_X* PlayerInput);
 	void HandleGameplaySettingsLoaded(class UGameplaySettingsSave_TA* GameplaySettingsSave);
 	void HandleProfileGamepadSave(class UProfileGamepadSave_TA* GamepadSave);
+	void ResetMouseFreeLookSafety();
+	float ApplyControllerFreeLookDeadzone(float Raw);
+	float ApplyMouseFreeLookSafety(float Raw);
+	void UpdateMouseFreeLookSafety(float Pitch, float Yaw);
 	void HandleProfilePCSave(class UProfilePCSave_TA* ProfilePCSave);
 	void InitFromProfile(class UProfile_TA* InProfile);
 	void UpdateControlBindings();
@@ -34335,7 +34621,7 @@ public:
 	void HandlePurchaseSuccess(int32_t ShopID, int32_t CostID, const class TArray<struct FOnlineProductData>& PurchasedProducts, const class TArray<struct FCurrency>& PurchasedCurrencies);
 	class UAsyncTask* Purchase(int32_t CostID, int32_t ShopID, int32_t DiscountID, int32_t Count, int32_t ExpectedPriceID, int32_t ExpectedPriceAmount, int32_t ExpectedProductCount, const struct FScriptDelegate& SuccessCallback, const struct FScriptDelegate& optionalFailedCallback);
 	class UAsyncTask* GetCrateShop(int32_t CrateID, const struct FScriptDelegate& Callback, const struct FScriptDelegate& optionalFailedCallback);
-	void GetShopCatalogues(const class TArray<int32_t>& ShopIDs, const struct FScriptDelegate& Callback, const struct FScriptDelegate& optionalFailedCallback);
+	class UAsyncTask* GetShopCatalogues(const class TArray<int32_t>& ShopIDs, const struct FScriptDelegate& Callback, const struct FScriptDelegate& optionalFailedCallback);
 	class UAsyncTask* GetShopCatalogue(int32_t ShopID, const struct FScriptDelegate& Callback, const struct FScriptDelegate& optionalFailedCallback);
 	class UAsyncTask* GetAllShops(const struct FScriptDelegate& Callback, const struct FScriptDelegate& optionalFailedCallback);
 	void InitServiceProvider();
@@ -34433,7 +34719,7 @@ public:
 	class UAsyncTask* GetItemShopNotifications(const struct FScriptDelegate& Callback, const struct FScriptDelegate& optionalFailedCallback);
 	class UAsyncTask* Purchase(const struct FUniqueNetId& PlayerID, int32_t CostID, int32_t ShopID, int32_t DiscountID, int32_t Count, int32_t ExpectedPriceID, int32_t ExpectedPriceAmount, int32_t ExpectedProductCount, const struct FScriptDelegate& SuccessCallback, const struct FScriptDelegate& optionalFailedCallback);
 	class UAsyncTask* GetCrateShop(int32_t CrateID, const struct FScriptDelegate& optionalCallback, const struct FScriptDelegate& optionalFailedCallback);
-	void GetShopCatalogues(const class TArray<int32_t>& ShopIDs, const struct FScriptDelegate& optionalCallback, const struct FScriptDelegate& optionalFailedCallback);
+	class UAsyncTask* GetShopCatalogues(const class TArray<int32_t>& ShopIDs, const struct FScriptDelegate& optionalCallback, const struct FScriptDelegate& optionalFailedCallback);
 	class UAsyncTask* GetShopCatalogue(int32_t ShopID, const struct FScriptDelegate& optionalCallback, const struct FScriptDelegate& optionalFailedCallback);
 	class UAsyncTask* GetAllShops(const struct FScriptDelegate& optionalCallback, const struct FScriptDelegate& optionalFailedCallback);
 };
@@ -34488,7 +34774,7 @@ public:
 	class UAsyncTask* GetItemShopNotifications(const struct FScriptDelegate& Callback, const struct FScriptDelegate& optionalFailedCallback);
 	class UAsyncTask* Purchase(const struct FUniqueNetId& PlayerID, int32_t CostID, int32_t ShopID, int32_t DiscountID, int32_t Count, int32_t ExpectedPriceID, int32_t ExpectedPriceAmount, int32_t ExpectedProductCount, const struct FScriptDelegate& SuccessCallback, const struct FScriptDelegate& optionalFailedCallback);
 	class UAsyncTask* GetCrateShop(int32_t CrateID, const struct FScriptDelegate& optionalCallback, const struct FScriptDelegate& optionalFailedCallback);
-	void GetShopCatalogues(const class TArray<int32_t>& ShopIDs, const struct FScriptDelegate& optionalCallback, const struct FScriptDelegate& optionalFailedCallback);
+	class UAsyncTask* GetShopCatalogues(const class TArray<int32_t>& ShopIDs, const struct FScriptDelegate& optionalCallback, const struct FScriptDelegate& optionalFailedCallback);
 	class UAsyncTask* GetShopCatalogue(int32_t ShopID, const struct FScriptDelegate& optionalCallback, const struct FScriptDelegate& optionalFailedCallback);
 	class UAsyncTask* GetAllShops(const struct FScriptDelegate& optionalCallback, const struct FScriptDelegate& optionalFailedCallback);
 };
@@ -35413,7 +35699,7 @@ public:
 class UKeyRegistrationResponse : public UObject
 {
 public:
-	class FString                                      Account_Id;                                    // 0x0060 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      account_id;                                    // 0x0060 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
 	class FString                                      Environment;                                   // 0x0070 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
 	class FString                                      Expiration;                                    // 0x0080 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
 	class FString                                      Jwt;                                           // 0x0090 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
@@ -37217,27 +37503,27 @@ public:
 };
 
 // Class TAGame.GameEvent_Season_TA
-// 0x00A0 (0x11A0 - 0x1240)
+// 0x00A0 (0x1208 - 0x12A8)
 class AGameEvent_Season_TA : public AGameEvent_Soccar_TA
 {
 public:
-	int32_t                                            PreMatchTime;                                  // 0x11A0 (0x0004) [0x0000000000000001] (CPF_Edit)    
-	uint8_t                                          UnknownData00[0x4];                            // 0x11A4 (0x0004) MISSED OFFSET
-	class USeason_TA*                                  Season;                                        // 0x11A8 (0x0008) [0x0000000000002000] (CPF_Transient)
-	struct FSeasonMatch                                Match;                                         // 0x11B0 (0x001C) [0x0000000000002000] (CPF_Transient)
-	uint8_t                                          UnknownData01[0x4];                            // 0x11CC (0x0004) MISSED OFFSET
-	class UProfile_TA*                                 Profile;                                       // 0x11D0 (0x0008) [0x0000000000002000] (CPF_Transient)
-	class ATeam_TA*                                    HumanTeam;                                     // 0x11D8 (0x0008) [0x0000000000002000] (CPF_Transient)
-	class ATeam_TA*                                    BotTeam;                                       // 0x11E0 (0x0008) [0x0000000000002000] (CPF_Transient)
-	int32_t                                            HumanMatchTeam;                                // 0x11E8 (0x0004) [0x0000000000002000] (CPF_Transient)
-	int32_t                                            BotMatchTeam;                                  // 0x11EC (0x0004) [0x0000000000002000] (CPF_Transient)
-	float                                              SeasonIntroTime;                               // 0x11F0 (0x0004) [0x0000000000000000]               
-	uint32_t                                           bIsChampionShipGame : 1;                       // 0x11F4 (0x0004) [0x0000000000000000] [0x00000001] 
-	uint32_t                                           bIsFirstGameOfSeason : 1;                      // 0x11F4 (0x0004) [0x0000000000000000] [0x00000002] 
-	uint32_t                                           bLastGameOfRegularSeason : 1;                  // 0x11F4 (0x0004) [0x0000000000000000] [0x00000004] 
-	class USimilarSeasonLogos_TA*                      SimilarLogoGroups;                             // 0x11F8 (0x0008) [0x0000000000000000]               
-	class FString                                      TeamOverrides[2];                              // 0x1200 (0x0020) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventWonChampionShip__Delegate;              // 0x1220 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	int32_t                                            PreMatchTime;                                  // 0x1208 (0x0004) [0x0000000000000001] (CPF_Edit)    
+	uint8_t                                          UnknownData00[0x4];                            // 0x120C (0x0004) MISSED OFFSET
+	class USeason_TA*                                  Season;                                        // 0x1210 (0x0008) [0x0000000000002000] (CPF_Transient)
+	struct FSeasonMatch                                Match;                                         // 0x1218 (0x001C) [0x0000000000002000] (CPF_Transient)
+	uint8_t                                          UnknownData01[0x4];                            // 0x1234 (0x0004) MISSED OFFSET
+	class UProfile_TA*                                 Profile;                                       // 0x1238 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class ATeam_TA*                                    HumanTeam;                                     // 0x1240 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class ATeam_TA*                                    BotTeam;                                       // 0x1248 (0x0008) [0x0000000000002000] (CPF_Transient)
+	int32_t                                            HumanMatchTeam;                                // 0x1250 (0x0004) [0x0000000000002000] (CPF_Transient)
+	int32_t                                            BotMatchTeam;                                  // 0x1254 (0x0004) [0x0000000000002000] (CPF_Transient)
+	float                                              SeasonIntroTime;                               // 0x1258 (0x0004) [0x0000000000000000]               
+	uint32_t                                           bIsChampionShipGame : 1;                       // 0x125C (0x0004) [0x0000000000000000] [0x00000001] 
+	uint32_t                                           bIsFirstGameOfSeason : 1;                      // 0x125C (0x0004) [0x0000000000000000] [0x00000002] 
+	uint32_t                                           bLastGameOfRegularSeason : 1;                  // 0x125C (0x0004) [0x0000000000000000] [0x00000004] 
+	class USimilarSeasonLogos_TA*                      SimilarLogoGroups;                             // 0x1260 (0x0008) [0x0000000000000000]               
+	class FString                                      TeamOverrides[2];                              // 0x1268 (0x0020) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventWonChampionShip__Delegate;              // 0x1288 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.GameEvent_Season_TA"))
@@ -37288,11 +37574,11 @@ public:
 };
 
 // Class TAGame.GameEvent_Training_TA
-// 0x0020 (0x1418 - 0x1438)
+// 0x0020 (0x1480 - 0x14A0)
 class AGameEvent_Training_TA : public AGameEvent_Tutorial_TA
 {
 public:
-	struct FScriptDelegate                             __EventTrainingCompleted__Delegate;            // 0x1418 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventTrainingCompleted__Delegate;            // 0x1480 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.GameEvent_Training_TA"))
@@ -37345,15 +37631,15 @@ public:
 };
 
 // Class TAGame.GameEvent_Breakout_TA
-// 0x0018 (0x11A0 - 0x11B8)
+// 0x0018 (0x1208 - 0x1220)
 class AGameEvent_Breakout_TA : public AGameEvent_Soccar_TA
 {
 public:
-	uint32_t                                           bOnlyResetScoredOnTeam : 1;                    // 0x11A0 (0x0004) [0x0000000000000000] [0x00000001] 
-	uint32_t                                           bResetOvertime : 1;                            // 0x11A0 (0x0004) [0x0000000000000000] [0x00000002] 
-	uint8_t                                            LastScoredOnTeam;                              // 0x11A4 (0x0001) [0x0000000000000000]               
-	uint8_t                                          UnknownData00[0x3];                            // 0x11A5 (0x0003) MISSED OFFSET
-	class TArray<class ABreakOutActor_Platform_TA*>    Platforms;                                     // 0x11A8 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
+	uint32_t                                           bOnlyResetScoredOnTeam : 1;                    // 0x1208 (0x0004) [0x0000000000000000] [0x00000001] 
+	uint32_t                                           bResetOvertime : 1;                            // 0x1208 (0x0004) [0x0000000000000000] [0x00000002] 
+	uint8_t                                            LastScoredOnTeam;                              // 0x120C (0x0001) [0x0000000000000000]               
+	uint8_t                                          UnknownData00[0x3];                            // 0x120D (0x0003) MISSED OFFSET
+	class TArray<class ABreakOutActor_Platform_TA*>    Platforms;                                     // 0x1210 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.GameEvent_Breakout_TA"))
@@ -37546,7 +37832,7 @@ public:
 };
 
 // Class TAGame.AdManager_TA
-// 0x0060 (0x0060 - 0x00C0)
+// 0x006C (0x0060 - 0x00CC)
 class UAdManager_TA : public UObject
 {
 public:
@@ -37559,19 +37845,36 @@ public:
 	uint8_t                                          UnknownData00[0x4];                            // 0x00A4 (0x0004) MISSED OFFSET
 	class UAdManagerConfig_TA*                         AdConfig;                                      // 0x00A8 (0x0008) [0x0000800000000000]               
 	class TArray<struct FAdInfo>                       Ads;                                           // 0x00B0 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
+	EAdsSource                                         AdsSource;                                     // 0x00C0 (0x0001) [0x0000000000002000] (CPF_Transient)
+	EMapAdsState                                       MapAdsState;                                   // 0x00C1 (0x0001) [0x0000000000002000] (CPF_Transient)
+	uint8_t                                          UnknownData01[0x2];                            // 0x00C2 (0x0002) MISSED OFFSET
+	int32_t                                            MapAdsRequestID;                               // 0x00C4 (0x0004) [0x0000000000002000] (CPF_Transient)
+	uint32_t                                           bRewalkAds : 1;                                // 0x00C8 (0x0004) [0x0000000000002000] [0x00000001] (CPF_Transient)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.AdManager_TA"))
 	void AddBillboardMeshRequest(class UStaticMeshComponent* Mesh);
+	void RequestAdsWithoutArenaAds();
+	class URPC_ArenaAdsGet_TA* CreateArenaAdsRequest();
+	void RequestArenaAds();
 	void HandlePsyNetConnected();
 	void BatchBillboardRequestsTimer();
 	void RequestBillboardMeshUpdate(class UStaticMeshComponent* Mesh);
+	void MarkMapAdsResolved();
 	void CompleteBillboardMeshRequests();
 	class UTexture2DDynamic* GetCachedAdForZoneID(int32_t ZoneID);
-	void HandleOnlineImageDownloaded(class UTexture2DDynamic* Texture, class UError* Error);
+	void HandleOnlineImageDownloaded(class UTexture2DDynamic* Texture, class UError* Error, int32_t DownloadRequestID);
 	void GetNextImage();
-	void HandleGetImageURLResponse(class URPC_AdsGet_TA* RPC);
-	void HandleAdsFromConfig(int32_t MapIndex);
+	bool IsImageUsed(const class FString& URL);
+	bool IsUsableAd(const struct FAdInfo& Ad);
+	bool HasUsableAd(class TArray<struct FAdInfo>& outInAds);
+	void HandleArenaAdsResponse(class URPC_ArenaAdsGet_TA* RPC, int32_t RequestID);
+	void HandleGetImageURLResponse(class URPC_AdsGet_TA* RPC, int32_t RequestID);
+	void ApplyAds(const class TArray<struct FAdInfo>& InAds, EAdsSource Source);
+	void ReleaseUnusedAdImages();
+	void HandleDeviceSuspend();
+	void HandlePsyNetLoggedOut();
+	void CancelMapAds();
 	void ClearAllRequests(const class FString& MapName);
 	void ClearExpiredImages();
 	void eventConstruct();
@@ -37591,14 +37894,118 @@ public:
 };
 
 // Class TAGame.AdManagerConfig_TA
-// 0x0010 (0x0078 - 0x0088)
+// 0x0014 (0x0078 - 0x008C)
 class UAdManagerConfig_TA : public UOnlineConfig_X
 {
 public:
 	class TArray<struct FMapAds>                       Ads;                                           // 0x0078 (0x0010) [0x0000000000400001] (CPF_Edit | CPF_NeedCtorLink)
+	uint32_t                                           bUseArenaAdsService : 1;                       // 0x0088 (0x0004) [0x0000000000000001] [0x00000001] (CPF_Edit)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.AdManagerConfig_TA"))
+};
+
+// Class TAGame.__AdManager_TA__GetNextImage_0x1
+// 0x0004 (0x0060 - 0x0064)
+class U__AdManager_TA__GetNextImage_0x1 : public UObject
+{
+public:
+	int32_t                                            DownloadRequestID;                             // 0x0060 (0x0004) [0x0000000000000000]               
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.__AdManager_TA__GetNextImage_0x1"))
+	void __AdManager_TA__GetNextImage_0x1(class UTexture2DDynamic* Tex, class UError* Err);
+};
+
+// Class TAGame.__AdManager_TA__RequestAdsWithoutArenaAds_0x1
+// 0x0004 (0x0060 - 0x0064)
+class U__AdManager_TA__RequestAdsWithoutArenaAds_0x1 : public UObject
+{
+public:
+	int32_t                                            RequestID;                                     // 0x0060 (0x0004) [0x0000000000000000]               
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.__AdManager_TA__RequestAdsWithoutArenaAds_0x1"))
+	void __AdManager_TA__RequestAdsWithoutArenaAds_0x1(class URPC_X* RPC);
+};
+
+// Class TAGame.ProfileGameplaySave_TA
+// 0x00E4 (0x00EC - 0x01D0)
+class UProfileGameplaySave_TA : public UJsonSaveObject_TA
+{
+public:
+	uint8_t                                          UnknownData00[0x4];                            // 0x00EC (0x0004) MISSED OFFSET
+	uint32_t                                           bMetric : 1;                                   // 0x00F0 (0x0004) [0x0008000000000000] [0x00000001] 
+	uint32_t                                           bTeamColoredBoostMeter : 1;                    // 0x00F0 (0x0004) [0x0000000000000000] [0x00000002] 
+	uint32_t                                           bDisableDivisions : 1;                         // 0x00F0 (0x0004) [0x0000000000000000] [0x00000004] 
+	uint32_t                                           bDisableDivisionsSports : 1;                   // 0x00F0 (0x0004) [0x0000000000000000] [0x00000008] 
+	uint32_t                                           bAnonymizeTeammates : 1;                       // 0x00F0 (0x0004) [0x0009000000000000] [0x00000010] 
+	uint32_t                                           bAnonymizeOpponents : 1;                       // 0x00F0 (0x0004) [0x0009000000000000] [0x00000020] 
+	uint32_t                                           bHideMatchmakingStatus : 1;                    // 0x00F0 (0x0004) [0x0001000000000000] [0x00000040] 
+	uint32_t                                           bAllowTargetedNews_Experience : 1;             // 0x00F0 (0x0004) [0x0009000000000000] [0x00000080] 
+	uint32_t                                           bAllowTargetedNews_Marketing : 1;              // 0x00F0 (0x0004) [0x0009000000000000] [0x00000100] 
+	uint32_t                                           bAllowTargetedNews_Functional : 1;             // 0x00F0 (0x0004) [0x0001000000000000] [0x00000200] 
+	uint32_t                                           bHideHUD : 1;                                  // 0x00F0 (0x0004) [0x0001000000000000] [0x00000400] 
+	uint32_t                                           bAutoSkipGoalReplay : 1;                       // 0x00F0 (0x0004) [0x0001000000000000] [0x00000800] 
+	uint32_t                                           bPolicyRemediationPreviouslyIssued : 1;        // 0x00F0 (0x0004) [0x0001000000000000] [0x00001000] 
+	EHUDMessageLevel                                   HUDMessageThreshold;                           // 0x00F4 (0x0001) [0x0000000000000000]               
+	ERankInfoDisplayType                               RankInfoDisplayType;                           // 0x00F5 (0x0001) [0x0000000000000000]               
+	ENameplateMode                                     NameplateMode;                                 // 0x00F6 (0x0001) [0x0000000000000000]               
+	EAnonymizationTargets                              AnonymizeOwnName;                              // 0x00F7 (0x0001) [0x0001000000000000]               
+	EVisibleMMRPreference                              VisibleMMRPreference;                          // 0x00F8 (0x0001) [0x0001000000000000]               
+	uint8_t                                          UnknownData01[0x3];                            // 0x00F9 (0x0003) MISSED OFFSET
+	float                                              MaxMatchmakingDelay;                           // 0x00FC (0x0004) [0x0001000000000000]               
+	class FString                                      TARGETING_EXPERIENCE;                          // 0x0100 (0x0010) [0x0001000000400002] (CPF_Const | CPF_NeedCtorLink)
+	class FString                                      TARGETING_MARKETING;                           // 0x0110 (0x0010) [0x0001000000400002] (CPF_Const | CPF_NeedCtorLink)
+	class FString                                      TARGETING_FUNCTIONAL;                          // 0x0120 (0x0010) [0x0001000000400002] (CPF_Const | CPF_NeedCtorLink)
+	struct FScriptDelegate                             __bMetric__ChangeNotify;                       // 0x0130 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __bAnonymizeTeammates__ChangeNotify;           // 0x0150 (0x0020) [0x0001000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __bAnonymizeOpponents__ChangeNotify;           // 0x0170 (0x0020) [0x0001000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __bAllowTargetedNews_Experience__ChangeNotify; // 0x0190 (0x0020) [0x0001000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __bAllowTargetedNews_Marketing__ChangeNotify;  // 0x01B0 (0x0020) [0x0001000000400000] (CPF_NeedCtorLink)
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.ProfileGameplaySave_TA"))
+	void __ProfileGameplaySave_TA__GetVersionDelegates_0x1(class UObject* SaveObj);
+	void __bAllowTargetedNews_Marketing__ChangeNotifyFunc();
+	void __bAllowTargetedNews_Experience__ChangeNotifyFunc();
+	void __bAnonymizeOpponents__ChangeNotifyFunc();
+	void __bAnonymizeTeammates__ChangeNotifyFunc();
+	void __bMetric__ChangeNotifyFunc();
+	static bool GetMetricDefaultValue();
+	void GetVersionDelegates(class TArray<struct FScriptDelegate>& outVersionDelegates);
+	class TArray<class FString> GetTargetedNewsPermissions();
+	void OnCreate();
+};
+
+// Class TAGame.RPC_ArenaAdsGet_TA
+// 0x0030 (0x0100 - 0x0130)
+class URPC_ArenaAdsGet_TA : public URPC_X
+{
+public:
+	class FString                                      MapName;                                       // 0x0100 (0x0010) [0x0000004000400000] (CPF_NeedCtorLink | CPF_PrivateWrite)
+	class TArray<class FString>                        AllowedContentTypes;                           // 0x0110 (0x0010) [0x0000004000400000] (CPF_NeedCtorLink | CPF_PrivateWrite)
+	class TArray<struct FArenaAdContentItem>           Ads;                                           // 0x0120 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.RPC_ArenaAdsGet_TA"))
+	void GetAds(class TArray<struct FAdInfo>& outOutAds);
+	static class FString LargestImageURL(class TArray<struct FImageContent>& outImages);
+	static bool IsAdSchema(const class FString& SchemaName);
+	class URPC_ArenaAdsGet_TA* SetAllowedContentTypes(const class TArray<class FString>& InAllowedContentTypes);
+	class URPC_ArenaAdsGet_TA* SetMapName(const class FString& inMapName);
+};
+
+// Class TAGame.__AdManager_TA__RequestArenaAds_0x1
+// 0x0004 (0x0060 - 0x0064)
+class U__AdManager_TA__RequestArenaAds_0x1 : public UObject
+{
+public:
+	int32_t                                            RequestID;                                     // 0x0060 (0x0004) [0x0000000000000000]               
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.__AdManager_TA__RequestArenaAds_0x1"))
+	void __AdManager_TA__RequestArenaAds_0x1(class URPC_X* RPC);
 };
 
 // Class TAGame.RumblePickups_TA
@@ -38324,6 +38731,9 @@ public:
 	bool AllowTargetSelect();
 	void HandleMaxProximityDistanceChanged();
 	void ReplicateChangesToServer();
+	bool HasFreeLookAnchor();
+	bool IsFreeLookAnchorOff();
+	void SetFreeLookAnchorOff();
 	void ServerSetFreeLookAnchorReliable(uint8_t Pitch, uint8_t Yaw);
 	void ServerSetFreeLookAnchor(uint8_t Pitch, uint8_t Yaw);
 	void SetFreeLookAnchor(uint8_t Pitch, uint8_t Yaw);
@@ -38446,6 +38856,7 @@ public:
 	void HandleAddLocalFX(class USeqAct_AttachFX_TA* SeqAct);
 	void HandleInputTypeChanged(class UGFxShell_X* InShell);
 	void InitializeFor(class APlayerController* PC);
+	void eventUpdateCamera(float DeltaTime);
 	void EventCameraTargetChanged(class ACamera_TA* Camera, class AActor* Target);
 };
 
@@ -38503,6 +38914,8 @@ public:
 	uint32_t                                           bShowCarHUD : 1;                               // 0x0090 (0x0004) [0x0000000000000001] [0x00000001] (CPF_Edit)
 	uint32_t                                           bAllowRearCamera : 1;                          // 0x0090 (0x0004) [0x0000000000000002] [0x00000002] (CPF_Const)
 	uint32_t                                           bFreeLookActive : 1;                           // 0x0090 (0x0004) [0x0001008000002000] [0x00000004] (CPF_Transient | CPF_ProtectedWrite)
+	uint32_t                                           bFreeLookRecenterPending : 1;                  // 0x0090 (0x0004) [0x0001008000002000] [0x00000008] (CPF_Transient | CPF_ProtectedWrite)
+	uint32_t                                           bFreeLookRecentering : 1;                      // 0x0090 (0x0004) [0x0001008000002000] [0x00000010] (CPF_Transient | CPF_ProtectedWrite)
 	struct FCameraOrientation                          LastCalculatedPOV;                             // 0x0094 (0x002C) [0x0000000000002000] (CPF_Transient)
 	float                                              StateStartTime;                                // 0x00C0 (0x0004) [0x0000000000002000] (CPF_Transient)
 	struct FRotator                                    FreeLookOffset;                                // 0x00C4 (0x000C) [0x0001008000002000] (CPF_Transient | CPF_ProtectedWrite)
@@ -38515,16 +38928,17 @@ public:
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.CameraState_TA"))
-	void TurnOffFreeLook();
+	void TurnOffFreeLook(bool optionalBRecentering);
 	void ApplyFreeLookOffset(const struct FRotator& Offset, struct FCameraOrientation& outOutPOV);
 	void ApplyFreeLook(struct FCameraOrientation& outOutPOV);
 	void WriteFreeLookOffset(float TargetPitch, float TargetYaw, float RawPitch, float RawYaw, float DeltaTime);
 	void UpdateFreeLookInput(float DeltaTime);
 	void UpdateFreeLook(float DeltaTime);
+	bool ShouldEngageFreeLook();
 	bool IsFreeLookAllowed();
-	bool IsFreeLookPossible();
-	static float NormalizeFreeLookAxisForRemote(float Raw, bool bDigital, bool bMouseAndKb, float Deadzone, float DeltaTime);
-	static float ApplyControllerDeadzone(float Raw, float Deadzone);
+	bool IsFreeLookEnabled();
+	bool IsUsingRearCamera();
+	static float NormalizeFreeLookAxisForRemote(float Raw, bool bDigital, bool bMouseAndKb, float DeltaTime);
 	static float GetDigitalToControllerScale();
 	static float GetKBMToControllerScale();
 	struct FCameraOrientation GetLastCalculatedPOV();
@@ -40198,12 +40612,13 @@ public:
 	uint32_t                                           bFreecam : 1;                                  // 0x0144 (0x0004) [0x0000000000000000] [0x00000008] 
 	uint32_t                                           bPrefersSecondaryCamera : 1;                   // 0x0144 (0x0004) [0x0000000000000000] [0x00000010] 
 	uint32_t                                           bToggleSecondaryCamera : 1;                    // 0x0144 (0x0004) [0x0008000000000000] [0x00000020] 
-	uint32_t                                           bToggleRearCamera : 1;                         // 0x0144 (0x0004) [0x0000000000000000] [0x00000040] 
-	uint32_t                                           bUseBallIndicator : 1;                         // 0x0144 (0x0004) [0x0000000000000000] [0x00000080] 
-	uint32_t                                           bUseBallCamIndicator : 1;                      // 0x0144 (0x0004) [0x0000000000000000] [0x00000100] 
-	uint32_t                                           bEnableCameraShake : 1;                        // 0x0144 (0x0004) [0x0000000000000000] [0x00000200] 
-	uint32_t                                           bDirectorAllowCameraBlending : 1;              // 0x0144 (0x0004) [0x0000000000000000] [0x00000400] 
-	uint32_t                                           bReplayScorerView : 1;                         // 0x0144 (0x0004) [0x0001000000000000] [0x00000800] 
+	uint32_t                                           bDisableFreeLookInBallCam : 1;                 // 0x0144 (0x0004) [0x0001000000000000] [0x00000040] 
+	uint32_t                                           bToggleRearCamera : 1;                         // 0x0144 (0x0004) [0x0000000000000000] [0x00000080] 
+	uint32_t                                           bUseBallIndicator : 1;                         // 0x0144 (0x0004) [0x0000000000000000] [0x00000100] 
+	uint32_t                                           bUseBallCamIndicator : 1;                      // 0x0144 (0x0004) [0x0000000000000000] [0x00000200] 
+	uint32_t                                           bEnableCameraShake : 1;                        // 0x0144 (0x0004) [0x0000000000000000] [0x00000400] 
+	uint32_t                                           bDirectorAllowCameraBlending : 1;              // 0x0144 (0x0004) [0x0000000000000000] [0x00000800] 
+	uint32_t                                           bReplayScorerView : 1;                         // 0x0144 (0x0004) [0x0001000000000000] [0x00001000] 
 	ECameraSettingsPreset                              CameraSettingsPreset;                          // 0x0148 (0x0001) [0x0000000000004000] (CPF_Config)  
 	uint8_t                                          UnknownData01[0x3];                            // 0x0149 (0x0003) MISSED OFFSET
 	float                                              DirectorMinChangeTeamFocusTime;                // 0x014C (0x0004) [0x0000000000000000]               
@@ -40292,6 +40707,7 @@ public:
 	uint32_t                                           bFirstExecution : 1;                           // 0x01DC (0x0004) [0x0000000000002000] [0x00000001] (CPF_Transient)
 	uint32_t                                           bOnGround : 1;                                 // 0x01DC (0x0004) [0x0000000000002000] [0x00000002] (CPF_Transient)
 	uint32_t                                           bLastStateWasLookAtBall : 1;                   // 0x01DC (0x0004) [0x0001000000002000] [0x00000004] (CPF_Transient)
+	uint32_t                                           bRestoreBallCamOnHoldRelease : 1;              // 0x01DC (0x0004) [0x0001000000002000] [0x00000008] (CPF_Transient)
 	struct FVector                                     GroundNormal;                                  // 0x01E0 (0x000C) [0x0000000000002000] (CPF_Transient)
 	float                                              CameraStartDistance;                           // 0x01EC (0x0004) [0x0000000000000000]               
 	class UCameraConfig_TA*                            Config;                                        // 0x01F0 (0x0008) [0x0000800000000000]               
@@ -40346,6 +40762,7 @@ public:
 	void CopyInterpStateFrom(class UCameraState_Car_TA* Source);
 	void ResetToCarView();
 	void HandleCarRefUpdated();
+	bool ShouldRecenterOnBallCamExit(class UCameraState_LookAtBall_TA* PrevLookAtBall);
 	void BeginCameraState(class UCameraState_X* optionalPreviousState);
 };
 
@@ -40410,12 +40827,14 @@ public:
 };
 
 // Class TAGame.CameraState_LookAtBall_TA
-// 0x0008 (0x0310 - 0x0318)
+// 0x000C (0x0310 - 0x031C)
 class UCameraState_LookAtBall_TA : public UCameraState_BallCam_TA
 {
 public:
 	float                                              BlendTime;                                     // 0x0310 (0x0004) [0x0001000000002000] (CPF_Transient)
 	float                                              BlendTimeElapsed;                              // 0x0314 (0x0004) [0x0001000000002000] (CPF_Transient)
+	uint32_t                                           bRecenterOnExit : 1;                           // 0x0318 (0x0004) [0x0001000000002000] [0x00000001] (CPF_Transient)
+	uint32_t                                           bRestoreOnHoldRelease : 1;                     // 0x0318 (0x0004) [0x0001000000002000] [0x00000002] (CPF_Transient)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.CameraState_LookAtBall_TA"))
@@ -41192,7 +41611,7 @@ public:
 	struct FLoadoutData GetCurrentLoadout();
 	void SetPreviewSlot(class UProductSlot_TA* Slot);
 	void SetPreviewSlotIndex(int32_t SlotIndex);
-	void SetPreviewProduct(int32_t SlotIdx, int32_t ProductID, const struct FProductInstanceID& optionalOnlineID, int32_t optionalTeamIdx, bool optionalBUsePrimaryBaseLoadout);
+	void SetPreviewProduct(int32_t SlotIdx, int32_t ProductID, const struct FProductInstanceID& optionalOnlineID, int32_t optionalTeamIdx, bool optionalBUsePrimaryBaseLoadout, const struct FKeyedCarColorOverrides& optionalESportColorOverrides);
 	void SetFullLoadout(float ActivateSlotDelay, struct FLoadoutData& outInLoadout, class TArray<class UProductSlot_TA*>& outChangedSlots);
 	void HandleCarSwapComplete();
 	void UpdateWheel(const struct FAssetLoadResult& Result);
@@ -41708,6 +42127,7 @@ public:
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.TeamColorPreferences_TA"))
 	void EventPropertyChangeFunc();
+	bool IsPlaylistForcingDefaultColors();
 	bool AllowCustomTeamColors();
 };
 
@@ -41873,11 +42293,11 @@ public:
 };
 
 // Class TAGame.Car_Freeplay_TA
-// 0x0010 (0x0D20 - 0x0D30)
+// 0x0010 (0x0D30 - 0x0D40)
 class ACar_Freeplay_TA : public ACar_TA
 {
 public:
-	class TArray<struct FLinearColor>                  CarColors;                                     // 0x0D20 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	class TArray<struct FLinearColor>                  CarColors;                                     // 0x0D30 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.Car_Freeplay_TA"))
@@ -42034,7 +42454,7 @@ public:
 };
 
 // Class TAGame.Car_Season_TA
-// 0x0000 (0x0D20 - 0x0D20)
+// 0x0000 (0x0D30 - 0x0D30)
 class ACar_Season_TA : public ACar_TA
 {
 public:
@@ -42357,10 +42777,11 @@ public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.ChallengeDefaultManager_TA"))
 	bool __ChallengeDefaultManager_TA__ProcessChallengesPushedNotifications_0x2(int32_t C);
 	int32_t __ChallengeDefaultManager_TA__ProcessChallengesPushedNotifications_0x1(class UChallengeDefault_TA* C);
-	void __ChallengeDefaultManager_TA__AddDefaultChallenges_0x1(class UChallengeFolder_TA* F);
-	void __ChallengeDefaultManager_TA__Cheat_SetFolders_0x1(class UChallengeFolder_TA* F);
+	void __ChallengeDefaultManager_TA__SetFolders_0x2(class UChallengeFolder_TA* F);
+	void __ChallengeDefaultManager_TA__SetFolders_0x1(class UChallengeFolder_TA* F);
 	void Cheat_AddFolder(class UChallengeFolder_TA* InFolder);
 	void Cheat_SetFolders(class TArray<class UChallengeFolder_TA*>& outInFolders);
+	void SetFolders(class TArray<class UChallengeFolder_TA*>& outInFolders);
 	class TArray<class UChallengeFolder_TA*> GetSubFolders(const class FString& CodeName);
 	class UChallengeFolder_TA* FindFolder(class FString& outFindCodeName);
 	int32_t FindChallengeIndex(int32_t Id);
@@ -42789,15 +43210,15 @@ public:
 };
 
 // Class TAGame.GameEvent_Tutorial_Basic_TA
-// 0x0024 (0x1418 - 0x143C)
+// 0x0024 (0x1480 - 0x14A4)
 class AGameEvent_Tutorial_Basic_TA : public AGameEvent_Tutorial_TA
 {
 public:
-	int32_t                                            CurrentScore;                                  // 0x1418 (0x0004) [0x0000000000000000]               
-	int32_t                                            TotalRounds;                                   // 0x141C (0x0004) [0x0000000000000000]               
-	int32_t                                            CurrentRounds;                                 // 0x1420 (0x0004) [0x0000000000000000]               
-	struct FVector                                     InitialLocation;                               // 0x1424 (0x000C) [0x0000000000000000]               
-	struct FRotator                                    InitialRotation;                               // 0x1430 (0x000C) [0x0000000000000000]               
+	int32_t                                            CurrentScore;                                  // 0x1480 (0x0004) [0x0000000000000000]               
+	int32_t                                            TotalRounds;                                   // 0x1484 (0x0004) [0x0000000000000000]               
+	int32_t                                            CurrentRounds;                                 // 0x1488 (0x0004) [0x0000000000000000]               
+	struct FVector                                     InitialLocation;                               // 0x148C (0x000C) [0x0000000000000000]               
+	struct FRotator                                    InitialRotation;                               // 0x1498 (0x000C) [0x0000000000000000]               
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.GameEvent_Tutorial_Basic_TA"))
@@ -42817,18 +43238,18 @@ public:
 };
 
 // Class TAGame.GameEvent_Tutorial_Advanced_TA
-// 0x0004 (0x143C - 0x1440)
+// 0x0004 (0x14A4 - 0x14A8)
 class AGameEvent_Tutorial_Advanced_TA : public AGameEvent_Tutorial_Basic_TA
 {
 public:
-	uint8_t                                          UnknownData00[0x4];                            // 0x143C (0x0004) MISSED OFFSET
+	uint8_t                                          UnknownData00[0x4];                            // 0x14A4 (0x0004) MISSED OFFSET
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.GameEvent_Tutorial_Advanced_TA"))
 };
 
 // Class TAGame.RPC_Challenge_TrainingComplete_TA
-// 0x0088 (0x0100 - 0x0188)
+// 0x0098 (0x0100 - 0x0198)
 class URPC_Challenge_TrainingComplete_TA : public URPC_X
 {
 public:
@@ -42840,9 +43261,11 @@ public:
 	uint32_t                                           bHasModifiers : 1;                             // 0x0170 (0x0004) [0x0000000000000000] [0x00000001] 
 	uint8_t                                          UnknownData00[0x4];                            // 0x0174 (0x0004) MISSED OFFSET
 	class FString                                      CustomTrainingType;                            // 0x0178 (0x0010) [0x0000000000402002] (CPF_Const | CPF_Transient | CPF_NeedCtorLink)
+	class FString                                      AerialTargetsTrainingType;                     // 0x0188 (0x0010) [0x0000000000402002] (CPF_Const | CPF_Transient | CPF_NeedCtorLink)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.RPC_Challenge_TrainingComplete_TA"))
+	class URPC_Challenge_TrainingComplete_TA* SetFromAerialTargets(int32_t BestStreak);
 	class URPC_Challenge_TrainingComplete_TA* SetFromCustomTrainingData(class AGameEvent_TrainingEditor_TA* GameEvent, bool bModifiers);
 	class URPC_Challenge_TrainingComplete_TA* SetFromTrainingData(struct FSavedTrainingData& outTrainingData);
 	class URPC_Challenge_TrainingComplete_TA* SetFromTraining(class AGameEvent_Training_TA* Training);
@@ -42964,7 +43387,7 @@ public:
 };
 
 // Class TAGame.CheckoutErrors_TA
-// 0x0028 (0x0080 - 0x00A8)
+// 0x0030 (0x0080 - 0x00B0)
 class UCheckoutErrors_TA : public UErrorList
 {
 public:
@@ -42973,6 +43396,7 @@ public:
 	class UErrorType*                                  TransactionInProgress;                         // 0x0090 (0x0008) [0x0000000000000002] (CPF_Const)   
 	class UErrorType*                                  InvalidNumberOfItemsInCart;                    // 0x0098 (0x0008) [0x0000000000000002] (CPF_Const)   
 	class UErrorType*                                  InvalidItemsInCart;                            // 0x00A0 (0x0008) [0x0000000000000002] (CPF_Const)   
+	class UErrorType*                                  PascalError;                                   // 0x00A8 (0x0008) [0x0000000000000002] (CPF_Const)   
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.CheckoutErrors_TA"))
@@ -43028,7 +43452,7 @@ public:
 };
 
 // Class TAGame.CinematicsCar_TA
-// 0x0000 (0x0D20 - 0x0D20)
+// 0x0000 (0x0D30 - 0x0D30)
 class ACinematicsCar_TA : public ACar_TA
 {
 public:
@@ -43412,11 +43836,11 @@ public:
 };
 
 // Class TAGame.CrowdSoundManager_Knockout_TA
-// 0x0008 (0x0140 - 0x0148)
+// 0x0008 (0x0148 - 0x0150)
 class UCrowdSoundManager_Knockout_TA : public UCrowdSoundManagerBase_TA
 {
 public:
-	class UCrowdSoundSettings_Knockout_TA*             Settings;                                      // 0x0140 (0x0008) [0x0001000004400009] (CPF_Edit | CPF_ExportObject | CPF_NeedCtorLink | CPF_EditInline)
+	class UCrowdSoundSettings_Knockout_TA*             Settings;                                      // 0x0148 (0x0008) [0x0001000004400009] (CPF_Edit | CPF_ExportObject | CPF_NeedCtorLink | CPF_EditInline)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.CrowdSoundManager_Knockout_TA"))
@@ -43457,57 +43881,57 @@ public:
 };
 
 // Class TAGame.CrowdSounds_Knockout_TA
-// 0x0194 (0x00FC - 0x0290)
+// 0x0194 (0x0104 - 0x0298)
 class UCrowdSounds_Knockout_TA : public UCrowdSoundsBase_TA
 {
 public:
-	uint8_t                                          UnknownData00[0x4];                            // 0x00FC (0x0004) MISSED OFFSET
-	struct FCrowdExcitementSounds                      HeavyHit;                                      // 0x0100 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
-	struct FCrowdExcitementSounds                      LightHit;                                      // 0x0128 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
-	struct FCrowdExcitementSounds                      AerialHeavyHit;                                // 0x0150 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
-	struct FCrowdExcitementSounds                      AerialLightHit;                                // 0x0178 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
-	struct FCrowdExcitementSounds                      HeavyBlock;                                    // 0x01A0 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
-	struct FCrowdExcitementSounds                      LightBlock;                                    // 0x01C8 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
-	struct FCrowdExcitementSounds                      Knockout;                                      // 0x01F0 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
-	struct FCrowdExcitementSounds                      Death;                                         // 0x0218 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
-	struct FCrowdExcitementSounds                      Throw;                                         // 0x0240 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
-	struct FCrowdExcitementSounds                      Grab;                                          // 0x0268 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
+	uint8_t                                          UnknownData00[0x4];                            // 0x0104 (0x0004) MISSED OFFSET
+	struct FCrowdExcitementSounds                      HeavyHit;                                      // 0x0108 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
+	struct FCrowdExcitementSounds                      LightHit;                                      // 0x0130 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
+	struct FCrowdExcitementSounds                      AerialHeavyHit;                                // 0x0158 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
+	struct FCrowdExcitementSounds                      AerialLightHit;                                // 0x0180 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
+	struct FCrowdExcitementSounds                      HeavyBlock;                                    // 0x01A8 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
+	struct FCrowdExcitementSounds                      LightBlock;                                    // 0x01D0 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
+	struct FCrowdExcitementSounds                      Knockout;                                      // 0x01F8 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
+	struct FCrowdExcitementSounds                      Death;                                         // 0x0220 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
+	struct FCrowdExcitementSounds                      Throw;                                         // 0x0248 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
+	struct FCrowdExcitementSounds                      Grab;                                          // 0x0270 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.CrowdSounds_Knockout_TA"))
 };
 
 // Class TAGame.CrowdSoundManager_TA
-// 0x0068 (0x0140 - 0x01A8)
+// 0x0068 (0x0148 - 0x01B0)
 class UCrowdSoundManager_TA : public UCrowdSoundManagerBase_TA
 {
 public:
-	class UCrowdSoundSettings_TA*                      Settings;                                      // 0x0140 (0x0008) [0x0001000004400009] (CPF_Edit | CPF_ExportObject | CPF_NeedCtorLink | CPF_EditInline)
-	float                                              DefenseZoneTime;                               // 0x0148 (0x0004) [0x0001000000002000] (CPF_Transient)
-	float                                              LastBallHitNoiseTime;                          // 0x014C (0x0004) [0x0001000000002000] (CPF_Transient)
-	int32_t                                            LastBallHitNoiseLevel;                         // 0x0150 (0x0004) [0x0001000000002000] (CPF_Transient)
-	float                                              TimeSinceLastGoal;                             // 0x0154 (0x0004) [0x0001000000002000] (CPF_Transient)
-	int32_t                                            LeadChanges;                                   // 0x0158 (0x0004) [0x0001000000002000] (CPF_Transient)
-	float                                              OpenGoalTime;                                  // 0x015C (0x0004) [0x0001000000002000] (CPF_Transient)
-	float                                              NearGoalTime;                                  // 0x0160 (0x0004) [0x0001000000002000] (CPF_Transient)
-	float                                              FastBreakTime;                                 // 0x0164 (0x0004) [0x0001000000002000] (CPF_Transient)
-	uint32_t                                           bFastBreakInProgress : 1;                      // 0x0168 (0x0004) [0x0001000000002000] [0x00000001] (CPF_Transient)
-	uint32_t                                           bShotInProgress : 1;                           // 0x0168 (0x0004) [0x0001000000002000] [0x00000002] (CPF_Transient)
-	uint32_t                                           bAerialInProgress : 1;                         // 0x0168 (0x0004) [0x0001000000002000] [0x00000004] (CPF_Transient)
-	uint32_t                                           bWaitingForKickoffTouch : 1;                   // 0x0168 (0x0004) [0x0001000000002000] [0x00000008] (CPF_Transient)
-	uint32_t                                           bWaitingForTenseClear : 1;                     // 0x0168 (0x0004) [0x0001000000002000] [0x00000010] (CPF_Transient)
-	uint8_t                                          UnknownData00[0x4];                            // 0x016C (0x0004) MISSED OFFSET
-	class UGoal_TA*                                    ShotGoal;                                      // 0x0170 (0x0008) [0x0001000004082008] (CPF_ExportObject | CPF_Transient | CPF_Component | CPF_EditInline)
-	float                                              ShotMaxScorability;                            // 0x0178 (0x0004) [0x0001000000002000] (CPF_Transient)
-	float                                              LastShotTime;                                  // 0x017C (0x0004) [0x0001000000002000] (CPF_Transient)
-	float                                              AerialDuration;                                // 0x0180 (0x0004) [0x0001000000002000] (CPF_Transient)
-	float                                              LastAerialTime;                                // 0x0184 (0x0004) [0x0001000000002000] (CPF_Transient)
-	float                                              TenseNearGoalTime;                             // 0x0188 (0x0004) [0x0001000000002000] (CPF_Transient)
-	int32_t                                            LastScoreSeparation;                           // 0x018C (0x0004) [0x0001000000002000] (CPF_Transient)
-	int32_t                                            ScoreSeparationTrend;                          // 0x0190 (0x0004) [0x0001000000002000] (CPF_Transient)
-	class FName                                        LastScoreState;                                // 0x0194 (0x0008) [0x0001000000002000] (CPF_Transient)
-	uint8_t                                          UnknownData01[0x4];                            // 0x019C (0x0004) MISSED OFFSET
-	class USFXConfig_TA*                               SFXConfig;                                     // 0x01A0 (0x0008) [0x0001800000000000]               
+	class UCrowdSoundSettings_TA*                      Settings;                                      // 0x0148 (0x0008) [0x0001000004400009] (CPF_Edit | CPF_ExportObject | CPF_NeedCtorLink | CPF_EditInline)
+	float                                              DefenseZoneTime;                               // 0x0150 (0x0004) [0x0001000000002000] (CPF_Transient)
+	float                                              LastBallHitNoiseTime;                          // 0x0154 (0x0004) [0x0001000000002000] (CPF_Transient)
+	int32_t                                            LastBallHitNoiseLevel;                         // 0x0158 (0x0004) [0x0001000000002000] (CPF_Transient)
+	float                                              TimeSinceLastGoal;                             // 0x015C (0x0004) [0x0001000000002000] (CPF_Transient)
+	int32_t                                            LeadChanges;                                   // 0x0160 (0x0004) [0x0001000000002000] (CPF_Transient)
+	float                                              OpenGoalTime;                                  // 0x0164 (0x0004) [0x0001000000002000] (CPF_Transient)
+	float                                              NearGoalTime;                                  // 0x0168 (0x0004) [0x0001000000002000] (CPF_Transient)
+	float                                              FastBreakTime;                                 // 0x016C (0x0004) [0x0001000000002000] (CPF_Transient)
+	uint32_t                                           bFastBreakInProgress : 1;                      // 0x0170 (0x0004) [0x0001000000002000] [0x00000001] (CPF_Transient)
+	uint32_t                                           bShotInProgress : 1;                           // 0x0170 (0x0004) [0x0001000000002000] [0x00000002] (CPF_Transient)
+	uint32_t                                           bAerialInProgress : 1;                         // 0x0170 (0x0004) [0x0001000000002000] [0x00000004] (CPF_Transient)
+	uint32_t                                           bWaitingForKickoffTouch : 1;                   // 0x0170 (0x0004) [0x0001000000002000] [0x00000008] (CPF_Transient)
+	uint32_t                                           bWaitingForTenseClear : 1;                     // 0x0170 (0x0004) [0x0001000000002000] [0x00000010] (CPF_Transient)
+	uint8_t                                          UnknownData00[0x4];                            // 0x0174 (0x0004) MISSED OFFSET
+	class UGoal_TA*                                    ShotGoal;                                      // 0x0178 (0x0008) [0x0001000004082008] (CPF_ExportObject | CPF_Transient | CPF_Component | CPF_EditInline)
+	float                                              ShotMaxScorability;                            // 0x0180 (0x0004) [0x0001000000002000] (CPF_Transient)
+	float                                              LastShotTime;                                  // 0x0184 (0x0004) [0x0001000000002000] (CPF_Transient)
+	float                                              AerialDuration;                                // 0x0188 (0x0004) [0x0001000000002000] (CPF_Transient)
+	float                                              LastAerialTime;                                // 0x018C (0x0004) [0x0001000000002000] (CPF_Transient)
+	float                                              TenseNearGoalTime;                             // 0x0190 (0x0004) [0x0001000000002000] (CPF_Transient)
+	int32_t                                            LastScoreSeparation;                           // 0x0194 (0x0004) [0x0001000000002000] (CPF_Transient)
+	int32_t                                            ScoreSeparationTrend;                          // 0x0198 (0x0004) [0x0001000000002000] (CPF_Transient)
+	class FName                                        LastScoreState;                                // 0x019C (0x0008) [0x0001000000002000] (CPF_Transient)
+	uint8_t                                          UnknownData01[0x4];                            // 0x01A4 (0x0004) MISSED OFFSET
+	class USFXConfig_TA*                               SFXConfig;                                     // 0x01A8 (0x0008) [0x0001800000000000]               
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.CrowdSoundManager_TA"))
@@ -43639,25 +44063,25 @@ public:
 };
 
 // Class TAGame.CrowdSounds_TA
-// 0x0234 (0x00FC - 0x0330)
+// 0x0234 (0x0104 - 0x0338)
 class UCrowdSounds_TA : public UCrowdSoundsBase_TA
 {
 public:
-	uint8_t                                          UnknownData00[0x4];                            // 0x00FC (0x0004) MISSED OFFSET
-	struct FCrowdExcitementSounds                      GoalScored;                                    // 0x0100 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
-	struct FCrowdExcitementSounds                      ShotAttempt;                                   // 0x0128 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
-	struct FCrowdExcitementSounds                      OpenGoal;                                      // 0x0150 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
-	struct FCrowdExcitementSounds                      Save;                                          // 0x0178 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
-	struct FCrowdExcitementSounds                      Aerial;                                        // 0x01A0 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
-	struct FCrowdExcitementSounds                      LongTimeNearGoal;                              // 0x01C8 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
-	struct FCrowdExcitementSounds                      FastBreak;                                     // 0x01F0 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
-	struct FCrowdExcitementSounds                      Hit0Second;                                    // 0x0218 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
-	struct FCrowdExcitementSounds                      AnyDemolition;                                 // 0x0240 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
-	struct FCrowdExcitementSounds                      RelevantDemolition;                            // 0x0268 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
-	struct FCrowdExcitementSounds                      KickoffTouch;                                  // 0x0290 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
-	struct FCrowdExcitementSounds                      TenseClear;                                    // 0x02B8 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
-	struct FCrowdExcitementSounds                      CrossbarHit;                                   // 0x02E0 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
-	struct FCrowdExcitementSounds                      CrossbarHitSpecial;                            // 0x0308 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
+	uint8_t                                          UnknownData00[0x4];                            // 0x0104 (0x0004) MISSED OFFSET
+	struct FCrowdExcitementSounds                      GoalScored;                                    // 0x0108 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
+	struct FCrowdExcitementSounds                      ShotAttempt;                                   // 0x0130 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
+	struct FCrowdExcitementSounds                      OpenGoal;                                      // 0x0158 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
+	struct FCrowdExcitementSounds                      Save;                                          // 0x0180 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
+	struct FCrowdExcitementSounds                      Aerial;                                        // 0x01A8 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
+	struct FCrowdExcitementSounds                      LongTimeNearGoal;                              // 0x01D0 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
+	struct FCrowdExcitementSounds                      FastBreak;                                     // 0x01F8 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
+	struct FCrowdExcitementSounds                      Hit0Second;                                    // 0x0220 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
+	struct FCrowdExcitementSounds                      AnyDemolition;                                 // 0x0248 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
+	struct FCrowdExcitementSounds                      RelevantDemolition;                            // 0x0270 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
+	struct FCrowdExcitementSounds                      KickoffTouch;                                  // 0x0298 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
+	struct FCrowdExcitementSounds                      TenseClear;                                    // 0x02C0 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
+	struct FCrowdExcitementSounds                      CrossbarHit;                                   // 0x02E8 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
+	struct FCrowdExcitementSounds                      CrossbarHitSpecial;                            // 0x0310 (0x0028) [0x0001000000400001] (CPF_Edit | CPF_NeedCtorLink)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.CrowdSounds_TA"))
@@ -44334,45 +44758,51 @@ public:
 };
 
 // Class TAGame.EOSPermissions_TA
-// 0x01E8 (0x0060 - 0x0248)
+// 0x0210 (0x0060 - 0x0270)
 class UEOSPermissions_TA : public UObject
 {
 public:
 	class UEpicConfig_X*                               EpicConfig;                                    // 0x0060 (0x0008) [0x0000800000000000]               
 	class UPsyNetRetryConfig_X*                        RetryConfig;                                   // 0x0068 (0x0008) [0x0000800000000000]               
 	struct FPlayerPermissions                          Permissions;                                   // 0x0070 (0x0010) [0x0000008000000000] (CPF_ProtectedWrite)
-	uint32_t                                           bPsyNetConnected : 1;                          // 0x0080 (0x0004) [0x0000000000002000] [0x00000001] (CPF_Transient)
-	uint32_t                                           bTargetedNewsUnSelectedFirstTime : 1;          // 0x0080 (0x0004) [0x0000000000000000] [0x00000002] 
+	uint32_t                                           bPolicyRestricted : 1;                         // 0x0080 (0x0004) [0x0001000000000000] [0x00000001] 
+	uint32_t                                           bRemediationJustCompleted : 1;                 // 0x0080 (0x0004) [0x0001000000002000] [0x00000002] (CPF_Transient)
+	uint32_t                                           bPolicyRemediationOpened : 1;                  // 0x0080 (0x0004) [0x0001000000002000] [0x00000004] (CPF_Transient)
+	uint32_t                                           bCheatForcePolicyRestriction : 1;              // 0x0080 (0x0004) [0x0001000000002000] [0x00000008] (CPF_Transient)
+	uint32_t                                           bPsyNetConnected : 1;                          // 0x0080 (0x0004) [0x0000000000002000] [0x00000010] (CPF_Transient)
+	uint32_t                                           bTargetedNewsUnSelectedFirstTime : 1;          // 0x0080 (0x0004) [0x0000000000000000] [0x00000020] 
 	uint8_t                                          UnknownData00[0x4];                            // 0x0084 (0x0004) MISSED OFFSET
-	class UGameplaySettingsSave_TA*                    GameplaySettingsSave;                          // 0x0088 (0x0008) [0x0000004000000000] (CPF_PrivateWrite)
-	class UNotificationSave_TA*                        NotificationSave;                              // 0x0090 (0x0008) [0x0000004000000000] (CPF_PrivateWrite)
-	class UProfileGameplaySave_TA*                     ProfileGameplaySave;                           // 0x0098 (0x0008) [0x0000004000000000] (CPF_PrivateWrite)
-	class UK3SUserPermissions_TA*                      DownloadedPermissions;                         // 0x00A0 (0x0008) [0x0000004000000000] (CPF_PrivateWrite)
-	class FString                                      ServiceName;                                   // 0x00A8 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
-	class TArray<float>                                RetryDelays;                                   // 0x00B8 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	int32_t                                            PermissionRetryAttempts;                       // 0x00C8 (0x0004) [0x0000000000000000]               
-	uint8_t                                          UnknownData01[0x4];                            // 0x00CC (0x0004) MISSED OFFSET
-	class UWebRequest_X*                               ActivePermissionsRequest;                      // 0x00D0 (0x0008) [0x0000000000002000] (CPF_Transient)
-	class FString                                      EnhancedVoiceReportingString;                  // 0x00D8 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
-	class FString                                      VoiceReportingOnString;                        // 0x00E8 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
-	class FString                                      TextString;                                    // 0x00F8 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
-	class FString                                      VoiceString;                                   // 0x0108 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
-	class FString                                      RequirePinToAddFriendString;                   // 0x0118 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
-	class FString                                      MarketingString;                               // 0x0128 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
-	class FString                                      ShowRoWModalString;                            // 0x0138 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
-	class FString                                      ShowRoWModalAlias;                             // 0x0148 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
-	class FString                                      ShowPriceInCurrencyString;                     // 0x0158 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
-	class FString                                      ShowPriceInCurrencyAlias;                      // 0x0168 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
-	class FString                                      NewsTrackingString_Functional;                 // 0x0178 (0x0010) [0x0001000000400002] (CPF_Const | CPF_NeedCtorLink)
-	class FString                                      NewsTrackingString_Marketing;                  // 0x0188 (0x0010) [0x0001000000400002] (CPF_Const | CPF_NeedCtorLink)
-	class FString                                      NewsTrackingString_Experience;                 // 0x0198 (0x0010) [0x0001000000400002] (CPF_Const | CPF_NeedCtorLink)
-	class FString                                      EnhancedTextReportingString;                   // 0x01A8 (0x0010) [0x0001000000400002] (CPF_Const | CPF_NeedCtorLink)
-	class FString                                      TextReportingOnString;                         // 0x01B8 (0x0010) [0x0001000000400002] (CPF_Const | CPF_NeedCtorLink)
-	class FString                                      FilterMatureLanguageString;                    // 0x01C8 (0x0010) [0x0001000000400002] (CPF_Const | CPF_NeedCtorLink)
-	class FString                                      FilterMatureLanguageOnString;                  // 0x01D8 (0x0010) [0x0001000000400002] (CPF_Const | CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventPlayerPermissionsSet__Delegate;         // 0x01E8 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventSettingsAutoUpdated__Delegate;          // 0x0208 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __ConvertStringDelegate__Delegate;             // 0x0228 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	class FString                                      PolicyDenyReason;                              // 0x0088 (0x0010) [0x0001008000400000] (CPF_NeedCtorLink | CPF_ProtectedWrite)
+	struct FK3SRemediation                             PolicyPrimaryRemediation;                      // 0x0098 (0x0018) [0x0001008000400000] (CPF_NeedCtorLink | CPF_ProtectedWrite)
+	class UGameplaySettingsSave_TA*                    GameplaySettingsSave;                          // 0x00B0 (0x0008) [0x0000004000000000] (CPF_PrivateWrite)
+	class UNotificationSave_TA*                        NotificationSave;                              // 0x00B8 (0x0008) [0x0000004000000000] (CPF_PrivateWrite)
+	class UProfileGameplaySave_TA*                     ProfileGameplaySave;                           // 0x00C0 (0x0008) [0x0000004000000000] (CPF_PrivateWrite)
+	class UK3SUserPermissions_TA*                      DownloadedPermissions;                         // 0x00C8 (0x0008) [0x0000004000000000] (CPF_PrivateWrite)
+	class FString                                      ServiceName;                                   // 0x00D0 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
+	class TArray<float>                                RetryDelays;                                   // 0x00E0 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	int32_t                                            PermissionRetryAttempts;                       // 0x00F0 (0x0004) [0x0000000000000000]               
+	uint8_t                                          UnknownData01[0x4];                            // 0x00F4 (0x0004) MISSED OFFSET
+	class UWebRequest_X*                               ActivePermissionsRequest;                      // 0x00F8 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class FString                                      EnhancedVoiceReportingString;                  // 0x0100 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
+	class FString                                      VoiceReportingOnString;                        // 0x0110 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
+	class FString                                      TextString;                                    // 0x0120 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
+	class FString                                      VoiceString;                                   // 0x0130 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
+	class FString                                      RequirePinToAddFriendString;                   // 0x0140 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
+	class FString                                      MarketingString;                               // 0x0150 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
+	class FString                                      ShowRoWModalString;                            // 0x0160 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
+	class FString                                      ShowRoWModalAlias;                             // 0x0170 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
+	class FString                                      ShowPriceInCurrencyString;                     // 0x0180 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
+	class FString                                      ShowPriceInCurrencyAlias;                      // 0x0190 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
+	class FString                                      NewsTrackingString_Functional;                 // 0x01A0 (0x0010) [0x0001000000400002] (CPF_Const | CPF_NeedCtorLink)
+	class FString                                      NewsTrackingString_Marketing;                  // 0x01B0 (0x0010) [0x0001000000400002] (CPF_Const | CPF_NeedCtorLink)
+	class FString                                      NewsTrackingString_Experience;                 // 0x01C0 (0x0010) [0x0001000000400002] (CPF_Const | CPF_NeedCtorLink)
+	class FString                                      EnhancedTextReportingString;                   // 0x01D0 (0x0010) [0x0001000000400002] (CPF_Const | CPF_NeedCtorLink)
+	class FString                                      TextReportingOnString;                         // 0x01E0 (0x0010) [0x0001000000400002] (CPF_Const | CPF_NeedCtorLink)
+	class FString                                      FilterMatureLanguageString;                    // 0x01F0 (0x0010) [0x0001000000400002] (CPF_Const | CPF_NeedCtorLink)
+	class FString                                      FilterMatureLanguageOnString;                  // 0x0200 (0x0010) [0x0001000000400002] (CPF_Const | CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventPlayerPermissionsSet__Delegate;         // 0x0210 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventSettingsAutoUpdated__Delegate;          // 0x0230 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __ConvertStringDelegate__Delegate;             // 0x0250 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.EOSPermissions_TA"))
@@ -44381,10 +44811,6 @@ public:
 	void __EOSPermissions_TA__UpdateSaveObjectReferences_0x3(class UObject* SaveObject);
 	void __EOSPermissions_TA__UpdateSaveObjectReferences_0x2(class UObject* SaveObject);
 	void __EOSPermissions_TA__UpdateSaveObjectReferences_0x1(class UObject* SaveObject);
-	void __EOSPermissions_TA__RequestEOSPermissions_0x1(bool bSuccess, const class FString& EpicAuthTicket);
-	void __EOSPermissions_TA__RequestEOSPermissions_0x2(class UWebRequest_X* Response);
-	class FString __EOSPermissions_TA__UpdatePlayerPermissions_0xc(const class FString& S);
-	class FString __EOSPermissions_TA__UpdatePlayerPermissions_0xb(const class FString& S);
 	class FString __EOSPermissions_TA__UpdatePlayerPermissions_0xa(const class FString& S);
 	class FString __EOSPermissions_TA__UpdatePlayerPermissions_0x9(const class FString& S);
 	class FString __EOSPermissions_TA__UpdatePlayerPermissions_0x8(const class FString& S);
@@ -44395,6 +44821,8 @@ public:
 	class FString __EOSPermissions_TA__UpdatePlayerPermissions_0x3(const class FString& S);
 	class FString __EOSPermissions_TA__UpdatePlayerPermissions_0x2(const class FString& S);
 	class FString __EOSPermissions_TA__UpdatePlayerPermissions_0x1(const class FString& S);
+	class FString __EOSPermissions_TA__UpdatePolicyChatPermissions_0x2(const class FString& S);
+	class FString __EOSPermissions_TA__UpdatePolicyChatPermissions_0x1(const class FString& S);
 	static EChatFilter GetChatFilterForPermLevel(EChatPermissionLevel PermissionLevel, EChatFilter DefaultValue);
 	bool IsTextAgeRestricted();
 	bool IsVoiceAgeRestricted();
@@ -44419,6 +44847,19 @@ public:
 	void OnPermissionCheckFailed(class UError* InError);
 	class FString DoStringConversion(const class FString& InValue, const struct FScriptDelegate& ConversionDelegate);
 	void LogPermission(const struct FK3SSetting& Setting, const class FString& InterpretedValue, const struct FScriptDelegate& ConversionDelegate);
+	bool DidRemediationJustComplete();
+	void RecordPolicyDecisionTransition(bool bWasPolicyRestricted);
+	class UPolicyRemediationMetrics_TA* GetPolicyMetrics();
+	void FinalizePolicyDecision(const struct FPolicyDecisionAggregation& Acc);
+	void CapturePolicyDecision(const struct FK3SSetting& Setting, struct FPolicyDecisionAggregation& outAcc);
+	void UpdatePeriodicRefreshTimer(bool bWasRestricted);
+	void PeriodicRefreshTick();
+	void StopPeriodicRefresh();
+	void StartPeriodicRefresh();
+	float GetCurrentRefreshIntervalSeconds();
+	void MarkPolicyRemediationOpened();
+	void RefreshIfPolicyRestricted(const class FString& Trigger);
+	void UpdatePolicyChatPermissions();
 	void UpdatePlayerPermissions();
 	void SetDownloadedPermissions(class UK3SUserPermissions_TA* InDownloadedPermissions);
 	void RequestEOSPermissions(bool optionalBPolicyValidationOnly);
@@ -44427,6 +44868,7 @@ public:
 	void HandleSaveObjectChanged();
 	void UpdateSaveObjectReferences();
 	void HandleProfileSet(class ULocalPlayer_TA* InLocalPlayer);
+	void HandleEpicConfigSet();
 	void eventConstruct();
 	class FString ConvertStringDelegate(const class FString& InValue);
 	void EventSettingsAutoUpdated(ESettingsAutoUpdateReason Reason);
@@ -44446,52 +44888,57 @@ public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.K3SUserPermissions_TA"))
 };
 
-// Class TAGame.ProfileGameplaySave_TA
-// 0x00E4 (0x00EC - 0x01D0)
-class UProfileGameplaySave_TA : public UJsonSaveObject_TA
+// Class TAGame.__EOSPermissions_TA__RequestEOSPermissions_0x2
+// 0x0004 (0x0060 - 0x0064)
+class U__EOSPermissions_TA__RequestEOSPermissions_0x2 : public UObject
 {
 public:
-	uint8_t                                          UnknownData00[0x4];                            // 0x00EC (0x0004) MISSED OFFSET
-	uint32_t                                           bMetric : 1;                                   // 0x00F0 (0x0004) [0x0008000000000000] [0x00000001] 
-	uint32_t                                           bTeamColoredBoostMeter : 1;                    // 0x00F0 (0x0004) [0x0000000000000000] [0x00000002] 
-	uint32_t                                           bDisableDivisions : 1;                         // 0x00F0 (0x0004) [0x0000000000000000] [0x00000004] 
-	uint32_t                                           bDisableDivisionsSports : 1;                   // 0x00F0 (0x0004) [0x0000000000000000] [0x00000008] 
-	uint32_t                                           bAnonymizeTeammates : 1;                       // 0x00F0 (0x0004) [0x0009000000000000] [0x00000010] 
-	uint32_t                                           bAnonymizeOpponents : 1;                       // 0x00F0 (0x0004) [0x0009000000000000] [0x00000020] 
-	uint32_t                                           bHideMatchmakingStatus : 1;                    // 0x00F0 (0x0004) [0x0001000000000000] [0x00000040] 
-	uint32_t                                           bAllowTargetedNews_Experience : 1;             // 0x00F0 (0x0004) [0x0009000000000000] [0x00000080] 
-	uint32_t                                           bAllowTargetedNews_Marketing : 1;              // 0x00F0 (0x0004) [0x0009000000000000] [0x00000100] 
-	uint32_t                                           bAllowTargetedNews_Functional : 1;             // 0x00F0 (0x0004) [0x0001000000000000] [0x00000200] 
-	uint32_t                                           bHideHUD : 1;                                  // 0x00F0 (0x0004) [0x0001000000000000] [0x00000400] 
-	uint32_t                                           bAutoSkipGoalReplay : 1;                       // 0x00F0 (0x0004) [0x0001000000000000] [0x00000800] 
-	EHUDMessageLevel                                   HUDMessageThreshold;                           // 0x00F4 (0x0001) [0x0000000000000000]               
-	ERankInfoDisplayType                               RankInfoDisplayType;                           // 0x00F5 (0x0001) [0x0000000000000000]               
-	ENameplateMode                                     NameplateMode;                                 // 0x00F6 (0x0001) [0x0000000000000000]               
-	EAnonymizationTargets                              AnonymizeOwnName;                              // 0x00F7 (0x0001) [0x0001000000000000]               
-	EVisibleMMRPreference                              VisibleMMRPreference;                          // 0x00F8 (0x0001) [0x0001000000000000]               
-	uint8_t                                          UnknownData01[0x3];                            // 0x00F9 (0x0003) MISSED OFFSET
-	float                                              MaxMatchmakingDelay;                           // 0x00FC (0x0004) [0x0001000000000000]               
-	class FString                                      TARGETING_EXPERIENCE;                          // 0x0100 (0x0010) [0x0001000000400002] (CPF_Const | CPF_NeedCtorLink)
-	class FString                                      TARGETING_MARKETING;                           // 0x0110 (0x0010) [0x0001000000400002] (CPF_Const | CPF_NeedCtorLink)
-	class FString                                      TARGETING_FUNCTIONAL;                          // 0x0120 (0x0010) [0x0001000000400002] (CPF_Const | CPF_NeedCtorLink)
-	struct FScriptDelegate                             __bMetric__ChangeNotify;                       // 0x0130 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __bAnonymizeTeammates__ChangeNotify;           // 0x0150 (0x0020) [0x0001000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __bAnonymizeOpponents__ChangeNotify;           // 0x0170 (0x0020) [0x0001000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __bAllowTargetedNews_Experience__ChangeNotify; // 0x0190 (0x0020) [0x0001000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __bAllowTargetedNews_Marketing__ChangeNotify;  // 0x01B0 (0x0020) [0x0001000000400000] (CPF_NeedCtorLink)
+	uint32_t                                           bPolicyValidationOnly : 1;                     // 0x0060 (0x0004) [0x0000000000000000] [0x00000001] 
 
 public:
-    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.ProfileGameplaySave_TA"))
-	void __ProfileGameplaySave_TA__GetVersionDelegates_0x1(class UObject* SaveObj);
-	void __bAllowTargetedNews_Marketing__ChangeNotifyFunc();
-	void __bAllowTargetedNews_Experience__ChangeNotifyFunc();
-	void __bAnonymizeOpponents__ChangeNotifyFunc();
-	void __bAnonymizeTeammates__ChangeNotifyFunc();
-	void __bMetric__ChangeNotifyFunc();
-	static bool GetMetricDefaultValue();
-	void GetVersionDelegates(class TArray<struct FScriptDelegate>& outVersionDelegates);
-	class TArray<class FString> GetTargetedNewsPermissions();
-	void OnCreate();
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.__EOSPermissions_TA__RequestEOSPermissions_0x2"))
+	void ____EOSPermissions_TA__RequestEOSPermissions_0x2____EOSPermissions_TA__RequestEOSPermissions_0x1_0x1(class UWebRequest_X* Response);
+	void __EOSPermissions_TA__RequestEOSPermissions_0x1(bool bSuccess, const class FString& EpicAuthTicket);
+	void __EOSPermissions_TA__RequestEOSPermissions_0x2(class UWebRequest_X* Response);
+};
+
+// Class TAGame.PolicyRemediationMetrics_TA
+// 0x0028 (0x0080 - 0x00A8)
+class UPolicyRemediationMetrics_TA : public UMetricsGroup_X
+{
+public:
+	class FString                                      ChatAgeVerificationSource;                     // 0x0080 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      ChatAgeVerificationTransferId;                 // 0x0090 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	uint64_t                                           LastChatAgeVerificationEventMs;                // 0x00A0 (0x0008) [0x0001000000000000]               
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.PolicyRemediationMetrics_TA"))
+	void RecordChatAgeVerificationComplete(const class FString& AgeStatus, const class FString& AgeVerification);
+	void RecordChatAgeVerificationStep(const class FString& EventStep, const class FString& EventAction);
+	void RecordChatAgeVerificationStart(const class FString& EventSource);
+	void SetChatAgeVerificationTransferId(const class FString& transferId);
+	void FillClientEvent(class UEOSChatAgeVerificationClientEvent_X* Event, const class FString& AccountId, const class FString& SessionId);
+	class FString GetMetricsPlatform();
+	void RemediationSessionCancelled(const class FString& State, const struct FUniqueNetId& PlayerID);
+	void RemediationSessionStateChanged(const class FString& State, const struct FUniqueNetId& PlayerID);
+	void RemediationSessionCreated(bool bSuccess, int32_t ResponseCode, const struct FUniqueNetId& PlayerID);
+	void RefreshAttempted(const class FString& Trigger, const struct FUniqueNetId& PlayerID);
+	void FeatureAccessed(const struct FUniqueNetId& PlayerID);
+	void RemediationCompleted(const struct FUniqueNetId& PlayerID);
+	void RemediationDismissed(const struct FUniqueNetId& PlayerID);
+	void RemediationOpened(const class FString& URL, const struct FUniqueNetId& PlayerID);
+	void GateEncountered(const class FString& DenyReason, const struct FUniqueNetId& PlayerID);
+};
+
+// Class TAGame.EOSUserPermissions_TA
+// 0x0138 (0x0060 - 0x0198)
+class UEOSUserPermissions_TA : public UObject
+{
+public:
+	struct FEOSPermissionsResponse                     Data;                                          // 0x0060 (0x0138) [0x0000000000400000] (CPF_NeedCtorLink)
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.EOSUserPermissions_TA"))
 };
 
 // Class TAGame.EOSUserPermissionsError_TA
@@ -44504,17 +44951,6 @@ public:
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.EOSUserPermissionsError_TA"))
-};
-
-// Class TAGame.EOSUserPermissions_TA
-// 0x0138 (0x0060 - 0x0198)
-class UEOSUserPermissions_TA : public UObject
-{
-public:
-	struct FEOSPermissionsResponse                     Data;                                          // 0x0060 (0x0138) [0x0000000000400000] (CPF_NeedCtorLink)
-
-public:
-    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.EOSUserPermissions_TA"))
 };
 
 // Class TAGame.EOSVoiceConfig_TA
@@ -45271,13 +45707,13 @@ public:
 };
 
 // Class TAGame.FXActor_Car_Knockout_TA
-// 0x001C (0x04AC - 0x04C8)
+// 0x001C (0x04B4 - 0x04D0)
 class AFXActor_Car_Knockout_TA : public AFXActor_Car_TA
 {
 public:
-	uint8_t                                          UnknownData00[0x4];                            // 0x04AC (0x0004) MISSED OFFSET
-	class TArray<class UFXActorEvent_X*>               StateEvents;                                   // 0x04B0 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	class UFXActorEvent_X*                             MVPEvent;                                      // 0x04C0 (0x0008) [0x0000000000000000]               
+	uint8_t                                          UnknownData00[0x4];                            // 0x04B4 (0x0004) MISSED OFFSET
+	class TArray<class UFXActorEvent_X*>               StateEvents;                                   // 0x04B8 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	class UFXActorEvent_X*                             MVPEvent;                                      // 0x04C8 (0x0008) [0x0000000000000000]               
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.FXActor_Car_Knockout_TA"))
@@ -45641,6 +46077,33 @@ public:
 	bool __GameEvent_Soccar_TA__UpdateMaxChallengesIssued_0x1(const struct FHonorDuelChallenge& P);
 };
 
+// Class TAGame.MatchPointMetrics_TA
+// 0x0010 (0x0080 - 0x0090)
+class UMatchPointMetrics_TA : public UMetricsGroup_X
+{
+public:
+	class TArray<struct FMatchPointRecord>             MatchPoints;                                   // 0x0080 (0x0010) [0x0001004000402000] (CPF_Transient | CPF_NeedCtorLink | CPF_PrivateWrite)
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.MatchPointMetrics_TA"))
+	void MatchPointSummary(const class FString& MatchGUID, const class TArray<struct FMatchPointRecord>& Records);
+	void HandleMatchEnded(class AGameEvent_Soccar_TA* SoccarEvent);
+	void RecordMatchPoint(int32_t TeamIndex, int32_t SecondsRemaining, int32_t Team0Score, int32_t Team1Score);
+	void eventConstruct();
+};
+
+// Class TAGame.__GameEvent_Soccar_TA__IsMercyRuleSatisfied_0x1
+// 0x0008 (0x0060 - 0x0068)
+class U__GameEvent_Soccar_TA__IsMercyRuleSatisfied_0x1 : public UObject
+{
+public:
+	class ATeam_TA*                                    WinningTeam;                                   // 0x0060 (0x0008) [0x0000000000000000]               
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.__GameEvent_Soccar_TA__IsMercyRuleSatisfied_0x1"))
+	bool __GameEvent_Soccar_TA__IsMercyRuleSatisfied_0x1(class ATeam_TA* T);
+};
+
 // Class TAGame.RPC_RequestHonorDuel_TA
 // 0x00B8 (0x0100 - 0x01B8)
 class URPC_RequestHonorDuel_TA : public URPC_X
@@ -45712,17 +46175,17 @@ public:
 };
 
 // Class TAGame.GameEvent_Football_TA
-// 0x0034 (0x11A0 - 0x11D4)
+// 0x0034 (0x1208 - 0x123C)
 class AGameEvent_Football_TA : public AGameEvent_Soccar_TA
 {
 public:
-	int32_t                                            LastScoredTeamIndex;                           // 0x11A0 (0x0004) [0x0001000000000000]               
-	struct FVector                                     GoalPlayerSpawnOffset;                         // 0x11A4 (0x000C) [0x0001000000000002] (CPF_Const)   
-	struct FVector                                     BallKickOffDirection;                          // 0x11B0 (0x000C) [0x0001000000000002] (CPF_Const)   
-	struct FVector                                     BallKickOffTorque;                             // 0x11BC (0x000C) [0x0001000000000002] (CPF_Const)   
-	float                                              BallKickOffScale;                              // 0x11C8 (0x0004) [0x0001000000000002] (CPF_Const)   
-	float                                              SpawnRadiusCheck;                              // 0x11CC (0x0004) [0x0001000000000002] (CPF_Const)   
-	float                                              KickoffDelay;                                  // 0x11D0 (0x0004) [0x0001000000000002] (CPF_Const)   
+	int32_t                                            LastScoredTeamIndex;                           // 0x1208 (0x0004) [0x0001000000000000]               
+	struct FVector                                     GoalPlayerSpawnOffset;                         // 0x120C (0x000C) [0x0001000000000002] (CPF_Const)   
+	struct FVector                                     BallKickOffDirection;                          // 0x1218 (0x000C) [0x0001000000000002] (CPF_Const)   
+	struct FVector                                     BallKickOffTorque;                             // 0x1224 (0x000C) [0x0001000000000002] (CPF_Const)   
+	float                                              BallKickOffScale;                              // 0x1230 (0x0004) [0x0001000000000002] (CPF_Const)   
+	float                                              SpawnRadiusCheck;                              // 0x1234 (0x0004) [0x0001000000000002] (CPF_Const)   
+	float                                              KickoffDelay;                                  // 0x1238 (0x0004) [0x0001000000000002] (CPF_Const)   
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.GameEvent_Football_TA"))
@@ -45740,14 +46203,14 @@ public:
 };
 
 // Class TAGame.GameEvent_FTE_TA
-// 0x0018 (0x11A0 - 0x11B8)
+// 0x0018 (0x1208 - 0x1220)
 class AGameEvent_FTE_TA : public AGameEvent_Soccar_TA
 {
 public:
-	int32_t                                            MaxTimeToShowInstructions;                     // 0x11A0 (0x0004) [0x0001000000000002] (CPF_Const)   
-	int32_t                                            InvalidTeamNum;                                // 0x11A4 (0x0004) [0x0001000000000002] (CPF_Const)   
-	class FName                                        NUXAILevelName;                                // 0x11A8 (0x0008) [0x0001000000000002] (CPF_Const)   
-	class FName                                        NUXMatchCompleteName;                          // 0x11B0 (0x0008) [0x0001000000000002] (CPF_Const)   
+	int32_t                                            MaxTimeToShowInstructions;                     // 0x1208 (0x0004) [0x0001000000000002] (CPF_Const)   
+	int32_t                                            InvalidTeamNum;                                // 0x120C (0x0004) [0x0001000000000002] (CPF_Const)   
+	class FName                                        NUXAILevelName;                                // 0x1210 (0x0008) [0x0001000000000002] (CPF_Const)   
+	class FName                                        NUXMatchCompleteName;                          // 0x1218 (0x0008) [0x0001000000000002] (CPF_Const)   
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.GameEvent_FTE_TA"))
@@ -45805,16 +46268,16 @@ public:
 };
 
 // Class TAGame.GameEvent_GodBall_TA
-// 0x0030 (0x11A0 - 0x11D0)
+// 0x0030 (0x1208 - 0x1238)
 class AGameEvent_GodBall_TA : public AGameEvent_Soccar_TA
 {
 public:
-	int32_t                                            LastScoredTeamIndex;                           // 0x11A0 (0x0004) [0x0000000000000000]               
-	struct FVector                                     GoalBallSpawnOffset;                           // 0x11A4 (0x000C) [0x0000000000000002] (CPF_Const)   
-	struct FVector                                     GoalPlayerSpawnOffset;                         // 0x11B0 (0x000C) [0x0000000000000002] (CPF_Const)   
-	struct FVector                                     BallKickOffDirection;                          // 0x11BC (0x000C) [0x0000000000000002] (CPF_Const)   
-	float                                              BallKickOffScale;                              // 0x11C8 (0x0004) [0x0000000000000002] (CPF_Const)   
-	float                                              SpawnRadiusCheck;                              // 0x11CC (0x0004) [0x0000000000000002] (CPF_Const)   
+	int32_t                                            LastScoredTeamIndex;                           // 0x1208 (0x0004) [0x0000000000000000]               
+	struct FVector                                     GoalBallSpawnOffset;                           // 0x120C (0x000C) [0x0000000000000002] (CPF_Const)   
+	struct FVector                                     GoalPlayerSpawnOffset;                         // 0x1218 (0x000C) [0x0000000000000002] (CPF_Const)   
+	struct FVector                                     BallKickOffDirection;                          // 0x1224 (0x000C) [0x0000000000000002] (CPF_Const)   
+	float                                              BallKickOffScale;                              // 0x1230 (0x0004) [0x0000000000000002] (CPF_Const)   
+	float                                              SpawnRadiusCheck;                              // 0x1234 (0x0004) [0x0000000000000002] (CPF_Const)   
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.GameEvent_GodBall_TA"))
@@ -46011,7 +46474,7 @@ public:
 };
 
 // Class TAGame.GameEvent_Territory_TA
-// 0x0000 (0x11A0 - 0x11A0)
+// 0x0000 (0x1208 - 0x1208)
 class AGameEvent_Territory_TA : public AGameEvent_Soccar_TA
 {
 public:
@@ -46021,11 +46484,11 @@ public:
 };
 
 // Class TAGame.GameEvent_Training_Goalie_TA
-// 0x0004 (0x1438 - 0x143C)
+// 0x0004 (0x14A0 - 0x14A4)
 class AGameEvent_Training_Goalie_TA : public AGameEvent_Training_TA
 {
 public:
-	int32_t                                            Score;                                         // 0x1438 (0x0004) [0x0000004000002000] (CPF_Transient | CPF_PrivateWrite)
+	int32_t                                            Score;                                         // 0x14A0 (0x0004) [0x0000004000002000] (CPF_Transient | CPF_PrivateWrite)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.GameEvent_Training_Goalie_TA"))
@@ -46042,7 +46505,7 @@ public:
 };
 
 // Class TAGame.GameEvent_Training_Aerial_TA
-// 0x0000 (0x1438 - 0x1438)
+// 0x0000 (0x14A0 - 0x14A0)
 class AGameEvent_Training_Aerial_TA : public AGameEvent_Training_TA
 {
 public:
@@ -46054,7 +46517,7 @@ public:
 };
 
 // Class TAGame.GameEvent_Training_Striker_TA
-// 0x0000 (0x1438 - 0x1438)
+// 0x0000 (0x14A0 - 0x14A0)
 class AGameEvent_Training_Striker_TA : public AGameEvent_Training_TA
 {
 public:
@@ -47093,6 +47556,7 @@ public:
 	uint32_t                                           bAllowViralItems : 1;                          // 0x0170 (0x0004) [0x0001000000000001] [0x00000004] (CPF_Edit)
 	uint32_t                                           bAllowAnonymize : 1;                           // 0x0170 (0x0004) [0x0001000000000001] [0x00000008] (CPF_Edit)
 	uint32_t                                           bKickOnDuplicateLogin : 1;                     // 0x0170 (0x0004) [0x0000000000000000] [0x00000010] 
+	uint32_t                                           bForceDefaultTeamColors : 1;                   // 0x0170 (0x0004) [0x0000000000000001] [0x00000020] (CPF_Edit)
 	int32_t                                            DetailsGroup;                                  // 0x0174 (0x0004) [0x0000000000000001] (CPF_Edit)    
 	class UBackFillPolicy_TA*                          BackFillPolicy;                                // 0x0178 (0x0008) [0x0000000000000001] (CPF_Edit)    
 	class TArray<struct FTeamColor>                    TeamColors;                                    // 0x0180 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
@@ -47103,6 +47567,26 @@ public:
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.PlaylistSettings_TA"))
+};
+
+// Class TAGame.MannfieldReflection_TA
+// 0x0060 (0x0060 - 0x00C0)
+class UMannfieldReflection_TA : public UObject
+{
+public:
+	class TArray<class FName>                          ExtraMaps;                                     // 0x0060 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
+	class TArray<EMainMenuBackground>                  Backgrounds;                                   // 0x0070 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
+	class FString                                      WorldReflectionName;                           // 0x0080 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
+	class UTexture2D*                                  ArenaFaces[6];                                 // 0x0090 (0x0030) [0x0000000000000002] (CPF_Const)   
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.MannfieldReflection_TA"))
+	void HandlePostLoadMap();
+	static bool IsLiveReflectionForced();
+	static class UTextureRenderTargetCube* FindWorldReflection();
+	static bool UsesMannfieldReflectionBackground(EMainMenuBackground Background);
+	static bool UsesMannfieldReflectionMap(const class FName& MapName);
+	void eventConstruct();
 };
 
 // Class TAGame.OverlayInteractionEGS_TA
@@ -48447,7 +48931,7 @@ public:
 };
 
 // Class TAGame.ProfilePCSave_TA
-// 0x0030 (0x00EC - 0x011C)
+// 0x0034 (0x00EC - 0x0120)
 class UProfilePCSave_TA : public UJsonSaveObject_TA
 {
 public:
@@ -48458,8 +48942,9 @@ public:
 	float                                              MouseYDeadZone;                                // 0x0108 (0x0004) [0x0000000000000000]               
 	float                                              MouseXDeadZoneAir;                             // 0x010C (0x0004) [0x0000000000000000]               
 	float                                              MouseYDeadZoneAir;                             // 0x0110 (0x0004) [0x0000000000000000]               
-	float                                              KeyboardAxisBlendTime;                         // 0x0114 (0x0004) [0x0000000000000000]               
-	uint32_t                                           bAirPitchSafetyEnabled : 1;                    // 0x0118 (0x0004) [0x0000000000000000] [0x00000001] 
+	float                                              MouseFreeLookSafety;                           // 0x0114 (0x0004) [0x0001000000000000]               
+	float                                              KeyboardAxisBlendTime;                         // 0x0118 (0x0004) [0x0000000000000000]               
+	uint32_t                                           bAirPitchSafetyEnabled : 1;                    // 0x011C (0x0004) [0x0000000000000000] [0x00000001] 
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.ProfilePCSave_TA"))
@@ -49068,7 +49553,7 @@ public:
 };
 
 // Class TAGame.GFxData_GameEvent_TA
-// 0x0168 (0x0098 - 0x0200)
+// 0x0170 (0x0098 - 0x0208)
 class UGFxData_GameEvent_TA : public UGFxDataSingleton_X
 {
 public:
@@ -49113,7 +49598,8 @@ public:
 	float                                              ReplayTime;                                    // 0x00DC (0x0004) [0x0000000040000000] (CPF_DataBinding)
 	int32_t                                            WinningTeam;                                   // 0x00E0 (0x0004) [0x0000000040000000] (CPF_DataBinding)
 	ETieBreakDecision                                  TieBreakDecision;                              // 0x00E4 (0x0001) [0x0000000040000000] (CPF_DataBinding)
-	uint8_t                                          UnknownData00[0x3];                            // 0x00E5 (0x0003) MISSED OFFSET
+	EMatchEndReason                                    MatchEndReason;                                // 0x00E5 (0x0001) [0x0001000040000000] (CPF_DataBinding)
+	uint8_t                                          UnknownData00[0x2];                            // 0x00E6 (0x0002) MISSED OFFSET
 	int32_t                                            MaxPlayers;                                    // 0x00E8 (0x0004) [0x0000000040000000] (CPF_DataBinding)
 	int32_t                                            MaxScore;                                      // 0x00EC (0x0004) [0x0000000040000000] (CPF_DataBinding)
 	class FString                                      PlaylistName;                                  // 0x00F0 (0x0010) [0x0000000040400000] (CPF_NeedCtorLink | CPF_DataBinding)
@@ -49128,6 +49614,8 @@ public:
 	struct FUniqueNetId                                ChallengerId;                                  // 0x0160 (0x0048) [0x0001000040400000] (CPF_NeedCtorLink | CPF_DataBinding)
 	struct FUniqueNetId                                DefenderId;                                    // 0x01A8 (0x0048) [0x0001000040400000] (CPF_NeedCtorLink | CPF_DataBinding)
 	class FString                                      WinnersExplosionName;                          // 0x01F0 (0x0010) [0x0001000040400000] (CPF_NeedCtorLink | CPF_DataBinding)
+	int32_t                                            MercyGoalDifference;                           // 0x0200 (0x0004) [0x0001000040000000] (CPF_DataBinding)
+	int32_t                                            MatchPointTeam;                                // 0x0204 (0x0004) [0x0001000040000000] (CPF_DataBinding)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.GFxData_GameEvent_TA"))
@@ -49396,11 +49884,12 @@ public:
 };
 
 // Class TAGame.LeaderboardsConfig_TA
-// 0x0010 (0x0078 - 0x0088)
+// 0x0020 (0x0078 - 0x0098)
 class ULeaderboardsConfig_TA : public UOnlineConfig_X
 {
 public:
 	class TArray<struct FLeaderboardRequestInfo>       RankedLeaderboards;                            // 0x0078 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	class FString                                      TopRankRewardMessage;                          // 0x0088 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.LeaderboardsConfig_TA"))
@@ -49626,7 +50115,7 @@ public:
 };
 
 // Class TAGame.GFxData_BundleShopPreview_TA
-// 0x0078 (0x0098 - 0x0110)
+// 0x0088 (0x0098 - 0x0120)
 class UGFxData_BundleShopPreview_TA : public UGFxDataSingleton_X
 {
 public:
@@ -49641,6 +50130,7 @@ public:
 	struct FLoadoutData                                CurrentPreviewLoadout;                         // 0x00B0 (0x0040) [0x0001000000400000] (CPF_NeedCtorLink)
 	class TArray<class UProductSlot_TA*>               SupportedSlots;                                // 0x00F0 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
 	class TArray<class UProductSlot_TA*>               ChangedSlots;                                  // 0x0100 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class TArray<struct FProductHashID>                EquippedProductHashIDs;                        // 0x0110 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.GFxData_BundleShopPreview_TA"))
@@ -49651,10 +50141,13 @@ public:
 	int32_t __GFxData_BundleShopPreview_TA__UpdateFromMTXCatalogue_0x2(const struct FMTXProduct& P);
 	int32_t __GFxData_BundleShopPreview_TA__UpdateFromMTXCatalogue_0x1(const struct FMTXProduct& P);
 	void UpdateFromMTXCatalogue(class UMTXGarageCatalogCache_TA* Catalogue, class UShopsConfig_TA* ShopConfig);
-	bool RequestBundlePreview(int32_t InShopID, int32_t InShopItemID, int32_t InCatalogueID);
+	class TArray<struct FProductHashID> RequestBundlePreview(int32_t InShopID, int32_t InShopItemID, int32_t InCatalogueID);
 	void UpdateFromShopItem(class UGFxData_ShopCatalogue_TA* Catalogue, int32_t ShopItemIndex, class UShopsConfig_TA* ShopConfig);
-	bool UpdateFromProductIDs(class UShopsConfig_TA* ShopConfig, class TArray<int32_t>& outShopProductIDs, class TArray<struct FProductHashID>& outShopProductHashIDs, class TArray<int32_t>& outIgnoredProductIDs);
+	bool UpdateFromProductIDs(class UShopsConfig_TA* ShopConfig, const struct FKeyedCarColorOverrides& ColorOverrides, class TArray<int32_t>& outShopProductIDs, class TArray<struct FProductHashID>& outShopProductHashIDs, class TArray<int32_t>& outIgnoredProductIDs);
+	void SetEquippedByPreviewCarFlags(int32_t InShopID, int32_t InShopItemID, int32_t InCatalogueID, class TArray<struct FProductHashID>& outHashIDs);
+	void UpdateEquippedByPreviewCarFlagForProduct(const struct FProductHashID& InHashID, int32_t InShopID, int32_t InShopItemID, int32_t InCatalogueID);
 	void DeactivateBundlePreview();
+	struct FKeyedCarColorOverrides GetShopColorOverrides(int32_t LookupID, class TArray<struct FKeyedCarColorOverrides>& outColorOverridesArray);
 	void HandlePartyMemberLoadoutChange(const struct FUniqueNetId& PlayerID);
 	void eventOnRemoved();
 	void eventOnShellSet();
@@ -49710,6 +50203,7 @@ public:
 	struct FGFxMapData CreateMapData(class UMapData_TA* Map);
 	void SetMaps(class TArray<struct FGFxMapData>& outInData);
 	void GetMapsForGamemode(class UGameMode_TA* GameMode, class TArray<struct FGFxMapData>& outOutMapArray);
+	void UpdateAerialTargetsMapList();
 	void UpdateMapListForMatchHistory();
 	void UpdateMapList(int32_t GameModeIndex, bool optionalAddRandomOption);
 	int32_t SortFreeplayMaps(const struct FGFxMapData& A, const struct FGFxMapData& B);
@@ -50170,6 +50664,7 @@ public:
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.GFxData_SaveData_TA"))
 	void __GFxData_SaveData_TA__OnShellSet_0x1(class UUISavedValues_TA* Values);
+	void ClearPersistentSaveValue(const class FName& Key);
 	void SaveTransientValue(const class FName& Key, const class FString& Value);
 	bool HasTransientValue(const class FName& Key);
 	class FString GetTransientValue(const class FName& Key);
@@ -50262,6 +50757,7 @@ public:
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.GFxData_MenuTreeNode_Playlist_TA"))
+	void SyncMicroEventPlaylist();
 	void SetEnabled(bool bValue);
 	uint64_t GetCurrentPlaylistEndTime();
 	void UpdateSelected(bool bNewSelected);
@@ -50563,6 +51059,33 @@ public:
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.SeqEvent_MTXGarageBlueprintPreview_TA"))
 	void SetRevealRarity(EProductQuality InRarity);
+};
+
+// Class TAGame.MtxErrors_TA
+// 0x0018 (0x0080 - 0x0098)
+class UMtxErrors_TA : public UErrorList
+{
+public:
+	class UErrorType*                                  MicrotransactionFulfillmentRestrictedWallet;   // 0x0080 (0x0008) [0x0000000000000002] (CPF_Const)   
+	class UErrorType*                                  MicrotransactionFulfillmentRestrictedDaily;    // 0x0088 (0x0008) [0x0000000000000002] (CPF_Const)   
+	class UErrorType*                                  ServiceDisabled;                               // 0x0090 (0x0008) [0x0000000000000002] (CPF_Const)   
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.MtxErrors_TA"))
+};
+
+// Class TAGame.PascalConfig_TA
+// 0x0028 (0x0078 - 0x00A0)
+class UPascalConfig_TA : public UOnlineConfig_X
+{
+public:
+	uint32_t                                           bPascalEnabled : 1;                            // 0x0078 (0x0004) [0x0000000000000000] [0x00000001] 
+	uint8_t                                          UnknownData00[0x4];                            // 0x007C (0x0004) MISSED OFFSET
+	class FString                                      PascalModalTitle;                              // 0x0080 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	class FString                                      PascalModalBody;                               // 0x0090 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.PascalConfig_TA"))
 };
 
 // Class TAGame.__GFxData_MTXGarage_TA__GetCachedCatalogueFromID_0x1
@@ -52308,6 +52831,27 @@ public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.SettingsMenuConfig_TA"))
 };
 
+// Class TAGame.AerialTargetsSave_TA
+// 0x0044 (0x00EC - 0x0130)
+class UAerialTargetsSave_TA : public UJsonSaveObject_TA
+{
+public:
+	uint8_t                                          UnknownData00[0x4];                            // 0x00EC (0x0004) MISSED OFFSET
+	class TArray<struct FMapBestRun>                   BestRuns;                                      // 0x00F0 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FName                                        SelectedMap;                                   // 0x0100 (0x0008) [0x0001000000000000]               
+	EBoostFillType                                     BoostFillType;                                 // 0x0108 (0x0001) [0x0009000000000000]               
+	uint8_t                                          UnknownData01[0x7];                            // 0x0109 (0x0007) MISSED OFFSET
+	struct FScriptDelegate                             __BoostFillType__ChangeNotify;                 // 0x0110 (0x0020) [0x0001000000400000] (CPF_NeedCtorLink)
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.AerialTargetsSave_TA"))
+	void __BoostFillType__ChangeNotifyFunc();
+	bool TrySetBestRun(const class FName& MapName, EBoostFillType InBoostMode, int32_t Run);
+	bool ClearBestRun(const class FName& MapName, EBoostFillType InBoostMode);
+	int32_t GetBestRun(const class FName& MapName, EBoostFillType InBoostMode);
+	int32_t FindRun(const class FName& MapName, EBoostFillType InBoostMode);
+};
+
 // Class TAGame.VideoSettingsSavePC_TA
 // 0x0030 (0x0104 - 0x0134)
 class UVideoSettingsSavePC_TA : public UVideoSettingsSave_TA
@@ -52347,6 +52891,22 @@ public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.SeqEvent_WeatherToggled_TA"))
 };
 
+// Class TAGame.Mutator_AerialTargets_TA
+// 0x0010 (0x00F0 - 0x0100)
+class UMutator_AerialTargets_TA : public UMutator_Freeplay_TA
+{
+public:
+	class AAerialTargetSpawner_TA*                     SpawnerArchetype;                              // 0x00F0 (0x0008) [0x0001000000000000]               
+	class AAerialTargetSpawner_TA*                     TargetSpawner;                                 // 0x00F8 (0x0008) [0x0001000000002000] (CPF_Transient)
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.Mutator_AerialTargets_TA"))
+	void HandleTargetsSave(class UAerialTargetsSave_TA* TargetsSave);
+	void SubscribeBoostSettings(class UGameplaySettingsSave_TA* instance);
+	void HandleLocalPlayerShell(class UGFxShell_X* Shell);
+	void Init(class AGameEvent_TA* GameEvent);
+};
+
 // Class TAGame.TargetFindConfig_TA
 // 0x0020 (0x0078 - 0x0098)
 class UTargetFindConfig_TA : public UOnlineConfig_X
@@ -52372,6 +52932,56 @@ public:
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.SeqEvent_UserSettingChanged_TA"))
+};
+
+// Class TAGame.GFxData_AerialTargets_TA
+// 0x0088 (0x0098 - 0x0120)
+class UGFxData_AerialTargets_TA : public UGFxDataSingleton_X
+{
+public:
+	int32_t                                            CurrentScore;                                  // 0x0098 (0x0004) [0x0001000040000000] (CPF_DataBinding)
+	int32_t                                            BestScore;                                     // 0x009C (0x0004) [0x0001000040000000] (CPF_DataBinding)
+	uint32_t                                           bTargetsEnabled : 1;                           // 0x00A0 (0x0004) [0x0001000040000000] [0x00000001] (CPF_DataBinding)
+	uint32_t                                           bBestRun : 1;                                  // 0x00A0 (0x0004) [0x0001000000002000] [0x00000002] (CPF_Transient)
+	class FName                                        SelectedMap;                                   // 0x00A4 (0x0008) [0x0001000040000000] (CPF_DataBinding)
+	uint8_t                                          UnknownData00[0x4];                            // 0x00AC (0x0004) MISSED OFFSET
+	class FString                                      AerialTargetsModeMutator;                      // 0x00B0 (0x0010) [0x0001000000400002] (CPF_Const | CPF_NeedCtorLink)
+	class FString                                      TravelGameInfoClassName;                       // 0x00C0 (0x0010) [0x0001000000400002] (CPF_Const | CPF_NeedCtorLink)
+	class FString                                      BoostModeChangeWarning;                        // 0x00D0 (0x0010) [0x0001000000408002] (CPF_Const | CPF_Localized | CPF_NeedCtorLink)
+	class UAerialTargetsSave_TA*                       TargetsSave;                                   // 0x00E0 (0x0008) [0x0001000000002000] (CPF_Transient)
+	class AAerialTargetSpawner_TA*                     Spawner;                                       // 0x00E8 (0x0008) [0x0001000000002000] (CPF_Transient)
+	class ACar_TA*                                     LocalCar;                                      // 0x00F0 (0x0008) [0x0001000000002000] (CPF_Transient)
+	int32_t                                            SessionBestScore;                              // 0x00F8 (0x0004) [0x0001000000002000] (CPF_Transient)
+	EBoostFillType                                     PendingBoostFillType;                          // 0x00FC (0x0001) [0x0001000000002000] (CPF_Transient)
+	uint8_t                                          UnknownData01[0x3];                            // 0x00FD (0x0003) MISSED OFFSET
+	struct FScriptDelegate                             __OnBoostFillTypeDeclined__Delegate;           // 0x0100 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.GFxData_AerialTargets_TA"))
+	void ClearCurrentMapBest();
+	void OnNewBestScore(int32_t NewBestScore);
+	void OnTargetCollected(int32_t NewScore);
+	void EndRun();
+	void HandleGameEventDestroyed(class AGameEvent_TA* GameEvent);
+	void HandleEnabledChanged(class AAerialTargetSpawner_TA* InSpawner);
+	void TryEndRun(class ACar_TA* Car);
+	void HandleCarHitWorld(class ACar_TA* Car, class AActor* HitActor, const struct FVector& HitNormal);
+	void HandleCarLanded(class ACar_TA* Car);
+	void HandleCarDemolished(class ACar_TA* Car, const struct FDemolishData& Data);
+	void HandleTargetCollected(class AAerialTargetSpawner_TA* InSpawner, class ACar_TA* InCar);
+	void PlayMap(const class FName& Map);
+	void RefreshBestScore();
+	class FName GetCurrentMap();
+	void HandleBoostFillTypeChanged();
+	void HandleBoostModeChangeDeclined(class UGFxModal_X* Modal);
+	void HandleBoostModeChangeConfirmed(class UGFxModal_X* Modal);
+	void RequestBoostFillType(EBoostFillType NewBoostFillType, const struct FScriptDelegate& optionalOnDeclined);
+	void HandleSaveLoaded(class UAerialTargetsSave_TA* InSave);
+	void HandleSpawnerRemoved(class AAerialTargetSpawner_TA* InSpawner);
+	void HandleSpawnerAdded(class AAerialTargetSpawner_TA* InSpawner);
+	void eventOnRemoved();
+	void eventOnShellSet();
+	void OnBoostFillTypeDeclined();
 };
 
 // Class TAGame.GFxData_ShopAds_TA
@@ -52529,6 +53139,53 @@ public:
 	void StartSearch();
 };
 
+// Class TAGame.GFxVideoScene_TA
+// 0x0060 (0x0358 - 0x03B8)
+class UGFxVideoScene_TA : public UGFxMoviePlayer_X
+{
+public:
+	class FString                                      VideoSwfPath;                                  // 0x0358 (0x0010) [0x0000000000404000] (CPF_Config | CPF_NeedCtorLink)
+	class FString                                      VideoResourceName;                             // 0x0368 (0x0010) [0x0000000000404000] (CPF_Config | CPF_NeedCtorLink)
+	class UGFxBinkVideo*                               video;                                         // 0x0378 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class FName                                        PushedUISoundState;                            // 0x0380 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class UGFxShell_X*                                 UISoundStateShell;                             // 0x0388 (0x0008) [0x0000000000002000] (CPF_Transient)
+	uint32_t                                           bPlatformExternalUIOpen : 1;                   // 0x0390 (0x0004) [0x0000000000002000] [0x00000001] (CPF_Transient)
+	uint32_t                                           bEOSExternalUIOpen : 1;                        // 0x0390 (0x0004) [0x0000000000002000] [0x00000002] (CPF_Transient)
+	uint8_t                                          UnknownData00[0x4];                            // 0x0394 (0x0004) MISSED OFFSET
+	struct FScriptDelegate                             __OnVideoFinished__Delegate;                   // 0x0398 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.GFxVideoScene_TA"))
+	void CloseScene();
+	void OnClipFinished(class UGFxBinkVideo* FinishedVideo, bool bStopped);
+	void HandleSceneClosed(class UGFxMoviePlayer_X* ClosedScene);
+	void ApplyExternalUIPause(bool bPaused);
+	void HandleEOSExternalUIChange(bool bIsOpening);
+	void HandlePlatformExternalUIChange(bool bIsOpening);
+	void ClearExternalUIDelegates();
+	void AddExternalUIDelegates();
+	static class UOnlineSystemInterface* GetEOSSystemInterface();
+	static class UOnlineSystemInterface* GetPlatformSystemInterface();
+	void StopVideo();
+	void PopUISoundState();
+	void PushUISoundState(const class FName& UISoundState, class UGFxShell_X* ForShell);
+	static class UGFxVideoScene_TA* PlayFullscreenVideo(class ULocalPlayer_X* ForPlayer, const class FString& VideoName, bool optionalBLoop, const class FName& optionalUISoundState, bool optionalBBeneathShell);
+	void OnVideoFinished(class UGFxVideoScene_TA* Scene);
+};
+
+// Class TAGame.StartupVideoMetrics_TA
+// 0x0000 (0x0080 - 0x0080)
+class UStartupVideoMetrics_TA : public UMetricsGroup_X
+{
+public:
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.StartupVideoMetrics_TA"))
+	void Skipped();
+	void Completed();
+	void Impression();
+};
+
 // Class TAGame.GFxData_SupportACreator_TA
 // 0x0038 (0x0098 - 0x00D0)
 class UGFxData_SupportACreator_TA : public UGFxDataSingleton_X
@@ -52655,42 +53312,56 @@ public:
 };
 
 // Class TAGame.GFxData_OneTimeMainMenuMessage_TA
-// 0x0020 (0x0098 - 0x00B8)
+// 0x0028 (0x0098 - 0x00C0)
 class UGFxData_OneTimeMainMenuMessage_TA : public UGFxDataSingleton_X
 {
 public:
 	uint32_t                                           bDropsFinished : 1;                            // 0x0098 (0x0004) [0x0000000000000000] [0x00000001] 
 	uint32_t                                           bInMainMenu : 1;                               // 0x0098 (0x0004) [0x0000000000000000] [0x00000002] 
 	uint32_t                                           bHasBeenTriggered : 1;                         // 0x0098 (0x0004) [0x0000000000000000] [0x00000004] 
+	uint32_t                                           bPsyNetConnected : 1;                          // 0x0098 (0x0004) [0x0000000000000000] [0x00000008] 
+	uint32_t                                           bSaveWaitStarted : 1;                          // 0x0098 (0x0004) [0x0000000000000000] [0x00000010] 
+	uint32_t                                           bFTEWaitStarted : 1;                           // 0x0098 (0x0004) [0x0000000000000000] [0x00000020] 
+	uint32_t                                           bFTEComplete : 1;                              // 0x0098 (0x0004) [0x0000000000000000] [0x00000040] 
+	uint32_t                                           bSaveDataLoaded : 1;                           // 0x0098 (0x0004) [0x0000000000000000] [0x00000080] 
 	class FName                                        NewUserLastFTEGroupName;                       // 0x009C (0x0008) [0x0000000000000002] (CPF_Const)   
 	class FName                                        LegacyUserLastFTEGroupName;                    // 0x00A4 (0x0008) [0x0000000000000002] (CPF_Const)   
 	class FName                                        SavedValueKey;                                 // 0x00AC (0x0008) [0x0000000000000002] (CPF_Const)   
-	int32_t                                            QueuePriority;                                 // 0x00B4 (0x0004) [0x0000000000000002] (CPF_Const)   
+	class FName                                        RootMenuName;                                  // 0x00B4 (0x0008) [0x0000000000000002] (CPF_Const)   
+	int32_t                                            QueuePriority;                                 // 0x00BC (0x0004) [0x0000000000000002] (CPF_Const)   
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.GFxData_OneTimeMainMenuMessage_TA"))
-	void __GFxData_OneTimeMainMenuMessage_TA__HandleUISaveDataLoaded_0x1(const class FName& instance);
+	void __GFxData_OneTimeMainMenuMessage_TA__ContinueGating_0x1(const class FName& instance);
 	void OnShowMessage();
 	class UOneTimeMainMenuMessageQueue_TA* GetQueue();
 	void NotifyMessageDismissed();
+	void SkipDisplay();
 	void TriggerDisplay();
 	void TriggerMessage();
 	void HandleItemNotificationsFinished(class UGFxData_MultiItemDrops_TA* DropNotifications);
+	void TryEnterRootMenu();
+	void HandleTopMenuChanged(const class FName& PrevMenu, const class FName& TopMenu, bool bClearingStack);
 	void HandleUIStateChanged(class AGameInfo_GFxMenu_TA* GameInfoMenu, EUIMenuState UIState);
+	bool IsAtRootMenu();
 	void HandleFTEComplete();
 	void HandleUISaveDataLoaded();
 	void HandleSaveManagerLoaded(class USaveGameManager_TA* Manager, class USaveData_TA* SaveData, class UError* Error);
 	bool IsConfigEnabled();
+	void ContinueGating();
+	void RestartGating();
 	void HandlePsyNetConnected(class UPsyNetConnection_X* Connection);
 	void OnMainMenuAddedToStageComplete();
+	class UUISavedValues_TA* GetUISavedValues();
+	void eventOnRemoved();
 };
 
 // Class TAGame.GFxData_ThankYouMessageManager_TA
-// 0x0008 (0x00B8 - 0x00C0)
+// 0x0008 (0x00C0 - 0x00C8)
 class UGFxData_ThankYouMessageManager_TA : public UGFxData_OneTimeMainMenuMessage_TA
 {
 public:
-	class UThankYouMessageConfig_TA*                   Config;                                        // 0x00B8 (0x0008) [0x0001800000000000]               
+	class UThankYouMessageConfig_TA*                   Config;                                        // 0x00C0 (0x0008) [0x0001800000000000]               
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.GFxData_ThankYouMessageManager_TA"))
@@ -52720,6 +53391,7 @@ public:
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.OneTimeMainMenuMessageQueue_TA"))
 	void PromoteNext();
+	void Withdraw(class UGFxData_OneTimeMainMenuMessage_TA* Message);
 	void NotifyDismissed(class UGFxData_OneTimeMainMenuMessage_TA* Message);
 	void Enqueue(class UGFxData_OneTimeMainMenuMessage_TA* Message);
 };
@@ -52730,7 +53402,7 @@ class UTourBracketSync_TA : public UObject
 {
 public:
 	class UOnlineGameTournaments_TA*                   Tournaments;                                   // 0x0060 (0x0008) [0x0000800000000001] (CPF_Edit)    
-	float                                              PollIntervalSeconds;                           // 0x0068 (0x0004) [0x0000000000000001] (CPF_Edit)    
+	float                                              pollIntervalSeconds;                           // 0x0068 (0x0004) [0x0000000000000001] (CPF_Edit)    
 	uint8_t                                          UnknownData00[0x4];                            // 0x006C (0x0004) MISSED OFFSET
 	struct FUniqueNetId                                PlayerID;                                      // 0x0070 (0x0048) [0x0000004000402000] (CPF_Transient | CPF_NeedCtorLink | CPF_PrivateWrite)
 	class UTourSettings_TA*                            Settings;                                      // 0x00B8 (0x0008) [0x0000004000002000] (CPF_Transient | CPF_PrivateWrite)
@@ -52896,7 +53568,7 @@ class UTourDetailsSync_TA : public UObject
 {
 public:
 	class UOnlineGameTournaments_TA*                   Tournaments;                                   // 0x0060 (0x0008) [0x0000800000000001] (CPF_Edit)    
-	float                                              PollIntervalSeconds;                           // 0x0068 (0x0004) [0x0000000000000001] (CPF_Edit)    
+	float                                              pollIntervalSeconds;                           // 0x0068 (0x0004) [0x0000000000000001] (CPF_Edit)    
 	uint8_t                                          UnknownData00[0x4];                            // 0x006C (0x0004) MISSED OFFSET
 	struct FUniqueNetId                                PlayerID;                                      // 0x0070 (0x0048) [0x0000004000402000] (CPF_Transient | CPF_NeedCtorLink | CPF_PrivateWrite)
 	class UTourSettings_TA*                            Settings;                                      // 0x00B8 (0x0008) [0x0000004000002000] (CPF_Transient | CPF_PrivateWrite)
@@ -53674,6 +54346,7 @@ public:
 	void HandleGameEvent(class AGameEvent_TA* GameEvent);
 	void UpdateAllowTargetFind(int32_t PlaylistId, int32_t MutatorIndex);
 	void eventPostBeginPlay();
+	void eventReplicatedEvent(const class FName& VarName);
 };
 
 // Class TAGame.GFxData_DemoSpawnSelection_TA
@@ -53759,6 +54432,9 @@ public:
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.GFxHUD_Soccar_TA"))
 	void HandleBallExploded(class ABall_TA* Ball);
+	void HandleMatchEndReasonChanged();
+	void HandleMatchPointTeamChanged();
+	void HandleMercyGoalDifferenceChanged();
 	void HandleThistleMatch();
 	class APRI_TA* GetSelectedPRI();
 	class APRI_TA* GetHoveredPRI();
@@ -54013,6 +54689,112 @@ public:
 	void HandleChallengedToHonorDuel(class APlayerController_TA* PC, const struct FUniqueNetId& Challenger, const class FString& PlayerName);
 	void HandleJoiningHonorDuel(class UAsyncTask* JoinTask, const struct FServerReservationData& ReservationData);
 	void HandlePsyNetConnected(class UPsyNetConnection_X* PsyNetConnection);
+	void eventOnShellSet();
+};
+
+// Class TAGame.GFxData_PolicyRemediation_TA
+// 0x00A0 (0x0098 - 0x0138)
+class UGFxData_PolicyRemediation_TA : public UGFxDataSingleton_X
+{
+public:
+	uint32_t                                           bPolicyRestricted : 1;                         // 0x0098 (0x0004) [0x0009000000000000] [0x00000001] 
+	uint32_t                                           bRemediationActionable : 1;                    // 0x0098 (0x0004) [0x0009000040000000] [0x00000002] (CPF_DataBinding)
+	uint32_t                                           bRemediationModalOpen : 1;                     // 0x0098 (0x0004) [0x0001000000000000] [0x00000004] 
+	uint8_t                                          UnknownData00[0x4];                            // 0x009C (0x0004) MISSED OFFSET
+	class FString                                      remediationUrl;                                // 0x00A0 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class UTexture*                                    QRCodeTexture;                                 // 0x00B0 (0x0008) [0x0001000000000000]               
+	EPolicyRemediationCodeState                        RollingCodeState;                              // 0x00B8 (0x0001) [0x0001000000000000]               
+	uint8_t                                          UnknownData01[0x3];                            // 0x00B9 (0x0003) MISSED OFFSET
+	float                                              RollingCodeExpiresAt;                          // 0x00BC (0x0004) [0x0001000000000000]               
+	class FString                                      DisplayedCode;                                 // 0x00C0 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      QRCodeUrl;                                     // 0x00D0 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      RemediationEntryPoint;                         // 0x00E0 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class UEpicConfig_X*                               EpicConfig;                                    // 0x00F0 (0x0008) [0x0001800000000000]               
+	struct FScriptDelegate                             __bPolicyRestricted__ChangeNotify;             // 0x00F8 (0x0020) [0x0001000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __bRemediationActionable__ChangeNotify;        // 0x0118 (0x0020) [0x0001000000400000] (CPF_NeedCtorLink)
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.GFxData_PolicyRemediation_TA"))
+	void __bRemediationActionable__ChangeNotifyFunc();
+	void __bPolicyRestricted__ChangeNotifyFunc();
+	struct FRemediationSettingsData GetRemediationSettingsData();
+	struct FRemediationModalData GetRemediationModalData();
+	void RequestNewRemediationCode();
+	void OnRemediationModalDismiss(bool bUserClosed);
+	void SetRemediationEntryPoint(const class FString& EntryPoint);
+	void OpenRemediation();
+	void DevShowRollingCode(const class FString& Code, const class FString& URL, int32_t Seconds, EPolicyRemediationCodeState CodeState);
+	static class FString FormatRollingCode(const class FString& Code);
+	void OnRemediationModalDataChanged();
+	int32_t GetRollingCodeSecondsLeft();
+	void SetRollingCode(EPolicyRemediationCodeState CodeState, int32_t Seconds, bool optionalBAllPlatforms);
+	void DrawQRCode(const class FString& URL);
+	void ShowRemediationUrl();
+	void HandleSessionUpdated(class UPolicyRemediationSession_TA* Session);
+	void StopPolicyRemediationSession();
+	void StartPolicyRemediationSession();
+	void HandleEpicConfigSet();
+	void HandlePlayerPermissionsChanged(ERequestResolvedStatus optionalStatus);
+	void HandleGameplaySaveSet(class UProfileGameplaySave_TA* GameplaySave);
+	bool ShouldTriggerIntroModal();
+	void ShowIntroModal();
+	class UPolicyRemediationSession_TA* GetSession();
+	class UCaptureProtection_X* GetCaptureProtection();
+	class UPolicyRemediationMetrics_TA* GetPolicyMetrics();
+	void OnShowIntroModal();
+	void HandleMainMenuAddedToStage();
+	void eventOnRemoved();
+	void eventOnShellSet();
+};
+
+// Class TAGame.GFxData_FlipSideManager_TA
+// 0x0070 (0x00C0 - 0x0130)
+class UGFxData_FlipSideManager_TA : public UGFxData_OneTimeMainMenuMessage_TA
+{
+public:
+	class UFlipSideConfig_TA*                          Config;                                        // 0x00C0 (0x0008) [0x0001000000000000]               
+	class FName                                        GarageShownKey;                                // 0x00C8 (0x0008) [0x0001000000000002] (CPF_Const)   
+	class FName                                        MainMenuVersionKey;                            // 0x00D0 (0x0008) [0x0001000000000002] (CPF_Const)   
+	class FName                                        GarageVersionKey;                              // 0x00D8 (0x0008) [0x0001000000000002] (CPF_Const)   
+	int32_t                                            LatestMainMenuVersion;                         // 0x00E0 (0x0004) [0x0001000000000000]               
+	int32_t                                            LatestGarageVersion;                           // 0x00E4 (0x0004) [0x0001000000000000]               
+	float                                              ImageLoadTimeoutSeconds;                       // 0x00E8 (0x0004) [0x0001000000000002] (CPF_Const)   
+	uint8_t                                          UnknownData00[0x4];                            // 0x00EC (0x0004) MISSED OFFSET
+	class UAsyncTask*                                  PendingImagesTask;                             // 0x00F0 (0x0008) [0x0001000000000000]               
+	class UAsyncTask*                                  AbandonedImagesTask;                           // 0x00F8 (0x0008) [0x0001000000000000]               
+	class TArray<class UFlipSideData_TA*>              GaragePagesWithRow;                            // 0x0100 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      ManualOpenButtonLabel;                         // 0x0110 (0x0010) [0x0001000040400000] (CPF_NeedCtorLink | CPF_DataBinding)
+	uint32_t                                           bHasMainMenuPages : 1;                         // 0x0120 (0x0004) [0x0001000040000000] [0x00000001] (CPF_DataBinding)
+	uint8_t                                          UnknownData01[0x4];                            // 0x0124 (0x0004) MISSED OFFSET
+	class UAsyncTask*                                  MainMenuImagesTask;                            // 0x0128 (0x0008) [0x0001000000000000]               
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.GFxData_FlipSideManager_TA"))
+	void ApplyFlipSideConfig(class UFlipSideConfig_TA* InConfigData);
+	void DevSimulateNewContentVersion();
+	void ClearShownState(bool optionalBApplyConfigData);
+	void HandleConfigChanged(class UFlipSideConfig_TA* InConfigData);
+	void NotifyGarageDismissed();
+	void CreateGarageRow(class UFlipSideData_TA* FlipSideData);
+	void QueueGarageRow(class UFlipSideData_TA* FlipSideData);
+	void CreateRow(class UFlipSideData_TA* FlipSideData);
+	void HandleMainMenuImagesReady(class UAsyncTask* WaitTask);
+	void WatchMainMenuImages(const class TArray<class UAsyncTask*>& PageTasks);
+	void CreateFlipSideGFXData();
+	void InitConfigData();
+	void ClearFlipSideRows();
+	void NotifyMessageDismissed();
+	void OnShowMessage();
+	bool FinishImageWait(class UAsyncTask* WaitTask);
+	void HandleAbandonedImagesReady(class UAsyncTask* WaitTask);
+	void HandleImagesTimeout();
+	void RequestDisplayModal();
+	void HandleImagesFailed(class UAsyncTask* WaitTask);
+	void HandleImagesReady(class UAsyncTask* WaitTask);
+	bool AreMainMenuImagesReady();
+	void TriggerDisplay();
+	void HandleUISaveDataLoaded();
+	bool IsConfigEnabled();
 	void eventOnShellSet();
 };
 
@@ -55134,18 +55916,6 @@ public:
 	void eventPostBeginPlay();
 };
 
-// Class TAGame.MtxErrors_TA
-// 0x0010 (0x0080 - 0x0090)
-class UMtxErrors_TA : public UErrorList
-{
-public:
-	class UErrorType*                                  MicrotransactionFulfillmentRestrictedWallet;   // 0x0080 (0x0008) [0x0000000000000002] (CPF_Const)   
-	class UErrorType*                                  MicrotransactionFulfillmentRestrictedDaily;    // 0x0088 (0x0008) [0x0000000000000002] (CPF_Const)   
-
-public:
-    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.MtxErrors_TA"))
-};
-
 // Class TAGame.MultiItemDropsSave_TA
 // 0x0014 (0x00EC - 0x0100)
 class UMultiItemDropsSave_TA : public UJsonSaveObject_TA
@@ -55466,7 +56236,7 @@ public:
 };
 
 // Class TAGame.Mutator_Match_TA
-// 0x0030 (0x0078 - 0x00A8)
+// 0x0038 (0x0078 - 0x00B0)
 class UMutator_Match_TA : public UMutator_TA
 {
 public:
@@ -55478,8 +56248,10 @@ public:
 	uint32_t                                           bUnlimitedTime : 1;                            // 0x0090 (0x0004) [0x0000000000000000] [0x00000001] 
 	uint32_t                                           bMatchCreatorAdminEnabled : 1;                 // 0x0090 (0x0004) [0x0001000000000000] [0x00000002] 
 	float                                              ItemGiveRateOverride;                          // 0x0094 (0x0004) [0x0000000000000000]               
-	class UOvertimeSettings_TA*                        OvertimeComponent;                             // 0x0098 (0x0008) [0x0000000000000001] (CPF_Edit)    
-	class UMaxTimeComponent_TA*                        MaxTimeComponent;                              // 0x00A0 (0x0008) [0x0000000000000001] (CPF_Edit)    
+	int32_t                                            MercyGoalDifference;                           // 0x0098 (0x0004) [0x0001000000000000]               
+	uint8_t                                          UnknownData00[0x4];                            // 0x009C (0x0004) MISSED OFFSET
+	class UOvertimeSettings_TA*                        OvertimeComponent;                             // 0x00A0 (0x0008) [0x0000000000000001] (CPF_Edit)    
+	class UMaxTimeComponent_TA*                        MaxTimeComponent;                              // 0x00A8 (0x0008) [0x0000000000000001] (CPF_Edit)    
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.Mutator_Match_TA"))
@@ -55687,12 +56459,13 @@ public:
 };
 
 // Class TAGame.__OnlineGameDedicatedServer_TA__UploadFlatbuffersSession_0x1
-// 0x0008 (0x0060 - 0x0068)
+// 0x0018 (0x0060 - 0x0078)
 class U__OnlineGameDedicatedServer_TA__UploadFlatbuffersSession_0x1 : public UObject
 {
 public:
 	int32_t                                            SizeBytes;                                     // 0x0060 (0x0004) [0x0000000000000000]               
 	float                                              StartAppTime;                                  // 0x0064 (0x0004) [0x0000000000000000]               
+	class FString                                      FlatbufferMatchGuid;                           // 0x0068 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.__OnlineGameDedicatedServer_TA__UploadFlatbuffersSession_0x1"))
@@ -56074,6 +56847,50 @@ public:
 	void eventConstruct();
 };
 
+// Class TAGame.PolicyRemediationSession_TA
+// 0x0070 (0x0060 - 0x00D0)
+class UPolicyRemediationSession_TA : public UObject
+{
+public:
+	class UEpicConfig_X*                               SessionConfig;                                 // 0x0060 (0x0008) [0x0001800000000000]               
+	class UPolicyRemediationSessionResponse_TA*        Response;                                      // 0x0068 (0x0008) [0x0001004000000000] (CPF_PrivateWrite)
+	EPolicyRemediationSessionState                     SessionState;                                  // 0x0070 (0x0001) [0x0001004000000000] (CPF_PrivateWrite)
+	uint8_t                                          UnknownData00[0x3];                            // 0x0071 (0x0003) MISSED OFFSET
+	int32_t                                            CodeSecondsRemaining;                          // 0x0074 (0x0004) [0x0001004000000000] (CPF_PrivateWrite)
+	uint32_t                                           bRunning : 1;                                  // 0x0078 (0x0004) [0x0001004000000000] [0x00000001] (CPF_PrivateWrite)
+	uint32_t                                           bFailed : 1;                                   // 0x0078 (0x0004) [0x0001004000000000] [0x00000002] (CPF_PrivateWrite)
+	uint32_t                                           bCreateInFlight : 1;                           // 0x0078 (0x0004) [0x0001000000000000] [0x00000004] 
+	uint32_t                                           bRedemptionStepsSent : 1;                      // 0x0078 (0x0004) [0x0001000000000000] [0x00000008] 
+	uint8_t                                          UnknownData01[0x4];                            // 0x007C (0x0004) MISSED OFFSET
+	struct FPolicyRemediationSessionRequest            SessionRequest;                                // 0x0080 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      SessionId;                                     // 0x0090 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class UWebRequest_X*                               ActiveRequest;                                 // 0x00A0 (0x0008) [0x0001000000002000] (CPF_Transient)
+	int32_t                                            RequestFailures;                               // 0x00A8 (0x0004) [0x0001000000000000]               
+	int32_t                                            RenewalsLeft;                                  // 0x00AC (0x0004) [0x0001000000000000]               
+	struct FScriptDelegate                             __EventSessionUpdated__Delegate;               // 0x00B0 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.PolicyRemediationSession_TA"))
+	void __PolicyRemediationSession_TA__SendRequest_0x2(class UWebRequest_X* Completed);
+	class UPolicyRemediationMetrics_TA* GetPolicyMetrics();
+	void ClearTimers();
+	void Finish(bool bInFailed);
+	float GetPollIntervalSeconds();
+	void HandleRequestFailed(int32_t ResponseCode);
+	void RenewSession();
+	void HandleResponse(int32_t ResponseCode, const class FString& Body);
+	void HandleRequestTimeout();
+	void SendRequest(const class FString& Verb, const class FString& URL, const class FString& Body);
+	class FString BuildURL(const class FString& Path);
+	void Poll();
+	void CreateSession();
+	static int32_t GetCodeSecondsRemaining(const class FString& codeExpiresAt, uint64_t Now);
+	static EPolicyRemediationSessionState ParseState(const class FString& InState);
+	void Cancel();
+	void Start();
+	void EventSessionUpdated(class UPolicyRemediationSession_TA* Session);
+};
+
 // Class TAGame.OnlinePlayerAuthentication_TA
 // 0x0008 (0x0268 - 0x0270)
 class UOnlinePlayerAuthentication_TA : public UOnlinePlayerAuthentication_X
@@ -56278,12 +57095,12 @@ public:
 	int32_t                                            CurrentMessageId;                              // 0x02A8 (0x0004) [0x0001000000002000] (CPF_Transient)
 	uint8_t                                          UnknownData01[0x4];                            // 0x02AC (0x0004) MISSED OFFSET
 	uint64_t                                           AuthStartTimestamp;                            // 0x02B0 (0x0008) [0x0001000000002000] (CPF_Transient)
-	float                                              IdleRegistrationTimeoutSeconds;                // 0x02B8 (0x0004) [0x0001000000002002] (CPF_Const | CPF_Transient)
-	int32_t                                            MaxTotalMessageParts;                          // 0x02BC (0x0004) [0x0001000000002002] (CPF_Const | CPF_Transient)
-	int32_t                                            MaxMessagePartLength;                          // 0x02C0 (0x0004) [0x0001000000002002] (CPF_Const | CPF_Transient)
-	float                                              TimeBetweenMessageSends;                       // 0x02C4 (0x0004) [0x0001000000002002] (CPF_Const | CPF_Transient)
-	int32_t                                            MaxStagedMessages;                             // 0x02C8 (0x0004) [0x0001000000002002] (CPF_Const | CPF_Transient)
-	uint8_t                                          UnknownData02[0x4];                            // 0x02CC (0x0004) MISSED OFFSET
+	int32_t                                            NumInvalidPartsRejected;                       // 0x02B8 (0x0004) [0x0001000000002000] (CPF_Transient)
+	float                                              IdleRegistrationTimeoutSeconds;                // 0x02BC (0x0004) [0x0001000000002002] (CPF_Const | CPF_Transient)
+	int32_t                                            MaxTotalMessageParts;                          // 0x02C0 (0x0004) [0x0001000000002002] (CPF_Const | CPF_Transient)
+	int32_t                                            MaxMessagePartLength;                          // 0x02C4 (0x0004) [0x0001000000002002] (CPF_Const | CPF_Transient)
+	float                                              TimeBetweenMessageSends;                       // 0x02C8 (0x0004) [0x0001000000002002] (CPF_Const | CPF_Transient)
+	int32_t                                            MaxStagedMessages;                             // 0x02CC (0x0004) [0x0001000000002002] (CPF_Const | CPF_Transient)
 	class FString                                      EACBanReason;                                  // 0x02D0 (0x0010) [0x0001000000402002] (CPF_Const | CPF_Transient | CPF_NeedCtorLink)
 	class UAntiCheatManager_TA*                        AntiCheatManager;                              // 0x02E0 (0x0008) [0x0001800000002000] (CPF_Transient)
 	class UServerPlayerIdCache_X*                      PlayerIdCache;                                 // 0x02E8 (0x0008) [0x0001800000002000] (CPF_Transient)
@@ -56301,6 +57118,7 @@ public:
 	void ClientSendMessageW(const class FString& Message, int32_t PartNum, int32_t TotalParts, int32_t MessageId);
 	void ServerSendMessageW(const class FString& Message, int32_t PartNum, int32_t TotalParts, int32_t MessageId);
 	void HandleIncomingMessagePart(const class FString& Message, int32_t PartNum, int32_t TotalParts, int32_t MessageId);
+	static bool IsValidMessagePart(int32_t PartNum, int32_t TotalParts);
 	void SendPendingOutgoingMessage();
 	void TickMessages();
 	void HandleMessageGenerated(const class FString& Message, const struct FUniqueNetId& PlayerID);
@@ -56407,7 +57225,7 @@ public:
 };
 
 // Class TAGame.PlayerInput_Game_TA
-// 0x0000 (0x0530 - 0x0530)
+// 0x0000 (0x0540 - 0x0540)
 class UPlayerInput_Game_TA : public UPlayerInput_TA
 {
 public:
@@ -56418,7 +57236,7 @@ public:
 };
 
 // Class TAGame.PlayerController_KnockOut_TA
-// 0x0000 (0x0F38 - 0x0F38)
+// 0x0000 (0x0F28 - 0x0F28)
 class APlayerController_KnockOut_TA : public APlayerController_TA
 {
 public:
@@ -56428,11 +57246,11 @@ public:
 };
 
 // Class TAGame.PlayerInput_Menu_TA
-// 0x0010 (0x0530 - 0x0540)
+// 0x0010 (0x0540 - 0x0550)
 class UPlayerInput_Menu_TA : public UPlayerInput_TA
 {
 public:
-	class TArray<class FName>                          AllowedActions;                                // 0x0530 (0x0010) [0x0000000000400001] (CPF_Edit | CPF_NeedCtorLink)
+	class TArray<class FName>                          AllowedActions;                                // 0x0540 (0x0010) [0x0000000000400001] (CPF_Edit | CPF_NeedCtorLink)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.PlayerInput_Menu_TA"))
@@ -56441,7 +57259,7 @@ public:
 };
 
 // Class TAGame.PlayerInput_Edit_TA
-// 0x0000 (0x0530 - 0x0530)
+// 0x0000 (0x0540 - 0x0540)
 class UPlayerInput_Edit_TA : public UPlayerInput_TA
 {
 public:
@@ -56452,7 +57270,7 @@ public:
 };
 
 // Class TAGame.PlayerInput_GameEditor_TA
-// 0x0000 (0x0530 - 0x0530)
+// 0x0000 (0x0540 - 0x0540)
 class UPlayerInput_GameEditor_TA : public UPlayerInput_TA
 {
 public:
@@ -56463,7 +57281,7 @@ public:
 };
 
 // Class TAGame.PlayerInput_Replay_TA
-// 0x0000 (0x0530 - 0x0530)
+// 0x0000 (0x0540 - 0x0540)
 class UPlayerInput_Replay_TA : public UPlayerInput_TA
 {
 public:
@@ -56474,7 +57292,7 @@ public:
 };
 
 // Class TAGame.PlayerInput_Spectator_TA
-// 0x0000 (0x0530 - 0x0530)
+// 0x0000 (0x0540 - 0x0540)
 class UPlayerInput_Spectator_TA : public UPlayerInput_TA
 {
 public:
@@ -58658,6 +59476,7 @@ public:
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.SeqAct_MainMenuSwitch_TA"))
 	static int32_t eventGetObjClassVersion();
+	static EMainMenuBackground GetMainMenuBackground();
 	void eventActivated();
 };
 
@@ -60090,7 +60909,7 @@ public:
 class UTextModKeyJWT : public UObject
 {
 public:
-	class FString                                      Account_Id;                                    // 0x0060 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      account_id;                                    // 0x0060 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
 	class FString                                      Client_Role;                                   // 0x0070 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
 	class FString                                      deployment_id;                                 // 0x0080 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
 	class FString                                      organization_id;                               // 0x0090 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
@@ -60415,6 +61234,19 @@ public:
 	bool __MatchStatsExporter_TA__UpdateGameEventState_0x1(class ATeam_TA* P);
 };
 
+// Class TAGame.__AerialTargetsSave_TA__FindRun_0x1
+// 0x0009 (0x0060 - 0x0069)
+class U__AerialTargetsSave_TA__FindRun_0x1 : public UObject
+{
+public:
+	class FName                                        MapName;                                       // 0x0060 (0x0008) [0x0001000000000000]               
+	EBoostFillType                                     InBoostMode;                                   // 0x0068 (0x0001) [0x0001000000000000]               
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.__AerialTargetsSave_TA__FindRun_0x1"))
+	bool __AerialTargetsSave_TA__FindRun_0x1(const struct FMapBestRun& P);
+};
+
 // Class TAGame.AntiCheatMetrics_TA
 // 0x0000 (0x0080 - 0x0080)
 class UAntiCheatMetrics_TA : public UMetricsGroup_X
@@ -60442,89 +61274,21 @@ public:
 	bool __AntiCheatMessenger_TA__HandleIncomingMessagePart_0x1(const struct FAntiCheatMessage& P);
 };
 
-// Class TAGame.__HonorDuelStatusSync_TA__GetStatus_0x1
-// 0x0048 (0x0060 - 0x00A8)
-class U__HonorDuelStatusSync_TA__GetStatus_0x1 : public UObject
+// Class TAGame.MannfieldReflectionActor_TA
+// 0x0014 (0x0268 - 0x027C)
+class AMannfieldReflectionActor_TA : public AActor
 {
 public:
-	struct FUniqueNetId                                PlayerID;                                      // 0x0060 (0x0048) [0x0001000000400000] (CPF_NeedCtorLink)
+	class UWorldReflectionHold_TA*                     Hold;                                          // 0x0268 (0x0008) [0x0000000000002000] (CPF_Transient)
+	uint32_t                                           bStarted : 1;                                  // 0x0270 (0x0004) [0x0000000000002000] [0x00000001] (CPF_Transient)
+	float                                              RescanCountdown;                               // 0x0274 (0x0004) [0x0000000000002000] (CPF_Transient)
+	float                                              RescanInterval;                                // 0x0278 (0x0004) [0x0000000000000002] (CPF_Const)   
 
 public:
-    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.__HonorDuelStatusSync_TA__GetStatus_0x1"))
-	bool __HonorDuelStatusSync_TA__GetStatus_0x1(const struct FPlayerStatus& P);
-};
-
-// Class TAGame.__HonorDuelStatusSync_TA__SetStatus_0x1
-// 0x0048 (0x0060 - 0x00A8)
-class U__HonorDuelStatusSync_TA__SetStatus_0x1 : public UObject
-{
-public:
-	struct FUniqueNetId                                PlayerID;                                      // 0x0060 (0x0048) [0x0001000000400000] (CPF_NeedCtorLink)
-
-public:
-    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.__HonorDuelStatusSync_TA__SetStatus_0x1"))
-	bool __HonorDuelStatusSync_TA__SetStatus_0x1(const struct FPlayerStatus& P);
-};
-
-// Class TAGame.__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1
-// 0x0068 (0x0060 - 0x00C8)
-class U__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1 : public UObject
-{
-public:
-	struct FPlayerStatus                               ReceivedStatus;                                // 0x0060 (0x0068) [0x0001000000400000] (CPF_NeedCtorLink)
-
-public:
-    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1"))
-	bool __HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1(const struct FPlayerStatus& P);
-};
-
-// Class TAGame.RPC_GetPlayerStatus_TA
-// 0x0020 (0x0100 - 0x0120)
-class URPC_GetPlayerStatus_TA : public URPC_X
-{
-public:
-	class TArray<struct FUniqueNetId>                  PlayerIds;                                     // 0x0100 (0x0010) [0x0001004000400000] (CPF_NeedCtorLink | CPF_PrivateWrite)
-	class TArray<struct FPlayerStatus>                 PlayerStatuses;                                // 0x0110 (0x0010) [0x0001000000402000] (CPF_Transient | CPF_NeedCtorLink)
-
-public:
-    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.RPC_GetPlayerStatus_TA"))
-	void eventOnSuccess();
-	class URPC_GetPlayerStatus_TA* SetPlayerIDs(const class TArray<struct FUniqueNetId>& InIds);
-};
-
-// Class TAGame.__HonorDuelStatusSync_TA__HasStatus_0x1
-// 0x0048 (0x0060 - 0x00A8)
-class U__HonorDuelStatusSync_TA__HasStatus_0x1 : public UObject
-{
-public:
-	struct FUniqueNetId                                PlayerID;                                      // 0x0060 (0x0048) [0x0001000000400000] (CPF_NeedCtorLink)
-
-public:
-    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.__HonorDuelStatusSync_TA__HasStatus_0x1"))
-	bool __HonorDuelStatusSync_TA__HasStatus_0x1(const struct FPlayerStatus& P);
-};
-
-// Class TAGame.__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1
-// 0x0008 (0x0060 - 0x0068)
-class U__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1 : public UObject
-{
-public:
-	class APRI_TA*                                     PRI;                                           // 0x0060 (0x0008) [0x0001000000000000]               
-
-public:
-    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1"))
-	bool __HonorDuelStatusSync_TA__HandlePlayerAdded_0x1(const struct FPlayerStatus& P);
-};
-
-// Class TAGame.ProductStat_CrossbarHits_TA
-// 0x0000 (0x00B0 - 0x00B0)
-class UProductStat_CrossbarHits_TA : public UProductStat_SoccarEventBase_TA
-{
-public:
-
-public:
-    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.ProductStat_CrossbarHits_TA"))
-	void OnStatEvent(class UStatEvent_TA* StatEvent, int32_t optionalCount);
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.MannfieldReflectionActor_TA"))
+	void eventDestroyed();
+	void eventTick(float DeltaTime);
+	void eventPostBeginPlay();
 };
 
 // Class TAGame.MMRRefundNotification_TA
@@ -60535,6 +61299,107 @@ public:
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.MMRRefundNotification_TA"))
+};
+
+// Class TAGame.FlipSideConfig_TA
+// 0x0030 (0x0078 - 0x00A8)
+class UFlipSideConfig_TA : public UOnlineConfig_X
+{
+public:
+	uint32_t                                           bFlipSideEnabled : 1;                          // 0x0078 (0x0004) [0x0001000000000000] [0x00000001] 
+	uint8_t                                          UnknownData00[0x4];                            // 0x007C (0x0004) MISSED OFFSET
+	class TArray<class UFlipSideData_TA*>              FlipSidePages;                                 // 0x0080 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	int32_t                                            MainMenuContentVersion;                        // 0x0090 (0x0004) [0x0001000000000000]               
+	int32_t                                            GarageContentVersion;                          // 0x0094 (0x0004) [0x0001000000000000]               
+	class FString                                      ManualOpenButtonLabel;                         // 0x0098 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.FlipSideConfig_TA"))
+};
+
+// Class TAGame.FlipSideData_TA
+// 0x0080 (0x0060 - 0x00E0)
+class UFlipSideData_TA : public UObject
+{
+public:
+	class FString                                      BackgroundImageURL;                            // 0x0060 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class UTexture*                                    BackgroundImage;                               // 0x0070 (0x0008) [0x0001000040000000] (CPF_DataBinding)
+	class FString                                      Title;                                         // 0x0078 (0x0010) [0x0001000040400000] (CPF_NeedCtorLink | CPF_DataBinding)
+	class FString                                      Subtitle;                                      // 0x0088 (0x0010) [0x0001000040400000] (CPF_NeedCtorLink | CPF_DataBinding)
+	class FString                                      Details;                                       // 0x0098 (0x0010) [0x0001000040400000] (CPF_NeedCtorLink | CPF_DataBinding)
+	class FString                                      DetailIconImageURL;                            // 0x00A8 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class UTexture*                                    DetailIconImage;                               // 0x00B8 (0x0008) [0x0001000040000000] (CPF_DataBinding)
+	EDestinationMenuType                               DestinationMenu;                               // 0x00C0 (0x0001) [0x0001000040000000] (CPF_DataBinding)
+	uint8_t                                          UnknownData00[0x7];                            // 0x00C1 (0x0007) MISSED OFFSET
+	class FString                                      LearnMoreURL;                                  // 0x00C8 (0x0010) [0x0001000040400000] (CPF_NeedCtorLink | CPF_DataBinding)
+	class UAsyncTask*                                  ImagesTask;                                    // 0x00D8 (0x0008) [0x0001000000000000]               
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.FlipSideData_TA"))
+	void __FlipSideData_TA__Init_0x2(class UTexture2DDynamic* SyncedTexture);
+	void __FlipSideData_TA__Init_0x1(class UTexture2DDynamic* SyncedTexture);
+	class UAsyncTask* Init();
+};
+
+// Class TAGame.__GFxData_FlipSideManager_TA__QueueGarageRow_0x1
+// 0x0008 (0x0060 - 0x0068)
+class U__GFxData_FlipSideManager_TA__QueueGarageRow_0x1 : public UObject
+{
+public:
+	class UFlipSideData_TA*                            FlipSideData;                                  // 0x0060 (0x0008) [0x0001000000000000]               
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.__GFxData_FlipSideManager_TA__QueueGarageRow_0x1"))
+	void __GFxData_FlipSideManager_TA__QueueGarageRow_0x1();
+};
+
+// Class TAGame.GFxData_FlipSideData_TA
+// 0x0004 (0x0094 - 0x0098)
+class UGFxData_FlipSideData_TA : public UGFxDataRow_X
+{
+public:
+	uint8_t                                          UnknownData00[0x4];                            // 0x0094 (0x0004) MISSED OFFSET
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.GFxData_FlipSideData_TA"))
+	void Init(class UFlipSideData_TA* FlipSideData);
+};
+
+// Class TAGame.__GFxData_FlipSideManager_TA__WatchMainMenuImages_0x1
+// 0x0008 (0x0060 - 0x0068)
+class U__GFxData_FlipSideManager_TA__WatchMainMenuImages_0x1 : public UObject
+{
+public:
+	class UAsyncTask*                                  WaitTask;                                      // 0x0060 (0x0008) [0x0001000000000000]               
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.__GFxData_FlipSideManager_TA__WatchMainMenuImages_0x1"))
+	void __GFxData_FlipSideManager_TA__WatchMainMenuImages_0x1();
+};
+
+// Class TAGame.__GFxData_FlipSideManager_TA__HandleImagesTimeout_0x1
+// 0x0008 (0x0060 - 0x0068)
+class U__GFxData_FlipSideManager_TA__HandleImagesTimeout_0x1 : public UObject
+{
+public:
+	class UAsyncTask*                                  WaitTask;                                      // 0x0060 (0x0008) [0x0001000000000000]               
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.__GFxData_FlipSideManager_TA__HandleImagesTimeout_0x1"))
+	void __GFxData_FlipSideManager_TA__HandleImagesTimeout_0x1();
+};
+
+// Class TAGame.__GFxData_FlipSideManager_TA__TriggerDisplay_0x1
+// 0x0008 (0x0060 - 0x0068)
+class U__GFxData_FlipSideManager_TA__TriggerDisplay_0x1 : public UObject
+{
+public:
+	class UAsyncTask*                                  WaitTask;                                      // 0x0060 (0x0008) [0x0001000000000000]               
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.__GFxData_FlipSideManager_TA__TriggerDisplay_0x1"))
+	void __GFxData_FlipSideManager_TA__TriggerDisplay_0x2(class UError* ImageError);
+	void __GFxData_FlipSideManager_TA__TriggerDisplay_0x1();
 };
 
 // Class TAGame.HonorDuelMatchNotification_TA
@@ -60581,6 +61446,111 @@ public:
 	bool __GFxData_HonorDuel_TA__HandleHonorDuelMatchStarted_0x1(class APlayerReplicationInfo* P);
 };
 
+// Class TAGame.PolicyRemediationSessionResponse_TA
+// 0x0088 (0x0060 - 0x00E8)
+class UPolicyRemediationSessionResponse_TA : public UObject
+{
+public:
+	class FString                                      transferId;                                    // 0x0060 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      Purpose;                                       // 0x0070 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      expiresAt;                                     // 0x0080 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      State;                                         // 0x0090 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      URL;                                           // 0x00A0 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      Code;                                          // 0x00B0 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      shortUrl;                                      // 0x00C0 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	float                                              pollIntervalSeconds;                           // 0x00D0 (0x0004) [0x0001000000000000]               
+	uint8_t                                          UnknownData00[0x4];                            // 0x00D4 (0x0004) MISSED OFFSET
+	class FString                                      codeExpiresAt;                                 // 0x00D8 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.PolicyRemediationSessionResponse_TA"))
+};
+
+// Class TAGame.__HonorDuelStatusSync_TA__GetStatus_0x1
+// 0x0048 (0x0060 - 0x00A8)
+class U__HonorDuelStatusSync_TA__GetStatus_0x1 : public UObject
+{
+public:
+	struct FUniqueNetId                                PlayerID;                                      // 0x0060 (0x0048) [0x0001000000400000] (CPF_NeedCtorLink)
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.__HonorDuelStatusSync_TA__GetStatus_0x1"))
+	bool __HonorDuelStatusSync_TA__GetStatus_0x1(const struct FPlayerStatus& P);
+};
+
+// Class TAGame.__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1
+// 0x0068 (0x0060 - 0x00C8)
+class U__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1 : public UObject
+{
+public:
+	struct FPlayerStatus                               ReceivedStatus;                                // 0x0060 (0x0068) [0x0001000000400000] (CPF_NeedCtorLink)
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1"))
+	bool __HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1(const struct FPlayerStatus& P);
+};
+
+// Class TAGame.RPC_GetPlayerStatus_TA
+// 0x0020 (0x0100 - 0x0120)
+class URPC_GetPlayerStatus_TA : public URPC_X
+{
+public:
+	class TArray<struct FUniqueNetId>                  PlayerIds;                                     // 0x0100 (0x0010) [0x0001004000400000] (CPF_NeedCtorLink | CPF_PrivateWrite)
+	class TArray<struct FPlayerStatus>                 PlayerStatuses;                                // 0x0110 (0x0010) [0x0001000000402000] (CPF_Transient | CPF_NeedCtorLink)
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.RPC_GetPlayerStatus_TA"))
+	void eventOnSuccess();
+	class URPC_GetPlayerStatus_TA* SetPlayerIDs(const class TArray<struct FUniqueNetId>& InIds);
+};
+
+// Class TAGame.__HonorDuelStatusSync_TA__SetStatus_0x1
+// 0x0048 (0x0060 - 0x00A8)
+class U__HonorDuelStatusSync_TA__SetStatus_0x1 : public UObject
+{
+public:
+	struct FUniqueNetId                                PlayerID;                                      // 0x0060 (0x0048) [0x0001000000400000] (CPF_NeedCtorLink)
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.__HonorDuelStatusSync_TA__SetStatus_0x1"))
+	bool __HonorDuelStatusSync_TA__SetStatus_0x1(const struct FPlayerStatus& P);
+};
+
+// Class TAGame.__HonorDuelStatusSync_TA__HasStatus_0x1
+// 0x0048 (0x0060 - 0x00A8)
+class U__HonorDuelStatusSync_TA__HasStatus_0x1 : public UObject
+{
+public:
+	struct FUniqueNetId                                PlayerID;                                      // 0x0060 (0x0048) [0x0001000000400000] (CPF_NeedCtorLink)
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.__HonorDuelStatusSync_TA__HasStatus_0x1"))
+	bool __HonorDuelStatusSync_TA__HasStatus_0x1(const struct FPlayerStatus& P);
+};
+
+// Class TAGame.__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1
+// 0x0008 (0x0060 - 0x0068)
+class U__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1 : public UObject
+{
+public:
+	class APRI_TA*                                     PRI;                                           // 0x0060 (0x0008) [0x0001000000000000]               
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1"))
+	bool __HonorDuelStatusSync_TA__HandlePlayerAdded_0x1(const struct FPlayerStatus& P);
+};
+
+// Class TAGame.ProductStat_CrossbarHits_TA
+// 0x0000 (0x00B0 - 0x00B0)
+class UProductStat_CrossbarHits_TA : public UProductStat_SoccarEventBase_TA
+{
+public:
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.ProductStat_CrossbarHits_TA"))
+	void OnStatEvent(class UStatEvent_TA* StatEvent, int32_t optionalCount);
+};
+
 // Class TAGame.HonorDuelErrors_TA
 // 0x0020 (0x0080 - 0x00A0)
 class UHonorDuelErrors_TA : public UErrorList
@@ -60593,6 +61563,76 @@ public:
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.HonorDuelErrors_TA"))
+};
+
+// Class TAGame.EOSChatAgeVerificationClientEvent_X
+// 0x0078 (0x0068 - 0x00E0)
+class UEOSChatAgeVerificationClientEvent_X : public UEOSMetricEvent_X
+{
+public:
+	class FString                                      Platform;                                      // 0x0068 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      Surface;                                       // 0x0078 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	uint64_t                                           client_timestamp_ms;                           // 0x0088 (0x0008) [0x0001000000000000]               
+	class FString                                      account_id;                                    // 0x0090 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      current_game_name;                             // 0x00A0 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      client_session_id;                             // 0x00B0 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      device_type;                                   // 0x00C0 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      transfer_id;                                   // 0x00D0 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.EOSChatAgeVerificationClientEvent_X"))
+};
+
+// Class TAGame.EOSChatAgeVerificationStepEvent_X
+// 0x0038 (0x00E0 - 0x0118)
+class UEOSChatAgeVerificationStepEvent_X : public UEOSChatAgeVerificationClientEvent_X
+{
+public:
+	class FString                                      event_source;                                  // 0x00E0 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      event_step;                                    // 0x00F0 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      event_action;                                  // 0x0100 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	uint64_t                                           duration_ms;                                   // 0x0110 (0x0008) [0x0001000000000000]               
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.EOSChatAgeVerificationStepEvent_X"))
+};
+
+// Class TAGame.EOSChatAgeVerificationCompleteEvent_X
+// 0x0020 (0x00E0 - 0x0100)
+class UEOSChatAgeVerificationCompleteEvent_X : public UEOSChatAgeVerificationClientEvent_X
+{
+public:
+	class FString                                      age_status;                                    // 0x00E0 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      age_verification;                              // 0x00F0 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.EOSChatAgeVerificationCompleteEvent_X"))
+};
+
+// Class TAGame.EOSChatAgeVerificationStartEvent_X
+// 0x0010 (0x00E0 - 0x00F0)
+class UEOSChatAgeVerificationStartEvent_X : public UEOSChatAgeVerificationClientEvent_X
+{
+public:
+	class FString                                      event_source;                                  // 0x00E0 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.EOSChatAgeVerificationStartEvent_X"))
+};
+
+// Class TAGame.__PolicyRemediationSession_TA__SendRequest_0x1
+// 0x0030 (0x0060 - 0x0090)
+class U__PolicyRemediationSession_TA__SendRequest_0x1 : public UObject
+{
+public:
+	class FString                                      Verb;                                          // 0x0060 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      Body;                                          // 0x0070 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      URL;                                           // 0x0080 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.__PolicyRemediationSession_TA__SendRequest_0x1"))
+	void ____PolicyRemediationSession_TA__SendRequest_0x1____PolicyRemediationSession_TA__SendRequest_0x1_0x1(class UWebRequest_X* Completed);
+	void __PolicyRemediationSession_TA__SendRequest_0x1(bool bSuccess, const class FString& EpicAuthTicket);
 };
 
 // Class TAGame.OnlineSettingsMetadata_TA
@@ -60619,6 +61659,18 @@ public:
 	void __SpecialEvent_TA__SyncImageForIndex_0x1(class UTexture2DDynamic* Texture);
 };
 
+// Class TAGame.____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1
+// 0x0058 (0x0060 - 0x00B8)
+class U____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1 : public UObject
+{
+public:
+	struct FPersonaDataId                              P;                                             // 0x0060 (0x0058) [0x0000000000400000] (CPF_NeedCtorLink)
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1"))
+	bool ____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1(const struct FPersonaDataId& C);
+};
+
 // Class TAGame.__Ball_Blade_TA__UpdateTargetCar_0x5
 // 0x0008 (0x0060 - 0x0068)
 class U__Ball_Blade_TA__UpdateTargetCar_0x5 : public UObject
@@ -60641,6 +61693,72 @@ public:
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.__Ball_Blade_TA__MoveGrabbedPRIAfterGrabber_0x1"))
 	bool __Ball_Blade_TA__MoveGrabbedPRIAfterGrabber_0x1(class APRI_TA* P);
+};
+
+// Class TAGame.AerialTargetSpawner_TA
+// 0x00F0 (0x0268 - 0x0358)
+class AAerialTargetSpawner_TA : public AActor
+{
+public:
+	float                                              MinHeadingDistance;                            // 0x0268 (0x0004) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	float                                              MinSpawnHeight;                                // 0x026C (0x0004) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	struct FVector                                     FieldInset;                                    // 0x0270 (0x000C) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	struct FVector                                     MaxFieldExtent;                                // 0x027C (0x000C) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	float                                              PlacementTestExtent;                           // 0x0288 (0x0004) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	int32_t                                            MaxPlacementAttempts;                          // 0x028C (0x0004) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	float                                              MinSpawnDistanceXY;                            // 0x0290 (0x0004) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	float                                              MaxSpawnDistanceXY;                            // 0x0294 (0x0004) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	float                                              MinSpawnDistanceZ;                             // 0x0298 (0x0004) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	float                                              MaxSpawnDistanceZ;                             // 0x029C (0x0004) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	float                                              FrontalArc;                                    // 0x02A0 (0x0004) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	float                                              WallTurnMargin;                                // 0x02A4 (0x0004) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	int32_t                                            PreviewCount;                                  // 0x02A8 (0x0004) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	uint8_t                                          UnknownData00[0x4];                            // 0x02AC (0x0004) MISSED OFFSET
+	class FString                                      TargetArchetypePath;                           // 0x02B0 (0x0010) [0x0001080000400003] (CPF_Edit | CPF_Const | CPF_NeedCtorLink)
+	class FString                                      PreviewArchetypePath;                          // 0x02C0 (0x0010) [0x0001080000400003] (CPF_Edit | CPF_Const | CPF_NeedCtorLink)
+	uint32_t                                           bEnabled : 1;                                  // 0x02D0 (0x0004) [0x0001004000002000] [0x00000001] (CPF_Transient | CPF_PrivateWrite)
+	uint32_t                                           bHasSpawnAnchor : 1;                           // 0x02D0 (0x0004) [0x0001000000002000] [0x00000002] (CPF_Transient)
+	uint32_t                                           bHasSpawnHeading : 1;                          // 0x02D0 (0x0004) [0x0001000000002000] [0x00000004] (CPF_Transient)
+	uint8_t                                          UnknownData01[0x4];                            // 0x02D4 (0x0004) MISSED OFFSET
+	class AAerialTarget_TA*                            ActiveTarget;                                  // 0x02D8 (0x0008) [0x0001004000002000] (CPF_Transient | CPF_PrivateWrite)
+	class TArray<class AAerialTargetPreview_TA*>       PreviewTargets;                                // 0x02E0 (0x0010) [0x0001004000402000] (CPF_Transient | CPF_NeedCtorLink | CPF_PrivateWrite)
+	struct FVector                                     SpawnAnchor;                                   // 0x02F0 (0x000C) [0x0001000000002000] (CPF_Transient)
+	struct FVector                                     SpawnHeading;                                  // 0x02FC (0x000C) [0x0001000000002000] (CPF_Transient)
+	class APylon_Soccar_TA*                            Pylon;                                         // 0x0308 (0x0008) [0x0001800000002000] (CPF_Transient)
+	class AGameEvent_Soccar_TA*                        GameEvent;                                     // 0x0310 (0x0008) [0x0001800000002000] (CPF_Transient)
+	struct FScriptDelegate                             __EventTargetCollected__Delegate;              // 0x0318 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventEnabledChanged__Delegate;               // 0x0338 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.AerialTargetSpawner_TA"))
+	bool IsPlacementClear(const struct FVector& TestLocation);
+	bool IsWithinSpawnHeights(const struct FVector& TestLocation, float MaxSpawnHeight);
+	bool IsInsideField(const struct FVector& TestLocation, const struct FVector& Extent);
+	bool FindPlacementAnywhere(const struct FVector& Extent, float MaxSpawnHeight, struct FVector& outOutLocation);
+	bool FindPlacementNearFieldCenter(const struct FVector& Extent, struct FVector& outOutLocation);
+	float GetAxisSteer(float Offset, float AxisExtent);
+	float GetInwardSteer(const struct FVector& Origin, const struct FVector& Extent, struct FVector& outOutInward);
+	int32_t GetAimYaw(const struct FVector& Origin, const struct FVector& Extent);
+	bool FindPlacementNearPoint(const struct FVector& Origin, const struct FVector& Extent, float MaxSpawnHeight, struct FVector& outOutLocation);
+	struct FVector GetRandomAirLocation();
+	void HandleTargetCollected(class AAerialTarget_TA* Target, class ACar_TA* Car);
+	void DespawnPreviews();
+	void DespawnTargets();
+	void UpdateSpawnHeading(const struct FVector& NewAnchor);
+	void AdvanceSpawnAnchor(const struct FVector& NewAnchor);
+	bool SpawnPreview();
+	void RefreshPreviewStyling();
+	void RefillPreviews();
+	bool ConsumePreviewHead(struct FVector& outOutLocation, struct FRotator& outOutRotation);
+	void SpawnTarget();
+	void SetEnabled(bool bNewEnabled);
+	void HandleStartNewRound(class AGameEvent_Soccar_TA* instance);
+	void HandleGameEventSet();
+	void HandlePylonSet();
+	void eventDestroyed();
+	void eventPreBeginPlay();
+	void EventEnabledChanged(class AAerialTargetSpawner_TA* Spawner);
+	void EventTargetCollected(class AAerialTargetSpawner_TA* Spawner, class ACar_TA* Car);
 };
 
 // Class TAGame.GFxData_HonorDuelChallengeNotification_TA
@@ -60671,6 +61789,18 @@ public:
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.GFxData_MMRRefundNotification_TA"))
+};
+
+// Class TAGame.__Mutator_AerialTargets_TA__HandleTargetsSave_0x1
+// 0x0008 (0x0060 - 0x0068)
+class U__Mutator_AerialTargets_TA__HandleTargetsSave_0x1 : public UObject
+{
+public:
+	class UAerialTargetsSave_TA*                       TargetsSave;                                   // 0x0060 (0x0008) [0x0001000000000000]               
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.__Mutator_AerialTargets_TA__HandleTargetsSave_0x1"))
+	void __Mutator_AerialTargets_TA__HandleTargetsSave_0x1();
 };
 
 // Class TAGame.__SocketCommandManager_TA__ProcessCommand_0x1
@@ -60806,16 +61936,108 @@ public:
 	bool __TargetFindConfig_TA__IsActiveForPlaylist_0x1(int32_t P);
 };
 
-// Class TAGame.____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1
-// 0x0058 (0x0060 - 0x00B8)
-class U____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1 : public UObject
+// Class TAGame.AerialTarget_TA
+// 0x00A0 (0x0268 - 0x0308)
+class AAerialTarget_TA : public AActor
 {
 public:
-	struct FPersonaDataId                              P;                                             // 0x0060 (0x0058) [0x0000000000400000] (CPF_NeedCtorLink)
+	float                                              SweepEpsilon;                                  // 0x0268 (0x0004) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	float                                              FallbackCollectRadius;                         // 0x026C (0x0004) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	float                                              MinFacingDistance;                             // 0x0270 (0x0004) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	float                                              SpinRate;                                      // 0x0274 (0x0004) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	float                                              BobAmplitude;                                  // 0x0278 (0x0004) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	float                                              BobRate;                                       // 0x027C (0x0004) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	class UAkSoundCue*                                 LocalCollectSound;                             // 0x0280 (0x0008) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	class UParticleSystem*                             CollectParticleTemplate;                       // 0x0288 (0x0008) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	struct FVector                                     CollectAxis;                                   // 0x0290 (0x000C) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	float                                              FocusPushDistance;                             // 0x029C (0x0004) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	float                                              FocusPushMaxFraction;                          // 0x02A0 (0x0004) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	float                                              CollectRadius;                                 // 0x02A4 (0x0004) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	float                                              CollectHalfDepth;                              // 0x02A8 (0x0004) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	uint8_t                                          UnknownData00[0x4];                            // 0x02AC (0x0004) MISSED OFFSET
+	class UStaticMeshComponent*                        TargetMesh;                                    // 0x02B0 (0x0008) [0x0001000004080008] (CPF_ExportObject | CPF_Component | CPF_EditInline)
+	class UCylinderComponent*                          CollisionCylinder;                             // 0x02B8 (0x0008) [0x0001000004080008] (CPF_ExportObject | CPF_Component | CPF_EditInline)
+	class UBallCamTarget_TA*                           BallCamTarget;                                 // 0x02C0 (0x0008) [0x0001000004080008] (CPF_ExportObject | CPF_Component | CPF_EditInline)
+	float                                              VolumeRadius;                                  // 0x02C8 (0x0004) [0x0001000000002000] (CPF_Transient)
+	struct FVector                                     BaseLocation;                                  // 0x02CC (0x000C) [0x0001000000002000] (CPF_Transient)
+	int32_t                                            SpawnYaw;                                      // 0x02D8 (0x0004) [0x0001000000002000] (CPF_Transient)
+	float                                              Age;                                           // 0x02DC (0x0004) [0x0001000000002000] (CPF_Transient)
+	uint32_t                                           bCollected : 1;                                // 0x02E0 (0x0004) [0x0001000000002000] [0x00000001] (CPF_Transient)
+	uint8_t                                          UnknownData01[0x4];                            // 0x02E4 (0x0004) MISSED OFFSET
+	struct FScriptDelegate                             __EventCollected__Delegate;                    // 0x02E8 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
 
 public:
-    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1"))
-	bool ____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1(const struct FPersonaDataId& C);
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.AerialTarget_TA"))
+	void Collect(class ACar_TA* Car);
+	bool CanCollect(class ACar_TA* Car);
+	void DrawDebugCollectVolume();
+	bool ClipToEndCaps(float StartAxial, float DeltaAxial, float HalfDepth, float& outEnterTime, float& outExitTime);
+	bool ClipToCylinderWall(const struct FVector& StartRadial, const struct FVector& DeltaRadial, float Radius, float& outEnterTime, float& outExitTime);
+	float RadialLength(const struct FVector& Direction, const struct FVector& Axis);
+	void InflateForCar(class ACar_TA* Car, const struct FVector& Axis, float& outRadius, float& outHalfDepth);
+	bool SweepHitsCollectVolume(const struct FVector& StartWS, const struct FVector& EndWS, class ACar_TA* Car);
+	bool TryCollect(class ACar_TA* Car, float DeltaTime);
+	void eventTouch(class AActor* Other, class UPrimitiveComponent* OtherComp, const struct FVector& HitLocation, const struct FVector& HitNormal);
+	void eventTick(float DeltaTime);
+	void eventDestroyed();
+	void PushFocusTowards(const struct FVector& NextLocationWS);
+	void FaceTowards(const struct FVector& NextLocationWS);
+	float GetRingMeshRadius();
+	void eventPostBeginPlay();
+	void EventCollected(class AAerialTarget_TA* Target, class ACar_TA* Car);
+};
+
+// Class TAGame.AerialTargetPreview_TA
+// 0x00A8 (0x0268 - 0x0310)
+class AAerialTargetPreview_TA : public AActor
+{
+public:
+	float                                              MinFacingDistance;                             // 0x0268 (0x0004) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	float                                              MinBisectorLength;                             // 0x026C (0x0004) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	class FName                                        ColorParameterName;                            // 0x0270 (0x0008) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	struct FColor                                      StartColor;                                    // 0x0278 (0x0004) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	struct FColor                                      EndColor;                                      // 0x027C (0x0004) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	struct FColor                                      LeadRingColor;                                 // 0x0280 (0x0004) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	float                                              StartScale;                                    // 0x0284 (0x0004) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	float                                              EndScale;                                      // 0x0288 (0x0004) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	uint8_t                                          UnknownData00[0x4];                            // 0x028C (0x0004) MISSED OFFSET
+	class UStaticMesh*                                 DashMesh;                                      // 0x0290 (0x0008) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	class UMaterialInterface*                          DashMaterial;                                  // 0x0298 (0x0008) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	struct FColor                                      LeadDashColor;                                 // 0x02A0 (0x0004) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	float                                              DashSpacing;                                   // 0x02A4 (0x0004) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	float                                              DashScale;                                     // 0x02A8 (0x0004) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	int32_t                                            MaxDashes;                                     // 0x02AC (0x0004) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	float                                              DashStartPadding;                              // 0x02B0 (0x0004) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	float                                              DashEndPadding;                                // 0x02B4 (0x0004) [0x0001000000000003] (CPF_Edit | CPF_Const)
+	class UStaticMeshComponent*                        PreviewMesh;                                   // 0x02B8 (0x0008) [0x0001000004080008] (CPF_ExportObject | CPF_Component | CPF_EditInline)
+	class UInstancedStaticMeshComponent*               DashTrail;                                     // 0x02C0 (0x0008) [0x0001000004080008] (CPF_ExportObject | CPF_Component | CPF_EditInline)
+	class TArray<class UMaterialInstanceConstant*>     DashMaterials;                                 // 0x02C8 (0x0010) [0x0001000000402000] (CPF_Transient | CPF_NeedCtorLink)
+	uint32_t                                           bLead : 1;                                     // 0x02D8 (0x0004) [0x0001000000002000] [0x00000001] (CPF_Transient)
+	uint32_t                                           bHasNextLocation : 1;                          // 0x02D8 (0x0004) [0x0001000000002000] [0x00000002] (CPF_Transient)
+	uint8_t                                          UnknownData01[0x4];                            // 0x02DC (0x0004) MISSED OFFSET
+	class TArray<class UMaterialInstanceConstant*>     PreviewMaterials;                              // 0x02E0 (0x0010) [0x0001000000402000] (CPF_Transient | CPF_NeedCtorLink)
+	struct FVector                                     PreviousLocation;                              // 0x02F0 (0x000C) [0x0001000000002000] (CPF_Transient)
+	struct FVector                                     NextLocation;                                  // 0x02FC (0x000C) [0x0001000000002000] (CPF_Transient)
+	float                                              BaseScale;                                     // 0x0308 (0x0004) [0x0001000000002000] (CPF_Transient)
+	float                                              FadeAlpha;                                     // 0x030C (0x0004) [0x0001000000002000] (CPF_Transient)
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.AerialTargetPreview_TA"))
+	int32_t GetDashCount(float TrailLength);
+	void BuildTrail();
+	struct FVector FlatDirectionTo(const struct FVector& FromWS, const struct FVector& ToWS);
+	struct FVector GetFacingDirection(const struct FVector& Incoming);
+	void RefreshFacing();
+	void SetNextTarget(const struct FVector& NextLocationWS);
+	void SetPreviousTarget(const struct FVector& PreviousLocationWS);
+	void ApplyTrailColor();
+	void SetLead(bool bIsLead);
+	void InitDashTrail();
+	void ApplyFade();
+	void SetFade(float Alpha);
+	void InstancePreviewMaterials();
+	void eventPostBeginPlay();
+	void eventPreBeginPlay();
 };
 
 // Class TAGame.__RPC_NewsSendInteractionEvents_TA__SetInteractionEvents_0x1
@@ -60841,10 +62063,11 @@ public:
 };
 
 // Class TAGame.CameraState_LookAtBall_KnockOut_TA
-// 0x0000 (0x0318 - 0x0318)
+// 0x0004 (0x031C - 0x0320)
 class UCameraState_LookAtBall_KnockOut_TA : public UCameraState_LookAtBall_TA
 {
 public:
+	uint8_t                                          UnknownData00[0x4];                            // 0x031C (0x0004) MISSED OFFSET
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.CameraState_LookAtBall_KnockOut_TA"))
@@ -60902,19 +62125,26 @@ public:
 };
 
 // Class TAGame.GFxData_DevMenu_TA
-// 0x0028 (0x0098 - 0x00C0)
+// 0x0040 (0x0098 - 0x00D8)
 class UGFxData_DevMenu_TA : public UGFxDataSingleton_X
 {
 public:
-	class FString                                      ClearUISavedValueKeyTitle;                     // 0x0098 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
-	class FString                                      ClearUISavedValueKeyDesc;                      // 0x00A8 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
-	class UGFxModal_X*                                 ActiveModal;                                   // 0x00B8 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class TArray<struct FDevCheatButton>               CheatButtons;                                  // 0x0098 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
+	class FString                                      ClearUISavedValueKeyTitle;                     // 0x00A8 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
+	class FString                                      ClearUISavedValueKeyDesc;                      // 0x00B8 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
+	class UGFxModal_X*                                 ActiveModal;                                   // 0x00C8 (0x0008) [0x0000000000002000] (CPF_Transient)
+	class UError*                                      SimulatedOfflineError;                         // 0x00D0 (0x0008) [0x0000000000002000] (CPF_Transient)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.GFxData_DevMenu_TA"))
 	void ClearActiveModal(class UGFxModal_X* Modal);
 	void ShowResult(const class FString& Title, const class FString& Body);
 	void HandleClearUISavedValueKey(const class FString& InKey, bool bCanceled);
+	void ExecuteCheat(int32_t Index);
+	class TArray<struct FDevCheatButton> GetCheatButtons();
+	void ExecuteAction(const class FName& Action);
+	void AddCheatButton(const class FString& Label, const class FString& Desc, const class FName& Action);
+	void eventOnShellSet();
 	void OpenClearUISavedValueKey();
 };
 
@@ -60929,6 +62159,19 @@ public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.GFxData_SpecialEventManager_TA"))
 	void HandleEventConfigChanged(class USpecialEventConfig_TA* InEventData);
 	void eventOnShellSet();
+};
+
+// Class TAGame.Mutator_SpawnTargets_TA
+// 0x0010 (0x0078 - 0x0088)
+class UMutator_SpawnTargets_TA : public UMutator_TA
+{
+public:
+	class AAerialTargetSpawner_TA*                     SpawnerArchetype;                              // 0x0078 (0x0008) [0x0001000000000000]               
+	class AAerialTargetSpawner_TA*                     TargetSpawner;                                 // 0x0080 (0x0008) [0x0001000000002000] (CPF_Transient)
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.Mutator_SpawnTargets_TA"))
+	void Init(class AGameEvent_TA* GameEvent);
 };
 
 // Class TAGame.RPC_DebugResetWorldCup26Country_TA
@@ -60968,17 +62211,6 @@ public:
 	void SetSelectedCountry(const class FString& InSelectedCountry);
 };
 
-// Class TAGame.__GameEvent_Soccar_TA__IsMercyRuleSatisfied_0x1
-// 0x0008 (0x0060 - 0x0068)
-class U__GameEvent_Soccar_TA__IsMercyRuleSatisfied_0x1 : public UObject
-{
-public:
-	class ATeam_TA*                                    WinningTeam;                                   // 0x0060 (0x0008) [0x0000000000000000]               
-
-public:
-    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.__GameEvent_Soccar_TA__IsMercyRuleSatisfied_0x1"))
-};
-
 // Class TAGame.__GFxData_WorldCupManager_TA__HandleSelectedCountrySet_0x1
 // 0x0008 (0x0060 - 0x0068)
 class U__GFxData_WorldCupManager_TA__HandleSelectedCountrySet_0x1 : public UObject
@@ -61013,6 +62245,36 @@ public:
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.GFxData_SpecialEvent_TA"))
 	void Init(class USpecialEvent_TA* SpecialEvent);
+};
+
+// Class TAGame.GameInfo_SplitDropRumble_TA
+// 0x0000 (0x0598 - 0x0598)
+class AGameInfo_SplitDropRumble_TA : public AGameInfo_Breakout_TA
+{
+public:
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.GameInfo_SplitDropRumble_TA"))
+};
+
+// Class TAGame.GameInfo_KnucklePuck_TA
+// 0x0000 (0x0598 - 0x0598)
+class AGameInfo_KnucklePuck_TA : public AGameInfo_Hockey_TA
+{
+public:
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.GameInfo_KnucklePuck_TA"))
+};
+
+// Class TAGame.GameInfo_AerialTargets_TA
+// 0x0000 (0x0598 - 0x0598)
+class AGameInfo_AerialTargets_TA : public AGameInfo_Soccar_TA
+{
+public:
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.GameInfo_AerialTargets_TA"))
 };
 
 // Class TAGame.CameraState_PodiumSpotlight_Explosion_TA

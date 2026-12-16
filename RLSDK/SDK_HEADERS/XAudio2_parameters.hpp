@@ -1,12 +1,12 @@
 /*
 #############################################################################################
-# Rocket League SDK (RLSDK) Season 24 (v2.79)
-# Generated with RLSDKGenerator v1.1.5 on 12/13/2026 08:21PM
+# Rocket League SDK (RLSDK) Season 25 (v2.80)
+# Generated with RLSDKGenerator v1.1.5 on 12/15/2026 04:40PM
 # ========================================================================================= #
 # File: XAudio2_parameters.hpp
 # ========================================================================================= #
-# Psyonix Build ID: 261031.63733.533021
-# Build Date: Oct 31 2026 18:08:23
+# Psyonix Build ID: 261208.8323.537086
+# Build Date: Dec 15 2026 09:33:18
 # ========================================================================================= #
 # Credits: ItsBranK, TheFeckless, SSLow
 # Links: www.github.com/smallest-cock/RLSDK-Generator, discord.gg/d5ahhQmJbJ

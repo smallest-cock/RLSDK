@@ -1,12 +1,12 @@
 /*
 #############################################################################################
-# Rocket League SDK (RLSDK) Season 24 (v2.79)
-# Generated with RLSDKGenerator v1.1.5 on 12/13/2026 08:21PM
+# Rocket League SDK (RLSDK) Season 25 (v2.80)
+# Generated with RLSDKGenerator v1.1.5 on 12/15/2026 04:40PM
 # ========================================================================================= #
 # File: GFxUI_parameters.hpp
 # ========================================================================================= #
-# Psyonix Build ID: 261031.63733.533021
-# Build Date: Oct 31 2026 18:08:23
+# Psyonix Build ID: 261208.8323.537086
+# Build Date: Dec 15 2026 09:33:18
 # ========================================================================================= #
 # Credits: ItsBranK, TheFeckless, SSLow
 # Links: www.github.com/smallest-cock/RLSDK-Generator, discord.gg/d5ahhQmJbJ
@@ -24,6 +24,71 @@
 # Parameters
 # ========================================================================================= #
 */
+
+// Function GFxUI.GFxBinkVideo.GetPosition
+// [0x00020401] 
+struct UGFxBinkVideo_execGetPosition_Params
+{
+	float                                              ReturnValue;                                      // 0x0000 (0x0004) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function GFxUI.GFxBinkVideo.GetDuration
+// [0x00020401] 
+struct UGFxBinkVideo_execGetDuration_Params
+{
+	float                                              ReturnValue;                                      // 0x0000 (0x0004) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function GFxUI.GFxBinkVideo.IsPlaying
+// [0x00020401] 
+struct UGFxBinkVideo_execIsPlaying_Params
+{
+	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function GFxUI.GFxBinkVideo.SetMasterVolume
+// [0x00022401] 
+struct UGFxBinkVideo_execSetMasterVolume_Params
+{
+	float                                              Volume;                                           // 0x0000 (0x0004) [0x0000000000000080] (CPF_Parm)    
+};
+
+// Function GFxUI.GFxBinkVideo.SetClipVolume
+// [0x00020401] 
+struct UGFxBinkVideo_execSetClipVolume_Params
+{
+	float                                              Volume;                                           // 0x0000 (0x0004) [0x0000000000000080] (CPF_Parm)    
+};
+
+// Function GFxUI.GFxBinkVideo.SetPaused
+// [0x00020401] 
+struct UGFxBinkVideo_execSetPaused_Params
+{
+	uint32_t                                           bPaused : 1;                                      // 0x0000 (0x0004) [0x0000000000000080] [0x00000001] (CPF_Parm)
+};
+
+// Function GFxUI.GFxBinkVideo.Stop
+// [0x00020401] 
+struct UGFxBinkVideo_execStop_Params
+{
+};
+
+// Function GFxUI.GFxBinkVideo.Play
+// [0x00024401] 
+struct UGFxBinkVideo_execPlay_Params
+{
+	class FString                                      MovieName;                                        // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	uint32_t                                           bLoop : 1;                                        // 0x0010 (0x0004) [0x0000000000000090] [0x00000001] (CPF_OptionalParm | CPF_Parm)
+	bool                                               ReturnValue : 1;                                  // 0x0014 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function GFxUI.GFxBinkVideo.OnFinished
+// [0x00120001] 
+struct UGFxBinkVideo_execOnFinished_Params
+{
+	class UGFxBinkVideo*                               video;                                            // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	uint32_t                                           bStopped : 1;                                     // 0x0008 (0x0004) [0x0000000000000080] [0x00000001] (CPF_Parm)
+};
 
 // Function GFxUI.GFxEngine.UpdateMovieLoadingInfo
 // [0x00420401] 
@@ -651,6 +716,15 @@ struct UGFxMoviePlayer_execRequestGarbageCollection_Params
 struct UGFxMoviePlayer_execSetPriority_Params
 {
 	uint8_t                                            NewPriority;                                      // 0x0000 (0x0001) [0x0000000000000080] (CPF_Parm)    
+};
+
+// Function GFxUI.GFxMoviePlayer.SetExternalVideo
+// [0x00020401] 
+struct UGFxMoviePlayer_execSetExternalVideo_Params
+{
+	class FString                                      Resource;                                         // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	class UGFxBinkVideo*                               video;                                            // 0x0010 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	bool                                               ReturnValue : 1;                                  // 0x0018 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
 // Function GFxUI.GFxMoviePlayer.SetExternalTexture

@@ -1,12 +1,12 @@
 /*
 #############################################################################################
-# Rocket League SDK (RLSDK) Season 24 (v2.79)
-# Generated with RLSDKGenerator v1.1.5 on 12/13/2026 08:21PM
+# Rocket League SDK (RLSDK) Season 25 (v2.80)
+# Generated with RLSDKGenerator v1.1.5 on 12/15/2026 04:40PM
 # ========================================================================================= #
 # File: Core_classes.hpp
 # ========================================================================================= #
-# Psyonix Build ID: 261031.63733.533021
-# Build Date: Oct 31 2026 18:08:23
+# Psyonix Build ID: 261208.8323.537086
+# Build Date: Dec 15 2026 09:33:18
 # ========================================================================================= #
 # Credits: ItsBranK, TheFeckless, SSLow
 # Links: www.github.com/smallest-cock/RLSDK-Generator, discord.gg/d5ahhQmJbJ
@@ -1624,6 +1624,40 @@ enum class EContentKeyIndex_ContinuousIntegration : uint8_t
 	ContinuousIntegration_END                          = 4
 };
 
+// Enum Core._Types_Generated.EContentKeyIndex_PrimeUpdate61
+enum class EContentKeyIndex_PrimeUpdate61 : uint8_t
+{
+	PrimeUpdate61_C83850EFADA2451478D3B11C82043916     = 0,
+	PrimeUpdate61_604DA2F0435E765D6E84321CC8099837     = 1,
+	PrimeUpdate61_124193B4CFAD1BC1DE93CEA89B231A11     = 2,
+	PrimeUpdate61_137BDCC7AB05BE30E5427F1271B0F8C9     = 3,
+	PrimeUpdate61_9D9A3732CE69078797485CD4D9DF55B2     = 4,
+	PrimeUpdate61_F96986129AB8B1E57BA1FB7ECEF7795A     = 5,
+	PrimeUpdate61_AD670A974F1BAE59CEE25E8928410564     = 6,
+	PrimeUpdate61_3E48EC118860A3292D69D24744FAA1FE     = 7,
+	PrimeUpdate61_24B41971FC7A72CEC6E145D0F5C4D6D9     = 8,
+	PrimeUpdate61_23B822362CF36CCD0C79852ACC77D4D3     = 9,
+	PrimeUpdate61_65ECCF62003CEA8E79D5E3F7F93016EF     = 10,
+	PrimeUpdate61_43120A2048B06B451F7A961F39FD98D4     = 11,
+	PrimeUpdate61_48D83DCC92673361C37B55D6B311F824     = 12,
+	PrimeUpdate61_867AC3895071388AF09E29FEA9C06C24     = 13,
+	PrimeUpdate61_BD4E045CE7F6CAE2DF4F151FEA5FB2F1     = 14,
+	PrimeUpdate61_FD47A7FCEE3748DC1C12691FB9E6E99A     = 15,
+	PrimeUpdate61_4DA24A390775FBA5B0D27F1B8843C6F4     = 16,
+	PrimeUpdate61_51878496F2DFD7D7DD3C97F6585A4503     = 17,
+	PrimeUpdate61_5CD32FE6B814603A3153D474E1CF143D     = 18,
+	PrimeUpdate61_8B543A0583D85DDB54EDD000C763D97A     = 19,
+	PrimeUpdate61_6F1B7CA9D320BA2E35BF36959AF08790     = 20,
+	PrimeUpdate61_D742DFFABD9F77BEAFF7DCD47521E569     = 21,
+	PrimeUpdate61_E91A993C842A2B994394222E78B420A1     = 22,
+	PrimeUpdate61_737ECA3BC513A4483468E25519F3C84E     = 23,
+	PrimeUpdate61_525D04675B4C741329892F96C80ECDE1     = 24,
+	PrimeUpdate61_041B52DD562D1C85DD8918DE3F97ECF1     = 25,
+	PrimeUpdate61_DB68BA1D47F6F6F8B47A05032E969433     = 26,
+	PrimeUpdate61_D5BB38CD2E617766140FF2B965E053E7     = 27,
+	PrimeUpdate61_END                                  = 28
+};
+
 // Enum Core._Types_Generated.EContentKeyIndex_PrimeUpdate60
 enum class EContentKeyIndex_PrimeUpdate60_2 : uint8_t
 {
@@ -3068,15 +3102,19 @@ public:
 	uint32_t : 2;	// skipped bits
 	uint32_t                                           BlackMarketTradeIn : 1;                        // 0x007C (0x0004) [0x0000000040000000] [0x00100000] (CPF_DataBinding)
 	uint32_t                                           WinnersExplosion : 1;                          // 0x007C (0x0004) [0x0000000040000000] [0x00200000] (CPF_DataBinding)
-	uint32_t : 2;	// skipped bits
+	uint32_t                                           PolicyRemediation : 1;                         // 0x007C (0x0004) [0x0000000040000000] [0x00400000] (CPF_DataBinding)
+	uint32_t : 1;	// skipped bits
 	uint32_t                                           MMRRefund : 1;                                 // 0x007C (0x0004) [0x0000000040000000] [0x01000000] (CPF_DataBinding)
 	uint32_t                                           CustomScoreboard : 1;                          // 0x007C (0x0004) [0x0000000040000000] [0x02000000] (CPF_DataBinding)
 	uint32_t                                           StatTitles : 1;                                // 0x007C (0x0004) [0x0000000040000000] [0x04000000] (CPF_DataBinding)
 	uint32_t                                           ReactiveExplosion : 1;                         // 0x007C (0x0004) [0x0000000040000000] [0x08000000] (CPF_DataBinding)
 	uint32_t                                           Crosshair : 1;                                 // 0x007C (0x0004) [0x0000000040000000] [0x10000000] (CPF_DataBinding)
-	uint32_t : 1;	// skipped bits
+	uint32_t                                           AerialTargets : 1;                             // 0x007C (0x0004) [0x0000000040000000] [0x20000000] (CPF_DataBinding)
 	uint32_t                                           BundlePreview : 1;                             // 0x007C (0x0004) [0x0000000040000000] [0x40000000] (CPF_DataBinding)
-	uint8_t                                          UnknownData01[0x8];                            // 0x0080 (0x0008) MISSED OFFSET
+	uint32_t                                           SeasonTournamentRewards : 1;                   // 0x007C (0x0004) [0x0000000040000000] [0x80000000] (CPF_DataBinding)
+	uint32_t                                           NURExperiments : 1;                            // 0x0080 (0x0004) [0x0000000040000000] [0x00000001] (CPF_DataBinding)
+	uint32_t                                           FlipSide : 1;                                  // 0x0080 (0x0004) [0x0000000040000000] [0x00000002] (CPF_DataBinding)
+	uint8_t                                          UnknownData01[0x4];                            // 0x0084 (0x0004) MISSED OFFSET
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class Core.FeatureSystem"))

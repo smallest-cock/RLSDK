@@ -1,12 +1,12 @@
 /*
 #############################################################################################
-# Rocket League SDK (RLSDK) Season 24 (v2.79)
-# Generated with RLSDKGenerator v1.1.5 on 12/13/2026 08:21PM
+# Rocket League SDK (RLSDK) Season 25 (v2.80)
+# Generated with RLSDKGenerator v1.1.5 on 12/15/2026 04:40PM
 # ========================================================================================= #
 # File: ProjectX_classes.cpp
 # ========================================================================================= #
-# Psyonix Build ID: 261031.63733.533021
-# Build Date: Oct 31 2026 18:08:23
+# Psyonix Build ID: 261208.8323.537086
+# Build Date: Dec 15 2026 09:33:18
 # ========================================================================================= #
 # Credits: ItsBranK, TheFeckless, SSLow
 # Links: www.github.com/smallest-cock/RLSDK-Generator, discord.gg/d5ahhQmJbJ
@@ -5224,6 +5224,23 @@ void UEngineShare_X::InitOnlineGame(class UOnlineSubsystem* NewOnlineSubsystem)
 	this->ProcessEvent(uFnInitOnlineGame, &InitOnlineGame_Params, nullptr);
 };
 
+// Function ProjectX.EngineShare_X.SetCaptureProtection
+// [0x00022401] (FUNC_Final | FUNC_Native | FUNC_Static | FUNC_Public)
+// Parameter Info:
+// uint32_t                       bEnabled                       (CPF_Parm)
+void UEngineShare_X::SetCaptureProtection(bool bEnabled)
+{
+    static UFunction* uFnSetCaptureProtection = nullptr;
+    if (!uFnSetCaptureProtection)
+        uFnSetCaptureProtection = UFunction::FindFunction("Function ProjectX.EngineShare_X.SetCaptureProtection");
+
+	UEngineShare_X_execSetCaptureProtection_Params SetCaptureProtection_Params;
+	memset(&SetCaptureProtection_Params, 0, sizeof(SetCaptureProtection_Params));
+	SetCaptureProtection_Params.bEnabled = bEnabled;
+
+	UEngineShare_X::StaticClass()->ProcessEvent(uFnSetCaptureProtection, &SetCaptureProtection_Params, nullptr);
+};
+
 // Function ProjectX.EngineShare_X.IsUsingNullRHI
 // [0x00022401] (FUNC_Final | FUNC_Native | FUNC_Static | FUNC_Public)
 // Parameter Info:
@@ -7425,6 +7442,38 @@ void UOnlinePlayer_X::Logout(const struct FScriptDelegate& Callback)
 	memcpy_s(&Logout_Params.Callback, sizeof(Logout_Params.Callback), &Callback, sizeof(Callback));
 
 	this->ProcessEvent(uFnLogout, &Logout_Params, nullptr);
+};
+
+// Function ProjectX.OnlinePlayer_X.LogMissingLauncherExchangeCode
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void UOnlinePlayer_X::LogMissingLauncherExchangeCode()
+{
+    static UFunction* uFnLogMissingLauncherExchangeCode = nullptr;
+    if (!uFnLogMissingLauncherExchangeCode)
+        uFnLogMissingLauncherExchangeCode = UFunction::FindFunction("Function ProjectX.OnlinePlayer_X.LogMissingLauncherExchangeCode");
+
+	UOnlinePlayer_X_execLogMissingLauncherExchangeCode_Params LogMissingLauncherExchangeCode_Params;
+	memset(&LogMissingLauncherExchangeCode_Params, 0, sizeof(LogMissingLauncherExchangeCode_Params));
+
+	this->ProcessEvent(uFnLogMissingLauncherExchangeCode, &LogMissingLauncherExchangeCode_Params, nullptr);
+};
+
+// Function ProjectX.OnlinePlayer_X.IsMissingEpicLauncherExchangeCode
+// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+bool UOnlinePlayer_X::IsMissingEpicLauncherExchangeCode()
+{
+    static UFunction* uFnIsMissingEpicLauncherExchangeCode = nullptr;
+    if (!uFnIsMissingEpicLauncherExchangeCode)
+        uFnIsMissingEpicLauncherExchangeCode = UFunction::FindFunction("Function ProjectX.OnlinePlayer_X.IsMissingEpicLauncherExchangeCode");
+
+	UOnlinePlayer_X_execIsMissingEpicLauncherExchangeCode_Params IsMissingEpicLauncherExchangeCode_Params;
+	memset(&IsMissingEpicLauncherExchangeCode_Params, 0, sizeof(IsMissingEpicLauncherExchangeCode_Params));
+
+	UOnlinePlayer_X::StaticClass()->ProcessEvent(uFnIsMissingEpicLauncherExchangeCode, &IsMissingEpicLauncherExchangeCode_Params, nullptr);
+	return IsMissingEpicLauncherExchangeCode_Params.ReturnValue;
 };
 
 // Function ProjectX.OnlinePlayer_X.Login
@@ -15268,6 +15317,23 @@ void UClassPropertyConfig_X::Apply()
 	this->ProcessEvent(uFnApply, &Apply_Params, nullptr);
 };
 
+// Function ProjectX.ContentConfig_X.GetKeysStillDelivered
+// [0x00840003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_HasDefaults)
+// Parameter Info:
+// class TArray<struct FEncryptedKeyIndex> ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+class TArray<struct FEncryptedKeyIndex> UContentConfig_X::GetKeysStillDelivered()
+{
+    static UFunction* uFnGetKeysStillDelivered = nullptr;
+    if (!uFnGetKeysStillDelivered)
+        uFnGetKeysStillDelivered = UFunction::FindFunction("Function ProjectX.ContentConfig_X.GetKeysStillDelivered");
+
+	UContentConfig_X_execGetKeysStillDelivered_Params GetKeysStillDelivered_Params;
+	memset(&GetKeysStillDelivered_Params, 0, sizeof(GetKeysStillDelivered_Params));
+
+	this->ProcessEvent(uFnGetKeysStillDelivered, &GetKeysStillDelivered_Params, nullptr);
+	return GetKeysStillDelivered_Params.ReturnValue;
+};
+
 // Function ProjectX.ContentConfig_X.Undo
 // [0x400020002] (FUNC_Defined | FUNC_Public)
 // Parameter Info:
@@ -15394,9 +15460,10 @@ struct FEncryptedKeyIndex UContentConfig_X::FindKeyIndex(const class FName& Cont
 };
 
 // Function ProjectX.ContentConfig_X.UndoNative
-// [0x00020401] (FUNC_Final | FUNC_Native | FUNC_Public)
+// [0x00420401] (FUNC_Final | FUNC_Native | FUNC_Public | FUNC_HasOutParms)
 // Parameter Info:
-void UContentConfig_X::UndoNative()
+// class TArray<struct FEncryptedKeyIndex> KeysStillDelivered             (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+void UContentConfig_X::UndoNative(class TArray<struct FEncryptedKeyIndex>& KeysStillDelivered)
 {
     static UFunction* uFnUndoNative = nullptr;
     if (!uFnUndoNative)
@@ -15404,8 +15471,11 @@ void UContentConfig_X::UndoNative()
 
 	UContentConfig_X_execUndoNative_Params UndoNative_Params;
 	memset(&UndoNative_Params, 0, sizeof(UndoNative_Params));
+	memcpy_s(&UndoNative_Params.KeysStillDelivered, sizeof(UndoNative_Params.KeysStillDelivered), &KeysStillDelivered, sizeof(KeysStillDelivered));
 
 	this->ProcessEvent(uFnUndoNative, &UndoNative_Params, nullptr);
+
+	memcpy_s(&KeysStillDelivered, sizeof(KeysStillDelivered), &UndoNative_Params.KeysStillDelivered, sizeof(UndoNative_Params.KeysStillDelivered));
 };
 
 // Function ProjectX.ContentConfig_X.ApplyNative
@@ -20562,6 +20632,21 @@ void UPsyNetStaticData_X::ForceFullBlockingSync()
 	this->ProcessEvent(uFnForceFullBlockingSync, &ForceFullBlockingSync_Params, nullptr);
 };
 
+// Function ProjectX.PsyNetStaticData_X.RequestSync
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+void UPsyNetStaticData_X::RequestSync()
+{
+    static UFunction* uFnRequestSync = nullptr;
+    if (!uFnRequestSync)
+        uFnRequestSync = UFunction::FindFunction("Function ProjectX.PsyNetStaticData_X.RequestSync");
+
+	UPsyNetStaticData_X_execRequestSync_Params RequestSync_Params;
+	memset(&RequestSync_Params, 0, sizeof(RequestSync_Params));
+
+	this->ProcessEvent(uFnRequestSync, &RequestSync_Params, nullptr);
+};
+
 // Function ProjectX.PsyNetStaticData_X.ForceWebDataResync
 // [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
 // Parameter Info:
@@ -20806,6 +20891,31 @@ class FString UPsyNetUrl_X::GetURL(EDatabaseEnvironment Environment)
 	return GetURL_Params.ReturnValue;
 };
 
+// Function ProjectX.QREnconder_X.UpdateForURL
+// [0x00026401] (FUNC_Final | FUNC_Native | FUNC_Static | FUNC_HasOptionalParms | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class UTexture*                Target                         (CPF_Parm)
+// class FString                  URL                            (CPF_Parm | CPF_NeedCtorLink)
+// int32_t                        ScaleFactor                    (CPF_OptionalParm | CPF_Parm)
+// int32_t                        Version                        (CPF_OptionalParm | CPF_Parm)
+bool UQREnconder_X::UpdateForURL(class UTexture* Target, const class FString& URL, int32_t ScaleFactor, int32_t Version)
+{
+    static UFunction* uFnUpdateForURL = nullptr;
+    if (!uFnUpdateForURL)
+        uFnUpdateForURL = UFunction::FindFunction("Function ProjectX.QREnconder_X.UpdateForURL");
+
+	UQREnconder_X_execUpdateForURL_Params UpdateForURL_Params;
+	memset(&UpdateForURL_Params, 0, sizeof(UpdateForURL_Params));
+	UpdateForURL_Params.Target = Target;
+	memcpy_s(&UpdateForURL_Params.URL, sizeof(UpdateForURL_Params.URL), &URL, sizeof(URL));
+	memcpy_s(&UpdateForURL_Params.ScaleFactor, sizeof(UpdateForURL_Params.ScaleFactor), &ScaleFactor, sizeof(ScaleFactor));
+	memcpy_s(&UpdateForURL_Params.Version, sizeof(UpdateForURL_Params.Version), &Version, sizeof(Version));
+
+	UQREnconder_X::StaticClass()->ProcessEvent(uFnUpdateForURL, &UpdateForURL_Params, nullptr);
+	return UpdateForURL_Params.ReturnValue;
+};
+
 // Function ProjectX.QREnconder_X.BuildForURL
 // [0x00026401] (FUNC_Final | FUNC_Native | FUNC_Static | FUNC_HasOptionalParms | FUNC_Public)
 // Parameter Info:
@@ -20813,7 +20923,8 @@ class FString UPsyNetUrl_X::GetURL(EDatabaseEnvironment Environment)
 // class FString                  URL                            (CPF_Parm | CPF_NeedCtorLink)
 // class UObject*                 Owner                          (CPF_OptionalParm | CPF_Parm)
 // int32_t                        ScaleFactor                    (CPF_OptionalParm | CPF_Parm)
-class UTexture* UQREnconder_X::BuildForURL(const class FString& URL, class UObject* Owner, int32_t ScaleFactor)
+// int32_t                        Version                        (CPF_OptionalParm | CPF_Parm)
+class UTexture* UQREnconder_X::BuildForURL(const class FString& URL, class UObject* Owner, int32_t ScaleFactor, int32_t Version)
 {
     static UFunction* uFnBuildForURL = nullptr;
     if (!uFnBuildForURL)
@@ -20824,6 +20935,7 @@ class UTexture* UQREnconder_X::BuildForURL(const class FString& URL, class UObje
 	memcpy_s(&BuildForURL_Params.URL, sizeof(BuildForURL_Params.URL), &URL, sizeof(URL));
 	BuildForURL_Params.Owner = Owner;
 	memcpy_s(&BuildForURL_Params.ScaleFactor, sizeof(BuildForURL_Params.ScaleFactor), &ScaleFactor, sizeof(ScaleFactor));
+	memcpy_s(&BuildForURL_Params.Version, sizeof(BuildForURL_Params.Version), &Version, sizeof(Version));
 
 	UQREnconder_X::StaticClass()->ProcessEvent(uFnBuildForURL, &BuildForURL_Params, nullptr);
 	return BuildForURL_Params.ReturnValue;
@@ -25577,6 +25689,42 @@ void UOnlineGameReservations_X::__OnlineGameReservations_X__HandlePublicReservat
 	this->ProcessEvent(uFn__OnlineGameReservations_X__HandlePublicReservation_0x1, &__OnlineGameReservations_X__HandlePublicReservation_0x1_Params, nullptr);
 };
 
+// Function ProjectX.OnlineGameReservations_X.__OnlineGameReservations_X__LockReservedParties_0x2
+// [0x40040003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_Lambda)
+// Parameter Info:
+// struct FReservationPlayerData  P                              (CPF_Parm | CPF_NeedCtorLink)
+void UOnlineGameReservations_X::__OnlineGameReservations_X__LockReservedParties_0x2(const struct FReservationPlayerData& P)
+{
+    static UFunction* uFn__OnlineGameReservations_X__LockReservedParties_0x2 = nullptr;
+    if (!uFn__OnlineGameReservations_X__LockReservedParties_0x2)
+        uFn__OnlineGameReservations_X__LockReservedParties_0x2 = UFunction::FindFunction("Function ProjectX.OnlineGameReservations_X.__OnlineGameReservations_X__LockReservedParties_0x2");
+
+	UOnlineGameReservations_X_exec__OnlineGameReservations_X__LockReservedParties_0x2_Params __OnlineGameReservations_X__LockReservedParties_0x2_Params;
+	memset(&__OnlineGameReservations_X__LockReservedParties_0x2_Params, 0, sizeof(__OnlineGameReservations_X__LockReservedParties_0x2_Params));
+	memcpy_s(&__OnlineGameReservations_X__LockReservedParties_0x2_Params.P, sizeof(__OnlineGameReservations_X__LockReservedParties_0x2_Params.P), &P, sizeof(P));
+
+	this->ProcessEvent(uFn__OnlineGameReservations_X__LockReservedParties_0x2, &__OnlineGameReservations_X__LockReservedParties_0x2_Params, nullptr);
+};
+
+// Function ProjectX.OnlineGameReservations_X.__OnlineGameReservations_X__LockReservedParties_0x1
+// [0x40040003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_Lambda)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// struct FReservationPlayerData  P                              (CPF_Parm | CPF_NeedCtorLink)
+bool UOnlineGameReservations_X::__OnlineGameReservations_X__LockReservedParties_0x1(const struct FReservationPlayerData& P)
+{
+    static UFunction* uFn__OnlineGameReservations_X__LockReservedParties_0x1 = nullptr;
+    if (!uFn__OnlineGameReservations_X__LockReservedParties_0x1)
+        uFn__OnlineGameReservations_X__LockReservedParties_0x1 = UFunction::FindFunction("Function ProjectX.OnlineGameReservations_X.__OnlineGameReservations_X__LockReservedParties_0x1");
+
+	UOnlineGameReservations_X_exec__OnlineGameReservations_X__LockReservedParties_0x1_Params __OnlineGameReservations_X__LockReservedParties_0x1_Params;
+	memset(&__OnlineGameReservations_X__LockReservedParties_0x1_Params, 0, sizeof(__OnlineGameReservations_X__LockReservedParties_0x1_Params));
+	memcpy_s(&__OnlineGameReservations_X__LockReservedParties_0x1_Params.P, sizeof(__OnlineGameReservations_X__LockReservedParties_0x1_Params.P), &P, sizeof(P));
+
+	this->ProcessEvent(uFn__OnlineGameReservations_X__LockReservedParties_0x1, &__OnlineGameReservations_X__LockReservedParties_0x1_Params, nullptr);
+	return __OnlineGameReservations_X__LockReservedParties_0x1_Params.ReturnValue;
+};
+
 // Function ProjectX.OnlineGameReservations_X.__OnlineGameReservations_X__IsFull_0x2
 // [0x40040003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_Lambda)
 // Parameter Info:
@@ -27113,6 +27261,23 @@ void UOnlineGameReservations_X::DisconnectExistingPlayers(class UAddReservationM
 	this->ProcessEvent(uFnDisconnectExistingPlayers, &DisconnectExistingPlayers_Params, nullptr);
 };
 
+// Function ProjectX.OnlineGameReservations_X.LockReservedParties
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class UAddReservationMessage_X* Message                        (CPF_Parm)
+void UOnlineGameReservations_X::LockReservedParties(class UAddReservationMessage_X* Message)
+{
+    static UFunction* uFnLockReservedParties = nullptr;
+    if (!uFnLockReservedParties)
+        uFnLockReservedParties = UFunction::FindFunction("Function ProjectX.OnlineGameReservations_X.LockReservedParties");
+
+	UOnlineGameReservations_X_execLockReservedParties_Params LockReservedParties_Params;
+	memset(&LockReservedParties_Params, 0, sizeof(LockReservedParties_Params));
+	LockReservedParties_Params.Message = Message;
+
+	this->ProcessEvent(uFnLockReservedParties, &LockReservedParties_Params, nullptr);
+};
+
 // Function ProjectX.OnlineGameReservations_X.SetPlayers
 // [0x00480003] (FUNC_Final | FUNC_Defined | FUNC_Protected | FUNC_HasOutParms)
 // Parameter Info:
@@ -27542,23 +27707,6 @@ bool UOnlineGameReservations_X::IsCheatingReservationMessage(class UIReservation
 
 	this->ProcessEvent(uFnIsCheatingReservationMessage, &IsCheatingReservationMessage_Params, nullptr);
 	return IsCheatingReservationMessage_Params.ReturnValue;
-};
-
-// Function ProjectX.OnlineGameReservations_X.RecordReservation
-// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
-// Parameter Info:
-// class UAddReservationMessage_X* Message                        (CPF_Parm)
-void UOnlineGameReservations_X::RecordReservation(class UAddReservationMessage_X* Message)
-{
-    static UFunction* uFnRecordReservation = nullptr;
-    if (!uFnRecordReservation)
-        uFnRecordReservation = UFunction::FindFunction("Function ProjectX.OnlineGameReservations_X.RecordReservation");
-
-	UOnlineGameReservations_X_execRecordReservation_Params RecordReservation_Params;
-	memset(&RecordReservation_Params, 0, sizeof(RecordReservation_Params));
-	RecordReservation_Params.Message = Message;
-
-	this->ProcessEvent(uFnRecordReservation, &RecordReservation_Params, nullptr);
 };
 
 // Function ProjectX.OnlineGameReservations_X.HandleRegionPingMessage
@@ -34441,8 +34589,130 @@ void UMatchRecorder_X::RemovePlayer(const struct FUniqueNetId& PlayerID)
 	this->ProcessEvent(uFnRemovePlayer, &RemovePlayer_Params, nullptr);
 };
 
-// Function ProjectX.MatchRecorder_X.ReservePlayer
+// Function ProjectX.MatchRecorder_X.IsPartyMember
+// [0x00442003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Private | FUNC_HasOutParms)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// struct FUniqueNetId            PlayerID                       (CPF_Parm | CPF_NeedCtorLink)
+// struct FPsyNetBeaconPartyReservation Party                          (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+bool UMatchRecorder_X::IsPartyMember(const struct FUniqueNetId& PlayerID, struct FPsyNetBeaconPartyReservation& Party)
+{
+    static UFunction* uFnIsPartyMember = nullptr;
+    if (!uFnIsPartyMember)
+        uFnIsPartyMember = UFunction::FindFunction("Function ProjectX.MatchRecorder_X.IsPartyMember");
+
+	UMatchRecorder_X_execIsPartyMember_Params IsPartyMember_Params;
+	memset(&IsPartyMember_Params, 0, sizeof(IsPartyMember_Params));
+	memcpy_s(&IsPartyMember_Params.PlayerID, sizeof(IsPartyMember_Params.PlayerID), &PlayerID, sizeof(PlayerID));
+	memcpy_s(&IsPartyMember_Params.Party, sizeof(IsPartyMember_Params.Party), &Party, sizeof(Party));
+
+	UMatchRecorder_X::StaticClass()->ProcessEvent(uFnIsPartyMember, &IsPartyMember_Params, nullptr);
+
+	memcpy_s(&Party, sizeof(Party), &IsPartyMember_Params.Party, sizeof(IsPartyMember_Params.Party));
+	return IsPartyMember_Params.ReturnValue;
+};
+
+// Function ProjectX.MatchRecorder_X.ResolvePartyID
+// [0x00840003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_HasDefaults)
+// Parameter Info:
+// struct FUniqueNetId            ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+// struct FUniqueNetId            PlayerID                       (CPF_Parm | CPF_NeedCtorLink)
+// struct FUniqueNetId            PartyID                        (CPF_Parm | CPF_NeedCtorLink)
+struct FUniqueNetId UMatchRecorder_X::ResolvePartyID(const struct FUniqueNetId& PlayerID, const struct FUniqueNetId& PartyID)
+{
+    static UFunction* uFnResolvePartyID = nullptr;
+    if (!uFnResolvePartyID)
+        uFnResolvePartyID = UFunction::FindFunction("Function ProjectX.MatchRecorder_X.ResolvePartyID");
+
+	UMatchRecorder_X_execResolvePartyID_Params ResolvePartyID_Params;
+	memset(&ResolvePartyID_Params, 0, sizeof(ResolvePartyID_Params));
+	memcpy_s(&ResolvePartyID_Params.PlayerID, sizeof(ResolvePartyID_Params.PlayerID), &PlayerID, sizeof(PlayerID));
+	memcpy_s(&ResolvePartyID_Params.PartyID, sizeof(ResolvePartyID_Params.PartyID), &PartyID, sizeof(PartyID));
+
+	this->ProcessEvent(uFnResolvePartyID, &ResolvePartyID_Params, nullptr);
+	return ResolvePartyID_Params.ReturnValue;
+};
+
+// Function ProjectX.MatchRecorder_X.HasTeammateInParty
+// [0x00440003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_HasOutParms)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// int32_t                        PlayerIdx                      (CPF_Parm)
+// class TArray<struct FCurrentPartyInfo> Players                        (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+bool UMatchRecorder_X::HasTeammateInParty(int32_t PlayerIdx, class TArray<struct FCurrentPartyInfo>& Players)
+{
+    static UFunction* uFnHasTeammateInParty = nullptr;
+    if (!uFnHasTeammateInParty)
+        uFnHasTeammateInParty = UFunction::FindFunction("Function ProjectX.MatchRecorder_X.HasTeammateInParty");
+
+	UMatchRecorder_X_execHasTeammateInParty_Params HasTeammateInParty_Params;
+	memset(&HasTeammateInParty_Params, 0, sizeof(HasTeammateInParty_Params));
+	memcpy_s(&HasTeammateInParty_Params.PlayerIdx, sizeof(HasTeammateInParty_Params.PlayerIdx), &PlayerIdx, sizeof(PlayerIdx));
+	memcpy_s(&HasTeammateInParty_Params.Players, sizeof(HasTeammateInParty_Params.Players), &Players, sizeof(Players));
+
+	this->ProcessEvent(uFnHasTeammateInParty, &HasTeammateInParty_Params, nullptr);
+
+	memcpy_s(&Players, sizeof(Players), &HasTeammateInParty_Params.Players, sizeof(HasTeammateInParty_Params.Players));
+	return HasTeammateInParty_Params.ReturnValue;
+};
+
+// Function ProjectX.MatchRecorder_X.LockCurrentParties
+// [0x00C20003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_HasOutParms | FUNC_HasDefaults)
+// Parameter Info:
+// class TArray<struct FCurrentPartyInfo> Players                        (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+void UMatchRecorder_X::LockCurrentParties(class TArray<struct FCurrentPartyInfo>& Players)
+{
+    static UFunction* uFnLockCurrentParties = nullptr;
+    if (!uFnLockCurrentParties)
+        uFnLockCurrentParties = UFunction::FindFunction("Function ProjectX.MatchRecorder_X.LockCurrentParties");
+
+	UMatchRecorder_X_execLockCurrentParties_Params LockCurrentParties_Params;
+	memset(&LockCurrentParties_Params, 0, sizeof(LockCurrentParties_Params));
+	memcpy_s(&LockCurrentParties_Params.Players, sizeof(LockCurrentParties_Params.Players), &Players, sizeof(Players));
+
+	this->ProcessEvent(uFnLockCurrentParties, &LockCurrentParties_Params, nullptr);
+
+	memcpy_s(&Players, sizeof(Players), &LockCurrentParties_Params.Players, sizeof(LockCurrentParties_Params.Players));
+};
+
+// Function ProjectX.MatchRecorder_X.LockCurrentParty
 // [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// struct FUniqueNetId            PlayerID                       (CPF_Parm | CPF_NeedCtorLink)
+// struct FUniqueNetId            CurrentPartyLeader             (CPF_Parm | CPF_NeedCtorLink)
+void UMatchRecorder_X::LockCurrentParty(const struct FUniqueNetId& PlayerID, const struct FUniqueNetId& CurrentPartyLeader)
+{
+    static UFunction* uFnLockCurrentParty = nullptr;
+    if (!uFnLockCurrentParty)
+        uFnLockCurrentParty = UFunction::FindFunction("Function ProjectX.MatchRecorder_X.LockCurrentParty");
+
+	UMatchRecorder_X_execLockCurrentParty_Params LockCurrentParty_Params;
+	memset(&LockCurrentParty_Params, 0, sizeof(LockCurrentParty_Params));
+	memcpy_s(&LockCurrentParty_Params.PlayerID, sizeof(LockCurrentParty_Params.PlayerID), &PlayerID, sizeof(PlayerID));
+	memcpy_s(&LockCurrentParty_Params.CurrentPartyLeader, sizeof(LockCurrentParty_Params.CurrentPartyLeader), &CurrentPartyLeader, sizeof(CurrentPartyLeader));
+
+	this->ProcessEvent(uFnLockCurrentParty, &LockCurrentParty_Params, nullptr);
+};
+
+// Function ProjectX.MatchRecorder_X.LockParty
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// struct FUniqueNetId            PlayerID                       (CPF_Parm | CPF_NeedCtorLink)
+void UMatchRecorder_X::LockParty(const struct FUniqueNetId& PlayerID)
+{
+    static UFunction* uFnLockParty = nullptr;
+    if (!uFnLockParty)
+        uFnLockParty = UFunction::FindFunction("Function ProjectX.MatchRecorder_X.LockParty");
+
+	UMatchRecorder_X_execLockParty_Params LockParty_Params;
+	memset(&LockParty_Params, 0, sizeof(LockParty_Params));
+	memcpy_s(&LockParty_Params.PlayerID, sizeof(LockParty_Params.PlayerID), &PlayerID, sizeof(PlayerID));
+
+	this->ProcessEvent(uFnLockParty, &LockParty_Params, nullptr);
+};
+
+// Function ProjectX.MatchRecorder_X.ReservePlayer
+// [0x00820003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_HasDefaults)
 // Parameter Info:
 // struct FUniqueNetId            PlayerID                       (CPF_Parm | CPF_NeedCtorLink)
 // struct FUniqueNetId            PartyID                        (CPF_Parm | CPF_NeedCtorLink)
@@ -34458,6 +34728,25 @@ void UMatchRecorder_X::ReservePlayer(const struct FUniqueNetId& PlayerID, const 
 	memcpy_s(&ReservePlayer_Params.PartyID, sizeof(ReservePlayer_Params.PartyID), &PartyID, sizeof(PartyID));
 
 	this->ProcessEvent(uFnReservePlayer, &ReservePlayer_Params, nullptr);
+};
+
+// Function ProjectX.MatchRecorder_X.AddMatchmadeParties
+// [0x00420003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_HasOutParms)
+// Parameter Info:
+// class TArray<struct FPsyNetBeaconPartyReservation> Parties                        (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+void UMatchRecorder_X::AddMatchmadeParties(class TArray<struct FPsyNetBeaconPartyReservation>& Parties)
+{
+    static UFunction* uFnAddMatchmadeParties = nullptr;
+    if (!uFnAddMatchmadeParties)
+        uFnAddMatchmadeParties = UFunction::FindFunction("Function ProjectX.MatchRecorder_X.AddMatchmadeParties");
+
+	UMatchRecorder_X_execAddMatchmadeParties_Params AddMatchmadeParties_Params;
+	memset(&AddMatchmadeParties_Params, 0, sizeof(AddMatchmadeParties_Params));
+	memcpy_s(&AddMatchmadeParties_Params.Parties, sizeof(AddMatchmadeParties_Params.Parties), &Parties, sizeof(Parties));
+
+	this->ProcessEvent(uFnAddMatchmadeParties, &AddMatchmadeParties_Params, nullptr);
+
+	memcpy_s(&Parties, sizeof(Parties), &AddMatchmadeParties_Params.Parties, sizeof(AddMatchmadeParties_Params.Parties));
 };
 
 // Function ProjectX.MatchRecorder_X.AddPlayer
@@ -49195,23 +49484,6 @@ void U__OnlineGameReservations_X__GetMigrationReservationData_0x1::__OnlineGameR
 	this->ProcessEvent(uFn__OnlineGameReservations_X__GetMigrationReservationData_0x1, &__OnlineGameReservations_X__GetMigrationReservationData_0x1_Params, nullptr);
 };
 
-// Function ProjectX.__OnlineGameReservations_X__RecordReservation_0x1.__OnlineGameReservations_X__RecordReservation_0x1
-// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
-// Parameter Info:
-// struct FReservationPlayerData  P                              (CPF_Parm | CPF_NeedCtorLink)
-void U__OnlineGameReservations_X__RecordReservation_0x1::__OnlineGameReservations_X__RecordReservation_0x1(const struct FReservationPlayerData& P)
-{
-    static UFunction* uFn__OnlineGameReservations_X__RecordReservation_0x1 = nullptr;
-    if (!uFn__OnlineGameReservations_X__RecordReservation_0x1)
-        uFn__OnlineGameReservations_X__RecordReservation_0x1 = UFunction::FindFunction("Function ProjectX.__OnlineGameReservations_X__RecordReservation_0x1.__OnlineGameReservations_X__RecordReservation_0x1");
-
-	U__OnlineGameReservations_X__RecordReservation_0x1_exec__OnlineGameReservations_X__RecordReservation_0x1_Params __OnlineGameReservations_X__RecordReservation_0x1_Params;
-	memset(&__OnlineGameReservations_X__RecordReservation_0x1_Params, 0, sizeof(__OnlineGameReservations_X__RecordReservation_0x1_Params));
-	memcpy_s(&__OnlineGameReservations_X__RecordReservation_0x1_Params.P, sizeof(__OnlineGameReservations_X__RecordReservation_0x1_Params.P), &P, sizeof(P));
-
-	this->ProcessEvent(uFn__OnlineGameReservations_X__RecordReservation_0x1, &__OnlineGameReservations_X__RecordReservation_0x1_Params, nullptr);
-};
-
 // Function ProjectX.__OnlineGameReservations_X__SetPlayersWithMigrationData_0x2.__OnlineGameReservations_X__SetPlayersWithMigrationData_0x3
 // [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
 // Parameter Info:
@@ -57117,6 +57389,23 @@ class UTAsyncResult__Texture2DDynamic* UWebImageCache_X::SyncUncachedImage(const
 	return SyncUncachedImage_Params.ReturnValue;
 };
 
+// Function ProjectX.WebImageCache_X.ReleaseImage
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// class FString                  URL                            (CPF_Parm | CPF_NeedCtorLink)
+void UWebImageCache_X::ReleaseImage(const class FString& URL)
+{
+    static UFunction* uFnReleaseImage = nullptr;
+    if (!uFnReleaseImage)
+        uFnReleaseImage = UFunction::FindFunction("Function ProjectX.WebImageCache_X.ReleaseImage");
+
+	UWebImageCache_X_execReleaseImage_Params ReleaseImage_Params;
+	memset(&ReleaseImage_Params, 0, sizeof(ReleaseImage_Params));
+	memcpy_s(&ReleaseImage_Params.URL, sizeof(ReleaseImage_Params.URL), &URL, sizeof(URL));
+
+	this->ProcessEvent(uFnReleaseImage, &ReleaseImage_Params, nullptr);
+};
+
 // Function ProjectX.WebImageCache_X.GetDownload
 // [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
 // Parameter Info:
@@ -57999,6 +58288,27 @@ void UCacheTimer_X::EventExpired(class UCacheTimer_X* Timer)
 	EventExpired_Params.Timer = Timer;
 
 	this->ProcessEvent(uFnEventExpired, &EventExpired_Params, nullptr);
+};
+
+// Function ProjectX.CameraStateBlender_X.BlendOutDelta
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// struct FCameraOrientation      delta                          (CPF_Parm)
+// struct FViewTargetTransitionParams BlendParams                    (CPF_Parm)
+bool UCameraStateBlender_X::BlendOutDelta(const struct FCameraOrientation& delta, const struct FViewTargetTransitionParams& BlendParams)
+{
+    static UFunction* uFnBlendOutDelta = nullptr;
+    if (!uFnBlendOutDelta)
+        uFnBlendOutDelta = UFunction::FindFunction("Function ProjectX.CameraStateBlender_X.BlendOutDelta");
+
+	UCameraStateBlender_X_execBlendOutDelta_Params BlendOutDelta_Params;
+	memset(&BlendOutDelta_Params, 0, sizeof(BlendOutDelta_Params));
+	memcpy_s(&BlendOutDelta_Params.delta, sizeof(BlendOutDelta_Params.delta), &delta, sizeof(delta));
+	memcpy_s(&BlendOutDelta_Params.BlendParams, sizeof(BlendOutDelta_Params.BlendParams), &BlendParams, sizeof(BlendParams));
+
+	this->ProcessEvent(uFnBlendOutDelta, &BlendOutDelta_Params, nullptr);
+	return BlendOutDelta_Params.ReturnValue;
 };
 
 // Function ProjectX.CameraStateBlender_X.IsTransitioning
@@ -65531,9 +65841,9 @@ class UAsyncTask* UUdpLanBrowser_X::CreateServer(const class FString& MetaData)
 // struct FOSMetrics              OS                             (CPF_Parm | CPF_NeedCtorLink)
 // struct FCpuMetrics             CPU                            (CPF_Parm | CPF_NeedCtorLink)
 // struct FMemoryMetrics          Memory                         (CPF_Parm)
-// struct FVideoCardMetrics       Video                          (CPF_Parm | CPF_NeedCtorLink)
+// struct FVideoCardMetrics       video                          (CPF_Parm | CPF_NeedCtorLink)
 // struct FNetworkAdapterMetrics  Network                        (CPF_Parm | CPF_NeedCtorLink)
-void USystemMetrics_X::Specs(const struct FOSMetrics& OS, const struct FCpuMetrics& CPU, const struct FMemoryMetrics& Memory, const struct FVideoCardMetrics& Video, const struct FNetworkAdapterMetrics& Network)
+void USystemMetrics_X::Specs(const struct FOSMetrics& OS, const struct FCpuMetrics& CPU, const struct FMemoryMetrics& Memory, const struct FVideoCardMetrics& video, const struct FNetworkAdapterMetrics& Network)
 {
     static UFunction* uFnSpecs = nullptr;
     if (!uFnSpecs)
@@ -65544,7 +65854,7 @@ void USystemMetrics_X::Specs(const struct FOSMetrics& OS, const struct FCpuMetri
 	memcpy_s(&Specs_Params.OS, sizeof(Specs_Params.OS), &OS, sizeof(OS));
 	memcpy_s(&Specs_Params.CPU, sizeof(Specs_Params.CPU), &CPU, sizeof(CPU));
 	memcpy_s(&Specs_Params.Memory, sizeof(Specs_Params.Memory), &Memory, sizeof(Memory));
-	memcpy_s(&Specs_Params.Video, sizeof(Specs_Params.Video), &Video, sizeof(Video));
+	memcpy_s(&Specs_Params.video, sizeof(Specs_Params.video), &video, sizeof(video));
 	memcpy_s(&Specs_Params.Network, sizeof(Specs_Params.Network), &Network, sizeof(Network));
 
 	this->ProcessEvent(uFnSpecs, &Specs_Params, nullptr);
@@ -72604,6 +72914,91 @@ void UFlatbufferMetrics_X::Upload(const class FString& MatchGUID, int32_t SizeBy
 	Upload_Params.bSuccess = bSuccess;
 
 	this->ProcessEvent(uFnUpload, &Upload_Params, nullptr);
+};
+
+// Function ProjectX.CaptureProtection_X.SetActive
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// uint32_t                       bActive                        (CPF_Parm)
+void UCaptureProtection_X::SetActive(bool bActive)
+{
+    static UFunction* uFnSetActive = nullptr;
+    if (!uFnSetActive)
+        uFnSetActive = UFunction::FindFunction("Function ProjectX.CaptureProtection_X.SetActive");
+
+	UCaptureProtection_X_execSetActive_Params SetActive_Params;
+	memset(&SetActive_Params, 0, sizeof(SetActive_Params));
+	SetActive_Params.bActive = bActive;
+
+	this->ProcessEvent(uFnSetActive, &SetActive_Params, nullptr);
+};
+
+// Function ProjectX.CaptureProtection_X.IsActive
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+bool UCaptureProtection_X::IsActive()
+{
+    static UFunction* uFnIsActive = nullptr;
+    if (!uFnIsActive)
+        uFnIsActive = UFunction::FindFunction("Function ProjectX.CaptureProtection_X.IsActive");
+
+	UCaptureProtection_X_execIsActive_Params IsActive_Params;
+	memset(&IsActive_Params, 0, sizeof(IsActive_Params));
+
+	this->ProcessEvent(uFnIsActive, &IsActive_Params, nullptr);
+	return IsActive_Params.ReturnValue;
+};
+
+// Function ProjectX.CaptureProtection_X.Release
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// class FName                    Reason                         (CPF_Parm)
+void UCaptureProtection_X::Release(const class FName& Reason)
+{
+    static UFunction* uFnRelease = nullptr;
+    if (!uFnRelease)
+        uFnRelease = UFunction::FindFunction("Function ProjectX.CaptureProtection_X.Release");
+
+	UCaptureProtection_X_execRelease_Params Release_Params;
+	memset(&Release_Params, 0, sizeof(Release_Params));
+	memcpy_s(&Release_Params.Reason, sizeof(Release_Params.Reason), &Reason, sizeof(Reason));
+
+	this->ProcessEvent(uFnRelease, &Release_Params, nullptr);
+};
+
+// Function ProjectX.CaptureProtection_X.Acquire
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// class FName                    Reason                         (CPF_Parm)
+void UCaptureProtection_X::Acquire(const class FName& Reason)
+{
+    static UFunction* uFnAcquire = nullptr;
+    if (!uFnAcquire)
+        uFnAcquire = UFunction::FindFunction("Function ProjectX.CaptureProtection_X.Acquire");
+
+	UCaptureProtection_X_execAcquire_Params Acquire_Params;
+	memset(&Acquire_Params, 0, sizeof(Acquire_Params));
+	memcpy_s(&Acquire_Params.Reason, sizeof(Acquire_Params.Reason), &Reason, sizeof(Reason));
+
+	this->ProcessEvent(uFnAcquire, &Acquire_Params, nullptr);
+};
+
+// Function ProjectX.CaptureProtection_X.EventProtectionChanged
+// [0x00120001] (FUNC_Final | FUNC_Public | FUNC_Delegate)
+// Parameter Info:
+// uint32_t                       bActive                        (CPF_Parm)
+void UCaptureProtection_X::EventProtectionChanged(bool bActive)
+{
+    static UFunction* uFnEventProtectionChanged = nullptr;
+    if (!uFnEventProtectionChanged)
+        uFnEventProtectionChanged = UFunction::FindFunction("Function ProjectX.CaptureProtection_X.EventProtectionChanged");
+
+	UCaptureProtection_X_execEventProtectionChanged_Params EventProtectionChanged_Params;
+	memset(&EventProtectionChanged_Params, 0, sizeof(EventProtectionChanged_Params));
+	EventProtectionChanged_Params.bActive = bActive;
+
+	this->ProcessEvent(uFnEventProtectionChanged, &EventProtectionChanged_Params, nullptr);
 };
 
 /*

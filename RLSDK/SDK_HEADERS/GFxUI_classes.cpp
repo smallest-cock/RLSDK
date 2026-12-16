@@ -1,12 +1,12 @@
 /*
 #############################################################################################
-# Rocket League SDK (RLSDK) Season 24 (v2.79)
-# Generated with RLSDKGenerator v1.1.5 on 12/13/2026 08:21PM
+# Rocket League SDK (RLSDK) Season 25 (v2.80)
+# Generated with RLSDKGenerator v1.1.5 on 12/15/2026 04:40PM
 # ========================================================================================= #
 # File: GFxUI_classes.cpp
 # ========================================================================================= #
-# Psyonix Build ID: 261031.63733.533021
-# Build Date: Oct 31 2026 18:08:23
+# Psyonix Build ID: 261208.8323.537086
+# Build Date: Dec 15 2026 09:33:18
 # ========================================================================================= #
 # Credits: ItsBranK, TheFeckless, SSLow
 # Links: www.github.com/smallest-cock/RLSDK-Generator, discord.gg/d5ahhQmJbJ
@@ -28,6 +28,163 @@
 # Functions
 # ========================================================================================= #
 */
+
+// Function GFxUI.GFxBinkVideo.GetPosition
+// [0x00020401] (FUNC_Final | FUNC_Native | FUNC_Public)
+// Parameter Info:
+// float                          ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+float UGFxBinkVideo::GetPosition()
+{
+    static UFunction* uFnGetPosition = nullptr;
+    if (!uFnGetPosition)
+        uFnGetPosition = UFunction::FindFunction("Function GFxUI.GFxBinkVideo.GetPosition");
+
+	UGFxBinkVideo_execGetPosition_Params GetPosition_Params;
+	memset(&GetPosition_Params, 0, sizeof(GetPosition_Params));
+
+	this->ProcessEvent(uFnGetPosition, &GetPosition_Params, nullptr);
+	return GetPosition_Params.ReturnValue;
+};
+
+// Function GFxUI.GFxBinkVideo.GetDuration
+// [0x00020401] (FUNC_Final | FUNC_Native | FUNC_Public)
+// Parameter Info:
+// float                          ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+float UGFxBinkVideo::GetDuration()
+{
+    static UFunction* uFnGetDuration = nullptr;
+    if (!uFnGetDuration)
+        uFnGetDuration = UFunction::FindFunction("Function GFxUI.GFxBinkVideo.GetDuration");
+
+	UGFxBinkVideo_execGetDuration_Params GetDuration_Params;
+	memset(&GetDuration_Params, 0, sizeof(GetDuration_Params));
+
+	this->ProcessEvent(uFnGetDuration, &GetDuration_Params, nullptr);
+	return GetDuration_Params.ReturnValue;
+};
+
+// Function GFxUI.GFxBinkVideo.IsPlaying
+// [0x00020401] (FUNC_Final | FUNC_Native | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+bool UGFxBinkVideo::IsPlaying()
+{
+    static UFunction* uFnIsPlaying = nullptr;
+    if (!uFnIsPlaying)
+        uFnIsPlaying = UFunction::FindFunction("Function GFxUI.GFxBinkVideo.IsPlaying");
+
+	UGFxBinkVideo_execIsPlaying_Params IsPlaying_Params;
+	memset(&IsPlaying_Params, 0, sizeof(IsPlaying_Params));
+
+	this->ProcessEvent(uFnIsPlaying, &IsPlaying_Params, nullptr);
+	return IsPlaying_Params.ReturnValue;
+};
+
+// Function GFxUI.GFxBinkVideo.SetMasterVolume
+// [0x00022401] (FUNC_Final | FUNC_Native | FUNC_Static | FUNC_Public)
+// Parameter Info:
+// float                          Volume                         (CPF_Parm)
+void UGFxBinkVideo::SetMasterVolume(float Volume)
+{
+    static UFunction* uFnSetMasterVolume = nullptr;
+    if (!uFnSetMasterVolume)
+        uFnSetMasterVolume = UFunction::FindFunction("Function GFxUI.GFxBinkVideo.SetMasterVolume");
+
+	UGFxBinkVideo_execSetMasterVolume_Params SetMasterVolume_Params;
+	memset(&SetMasterVolume_Params, 0, sizeof(SetMasterVolume_Params));
+	memcpy_s(&SetMasterVolume_Params.Volume, sizeof(SetMasterVolume_Params.Volume), &Volume, sizeof(Volume));
+
+	UGFxBinkVideo::StaticClass()->ProcessEvent(uFnSetMasterVolume, &SetMasterVolume_Params, nullptr);
+};
+
+// Function GFxUI.GFxBinkVideo.SetClipVolume
+// [0x00020401] (FUNC_Final | FUNC_Native | FUNC_Public)
+// Parameter Info:
+// float                          Volume                         (CPF_Parm)
+void UGFxBinkVideo::SetClipVolume(float Volume)
+{
+    static UFunction* uFnSetClipVolume = nullptr;
+    if (!uFnSetClipVolume)
+        uFnSetClipVolume = UFunction::FindFunction("Function GFxUI.GFxBinkVideo.SetClipVolume");
+
+	UGFxBinkVideo_execSetClipVolume_Params SetClipVolume_Params;
+	memset(&SetClipVolume_Params, 0, sizeof(SetClipVolume_Params));
+	memcpy_s(&SetClipVolume_Params.Volume, sizeof(SetClipVolume_Params.Volume), &Volume, sizeof(Volume));
+
+	this->ProcessEvent(uFnSetClipVolume, &SetClipVolume_Params, nullptr);
+};
+
+// Function GFxUI.GFxBinkVideo.SetPaused
+// [0x00020401] (FUNC_Final | FUNC_Native | FUNC_Public)
+// Parameter Info:
+// uint32_t                       bPaused                        (CPF_Parm)
+void UGFxBinkVideo::SetPaused(bool bPaused)
+{
+    static UFunction* uFnSetPaused = nullptr;
+    if (!uFnSetPaused)
+        uFnSetPaused = UFunction::FindFunction("Function GFxUI.GFxBinkVideo.SetPaused");
+
+	UGFxBinkVideo_execSetPaused_Params SetPaused_Params;
+	memset(&SetPaused_Params, 0, sizeof(SetPaused_Params));
+	SetPaused_Params.bPaused = bPaused;
+
+	this->ProcessEvent(uFnSetPaused, &SetPaused_Params, nullptr);
+};
+
+// Function GFxUI.GFxBinkVideo.Stop
+// [0x00020401] (FUNC_Final | FUNC_Native | FUNC_Public)
+// Parameter Info:
+void UGFxBinkVideo::Stop()
+{
+    static UFunction* uFnStop = nullptr;
+    if (!uFnStop)
+        uFnStop = UFunction::FindFunction("Function GFxUI.GFxBinkVideo.Stop");
+
+	UGFxBinkVideo_execStop_Params Stop_Params;
+	memset(&Stop_Params, 0, sizeof(Stop_Params));
+
+	this->ProcessEvent(uFnStop, &Stop_Params, nullptr);
+};
+
+// Function GFxUI.GFxBinkVideo.Play
+// [0x00024401] (FUNC_Final | FUNC_Native | FUNC_HasOptionalParms | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FString                  MovieName                      (CPF_Parm | CPF_NeedCtorLink)
+// uint32_t                       bLoop                          (CPF_OptionalParm | CPF_Parm)
+bool UGFxBinkVideo::Play(const class FString& MovieName, bool bLoop)
+{
+    static UFunction* uFnPlay = nullptr;
+    if (!uFnPlay)
+        uFnPlay = UFunction::FindFunction("Function GFxUI.GFxBinkVideo.Play");
+
+	UGFxBinkVideo_execPlay_Params Play_Params;
+	memset(&Play_Params, 0, sizeof(Play_Params));
+	memcpy_s(&Play_Params.MovieName, sizeof(Play_Params.MovieName), &MovieName, sizeof(MovieName));
+	Play_Params.bLoop = bLoop;
+
+	this->ProcessEvent(uFnPlay, &Play_Params, nullptr);
+	return Play_Params.ReturnValue;
+};
+
+// Function GFxUI.GFxBinkVideo.OnFinished
+// [0x00120001] (FUNC_Final | FUNC_Public | FUNC_Delegate)
+// Parameter Info:
+// class UGFxBinkVideo*           video                          (CPF_Parm)
+// uint32_t                       bStopped                       (CPF_Parm)
+void UGFxBinkVideo::OnFinished(class UGFxBinkVideo* video, bool bStopped)
+{
+    static UFunction* uFnOnFinished = nullptr;
+    if (!uFnOnFinished)
+        uFnOnFinished = UFunction::FindFunction("Function GFxUI.GFxBinkVideo.OnFinished");
+
+	UGFxBinkVideo_execOnFinished_Params OnFinished_Params;
+	memset(&OnFinished_Params, 0, sizeof(OnFinished_Params));
+	OnFinished_Params.video = video;
+	OnFinished_Params.bStopped = bStopped;
+
+	this->ProcessEvent(uFnOnFinished, &OnFinished_Params, nullptr);
+};
 
 // Function GFxUI.GFxEngine.UpdateMovieLoadingInfo
 // [0x00420401] (FUNC_Final | FUNC_Native | FUNC_Public | FUNC_HasOutParms)
@@ -1495,6 +1652,27 @@ void UGFxMoviePlayer::SetPriority(uint8_t NewPriority)
 	memcpy_s(&SetPriority_Params.NewPriority, sizeof(SetPriority_Params.NewPriority), &NewPriority, sizeof(NewPriority));
 
 	this->ProcessEvent(uFnSetPriority, &SetPriority_Params, nullptr);
+};
+
+// Function GFxUI.GFxMoviePlayer.SetExternalVideo
+// [0x00020401] (FUNC_Final | FUNC_Native | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FString                  Resource                       (CPF_Parm | CPF_NeedCtorLink)
+// class UGFxBinkVideo*           video                          (CPF_Parm)
+bool UGFxMoviePlayer::SetExternalVideo(const class FString& Resource, class UGFxBinkVideo* video)
+{
+    static UFunction* uFnSetExternalVideo = nullptr;
+    if (!uFnSetExternalVideo)
+        uFnSetExternalVideo = UFunction::FindFunction("Function GFxUI.GFxMoviePlayer.SetExternalVideo");
+
+	UGFxMoviePlayer_execSetExternalVideo_Params SetExternalVideo_Params;
+	memset(&SetExternalVideo_Params, 0, sizeof(SetExternalVideo_Params));
+	memcpy_s(&SetExternalVideo_Params.Resource, sizeof(SetExternalVideo_Params.Resource), &Resource, sizeof(Resource));
+	SetExternalVideo_Params.video = video;
+
+	this->ProcessEvent(uFnSetExternalVideo, &SetExternalVideo_Params, nullptr);
+	return SetExternalVideo_Params.ReturnValue;
 };
 
 // Function GFxUI.GFxMoviePlayer.SetExternalTexture

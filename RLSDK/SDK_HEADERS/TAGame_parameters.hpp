@@ -1,12 +1,12 @@
 /*
 #############################################################################################
-# Rocket League SDK (RLSDK) Season 24 (v2.79)
-# Generated with RLSDKGenerator v1.1.5 on 12/13/2026 08:21PM
+# Rocket League SDK (RLSDK) Season 25 (v2.80)
+# Generated with RLSDKGenerator v1.1.5 on 12/15/2026 04:40PM
 # ========================================================================================= #
 # File: TAGame_parameters.hpp
 # ========================================================================================= #
-# Psyonix Build ID: 261031.63733.533021
-# Build Date: Oct 31 2026 18:08:23
+# Psyonix Build ID: 261208.8323.537086
+# Build Date: Dec 15 2026 09:33:18
 # ========================================================================================= #
 # Credits: ItsBranK, TheFeckless, SSLow
 # Links: www.github.com/smallest-cock/RLSDK-Generator, discord.gg/d5ahhQmJbJ
@@ -1435,6 +1435,21 @@ struct APlayerControllerBase_TA_eventReceivedPlayer_Params
 	// class UGFxShell_TA*                             Shell;                                            // 0x0008 (0x0008) [0x0000000000000000]               
 };
 
+// Function TAGame.PlayerControllerBase_TA.DebugDrawAllHitboxes
+// [0x00020103] 
+struct APlayerControllerBase_TA_execDebugDrawAllHitboxes_Params
+{
+	// class ACar_TA*                                  HitboxCar;                                        // 0x0000 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.PlayerControllerBase_TA.ShowAllHitboxes
+// [0x00024203] 
+struct APlayerControllerBase_TA_execShowAllHitboxes_Params
+{
+	uint32_t                                           bShow : 1;                                        // 0x0000 (0x0004) [0x0000000000000090] [0x00000001] (CPF_OptionalParm | CPF_Parm)
+	// class ACar_TA*                                  HitboxCar;                                        // 0x0008 (0x0008) [0x0000000000000000]               
+};
+
 // Function TAGame.PlayerControllerBase_TA.PostBeginPlay
 // [0x400020902] 
 struct APlayerControllerBase_TA_eventPostBeginPlay_Params
@@ -2616,6 +2631,54 @@ struct APlayerController_TA_execTargetSelectRight_Params
 {
 };
 
+// Function TAGame.PlayerController_TA.PressFreeLookRecenter
+// [0x00020203] 
+struct APlayerController_TA_execPressFreeLookRecenter_Params
+{
+	// class UCameraState_TA*                          CameraState;                                      // 0x0000 (0x0008) [0x0000000000000000]               
+	// class UCameraState_LookAtBall_TA*               LookAtBall;                                       // 0x0008 (0x0008) [0x0001000000000000]               
+	// class UPlayerInput_TA*                          InputTA;                                          // 0x0010 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.PlayerController_TA.FreeLookUsesRecenterKey
+// [0x00020003] 
+struct APlayerController_TA_execFreeLookUsesRecenterKey_Params
+{
+	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// class UPlayerInput_TA*                          InputTA;                                          // 0x0008 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.PlayerController_TA.FreeLookRequiresHeldKey
+// [0x00020003] 
+struct APlayerController_TA_execFreeLookRequiresHeldKey_Params
+{
+	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// class UPlayerInput_TA*                          InputTA;                                          // 0x0008 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.PlayerController_TA.CanFreeLookKeyLeaveBallCam
+// [0x00040003] 
+struct APlayerController_TA_execCanFreeLookKeyLeaveBallCam_Params
+{
+	class UCameraState_LookAtBall_TA*                  LookAtBall;                                       // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	bool                                               ReturnValue : 1;                                  // 0x0008 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// class AGameEvent_Soccar_TA*                     GameEvent;                                        // 0x0010 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.PlayerController_TA.ReleaseHoldToFreeLook
+// [0x00020203] 
+struct APlayerController_TA_execReleaseHoldToFreeLook_Params
+{
+	// class UCameraState_TA*                          CameraState;                                      // 0x0000 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.PlayerController_TA.PressHoldToFreeLook
+// [0x00020203] 
+struct APlayerController_TA_execPressHoldToFreeLook_Params
+{
+	// class UCameraState_LookAtBall_TA*               LookAtBall;                                       // 0x0000 (0x0008) [0x0001000000000000]               
+};
+
 // Function TAGame.PlayerController_TA.ReleaseRearCamera
 // [0x00020203] 
 struct APlayerController_TA_execReleaseRearCamera_Params
@@ -2875,12 +2938,10 @@ struct APlayerController_TA_execReplicateFreeLookAnchor_Params
 // [0x00040003] 
 struct APlayerController_TA_execShouldExitBallCamFromFreeLook_Params
 {
-	float                                              DeltaTime;                                        // 0x0000 (0x0004) [0x0001000000000080] (CPF_Parm)    
-	bool                                               ReturnValue : 1;                                  // 0x0004 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 	// class ACamera_TA*                               Cam;                                              // 0x0008 (0x0008) [0x0000000000000000]               
 	// class UCameraState_LookAtBall_TA*               LookAtBall;                                       // 0x0010 (0x0008) [0x0001000000000000]               
-	// float                                           MouseSpeed;                                       // 0x0018 (0x0004) [0x0000000000000000]               
-	// float                                           Deadzone;                                         // 0x001C (0x0004) [0x0000000000000000]               
+	// class UPlayerInput_TA*                          InputTA;                                          // 0x0018 (0x0008) [0x0000000000000000]               
 };
 
 // Function TAGame.PlayerController_TA.NormalizeFreeLookInputForRemote
@@ -2892,10 +2953,9 @@ struct APlayerController_TA_execNormalizeFreeLookInputForRemote_Params
 	class UPlayerInput_TA*                             PlayerInputTA;                                    // 0x0008 (0x0008) [0x0001000000000080] (CPF_Parm)    
 	// class ACamera_TA*                               Cam;                                              // 0x0010 (0x0008) [0x0000000000000000]               
 	// uint32_t                                        bMouseAndKb : 1;                                  // 0x0018 (0x0004) [0x0000000000000000] [0x00000001] 
-	// float                                           Deadzone;                                         // 0x001C (0x0004) [0x0000000000000000]               
-	// float                                           DeltaTime;                                        // 0x0020 (0x0004) [0x0000000000000000]               
-	// uint32_t                                        bPitchDigital : 1;                                // 0x0024 (0x0004) [0x0000000000000000] [0x00000001] 
-	// uint32_t                                        bYawDigital : 1;                                  // 0x0028 (0x0004) [0x0000000000000000] [0x00000001] 
+	// float                                           DeltaTime;                                        // 0x001C (0x0004) [0x0000000000000000]               
+	// uint32_t                                        bPitchDigital : 1;                                // 0x0020 (0x0004) [0x0000000000000000] [0x00000001] 
+	// uint32_t                                        bYawDigital : 1;                                  // 0x0024 (0x0004) [0x0000000000000000] [0x00000001] 
 };
 
 // Function TAGame.PlayerController_TA.ReplicateCameraRotation
@@ -3301,6 +3361,7 @@ struct APlayerController_TA_execHandleMatchChatFilterChanged_Params
 struct APlayerController_TA_execHandleGameplaySettingsSave_Params
 {
 	class UGameplaySettingsSave_TA*                    GameplaySettings;                                 // 0x0000 (0x0008) [0x0000400000000080] (CPF_Parm)    
+	// uint32_t                                        bShowAllHitboxes : 1;                             // 0x0008 (0x0004) [0x0000000000000000] [0x00000001] 
 };
 
 // Function TAGame.PlayerController_TA.SetupCameraSave
@@ -4538,6 +4599,12 @@ struct ABall_TA_execSetBallMaxLinearSpeedScale_Params
 struct ABall_TA_execSetBallGravityScale_Params
 {
 	float                                              InBallGravityScale;                               // 0x0000 (0x0004) [0x0000000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.Ball_TA.ReInitRBPhysIfNotFrozen
+// [0x00040103] 
+struct ABall_TA_execReInitRBPhysIfNotFrozen_Params
+{
 };
 
 // Function TAGame.Ball_TA.SetBallScale
@@ -6018,6 +6085,7 @@ struct ACarComponent_TA_execClientUpdateActive_Params
 struct ACarComponent_TA_eventReplicatedEvent_Params
 {
 	class FName                                        VarName;                                          // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	// class ACar_TA*                                  DebugCar;                                         // 0x0008 (0x0008) [0x0000000000000000]               
 };
 
 // Function TAGame.CarComponent_TA.EventPostActivationChanged
@@ -7606,6 +7674,13 @@ struct UCertifiedStatDatabase_TA_execGetStatId_Params
 	int32_t                                            ReturnValue;                                      // 0x0008 (0x0004) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
+// Function TAGame.ChallengeFolder_TA.__ChallengeFolder_TA__ShutDown_0x1
+// [0x40040003] 
+struct UChallengeFolder_TA_exec__ChallengeFolder_TA__ShutDown_0x1_Params
+{
+	class UChallengeFolder_TA*                         F;                                                // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+};
+
 // Function TAGame.ChallengeFolder_TA.HasValidChallengeID
 // [0x00020003] 
 struct UChallengeFolder_TA_execHasValidChallengeID_Params
@@ -7709,6 +7784,12 @@ struct UChallengeFolder_TA_execRequestImage_Params
 {
 	class FString                                      ImageURL;                                         // 0x0000 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
 	// class U__ChallengeFolder_TA__RequestImage_0x1*  _0x1;                                             // 0x0010 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.ChallengeFolder_TA.ShutDown
+// [0x00020003] 
+struct UChallengeFolder_TA_execShutDown_Params
+{
 };
 
 // Function TAGame.ChallengeFolder_TA.Init
@@ -12545,6 +12626,13 @@ struct UGameViewportClient_TA_execNotifyConnectionError_Params
 	// class APlayerController_TA*                     PC;                                               // 0x0028 (0x0008) [0x0000000000000000]               
 };
 
+// Function TAGame.GameViewportClient_TA.ResetLocalPlayerInput
+// [0x00040003] 
+struct UGameViewportClient_TA_execResetLocalPlayerInput_Params
+{
+	// class ULocalPlayer*                             Player;                                           // 0x0000 (0x0008) [0x0000000000000000]               
+};
+
 // Function TAGame.GameViewportClient_TA.HandleExternalUIChanged
 // [0x00040003] 
 struct UGameViewportClient_TA_execHandleExternalUIChanged_Params
@@ -12911,6 +12999,20 @@ struct UGFxData_ShopCatalogue_TA_execUpdateInjectedItemsOwnership_Params
 	// int32_t                                         Index;                                            // 0x0018 (0x0004) [0x0000000000000000]               
 	// int32_t                                         ItemIndex;                                        // 0x001C (0x0004) [0x0000000000000000]               
 	// int32_t                                         ProductID;                                        // 0x0020 (0x0004) [0x0000000000000000]               
+};
+
+// Function TAGame.GFxData_ShopCatalogue_TA.SetDeliverablesEquippedByPreviewCar
+// [0x00C20003] 
+struct UGFxData_ShopCatalogue_TA_execSetDeliverablesEquippedByPreviewCar_Params
+{
+	int32_t                                            PreviewShopItemID;                                // 0x0000 (0x0004) [0x0000000000000080] (CPF_Parm)    
+	uint8_t                                          padding0[4];                                      // 0x0004 (0x0004) PADDING TO SUPPORT 1 BYTE ALIGNMENT
+	class TArray<struct FProductHashID>                EquippedHashIDs;                                  // 0x0008 (0x0010) [0x0000000000400182] (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+	// struct FShopItem                                Item;                                             // 0x0018 (0x00E8) [0x0010000000400000] (CPF_NeedCtorLink)
+	// int32_t                                         ForEachRefIndex_0x1;                              // 0x0100 (0x0004) [0x0000000000000000]               
+	// uint32_t                                        bIsPreviewedItem : 1;                             // 0x0104 (0x0004) [0x0000000000000000] [0x00000001] 
+	// struct FShopDeliverable                         Deliverable;                                      // 0x0108 (0x0060) [0x0010000000400000] (CPF_NeedCtorLink)
+	// int32_t                                         ForEachRefIndex_0x2;                              // 0x0168 (0x0004) [0x0000000000000000]               
 };
 
 // Function TAGame.GFxData_ShopCatalogue_TA.IsDeliverableSubset
@@ -13384,6 +13486,19 @@ struct UGFxData_Shops_TA_execOpenedPurchaseShopItem_Params
 	int32_t                                            ShopItemID;                                       // 0x0000 (0x0004) [0x0000000000000080] (CPF_Parm)    
 };
 
+// Function TAGame.GFxData_Shops_TA.GetShopESportTeamColorOverrides
+// [0x00420003] 
+struct UGFxData_Shops_TA_execGetShopESportTeamColorOverrides_Params
+{
+	class UOnlineProduct_TA*                           OnlineProduct;                                    // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	struct FKeyedCarColorOverrides                     OutOverrides;                                     // 0x0008 (0x0044) [0x0001000000000180] (CPF_Parm | CPF_OutParm)
+	bool                                               ReturnValue : 1;                                  // 0x004C (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// int32_t                                         ActiveShopID;                                     // 0x0050 (0x0004) [0x0000000000000000]               
+	// class UGFxData_ShopCatalogue_TA*                Catalogue;                                        // 0x0058 (0x0008) [0x0000000000000000]               
+	// class UProductAttribute_TeamEdition_TA*         TeamEdition;                                      // 0x0060 (0x0008) [0x0000000000000000]               
+	// int32_t                                         Index;                                            // 0x0068 (0x0004) [0x0000000000000000]               
+};
+
 // Function TAGame.GFxData_Shops_TA.PreviewShopItem
 // [0x08820003] 
 struct UGFxData_Shops_TA_execPreviewShopItem_Params
@@ -13565,6 +13680,14 @@ struct UGFxData_Shops_TA_execHandleGetShopCataloguesSuccess_Params
 	// class TArray<struct FShopItem>                  ArrayInitializer_0x1;                             // 0x0040 (0x0010) [0x0000000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
 };
 
+// Function TAGame.GFxData_Shops_TA.TrackCatalogueRequest
+// [0x00040003] 
+struct UGFxData_Shops_TA_execTrackCatalogueRequest_Params
+{
+	class UAsyncTask*                                  Request;                                          // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	// int32_t                                         I;                                                // 0x0008 (0x0004) [0x0000000000000000]               
+};
+
 // Function TAGame.GFxData_Shops_TA.LoadCataloguesByIndex
 // [0x08020003] 
 struct UGFxData_Shops_TA_execLoadCataloguesByIndex_Params
@@ -13670,6 +13793,7 @@ struct UGFxData_Shops_TA_execHandleConfigChanged_Params
 // [0x400080802] 
 struct UGFxData_Shops_TA_eventOnRemoved_Params
 {
+	// class UAsyncTask*                               Request;                                          // 0x0000 (0x0008) [0x0000000000000000]               
 };
 
 // Function TAGame.GFxData_Shops_TA.OnShellSet
@@ -16473,6 +16597,23 @@ struct UMTXGarageUtils_TA_execCatalogInfoItemToPurchaseInfoItem_Params
 	struct FMTXPurchaseInfo                            ReturnValue;                                      // 0x0118 (0x00E0) [0x0000000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
 	// struct FMTXPurchaseInfo                         PurchaseInfoItem;                                 // 0x01F8 (0x00E0) [0x0000000000400000] (CPF_NeedCtorLink)
 	// class TArray<class FString>                     MapLocal_0x1;                                     // 0x02D8 (0x0010) [0x0000000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
+};
+
+// Function TAGame.MTXGarageUtils_TA.SetEquippedByPreviewCar
+// [0x00C22003] 
+struct UMTXGarageUtils_TA_execSetEquippedByPreviewCar_Params
+{
+	class TArray<struct FMTXPurchaseInfo>              PurchaseInfos;                                    // 0x0000 (0x0010) [0x0000000000400180] (CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+	int32_t                                            PreviewCatalogID;                                 // 0x0010 (0x0004) [0x0000000000000080] (CPF_Parm)    
+	uint8_t                                          padding0[4];                                      // 0x0014 (0x0004) PADDING TO SUPPORT 1 BYTE ALIGNMENT
+	class TArray<struct FProductHashID>                EquippedHashIDs;                                  // 0x0018 (0x0010) [0x0000000000400182] (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+	// struct FMTXPurchaseInfo                         PurchaseInfo;                                     // 0x0028 (0x00E0) [0x0010000000400000] (CPF_NeedCtorLink)
+	// int32_t                                         ForEachRefIndex_0x1;                              // 0x0108 (0x0004) [0x0000000000000000]               
+	// uint32_t                                        bIsPreviewedItem : 1;                             // 0x010C (0x0004) [0x0000000000000000] [0x00000001] 
+	// struct FMTXProduct                              Product;                                          // 0x0110 (0x000C) [0x0010000000000000]               
+	// int32_t                                         ForEachRefIndex_0x2;                              // 0x011C (0x0004) [0x0000000000000000]               
+	// struct FMTXProduct                              InjectedProduct;                                  // 0x0120 (0x000C) [0x0010000000000000]               
+	// int32_t                                         ForEachRefIndex_0x3;                              // 0x012C (0x0004) [0x0000000000000000]               
 };
 
 // Function TAGame.MTXGarageUtils_TA.UpdateInjectedItemsOwnership
@@ -19702,6 +19843,13 @@ struct UProductAssetLoader_TA_execGetInstance_Params
 	class UProductAssetLoader_TA*                      ReturnValue;                                      // 0x0000 (0x0008) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
+// Function TAGame.ProductAssetLoader_TA.EventModifiedPackageSkipped
+// [0x00120001] 
+struct UProductAssetLoader_TA_execEventModifiedPackageSkipped_Params
+{
+	class UProduct_TA*                                 Product;                                          // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+};
+
 // Function TAGame.ProductAssetReferenceBase_TA.LoadAndGetAsset
 // [0x00020003] 
 struct UProductAssetReferenceBase_TA_execLoadAndGetAsset_Params
@@ -21115,6 +21263,14 @@ struct UProductFilter_TA_execGetSortedHashIDs_Params
 	class TArray<struct FProductHashID>                ReturnValue;                                      // 0x0060 (0x0010) [0x0000000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
 };
 
+// Function TAGame.ProductFilter_TA.GetSlotQuantities
+// [0x00422401] 
+struct UProductFilter_TA_execGetSlotQuantities_Params
+{
+	struct FProductFilter                              Filter;                                           // 0x0000 (0x0170) [0x0000000000400182] (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+	class TArray<int32_t>                              ReturnValue;                                      // 0x0170 (0x0010) [0x0000000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+};
+
 // Function TAGame.ProductFilter_TA.FilterProducts
 // [0x00426401] 
 struct UProductFilter_TA_execFilterProducts_Params
@@ -21261,6 +21417,26 @@ struct UProductLoader_TA_execRemoveIncompatibleProducts_Params
 struct UProductLoader_TA_execHandleAssetLoaded_Params
 {
 	struct FAssetLoadResult                            Result;                                           // 0x0000 (0x0020) [0x0000000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.ProductLoader_TA.ReportBodyFailure
+// [0x00040003] 
+struct UProductLoader_TA_execReportBodyFailure_Params
+{
+	class FName                                        MetricsID;                                        // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	class FString                                      LogLabel;                                         // 0x0008 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	class FString                                      Details;                                          // 0x0018 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	// class ACar_TA*                                  Car;                                              // 0x0028 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.ProductLoader_TA.HandleBodyFailed
+// [0x00040003] 
+struct UProductLoader_TA_execHandleBodyFailed_Params
+{
+	struct FAssetLoadResult                            Result;                                           // 0x0000 (0x0020) [0x0000000000000080] (CPF_Parm)    
+	// class UProduct_TA*                              FailedBody;                                       // 0x0020 (0x0008) [0x0000000000000000]               
+	// class UProduct_TA*                              DefaultBody;                                      // 0x0028 (0x0008) [0x0000000000000000]               
+	// class FString                                   FailedDetails;                                    // 0x0030 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
 };
 
 // Function TAGame.ProductLoader_TA.HandleBodyLoaded
@@ -25938,6 +26114,18 @@ struct USeqCond_IsFeatureEnabled_TA_eventActivated_Params
 {
 };
 
+// Function TAGame.ShopsConfig_TA.ApplyColorOverrides
+// [0x00C22003] 
+struct UShopsConfig_TA_execApplyColorOverrides_Params
+{
+	int32_t                                            TeamIndex;                                        // 0x0000 (0x0004) [0x0000000000000080] (CPF_Parm)    
+	uint8_t                                          padding0[4];                                      // 0x0004 (0x0004) PADDING TO SUPPORT 1 BYTE ALIGNMENT
+	struct FLoadoutData                                Loadout;                                          // 0x0008 (0x0040) [0x0000000000400180] (CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+	struct FCarColorOverrides                          ColorOverrides;                                   // 0x0048 (0x0040) [0x0000000000000182] (CPF_Const | CPF_Parm | CPF_OutParm)
+	// struct FLinearColor                             PrimaryColorOverride;                             // 0x0088 (0x0010) [0x0000000000000000]               
+	// struct FLinearColor                             AccentColorOverride;                              // 0x0098 (0x0010) [0x0000000000000000]               
+};
+
 // Function TAGame.ShopsConfig_TA.BuildDisallowedBundlePreviewProductsSet
 // [0x00020401] 
 struct UShopsConfig_TA_execBuildDisallowedBundlePreviewProductsSet_Params
@@ -25977,6 +26165,256 @@ struct UShopsConfig_TA_execIsBodyAllowedForItemInjection_Params
 // Function TAGame.ShopsConfig_TA.Apply
 // [0x400020002] 
 struct UShopsConfig_TA_execApply_Params
+{
+};
+
+// Function TAGame.ShowroomLook_TA.SetPlayersPostProcess
+// [0x00080003] 
+struct AShowroomLook_TA_execSetPlayersPostProcess_Params
+{
+	class TArray<class UPostProcessChain*>             Chains;                                           // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	// class APlayerController*                        PC;                                               // 0x0010 (0x0008) [0x0000000000000000]               
+	// class ULocalPlayer*                             LP;                                               // 0x0018 (0x0008) [0x0000000000000000]               
+	// class UPostProcessChain*                        Chain;                                            // 0x0020 (0x0008) [0x0000000000000000]               
+	// int32_t                                         ChainIdx;                                         // 0x0028 (0x0004) [0x0000000000000000]               
+};
+
+// Function TAGame.ShowroomLook_TA.RestoreBackgroundPostProcess
+// [0x00080003] 
+struct AShowroomLook_TA_execRestoreBackgroundPostProcess_Params
+{
+};
+
+// Function TAGame.ShowroomLook_TA.ApplyShowroomPostProcess
+// [0x00080003] 
+struct AShowroomLook_TA_execApplyShowroomPostProcess_Params
+{
+	// class APlayerController*                        PC;                                               // 0x0000 (0x0008) [0x0000000000000000]               
+	// class ULocalPlayer*                             LP;                                               // 0x0008 (0x0008) [0x0000000000000000]               
+	// class TArray<class UPostProcessChain*>          ShowroomChains;                                   // 0x0010 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
+// Function TAGame.ShowroomLook_TA.SetComponentEnabled
+// [0x00080003] 
+struct AShowroomLook_TA_execSetComponentEnabled_Params
+{
+	class UActorComponent*                             Component;                                        // 0x0000 (0x0008) [0x0000000004000080] (CPF_Parm | CPF_EditInline)
+	uint32_t                                           bEnabled : 1;                                     // 0x0008 (0x0004) [0x0000000000000080] [0x00000001] (CPF_Parm)
+};
+
+// Function TAGame.ShowroomLook_TA.IsComponentEnabled
+// [0x00080003] 
+struct AShowroomLook_TA_execIsComponentEnabled_Params
+{
+	class UActorComponent*                             Component;                                        // 0x0000 (0x0008) [0x0000000004000080] (CPF_Parm | CPF_EditInline)
+	bool                                               ReturnValue : 1;                                  // 0x0008 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.ShowroomLook_TA.AddGlobalLight
+// [0x00480003] 
+struct AShowroomLook_TA_execAddGlobalLight_Params
+{
+	class TArray<class UActorComponent*>               FoundComponents;                                  // 0x0000 (0x0010) [0x0000000004400180] (CPF_Parm | CPF_OutParm | CPF_NeedCtorLink | CPF_EditInline)
+	class ULightComponent*                             LightComp;                                        // 0x0010 (0x0008) [0x0000000004000080] (CPF_Parm | CPF_EditInline)
+};
+
+// Function TAGame.ShowroomLook_TA.GetBackgroundComponents
+// [0x00484003] 
+struct AShowroomLook_TA_execGetBackgroundComponents_Params
+{
+	class TArray<class UActorComponent*>               FoundComponents;                                  // 0x0000 (0x0010) [0x0000000004400180] (CPF_Parm | CPF_OutParm | CPF_NeedCtorLink | CPF_EditInline)
+	uint32_t                                           bSkipCapturingLevels : 1;                         // 0x0010 (0x0004) [0x0000000000000090] [0x00000001] (CPF_OptionalParm | CPF_Parm)
+	// class TArray<class FName>                       SkippedPackages;                                  // 0x0018 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class ULightComponent*                          LightComp;                                        // 0x0028 (0x0008) [0x0000000004000000] (CPF_EditInline)
+	// class ASceneCaptureActor*                       CaptureActor;                                     // 0x0030 (0x0008) [0x0000000000000000]               
+	// class ALight*                                   L;                                                // 0x0038 (0x0008) [0x0000000000000000]               
+	// class ASkyLightVolume_TA*                       SkyVolume;                                        // 0x0040 (0x0008) [0x0000000000000000]               
+	// class AExponentialHeightFog*                    Fog;                                              // 0x0048 (0x0008) [0x0000000000000000]               
+	// class AHeightFog*                               OldFog;                                           // 0x0050 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.ShowroomLook_TA.RestoreBackground
+// [0x00080003] 
+struct AShowroomLook_TA_execRestoreBackground_Params
+{
+	// class TArray<class UActorComponent*>            FoundComponents;                                  // 0x0000 (0x0010) [0x0000000004400000] (CPF_NeedCtorLink | CPF_EditInline)
+	// int32_t                                         Idx;                                              // 0x0010 (0x0004) [0x0000000000000000]               
+	// class UActorComponent*                          Component;                                        // 0x0018 (0x0008) [0x0000000004000000] (CPF_EditInline)
+	// int32_t                                         SuppressedIdx;                                    // 0x0020 (0x0004) [0x0000000000000000]               
+};
+
+// Function TAGame.ShowroomLook_TA.SuppressBackground
+// [0x00080003] 
+struct AShowroomLook_TA_execSuppressBackground_Params
+{
+	// class TArray<class UActorComponent*>            FoundComponents;                                  // 0x0000 (0x0010) [0x0000000004400000] (CPF_NeedCtorLink | CPF_EditInline)
+	// class UActorComponent*                          Component;                                        // 0x0010 (0x0008) [0x0000000004000000] (CPF_EditInline)
+	// class FString                                   ComponentPath;                                    // 0x0018 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
+// Function TAGame.ShowroomLook_TA.SetActive
+// [0x00080003] 
+struct AShowroomLook_TA_execSetActive_Params
+{
+	uint32_t                                           bNewActive : 1;                                   // 0x0000 (0x0004) [0x0000000000000080] [0x00000001] (CPF_Parm)
+	// class ALight*                                   ShowroomLight;                                    // 0x0008 (0x0008) [0x0000000000000000]               
+	// class AExponentialHeightFog*                    ShowroomFog;                                      // 0x0010 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.ShowroomLook_TA.IsViewInShowroom
+// [0x00880003] 
+struct AShowroomLook_TA_execIsViewInShowroom_Params
+{
+	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// class APlayerController*                        PC;                                               // 0x0008 (0x0008) [0x0000000000000000]               
+	// struct FVector                                  ViewLocation;                                     // 0x0010 (0x000C) [0x0000000000000000]               
+	// struct FRotator                                 ViewRotation;                                     // 0x001C (0x000C) [0x0000000000000000]               
+};
+
+// Function TAGame.ShowroomLook_TA.GetPrimaryPlayerController
+// [0x00080003] 
+struct AShowroomLook_TA_execGetPrimaryPlayerController_Params
+{
+	class APlayerController*                           ReturnValue;                                      // 0x0000 (0x0008) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// class APlayerController*                        PC;                                               // 0x0008 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.ShowroomLook_TA.AddRequest
+// [0x00480003] 
+struct AShowroomLook_TA_execAddRequest_Params
+{
+	class TArray<class UPostProcessChain*>             Result;                                           // 0x0000 (0x0010) [0x0000000000400180] (CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+	class TArray<class UPostProcessChain*>             Current;                                          // 0x0010 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	class TArray<class UPostProcessChain*>             Chains;                                           // 0x0020 (0x0010) [0x0000000000400182] (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+	uint32_t                                           bReplaceCurrentChain : 1;                         // 0x0030 (0x0004) [0x0000000000000080] [0x00000001] (CPF_Parm)
+	// class UPostProcessChain*                        Chain;                                            // 0x0038 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.ShowroomLook_TA.RequestBackgroundPostProcess
+// [0x00420003] 
+struct AShowroomLook_TA_execRequestBackgroundPostProcess_Params
+{
+	class USequenceOp*                                 Requester;                                        // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	class TArray<class UPostProcessChain*>             Chains;                                           // 0x0008 (0x0010) [0x0000000000400182] (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+	uint32_t                                           bReplaceCurrentChain : 1;                         // 0x0018 (0x0004) [0x0000000000000080] [0x00000001] (CPF_Parm)
+	bool                                               ReturnValue : 1;                                  // 0x001C (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.ShowroomLook_TA.Tick
+// [0x400020902] 
+struct AShowroomLook_TA_eventTick_Params
+{
+	float                                              DeltaTime;                                        // 0x0000 (0x0004) [0x0000000000000080] (CPF_Parm)    
+	// uint32_t                                        bViewInShowroom : 1;                              // 0x0004 (0x0004) [0x0000000000000000] [0x00000001] 
+};
+
+// Function TAGame.ShowroomLook_TA.Destroyed
+// [0x400020902] 
+struct AShowroomLook_TA_eventDestroyed_Params
+{
+};
+
+// Function TAGame.ShowroomLook_TA.DumpWorldReflection
+// [0x00020003] 
+struct AShowroomLook_TA_execDumpWorldReflection_Params
+{
+	class FString                                      Directory;                                        // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.ShowroomLook_TA.UsesBakedWorldReflection
+// [0x00080003] 
+struct AShowroomLook_TA_execUsesBakedWorldReflection_Params
+{
+	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// int32_t                                         FaceIdx;                                          // 0x0004 (0x0004) [0x0000000000000000]               
+};
+
+// Function TAGame.ShowroomLook_TA.DumpReflection
+// [0x00020003] 
+struct AShowroomLook_TA_execDumpReflection_Params
+{
+	class FString                                      Directory;                                        // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// class UTextureRenderTargetCube*                 Target;                                           // 0x0018 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.ShowroomLook_TA.UsesBakedReflection
+// [0x00080003] 
+struct AShowroomLook_TA_execUsesBakedReflection_Params
+{
+	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// int32_t                                         FaceIdx;                                          // 0x0004 (0x0004) [0x0000000000000000]               
+};
+
+// Function TAGame.ShowroomLook_TA.GetReflectionTarget
+// [0x00020003] 
+struct AShowroomLook_TA_execGetReflectionTarget_Params
+{
+	class UTextureRenderTargetCube*                    ReturnValue;                                      // 0x0000 (0x0008) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// class USceneCaptureCubeMapComponent*            Capture;                                          // 0x0008 (0x0008) [0x0000000004000000] (CPF_EditInline)
+};
+
+// Function TAGame.ShowroomLook_TA.GetBakedFaces
+// [0x00480003] 
+struct AShowroomLook_TA_execGetBakedFaces_Params
+{
+	uint32_t                                           bWorld : 1;                                       // 0x0000 (0x0004) [0x0000000000000080] [0x00000001] (CPF_Parm)
+	uint8_t                                          padding0[4];                                      // 0x0004 (0x0004) PADDING TO SUPPORT 1 BYTE ALIGNMENT
+	class TArray<class UTexture2D*>                    Faces;                                            // 0x0008 (0x0010) [0x0000000000400180] (CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+	// int32_t                                         FaceIdx;                                          // 0x0018 (0x0004) [0x0000000000000000]               
+};
+
+// Function TAGame.ShowroomLook_TA.UpdateBakedReflection
+// [0x00080003] 
+struct AShowroomLook_TA_execUpdateBakedReflection_Params
+{
+	// class TArray<class UTexture2D*>                 Faces;                                            // 0x0000 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
+// Function TAGame.ShowroomLook_TA.StopLiveCapture
+// [0x00080003] 
+struct AShowroomLook_TA_execStopLiveCapture_Params
+{
+};
+
+// Function TAGame.ShowroomLook_TA.UpdateWorldReflectionHold
+// [0x00080003] 
+struct AShowroomLook_TA_execUpdateWorldReflectionHold_Params
+{
+};
+
+// Function TAGame.ShowroomLook_TA.HandleMainMenuBackgroundChanged
+// [0x00040003] 
+struct AShowroomLook_TA_execHandleMainMenuBackgroundChanged_Params
+{
+	// uint32_t                                        bUses : 1;                                        // 0x0000 (0x0004) [0x0000000000000000] [0x00000001] 
+};
+
+// Function TAGame.ShowroomLook_TA.HandleUIConfigRemoved
+// [0x00040003] 
+struct AShowroomLook_TA_execHandleUIConfigRemoved_Params
+{
+	class UObject*                                     Obj;                                              // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.ShowroomLook_TA.HandleUIConfigAdded
+// [0x00040003] 
+struct AShowroomLook_TA_execHandleUIConfigAdded_Params
+{
+	class UObject*                                     Obj;                                              // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.ShowroomLook_TA.PostBeginPlay
+// [0x400020902] 
+struct AShowroomLook_TA_eventPostBeginPlay_Params
+{
+	// class TArray<class UTexture2D*>                 Faces;                                            // 0x0000 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
+// Function TAGame.ShowroomLook_TA.PreBeginPlay
+// [0x400020902] 
+struct AShowroomLook_TA_eventPreBeginPlay_Params
 {
 };
 
@@ -27676,6 +28114,13 @@ struct ATeam_TA_execNotifyKismetTeamColorChanged_Params
 	// class USeqEvent_StadiumTeamColorsChanged_TA*    Evt;                                              // 0x0000 (0x0008) [0x0000000000000000]               
 };
 
+// Function TAGame.Team_TA.GetColorSourceTeam
+// [0x00020103] 
+struct ATeam_TA_execGetColorSourceTeam_Params
+{
+	class ATeam_TA*                                    ReturnValue;                                      // 0x0000 (0x0008) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
 // Function TAGame.Team_TA.UpdateColors
 // [0x00820103] 
 struct ATeam_TA_execUpdateColors_Params
@@ -28908,6 +29353,12 @@ struct AVehiclePickup_Boost_TA_execCanPickup_Params
 	bool                                               ReturnValue : 1;                                  // 0x0008 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
+// Function TAGame.VehiclePickup_Boost_TA.PostBeginPlay
+// [0x400020902] 
+struct AVehiclePickup_Boost_TA_eventPostBeginPlay_Params
+{
+};
+
 // Function TAGame.VehicleSim_TA.RemoveTireFrictionScale
 // [0x00020401] 
 struct UVehicleSim_TA_execRemoveTireFrictionScale_Params
@@ -29431,6 +29882,178 @@ struct UWheelSpeedComponent_TA_eventAttached_Params
 	// float                                           NoneCoalescing_0x4;                               // 0x0014 (0x0004) [0x0000000000000000]               
 	// float                                           NoneCoalescing_0x5;                               // 0x0018 (0x0004) [0x0000000000000000]               
 	// float                                           NoneCoalescing_0x6;                               // 0x001C (0x0004) [0x0000000000000000]               
+};
+
+// Function TAGame.WorldReflectionHold_TA.ResumeHeldCaptures
+// [0x00080003] 
+struct UWorldReflectionHold_TA_execResumeHeldCaptures_Params
+{
+	class AWorldInfo*                                  WI;                                               // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	// int32_t                                         Idx;                                              // 0x0008 (0x0004) [0x0000000000000000]               
+	// class FString                                   CapturePath;                                      // 0x0010 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class USceneCaptureComponent*                   Capture;                                          // 0x0020 (0x0008) [0x0000000004000000] (CPF_EditInline)
+};
+
+// Function TAGame.WorldReflectionHold_TA.StopCaptures
+// [0x00080003] 
+struct UWorldReflectionHold_TA_execStopCaptures_Params
+{
+	// uint32_t                                        bStoppedCapture : 1;                              // 0x0000 (0x0004) [0x0000000000000000] [0x00000001] 
+	// class FString                                   CapturePath;                                      // 0x0008 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class USceneCaptureComponent*                   Capture;                                          // 0x0018 (0x0008) [0x0000000004000000] (CPF_EditInline)
+};
+
+// Function TAGame.WorldReflectionHold_TA.FindCaptures
+// [0x00080003] 
+struct UWorldReflectionHold_TA_execFindCaptures_Params
+{
+	class AWorldInfo*                                  WI;                                               // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	// class TArray<class FString>                     Found;                                            // 0x0008 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class ASceneCaptureActor*                       CaptureActor;                                     // 0x0018 (0x0008) [0x0000000000000000]               
+	// class USceneCaptureCubeMapComponent*            Capture;                                          // 0x0020 (0x0008) [0x0000000004000000] (CPF_EditInline)
+	// class FString                                   CapturePath;                                      // 0x0028 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
+// Function TAGame.WorldReflectionHold_TA.DumpCaptured
+// [0x00022003] 
+struct UWorldReflectionHold_TA_execDumpCaptured_Params
+{
+	class AWorldInfo*                                  WI;                                               // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	class UTextureRenderTargetCube*                    Cube;                                             // 0x0008 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	class FString                                      Directory;                                        // 0x0010 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0020 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// class ASceneCaptureActor*                       CaptureActor;                                     // 0x0028 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.WorldReflectionHold_TA.FreeCopySurfaces
+// [0x00080002] 
+struct UWorldReflectionHold_TA_execFreeCopySurfaces_Params
+{
+};
+
+// Function TAGame.WorldReflectionHold_TA.CopyFaces
+// [0x00080002] 
+struct UWorldReflectionHold_TA_execCopyFaces_Params
+{
+	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.WorldReflectionHold_TA.GetVisibleLevels
+// [0x00480002] 
+struct UWorldReflectionHold_TA_execGetVisibleLevels_Params
+{
+	class AWorldInfo*                                  WI;                                               // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	class TArray<class ULevelStreaming*>               Levels;                                           // 0x0008 (0x0010) [0x0000000000400180] (CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+	// class ULevelStreaming*                          Level;                                            // 0x0018 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.WorldReflectionHold_TA.UpdateVisibleLevels
+// [0x00080003] 
+struct UWorldReflectionHold_TA_execUpdateVisibleLevels_Params
+{
+	class AWorldInfo*                                  WI;                                               // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	bool                                               ReturnValue : 1;                                  // 0x0008 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// class TArray<class ULevelStreaming*>            Levels;                                           // 0x0010 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// int32_t                                         Idx;                                              // 0x0020 (0x0004) [0x0000000000000000]               
+	// uint32_t                                        bChanged : 1;                                     // 0x0024 (0x0004) [0x0000000000000000] [0x00000001] 
+};
+
+// Function TAGame.WorldReflectionHold_TA.Tick
+// [0x00020003] 
+struct UWorldReflectionHold_TA_execTick_Params
+{
+	class AWorldInfo*                                  WI;                                               // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.WorldReflectionHold_TA.Rescan
+// [0x00020003] 
+struct UWorldReflectionHold_TA_execRescan_Params
+{
+	class AWorldInfo*                                  WI;                                               // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.WorldReflectionHold_TA.ShutDown
+// [0x00020003] 
+struct UWorldReflectionHold_TA_execShutDown_Params
+{
+};
+
+// Function TAGame.WorldReflectionHold_TA.Release
+// [0x00020003] 
+struct UWorldReflectionHold_TA_execRelease_Params
+{
+	class AWorldInfo*                                  WI;                                               // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.WorldReflectionHold_TA.Hold
+// [0x00020003] 
+struct UWorldReflectionHold_TA_execHold_Params
+{
+	class AWorldInfo*                                  WI;                                               // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.WorldReflectionHold_TA.NeedsRescan
+// [0x00020003] 
+struct UWorldReflectionHold_TA_execNeedsRescan_Params
+{
+	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.WorldReflectionHold_TA.IsHeld
+// [0x00020003] 
+struct UWorldReflectionHold_TA_execIsHeld_Params
+{
+	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.WorldReflectionHold_TA.GetTarget
+// [0x00020003] 
+struct UWorldReflectionHold_TA_execGetTarget_Params
+{
+	class UTextureRenderTargetCube*                    ReturnValue;                                      // 0x0000 (0x0008) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.WorldReflectionHold_TA.Init
+// [0x00420003] 
+struct UWorldReflectionHold_TA_execInit_Params
+{
+	class UTextureRenderTargetCube*                    InTarget;                                         // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	class TArray<class UTexture2D*>                    InFaces;                                          // 0x0008 (0x0010) [0x0000000000400182] (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+	class FString                                      InLogName;                                        // 0x0018 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0028 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.WorldReflectionHold_TA.WriteReflectionFaces
+// [0x00022401] 
+struct UWorldReflectionHold_TA_execWriteReflectionFaces_Params
+{
+	class UTextureRenderTargetCube*                    Source;                                           // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	class FString                                      Directory;                                        // 0x0008 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0018 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.WorldReflectionHold_TA.ReleaseReflectionCopySurfaces
+// [0x00022401] 
+struct UWorldReflectionHold_TA_execReleaseReflectionCopySurfaces_Params
+{
+};
+
+// Function TAGame.WorldReflectionHold_TA.ResolveReflectionSurfaces
+// [0x00022401] 
+struct UWorldReflectionHold_TA_execResolveReflectionSurfaces_Params
+{
+	class UTextureRenderTargetCube*                    Cube;                                             // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	bool                                               ReturnValue : 1;                                  // 0x0008 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.WorldReflectionHold_TA.CopyReflectionFaces
+// [0x00426401] 
+struct UWorldReflectionHold_TA_execCopyReflectionFaces_Params
+{
+	class UTextureRenderTargetCube*                    Cube;                                             // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	class TArray<class UTexture2D*>                    BakedFaces;                                       // 0x0008 (0x0010) [0x0000000000400182] (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+	uint32_t                                           bKeepTargetSurfaces : 1;                          // 0x0018 (0x0004) [0x0000000000000090] [0x00000001] (CPF_OptionalParm | CPF_Parm)
+	bool                                               ReturnValue : 1;                                  // 0x001C (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
 // Function TAGame.ConsecutiveMatchTracker_TA.__ConsecutiveMatchTracker_TA__HandleGameEnded_0x2
@@ -30019,6 +30642,13 @@ struct APRI_TA_execServerSetAnonymizationSettings_Params
 {
 	uint32_t                                           bInAnonymizeToTeammates : 1;                      // 0x0000 (0x0004) [0x0001000000000080] [0x00000001] (CPF_Parm)
 	uint32_t                                           bInAnonymizeToOpponents : 1;                      // 0x0004 (0x0004) [0x0001000000000080] [0x00000001] (CPF_Parm)
+};
+
+// Function TAGame.PRI_TA.ServerSetFlipResetDebugLog
+// [0x002200C3] 
+struct APRI_TA_execServerSetFlipResetDebugLog_Params
+{
+	uint32_t                                           bValue : 1;                                       // 0x0000 (0x0004) [0x0000000000000080] [0x00000001] (CPF_Parm)
 };
 
 // Function TAGame.PRI_TA.ServerSetAutoSkipGoalReplay
@@ -32149,10 +32779,67 @@ struct ACar_TA_execRefreshAirDodge_Params
 {
 };
 
+// Function TAGame.Car_TA.DebugReplayStamp
+// [0x00020103] 
+struct ACar_TA_execDebugReplayStamp_Params
+{
+	class FString                                      ReturnValue;                                      // 0x0000 (0x0010) [0x0000000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+	// class UReplay_TA*                               DebugReplay;                                      // 0x0010 (0x0008) [0x0000000000000000]               
+};
+
 // Function TAGame.Car_TA.OnGroundChanged
 // [0x400080902] 
 struct ACar_TA_eventOnGroundChanged_Params
 {
+};
+
+// Function TAGame.Car_TA.DebugFlipResetPrefix
+// [0x00020103] 
+struct ACar_TA_execDebugFlipResetPrefix_Params
+{
+	class FString                                      ReturnValue;                                      // 0x0000 (0x0010) [0x0000000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+	// class AGameEvent_Soccar_TA*                     DebugSoccar;                                      // 0x0010 (0x0008) [0x0000000000000000]               
+	// class FString                                   DebugClock;                                       // 0x0018 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
+// Function TAGame.Car_TA.IsFlipResetDebugLogEnabled
+// [0x00020103] 
+struct ACar_TA_execIsFlipResetDebugLogEnabled_Params
+{
+	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.Car_TA.DebugServerFlipResetStep
+// [0x00040003] 
+struct ACar_TA_execDebugServerFlipResetStep_Params
+{
+	float                                              DeltaTime;                                        // 0x0000 (0x0004) [0x0000000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.Car_TA.DebugRefreshServerFlipResetLog
+// [0x00020003] 
+struct ACar_TA_execDebugRefreshServerFlipResetLog_Params
+{
+};
+
+// Function TAGame.Car_TA.DebugLogFlipResetStep
+// [0x00020103] 
+struct ACar_TA_execDebugLogFlipResetStep_Params
+{
+	// class FString                                   DebugState;                                       // 0x0000 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
+// Function TAGame.Car_TA.DebugFlipResetStateText
+// [0x00020103] 
+struct ACar_TA_execDebugFlipResetStateText_Params
+{
+	uint32_t                                           bWithSuspension : 1;                              // 0x0000 (0x0004) [0x0000000000000080] [0x00000001] (CPF_Parm)
+	uint8_t                                          padding0[4];                                      // 0x0004 (0x0004) PADDING TO SUPPORT 1 BYTE ALIGNMENT
+	class FString                                      ReturnValue;                                      // 0x0008 (0x0010) [0x0000000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+	// class FString                                   DebugText;                                        // 0x0018 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// int32_t                                         WheelIdx;                                         // 0x0028 (0x0004) [0x0000000000000000]               
+	// class UWheel_TA*                                DebugWheel;                                       // 0x0030 (0x0008) [0x0000000004000000] (CPF_EditInline)
+	// class FString                                   DebugSurface;                                     // 0x0038 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
 };
 
 // Function TAGame.Car_TA.FellOutOfWorld
@@ -32391,7 +33078,12 @@ struct ACar_TA_execOnJumpPressed_Params
 	// uint32_t                                        bCanActivateJump : 1;                             // 0x0000 (0x0004) [0x0000000000000000] [0x00000001] 
 	// uint32_t                                        bGrounded : 1;                                    // 0x0004 (0x0004) [0x0000000000000000] [0x00000001] 
 	// uint32_t                                        bHasAvailableDoubleJump : 1;                      // 0x0008 (0x0004) [0x0000000000000000] [0x00000001] 
-	// uint32_t                                        bWithinTimeDodgeWindow : 1;                       // 0x000C (0x0004) [0x0000000000000000] [0x00000001] 
+	// uint32_t                                        bDebugLog : 1;                                    // 0x000C (0x0004) [0x0000000000000000] [0x00000001] 
+	// float                                           DebugDodgeThreshold;                              // 0x0010 (0x0004) [0x0000000000000000]               
+	// float                                           DebugDodgeInputSum;                               // 0x0014 (0x0004) [0x0000000000000000]               
+	// uint32_t                                        bWithinTimeDodgeWindow : 1;                       // 0x0018 (0x0004) [0x0000000000000000] [0x00000001] 
+	// uint32_t                                        bDebugDodgeWasActive : 1;                         // 0x001C (0x0004) [0x0000000000000000] [0x00000001] 
+	// uint32_t                                        bDebugDoubleJumpWasActive : 1;                    // 0x0020 (0x0004) [0x0000000000000000] [0x00000001] 
 };
 
 // Function TAGame.Car_TA.SetVehicleInput
@@ -32617,11 +33309,15 @@ struct ACar_TA_execOnTouchCarDemoActor_Params
 };
 
 // Function TAGame.Car_TA.OnRigidBodyCollision
-// [0x400080902] 
+// [0x400880902] 
 struct ACar_TA_eventOnRigidBodyCollision_Params
 {
 	struct FAccumulatedRigidBodyCollision              Collision;                                        // 0x0000 (0x0080) [0x0000000000000080] (CPF_Parm)    
-	// class ACar_TA*                                  CollisionActor;                                   // 0x0080 (0x0008) [0x0000000000000000]               
+	// int32_t                                         DebugBallWheels;                                  // 0x0080 (0x0004) [0x0000000000000000]               
+	// class UWheel_TA*                                DebugBodyWheel;                                   // 0x0088 (0x0008) [0x0000000004000000] (CPF_EditInline)
+	// struct FVector                                  DebugLocalHit;                                    // 0x0090 (0x000C) [0x0000000000000000]               
+	// float                                           DebugUpDotNormal;                                 // 0x009C (0x0004) [0x0000000000000000]               
+	// class ACar_TA*                                  CollisionActor;                                   // 0x00A0 (0x0008) [0x0000000000000000]               
 };
 
 // Function TAGame.Car_TA.AnyWheelTouchingGround
@@ -32686,11 +33382,15 @@ struct ACar_TA_execHandleWheelContactChanged_Params
 };
 
 // Function TAGame.Car_TA.UpdateWheelHitboxLocations
-// [0x04020103] 
+// [0x04820103] 
 struct ACar_TA_execUpdateWheelHitboxLocations_Params
 {
 	float                                              DeltaTime;                                        // 0x0000 (0x0004) [0x0001000000000080] (CPF_Parm)    
 	// int32_t                                         Index;                                            // 0x0004 (0x0004) [0x0000000000000000]               
+	// int32_t                                         WheelIdx;                                         // 0x0008 (0x0004) [0x0000000000000000]               
+	// class UWheel_TA*                                DebugWheel;                                       // 0x0010 (0x0008) [0x0000000004000000] (CPF_EditInline)
+	// struct FColor                                   DebugColor;                                       // 0x0018 (0x0004) [0x0000000000000000]               
+	// class UDrawCylinderComponent*                   DebugWheelComp;                                   // 0x0020 (0x0008) [0x0000000004000000] (CPF_EditInline)
 };
 
 // Function TAGame.Car_TA.ClearDrawnHitbox
@@ -32698,6 +33398,14 @@ struct ACar_TA_execUpdateWheelHitboxLocations_Params
 struct ACar_TA_execClearDrawnHitbox_Params
 {
 	// class UDrawCylinderComponent*                   WheelComp;                                        // 0x0000 (0x0008) [0x0000000004000000] (CPF_EditInline)
+};
+
+// Function TAGame.Car_TA.DebugUpdateForegroundWheelCircles
+// [0x04020103] 
+struct ACar_TA_execDebugUpdateForegroundWheelCircles_Params
+{
+	// uint32_t                                        bForeground : 1;                                  // 0x0000 (0x0004) [0x0000000000000000] [0x00000001] 
+	// class UDrawCylinderComponent*                   DebugWheelComp;                                   // 0x0008 (0x0008) [0x0000000004000000] (CPF_EditInline)
 };
 
 // Function TAGame.Car_TA.DrawHitbox
@@ -36399,6 +37107,14 @@ struct AGameEvent_Soccar_TA_exec__GameEvent_Soccar_TA__UpdateTeamScores_0x1_Para
 	bool                                               ReturnValue : 1;                                  // 0x0008 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
+// Function TAGame.GameEvent_Soccar_TA.__GameEvent_Soccar_TA__EndGame_0x1
+// [0x40040003] 
+struct AGameEvent_Soccar_TA_exec__GameEvent_Soccar_TA__EndGame_0x1_Params
+{
+	class ATeam_TA*                                    T;                                                // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	bool                                               ReturnValue : 1;                                  // 0x0008 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
 // Function TAGame.GameEvent_Soccar_TA.__GameEvent_Soccar_TA__SendHonorDuelRequest_0x2
 // [0x40040003] 
 struct AGameEvent_Soccar_TA_exec__GameEvent_Soccar_TA__SendHonorDuelRequest_0x2_Params
@@ -37616,6 +38332,36 @@ struct AGameEvent_Soccar_TA_execCheckForAutoBalance_Params
 	// class APRI_TA*                                  TPlayer;                                          // 0x0028 (0x0008) [0x0000000000000000]               
 };
 
+// Function TAGame.GameEvent_Soccar_TA.UpdateMatchPoint
+// [0x00080003] 
+struct AGameEvent_Soccar_TA_execUpdateMatchPoint_Params
+{
+	// int32_t                                         NewMatchPointTeam;                                // 0x0000 (0x0004) [0x0000000000000000]               
+};
+
+// Function TAGame.GameEvent_Soccar_TA.IsMatchPointKickoff
+// [0x00020103] 
+struct AGameEvent_Soccar_TA_execIsMatchPointKickoff_Params
+{
+	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.GameEvent_Soccar_TA.GetMatchPointTeam
+// [0x00020103] 
+struct AGameEvent_Soccar_TA_execGetMatchPointTeam_Params
+{
+	int32_t                                            ReturnValue;                                      // 0x0000 (0x0004) [0x0001000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.GameEvent_Soccar_TA.IsMercyRuleSatisfied
+// [0x00080103] 
+struct AGameEvent_Soccar_TA_execIsMercyRuleSatisfied_Params
+{
+	class ATeam_TA*                                    WinningTeam;                                      // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	bool                                               ReturnValue : 1;                                  // 0x0008 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// class U__GameEvent_Soccar_TA__IsMercyRuleSatisfied_0x1* _0x1;                                             // 0x0010 (0x0008) [0x0000000000000000]               
+};
+
 // Function TAGame.GameEvent_Soccar_TA.HasMatchWinner
 // [0x00080002] 
 struct AGameEvent_Soccar_TA_execHasMatchWinner_Params
@@ -37841,7 +38587,8 @@ struct AGameEvent_Soccar_TA_execChallengePlayerToHonorDuel_Params
 // [0x400020002] 
 struct AGameEvent_Soccar_TA_execEndGame_Params
 {
-	// class UOnlineGameDedicatedServer_TA*            DedicatedServer;                                  // 0x0000 (0x0008) [0x0000000000000000]               
+	// uint32_t                                        bClockExpired : 1;                                // 0x0000 (0x0004) [0x0000000000000000] [0x00000001] 
+	// class UOnlineGameDedicatedServer_TA*            DedicatedServer;                                  // 0x0008 (0x0008) [0x0000000000000000]               
 };
 
 // Function TAGame.GameEvent_Soccar_TA.UpdateTeamScores
@@ -38832,6 +39579,19 @@ struct UArenaSoundManager_TA_execHandleStatEvent_Params
 	class AGameEvent_Soccar_TA*                        InGameEvent;                                      // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
 	class UStatEvent_TA*                               StatEvent;                                        // 0x0008 (0x0008) [0x0000000000000080] (CPF_Parm)    
 	// struct FArenaStatSound                          StatSound;                                        // 0x0010 (0x0010) [0x0000000000000000]               
+};
+
+// Function TAGame.ArenaSoundManager_TA.PlayMatchPointSound
+// [0x00040003] 
+struct UArenaSoundManager_TA_execPlayMatchPointSound_Params
+{
+};
+
+// Function TAGame.ArenaSoundManager_TA.ShouldPlayMatchPointSound
+// [0x00040003] 
+struct UArenaSoundManager_TA_execShouldPlayMatchPointSound_Params
+{
+	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
 // Function TAGame.ArenaSoundManager_TA.HandleGameStateChanged
@@ -42942,6 +43702,22 @@ struct UCrowdSoundManagerBase_TA_exec__CrowdSoundManagerBase_TA__HandleGameState
 	class ACrowdActor_TA*                              C;                                                // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
 };
 
+// Function TAGame.CrowdSoundManagerBase_TA.__CrowdSoundManagerBase_TA__PlayMatchPointSound_0x1
+// [0x40040003] 
+struct UCrowdSoundManagerBase_TA_exec__CrowdSoundManagerBase_TA__PlayMatchPointSound_0x1_Params
+{
+	class UCrowdSoundsBase_TA*                         S;                                                // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	class UAkSoundCue*                                 ReturnValue;                                      // 0x0008 (0x0008) [0x0001000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.CrowdSoundManagerBase_TA.__CrowdSoundManagerBase_TA__WillPlayMatchPointCue_0x1
+// [0x40040003] 
+struct UCrowdSoundManagerBase_TA_exec__CrowdSoundManagerBase_TA__WillPlayMatchPointCue_0x1_Params
+{
+	class ACrowdActor_TA*                              C;                                                // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	bool                                               ReturnValue : 1;                                  // 0x0008 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
 // Function TAGame.CrowdSoundManagerBase_TA.__CrowdSoundManagerBase_TA__HandleOvertimeUpdated_0x1
 // [0x40040003] 
 struct UCrowdSoundManagerBase_TA_exec__CrowdSoundManagerBase_TA__HandleOvertimeUpdated_0x1_Params
@@ -43150,6 +43926,34 @@ struct UCrowdSoundManagerBase_TA_execHandleMatchEnded_Params
 struct UCrowdSoundManagerBase_TA_execHandleOvertimeUpdated_Params
 {
 	class AGameEvent_Soccar_TA*                        InGameEvent;                                      // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.CrowdSoundManagerBase_TA.WarnMissingMatchPointCues
+// [0x00040003] 
+struct UCrowdSoundManagerBase_TA_execWarnMissingMatchPointCues_Params
+{
+	// class ACrowdActor_TA*                           CrowdActor;                                       // 0x0000 (0x0008) [0x0000000000000000]               
+	// class TArray<class UCrowdSoundsBase_TA*>        Reported;                                         // 0x0008 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+};
+
+// Function TAGame.CrowdSoundManagerBase_TA.WillPlayMatchPointCue
+// [0x00020003] 
+struct UCrowdSoundManagerBase_TA_execWillPlayMatchPointCue_Params
+{
+	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.CrowdSoundManagerBase_TA.PlayMatchPointSound
+// [0x00040003] 
+struct UCrowdSoundManagerBase_TA_execPlayMatchPointSound_Params
+{
+};
+
+// Function TAGame.CrowdSoundManagerBase_TA.ShouldPlayMatchPointSound
+// [0x00040003] 
+struct UCrowdSoundManagerBase_TA_execShouldPlayMatchPointSound_Params
+{
+	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
 // Function TAGame.CrowdSoundManagerBase_TA.HandleGameStateChanged
@@ -47430,6 +48234,16 @@ struct UMatchRecorder_TA_execHandleMatchEnded_Params
 	// class ATeam_TA*                                 Team;                                             // 0x0008 (0x0008) [0x0000000000000000]               
 };
 
+// Function TAGame.MatchRecorder_TA.HandleActiveRoundChanged
+// [0x00840003] 
+struct UMatchRecorder_TA_execHandleActiveRoundChanged_Params
+{
+	class AGameEvent_Soccar_TA*                        G;                                                // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	// class TArray<struct FCurrentPartyInfo>          CurrentParties;                                   // 0x0008 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// struct FCurrentPartyInfo                        CurrentParty;                                     // 0x0018 (0x0090) [0x0000000000400000] (CPF_NeedCtorLink)
+	// int32_t                                         Idx;                                              // 0x00A8 (0x0004) [0x0000000000000000]               
+};
+
 // Function TAGame.MatchRecorder_TA.HandleMatchStarted
 // [0x00040003] 
 struct UMatchRecorder_TA_execHandleMatchStarted_Params
@@ -48290,13 +49104,13 @@ struct UOnlineGameDedicatedServer_TA_execDidRematchVotePass_Params
 };
 
 // Function TAGame.OnlineGameDedicatedServer_TA.SalvagePendingFlatbufferSession
-// [0x00040003] 
+// [0x00080003] 
 struct UOnlineGameDedicatedServer_TA_execSalvagePendingFlatbufferSession_Params
 {
 };
 
 // Function TAGame.OnlineGameDedicatedServer_TA.RecordFlatbufferUploadMetric
-// [0x00040003] 
+// [0x00080002] 
 struct UOnlineGameDedicatedServer_TA_execRecordFlatbufferUploadMetric_Params
 {
 	class UWebRequest_X*                               Request;                                          // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
@@ -48307,7 +49121,7 @@ struct UOnlineGameDedicatedServer_TA_execRecordFlatbufferUploadMetric_Params
 };
 
 // Function TAGame.OnlineGameDedicatedServer_TA.UploadFlatbuffersSession
-// [0x00C40003] 
+// [0x00C80003] 
 struct UOnlineGameDedicatedServer_TA_execUploadFlatbuffersSession_Params
 {
 	class FString                                      URL;                                              // 0x0000 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
@@ -48319,8 +49133,15 @@ struct UOnlineGameDedicatedServer_TA_execUploadFlatbuffersSession_Params
 	// class U__OnlineGameDedicatedServer_TA__UploadFlatbuffersSession_0x1* _0x1;                                             // 0x0070 (0x0008) [0x0000000000000000]               
 };
 
+// Function TAGame.OnlineGameDedicatedServer_TA.CreateFlatbufferUploader
+// [0x00080002] 
+struct UOnlineGameDedicatedServer_TA_execCreateFlatbufferUploader_Params
+{
+	class UBinaryUploader_TA*                          ReturnValue;                                      // 0x0000 (0x0008) [0x0001000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
 // Function TAGame.OnlineGameDedicatedServer_TA.InitFlatbufferUpload
-// [0x00040003] 
+// [0x00080003] 
 struct UOnlineGameDedicatedServer_TA_execInitFlatbufferUpload_Params
 {
 	class URPC_GetUploadUrls_TA*                       RPC;                                              // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
@@ -52443,7 +53264,7 @@ struct UOvertimeComponent_TA_eventAttached_Params
 };
 
 // Function TAGame.RecentPlayersMet_TA.RecordRecentPlayers
-// [0x00020003] 
+// [0x00020002] 
 struct URecentPlayersMet_TA_execRecordRecentPlayers_Params
 {
 	// class UOnlineRecentPlayersList*                 PlayersList;                                      // 0x0000 (0x0008) [0x0000000000000000]               
@@ -54248,6 +55069,12 @@ struct AGFxHUD_TA_execHandleHideWorldUIChanged_Params
 // Function TAGame.GFxHUD_TA.Destroyed
 // [0x400020802] 
 struct AGFxHUD_TA_eventDestroyed_Params
+{
+};
+
+// Function TAGame.GFxHUD_TA.ReleaseMatchMovies
+// [0x00020003] 
+struct AGFxHUD_TA_execReleaseMatchMovies_Params
 {
 };
 
@@ -58328,6 +59155,13 @@ struct UGFxData_ChallengeManager_TA_execSetActiveFolder_Params
 // Function TAGame.GFxData_ChallengeManager_TA.HandleChallengesSynced
 // [0x00040003] 
 struct UGFxData_ChallengeManager_TA_execHandleChallengesSynced_Params
+{
+	class UChallengeDefaultManager_TA*                 ChallengeDefaultManager;                          // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.GFxData_ChallengeManager_TA.HandleChallengesSyncStarted
+// [0x00040003] 
+struct UGFxData_ChallengeManager_TA_execHandleChallengesSyncStarted_Params
 {
 	class UChallengeDefaultManager_TA*                 ChallengeDefaultManager;                          // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
 };
@@ -63638,6 +64472,13 @@ struct UGFxShell_TA_exec__GFxShell_TA__HandleBanned_0x1_Params
 	class UGFxModal_X*                                 instance;                                         // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
 };
 
+// Function TAGame.GFxShell_TA.__GFxShell_TA__ShowEGSRestartLauncherModal_0x1
+// [0x40040003] 
+struct UGFxShell_TA_exec__GFxShell_TA__ShowEGSRestartLauncherModal_0x1_Params
+{
+	class UGFxModal_X*                                 instance;                                         // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+};
+
 // Function TAGame.GFxShell_TA.__GFxShell_TA__InitPlaylistSkills_0x1
 // [0x40042003] 
 struct UGFxShell_TA_exec__GFxShell_TA__InitPlaylistSkills_0x1_Params
@@ -63907,6 +64748,13 @@ struct UGFxShell_TA_execHandlePrivilegeCheckRestriction_Params
 	// uint32_t                                        bShowedSystemMessage : 1;                         // 0x0010 (0x0004) [0x0000000000000000] [0x00000001] 
 };
 
+// Function TAGame.GFxShell_TA.ShowEGSRestartLauncherModal
+// [0x00040003] 
+struct UGFxShell_TA_execShowEGSRestartLauncherModal_Params
+{
+	class FString                                      Title;                                            // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+};
+
 // Function TAGame.GFxShell_TA.HandleOnlineGameConnectionError
 // [0x00084003] 
 struct UGFxShell_TA_execHandleOnlineGameConnectionError_Params
@@ -63925,6 +64773,14 @@ struct UGFxShell_TA_execHandlePsyNetDisabled_Params
 	class UPsyNetConnection_X*                         Connection;                                       // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
 };
 
+// Function TAGame.GFxShell_TA.HandleModifiedPackageSkipped
+// [0x00040003] 
+struct UGFxShell_TA_execHandleModifiedPackageSkipped_Params
+{
+	class UProduct_TA*                                 Product;                                          // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	// class UProductAssetLoader_TA*                   Loader;                                           // 0x0008 (0x0008) [0x0000000000000000]               
+};
+
 // Function TAGame.GFxShell_TA.HandleBanned
 // [0x00080003] 
 struct UGFxShell_TA_execHandleBanned_Params
@@ -63940,6 +64796,41 @@ struct UGFxShell_TA_execHandleBanned_Params
 // [0x400080002] 
 struct UGFxShell_TA_execHandlePauseChanged_Params
 {
+};
+
+// Function TAGame.GFxShell_TA.OnFullscreenVideoFinished
+// [0x00080003] 
+struct UGFxShell_TA_execOnFullscreenVideoFinished_Params
+{
+	class UGFxVideoScene_TA*                           Scene;                                            // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.GFxShell_TA.StopFullscreenVideo
+// [0x00020002] 
+struct UGFxShell_TA_execStopFullscreenVideo_Params
+{
+};
+
+// Function TAGame.GFxShell_TA.OpenFullscreenVideoScene
+// [0x00080002] 
+struct UGFxShell_TA_execOpenFullscreenVideoScene_Params
+{
+	class FString                                      VideoName;                                        // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	uint32_t                                           bLoop : 1;                                        // 0x0010 (0x0004) [0x0000000000000080] [0x00000001] (CPF_Parm)
+	class FName                                        UISoundState;                                     // 0x0014 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	uint32_t                                           bBeneathShell : 1;                                // 0x001C (0x0004) [0x0000000000000080] [0x00000001] (CPF_Parm)
+	class UGFxVideoScene_TA*                           ReturnValue;                                      // 0x0020 (0x0008) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.GFxShell_TA.PlayFullscreenVideo
+// [0x00024002] 
+struct UGFxShell_TA_execPlayFullscreenVideo_Params
+{
+	class FString                                      VideoName;                                        // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	uint32_t                                           bLoop : 1;                                        // 0x0010 (0x0004) [0x0000000000000090] [0x00000001] (CPF_OptionalParm | CPF_Parm)
+	class FName                                        UISoundState;                                     // 0x0014 (0x0008) [0x0000000000000090] (CPF_OptionalParm | CPF_Parm)
+	uint32_t                                           bBeneathShell : 1;                                // 0x001C (0x0004) [0x0000000000000090] [0x00000001] (CPF_OptionalParm | CPF_Parm)
+	bool                                               ReturnValue : 1;                                  // 0x0020 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
 // Function TAGame.GFxShell_TA.PopUISoundState
@@ -65359,14 +66250,6 @@ struct UOnlineGameParty_TA_execSendLevelAndChallengesUpdateMessage_Params
 	uint32_t                                           bGuestAccount : 1;                                // 0x0014 (0x0004) [0x0001000000000080] [0x00000001] (CPF_Parm)
 };
 
-// Function TAGame.OnlineGameParty_TA.OnChallengeComplete
-// [0x00040003] 
-struct UOnlineGameParty_TA_execOnChallengeComplete_Params
-{
-	class UChallengeManager_TA*                        ChallengeManager;                                 // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
-	class UChallenge_TA*                               Challenge;                                        // 0x0008 (0x0008) [0x0001000000000080] (CPF_Parm)    
-};
-
 // Function TAGame.OnlineGameParty_TA.OnChallengesRequiredUpdated
 // [0x00040003] 
 struct UOnlineGameParty_TA_execOnChallengesRequiredUpdated_Params
@@ -66558,6 +67441,13 @@ struct UGFxData_Leaderboards_TA_execOnLeaderboardLoaded_Params
 struct UGFxData_Leaderboards_TA_execHandleLeaderboardError_Params
 {
 	class UError*                                      Error;                                            // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.GFxData_Leaderboards_TA.GetTopRankRewardMessage
+// [0x08020003] 
+struct UGFxData_Leaderboards_TA_execGetTopRankRewardMessage_Params
+{
+	class FString                                      ReturnValue;                                      // 0x0000 (0x0010) [0x0000000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
 };
 
 // Function TAGame.GFxData_Leaderboards_TA.GetDisplayedRankedLeaderboards
@@ -67815,11 +68705,18 @@ struct U__GFxData_MenuTree_TA__JumpToParentBranch_0x1_exec__GFxData_MenuTree_TA_
 	bool                                               ReturnValue : 1;                                  // 0x0008 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
-// Function TAGame.__GFxData_MTXGarage_TA__HandleTopMenuChange_0x1.__GFxData_MTXGarage_TA__HandleTopMenuChange_0x1
+// Function TAGame.__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1.__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x2
 // [0x00020003] 
-struct U__GFxData_MTXGarage_TA__HandleTopMenuChange_0x1_exec__GFxData_MTXGarage_TA__HandleTopMenuChange_0x1_Params
+struct U__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1_exec__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x2_Params
 {
-	class UGFxModal_X*                                 instance;                                         // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	struct FProductInstanceID                          KeyInstanceID;                                    // 0x0000 (0x0010) [0x0000000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1.__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1
+// [0x00020003] 
+struct U__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1_exec__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1_Params
+{
+	struct FProductInstanceID                          InstanceID;                                       // 0x0000 (0x0010) [0x0000000000000080] (CPF_Parm)    
 };
 
 // Function TAGame.GFxData_MTXGarage_TA.__GFxData_MTXGarage_TA__GetKeyHashIDs_0x2
@@ -67976,6 +68873,28 @@ struct UGFxData_MTXGarage_TA_execHandleMTXErrorType_Params
 struct UGFxData_MTXGarage_TA_execHandleMTXError_Params
 {
 	class UError*                                      Error;                                            // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.GFxData_MTXGarage_TA.HandlePascalRejection
+// [0x00040003] 
+struct UGFxData_MTXGarage_TA_execHandlePascalRejection_Params
+{
+	class UError*                                      Error;                                            // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.GFxData_MTXGarage_TA.ShowPascalModal
+// [0x00020002] 
+struct UGFxData_MTXGarage_TA_execShowPascalModal_Params
+{
+	// class FString                                   ModalTitle;                                       // 0x0000 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class FString                                   ModalBody;                                        // 0x0010 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
+// Function TAGame.GFxData_MTXGarage_TA.IsPascalOn
+// [0x00020003] 
+struct UGFxData_MTXGarage_TA_execIsPascalOn_Params
+{
+	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
 // Function TAGame.GFxData_MTXGarage_TA.OnExitDisplay
@@ -68371,17 +69290,6 @@ struct UGFxData_MTXGarage_TA_execUnlockContainers_Params
 	// class TArray<struct FProductInstanceID>         MapLocal_0x2;                                     // 0x0060 (0x0010) [0x0000000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
 };
 
-// Function TAGame.GFxData_MTXGarage_TA.HandleTopMenuChange
-// [0x00040003] 
-struct UGFxData_MTXGarage_TA_execHandleTopMenuChange_Params
-{
-	class FName                                        PrevMenu;                                         // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
-	class FName                                        TopMenu;                                          // 0x0008 (0x0008) [0x0000000000000080] (CPF_Parm)    
-	uint32_t                                           bClearingStack : 1;                               // 0x0010 (0x0004) [0x0000000000000080] [0x00000001] (CPF_Parm)
-	// class UUISavedValues_TA*                        SavedValues;                                      // 0x0018 (0x0008) [0x0000000000000000]               
-	// class U__GFxData_MTXGarage_TA__HandleTopMenuChange_0x1* _0x1;                                             // 0x0020 (0x0008) [0x0000000000000000]               
-};
-
 // Function TAGame.GFxData_MTXGarage_TA.AnyKeyRestricted
 // [0x00440003] 
 struct UGFxData_MTXGarage_TA_execAnyKeyRestricted_Params
@@ -68656,20 +69564,6 @@ struct UGFxData_MTXGarage_TA_execEventCatalogReady_Params
 	uint8_t                                            Category;                                         // 0x00E0 (0x0001) [0x0000000000000080] (CPF_Parm)    
 };
 
-// Function TAGame.__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1.__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x2
-// [0x00020003] 
-struct U__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1_exec__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x2_Params
-{
-	struct FProductInstanceID                          KeyInstanceID;                                    // 0x0000 (0x0010) [0x0000000000000080] (CPF_Parm)    
-};
-
-// Function TAGame.__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1.__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1
-// [0x00020003] 
-struct U__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1_exec__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1_Params
-{
-	struct FProductInstanceID                          InstanceID;                                       // 0x0000 (0x0010) [0x0000000000000080] (CPF_Parm)    
-};
-
 // Function TAGame.__GFxData_MTXGarage_TA__RevealContainerUnlocks_0x1.__GFxData_MTXGarage_TA__RevealContainerUnlocks_0x2
 // [0x00020003] 
 struct U__GFxData_MTXGarage_TA__RevealContainerUnlocks_0x1_exec__GFxData_MTXGarage_TA__RevealContainerUnlocks_0x2_Params
@@ -68922,7 +69816,7 @@ struct UGFxData_MultiItemDrops_TA_execAnyPlayerHasContainerDrops_Params
 };
 
 // Function TAGame.GFxData_MultiItemDrops_TA.AnyPlayerHasUnlocks
-// [0x08020003] 
+// [0x08020002] 
 struct UGFxData_MultiItemDrops_TA_execAnyPlayerHasUnlocks_Params
 {
 	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
@@ -73005,9 +73899,11 @@ struct UGFxData_ProductFilter_TA_execUpdateProductSlots_Params
 	// class TArray<uint8_t>                           ArrayInitializer_0x1;                             // 0x0178 (0x0010) [0x0000000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
 	// class TArray<class UClass*>                     ArrayInitializer_0x2;                             // 0x0188 (0x0010) [0x0000000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
 	// class TArray<int32_t>                           ArrayInitializer_0x3;                             // 0x0198 (0x0010) [0x0000000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
-	// struct FFilterProductSlot                       Slot;                                             // 0x01A8 (0x0040) [0x0010000000400000] (CPF_NeedCtorLink)
-	// int32_t                                         ForEachRefIndex_0x1;                              // 0x01E8 (0x0004) [0x0000000000000000]               
-	// class TArray<int32_t>                           ArrayInitializer_0x4;                             // 0x01F0 (0x0010) [0x0000000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
+	// struct FFilterProductSlot                       CandidateSlot;                                    // 0x01A8 (0x0040) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class TArray<int32_t>                           Quantities;                                       // 0x01E8 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// struct FFilterProductSlot                       Slot;                                             // 0x01F8 (0x0040) [0x0010000000400000] (CPF_NeedCtorLink)
+	// int32_t                                         ForEachRefIndex_0x1;                              // 0x0238 (0x0004) [0x0000000000000000]               
+	// int32_t                                         QuantityIndex;                                    // 0x023C (0x0004) [0x0000000000000000]               
 };
 
 // Function TAGame.GFxData_ProductFilter_TA.GetFilterQuantity
@@ -73291,6 +74187,15 @@ struct ULoadout_TA_execApplyRequiredProducts_Params
 	// uint32_t                                        bRequiredProductEquipped : 1;                     // 0x0054 (0x0004) [0x0000000000000000] [0x00000001] 
 };
 
+// Function TAGame.Loadout_TA.CopyChangedProductsToOnlineProducts
+// [0x00442003] 
+struct ULoadout_TA_execCopyChangedProductsToOnlineProducts_Params
+{
+	struct FLoadoutData                                Data;                                             // 0x0000 (0x0040) [0x0000000000400180] (CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+	class TArray<int32_t>                              OldProducts;                                      // 0x0040 (0x0010) [0x0000000000400182] (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+	// int32_t                                         Index;                                            // 0x0050 (0x0004) [0x0000000000000000]               
+};
+
 // Function TAGame.Loadout_TA.ValidateForcedProducts
 // [0x00C22003] 
 struct ULoadout_TA_execValidateForcedProducts_Params
@@ -73309,7 +74214,6 @@ struct ULoadout_TA_execValidateForcedProducts_Params
 	// struct FSkinForcedFinishFlags                   SkinFlags;                                        // 0x00A4 (0x0008) [0x0000000000000000]               
 	// class UIForcedProduct*                          ForcedTeamFinish;                                 // 0x00B0 (0x0010) [0x0000000000000000]               
 	// class UIForcedProduct*                          ForcedCustomFinish;                               // 0x00C0 (0x0010) [0x0000000000000000]               
-	// int32_t                                         Index;                                            // 0x00D0 (0x0004) [0x0000000000000000]               
 };
 
 // Function TAGame.Loadout_TA.IsCustomFinishDisabled
@@ -75272,6 +76176,22 @@ struct UGFxData_UserSetting_TA_execOnListValueGet_Params
 	class FString                                      ReturnValue;                                      // 0x0008 (0x0010) [0x0000000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
 };
 
+// Function TAGame.GFxData_Settings_TA.__GFxData_Settings_TA__InitCameraSettings_0x12
+// [0x40040003] 
+struct UGFxData_Settings_TA_exec__GFxData_Settings_TA__InitCameraSettings_0x12_Params
+{
+	class UGFxData_UserSetting_TA*                     Setting;                                          // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	float                                              Value;                                            // 0x0008 (0x0004) [0x0000000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.GFxData_Settings_TA.__GFxData_Settings_TA__InitCameraSettings_0x11
+// [0x40040003] 
+struct UGFxData_Settings_TA_exec__GFxData_Settings_TA__InitCameraSettings_0x11_Params
+{
+	class UGFxData_UserSetting_TA*                     instance;                                         // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	float                                              ReturnValue;                                      // 0x0008 (0x0004) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
 // Function TAGame.GFxData_Settings_TA.__GFxData_Settings_TA__InitCameraSettings_0x10
 // [0x40040003] 
 struct UGFxData_Settings_TA_exec__GFxData_Settings_TA__InitCameraSettings_0x10_Params
@@ -75293,7 +76213,7 @@ struct UGFxData_Settings_TA_exec__GFxData_Settings_TA__InitCameraSettings_0xf_Pa
 struct UGFxData_Settings_TA_exec__GFxData_Settings_TA__InitCameraSettings_0xe_Params
 {
 	class UGFxData_UserSetting_TA*                     Setting;                                          // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
-	float                                              Value;                                            // 0x0008 (0x0004) [0x0000000000000080] (CPF_Parm)    
+	uint32_t                                           Value : 1;                                        // 0x0008 (0x0004) [0x0000000000000080] [0x00000001] (CPF_Parm)
 };
 
 // Function TAGame.GFxData_Settings_TA.__GFxData_Settings_TA__InitCameraSettings_0xd
@@ -75301,7 +76221,7 @@ struct UGFxData_Settings_TA_exec__GFxData_Settings_TA__InitCameraSettings_0xe_Pa
 struct UGFxData_Settings_TA_exec__GFxData_Settings_TA__InitCameraSettings_0xd_Params
 {
 	class UGFxData_UserSetting_TA*                     instance;                                         // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
-	float                                              ReturnValue;                                      // 0x0008 (0x0004) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	bool                                               ReturnValue : 1;                                  // 0x0008 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
 // Function TAGame.GFxData_Settings_TA.__GFxData_Settings_TA__InitCameraSettings_0xc
@@ -75746,6 +76666,30 @@ struct UGFxData_Settings_TA_execGetControllerDeadzone_Params
 	float                                              ReturnValue;                                      // 0x0008 (0x0004) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
+// Function TAGame.GFxData_Settings_TA.UpdateMouseFreeLookSafetyEnabled
+// [0x00040003] 
+struct UGFxData_Settings_TA_execUpdateMouseFreeLookSafetyEnabled_Params
+{
+	class UPlayerInput_X*                              PlayerInput;                                      // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.GFxData_Settings_TA.SetMouseFreeLookSafety
+// [0x00040003] 
+struct UGFxData_Settings_TA_execSetMouseFreeLookSafety_Params
+{
+	class UGFxData_UserSetting_TA*                     UserSetting;                                      // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	float                                              Value;                                            // 0x0008 (0x0004) [0x0001000000000080] (CPF_Parm)    
+	// class UProfilePCSave_TA*                        ProfilePCSave;                                    // 0x0010 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.GFxData_Settings_TA.GetMouseFreeLookSafety
+// [0x00040003] 
+struct UGFxData_Settings_TA_execGetMouseFreeLookSafety_Params
+{
+	class UGFxData_UserSetting_TA*                     UserSetting;                                      // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	float                                              ReturnValue;                                      // 0x0008 (0x0004) [0x0001000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
 // Function TAGame.GFxData_Settings_TA.SetMouseSensitivity
 // [0x00040003] 
 struct UGFxData_Settings_TA_execSetMouseSensitivity_Params
@@ -76151,7 +77095,8 @@ struct UGFxData_Settings_TA_execInitControlsSettings_Params
 	// class TArray<struct FBindingPreset>             ControlPresets;                                   // 0x0000 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
 	// class UGFxData_UserSetting_TA*                  ControlPresetSetting;                             // 0x0010 (0x0008) [0x0000000000000000]               
 	// struct FBindingPreset                           ControlPreset;                                    // 0x0018 (0x0018) [0x0000000000400000] (CPF_NeedCtorLink)
-	// class UProfilePCSave_TA*                        ProfilePCSave;                                    // 0x0030 (0x0008) [0x0000000000000000]               
+	// class UPlayerInput_TA*                          InputTA;                                          // 0x0030 (0x0008) [0x0000000000000000]               
+	// class UProfilePCSave_TA*                        ProfilePCSave;                                    // 0x0038 (0x0008) [0x0000000000000000]               
 };
 
 // Function TAGame.GFxData_Settings_TA.IsKnockoutMode
@@ -76690,6 +77635,28 @@ struct UGFxData_Settings_TA_execGetOnlineFreeplayBoost_Params
 	class FString                                      ReturnValue;                                      // 0x0008 (0x0010) [0x0001000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
 };
 
+// Function TAGame.GFxData_Settings_TA.RefreshAerialTargetsBoostSetting
+// [0x00040003] 
+struct UGFxData_Settings_TA_execRefreshAerialTargetsBoostSetting_Params
+{
+};
+
+// Function TAGame.GFxData_Settings_TA.SetAerialTargetsBoostFillType
+// [0x00040003] 
+struct UGFxData_Settings_TA_execSetAerialTargetsBoostFillType_Params
+{
+	class UGFxData_UserSetting_TA*                     UserSetting;                                      // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	class FString                                      Value;                                            // 0x0008 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+};
+
+// Function TAGame.GFxData_Settings_TA.GetAerialTargetsBoostFillType
+// [0x00040003] 
+struct UGFxData_Settings_TA_execGetAerialTargetsBoostFillType_Params
+{
+	class UGFxData_UserSetting_TA*                     UserSetting;                                      // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	class FString                                      ReturnValue;                                      // 0x0008 (0x0010) [0x0001000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+};
+
 // Function TAGame.GFxData_Settings_TA.SetFreeplayBoostFillType
 // [0x00040003] 
 struct UGFxData_Settings_TA_execSetFreeplayBoostFillType_Params
@@ -76919,8 +77886,8 @@ struct UGFxData_Settings_TA_execInitChatSettings_Params
 	// class UOnlinePlayer_TA*                         OnlinePlayer;                                     // 0x0000 (0x0008) [0x0000000000000000]               
 	// uint8_t                                         TextChatPermissionLevel;                          // 0x0008 (0x0001) [0x0000000000000000]               
 	// class UGFxData_UserSetting_TA*                  TacticalChatFilterSetting;                        // 0x0010 (0x0008) [0x0000000000000000]               
-	// class UGFxData_UserSetting_TA*                  MatchChatSettings;                                // 0x0018 (0x0008) [0x0000000000000000]               
-	// uint8_t                                         TextDefault;                                      // 0x0020 (0x0001) [0x0000000000000000]               
+	// uint8_t                                         TextDefault;                                      // 0x0018 (0x0001) [0x0000000000000000]               
+	// class UGFxData_UserSetting_TA*                  MatchChatSettings;                                // 0x0020 (0x0008) [0x0000000000000000]               
 	// class UGFxData_UserSetting_TA*                  PartyChatSettings;                                // 0x0028 (0x0008) [0x0000000000000000]               
 	// uint32_t                                        bVisualOnlyRestriction : 1;                       // 0x0030 (0x0004) [0x0000000000000000] [0x00000001] 
 	// uint32_t                                        bPolicyRestricted : 1;                            // 0x0034 (0x0004) [0x0000000000000000] [0x00000001] 
@@ -76945,6 +77912,62 @@ struct UGFxData_Settings_TA_execInitChatSettings_Params
 	// class UGFxData_UserSetting_TA*                  PreferredVoiceRoomSetting;                        // 0x0118 (0x0008) [0x0000000000000000]               
 	// class UGFxData_UserSetting_TA*                  NotificationSetting;                              // 0x0120 (0x0008) [0x0000000000000000]               
 	// class UGFxData_UserSetting_TA*                  VoiceReportingLevelSetting;                       // 0x0128 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.GFxData_Settings_TA.HandleVoicePermissionsSet
+// [0x00040003] 
+struct UGFxData_Settings_TA_execHandleVoicePermissionsSet_Params
+{
+	uint8_t                                            Status;                                           // 0x0000 (0x0001) [0x0001000000000080] (CPF_Parm)    
+	// class UOnlinePlayer_TA*                         OnlinePlayer;                                     // 0x0008 (0x0008) [0x0000000000000000]               
+	// uint32_t                                        bPrimaryPlayer : 1;                               // 0x0010 (0x0004) [0x0000000000000000] [0x00000001] 
+	// uint32_t                                        bShouldEnableVoiceSettings : 1;                   // 0x0014 (0x0004) [0x0000000000000000] [0x00000001] 
+	// uint8_t                                         VoiceLevel;                                       // 0x0018 (0x0001) [0x0000000000000000]               
+};
+
+// Function TAGame.GFxData_Settings_TA.RecordSettingsFeatureAccessIfUnblocked
+// [0x00040003] 
+struct UGFxData_Settings_TA_execRecordSettingsFeatureAccessIfUnblocked_Params
+{
+	uint32_t                                           bIsFeatureEnabled : 1;                            // 0x0000 (0x0004) [0x0001000000000080] [0x00000001] (CPF_Parm)
+	// class UEOSPermissions_TA*                       Permissions;                                      // 0x0008 (0x0008) [0x0000000000000000]               
+	// class UPolicyRemediationMetrics_TA*             Metrics;                                          // 0x0010 (0x0008) [0x0001000004000000] (CPF_EditInline)
+};
+
+// Function TAGame.GFxData_Settings_TA.HandleChatPermissionsSet
+// [0x00040003] 
+struct UGFxData_Settings_TA_execHandleChatPermissionsSet_Params
+{
+	uint8_t                                            Status;                                           // 0x0000 (0x0001) [0x0001000000000080] (CPF_Parm)    
+	// class UOnlinePlayer_TA*                         OnlinePlayer;                                     // 0x0008 (0x0008) [0x0000000000000000]               
+	// uint32_t                                        bShouldEnableChatSettings : 1;                    // 0x0010 (0x0004) [0x0000000000000000] [0x00000001] 
+	// uint8_t                                         TextLevel;                                        // 0x0014 (0x0001) [0x0000000000000000]               
+	// uint8_t                                         TextDefault;                                      // 0x0015 (0x0001) [0x0000000000000000]               
+};
+
+// Function TAGame.GFxData_Settings_TA.RefreshChatFilterSetting
+// [0x00040003] 
+struct UGFxData_Settings_TA_execRefreshChatFilterSetting_Params
+{
+	class FName                                        Id;                                               // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	class FString                                      LabelPrefix;                                      // 0x0008 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	uint32_t                                           bHasTeamFilter : 1;                               // 0x0018 (0x0004) [0x0001000000000080] [0x00000001] (CPF_Parm)
+	uint8_t                                            Level;                                            // 0x001C (0x0001) [0x0001000000000080] (CPF_Parm)    
+	uint8_t                                            DefaultLevel;                                     // 0x001D (0x0001) [0x0001000000000080] (CPF_Parm)    
+	uint8_t                                          padding0[2];                                      // 0x001E (0x0002) PADDING TO SUPPORT 1 BYTE ALIGNMENT
+	uint32_t                                           bEnabled : 1;                                     // 0x0020 (0x0004) [0x0001000000000080] [0x00000001] (CPF_Parm)
+	// class UGFxData_UserSetting_TA*                  Setting;                                          // 0x0028 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.GFxData_Settings_TA.PopulateChatFilterValues
+// [0x00040003] 
+struct UGFxData_Settings_TA_execPopulateChatFilterValues_Params
+{
+	class UGFxData_UserSetting_TA*                     Setting;                                          // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	class FString                                      LabelPrefix;                                      // 0x0008 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	uint32_t                                           bHasTeamFilter : 1;                               // 0x0018 (0x0004) [0x0000000000000080] [0x00000001] (CPF_Parm)
+	uint8_t                                            Level;                                            // 0x001C (0x0001) [0x0000000000000080] (CPF_Parm)    
+	uint8_t                                            DefaultLevel;                                     // 0x001D (0x0001) [0x0000000000000080] (CPF_Parm)    
 };
 
 // Function TAGame.GFxData_Settings_TA.OnCabinedModeChanged
@@ -77267,6 +78290,15 @@ struct UGFxData_Settings_TA_execGetAutoCamFOV_Params
 {
 	class UGFxData_UserSetting_TA*                     UserSetting;                                      // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
 	float                                              ReturnValue;                                      // 0x0008 (0x0004) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.GFxData_Settings_TA.UpdateDisableFreeLookInBallCamEnabled
+// [0x00040003] 
+struct UGFxData_Settings_TA_execUpdateDisableFreeLookInBallCamEnabled_Params
+{
+	class UGFxShell_X*                                 InShell;                                          // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	// class UGFxData_UserSetting_TA*                  Setting;                                          // 0x0008 (0x0008) [0x0001000000000000]               
+	// uint32_t                                        bFreeLook : 1;                                    // 0x0010 (0x0004) [0x0000000000000000] [0x00000001] 
 };
 
 // Function TAGame.GFxData_Settings_TA.HandleBallCamModeChanged
@@ -79137,6 +80169,7 @@ struct UGFxData_Settings_TA_eventOnRemoved_Params
 {
 	// class UOnlinePlayer_TA*                         OnlinePlayer;                                     // 0x0000 (0x0008) [0x0000000000000000]               
 	// class UAccountSettingsComponent_TA*             AccountSettings;                                  // 0x0008 (0x0008) [0x0000000004000000] (CPF_EditInline)
+	// class UPlayerInput_X*                           InputX;                                           // 0x0010 (0x0008) [0x0000000000000000]               
 };
 
 // Function TAGame.GFxData_Settings_TA.OnShellSet
@@ -79445,7 +80478,7 @@ struct UGFxData_StartMenu_TA_execHandleSaveDataLoaded_Params
 };
 
 // Function TAGame.GFxData_StartMenu_TA.OnPrimaryPlayerSet
-// [0x00080003] 
+// [0x00080002] 
 struct UGFxData_StartMenu_TA_execOnPrimaryPlayerSet_Params
 {
 	int32_t                                            ControllerIndex;                                  // 0x0000 (0x0004) [0x0000000000000080] (CPF_Parm)    
@@ -79453,7 +80486,7 @@ struct UGFxData_StartMenu_TA_execOnPrimaryPlayerSet_Params
 };
 
 // Function TAGame.GFxData_StartMenu_TA.GetPrimaryLocalPlayer
-// [0x00080003] 
+// [0x00080002] 
 struct UGFxData_StartMenu_TA_execGetPrimaryLocalPlayer_Params
 {
 	class ULocalPlayer_TA*                             ReturnValue;                                      // 0x0000 (0x0008) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
@@ -79482,7 +80515,7 @@ struct UGFxData_StartMenu_TA_execOnLoginCancelled_Params
 };
 
 // Function TAGame.GFxData_StartMenu_TA.OnLoginFailed
-// [0x10020003] 
+// [0x10020002] 
 struct UGFxData_StartMenu_TA_execOnLoginFailed_Params
 {
 };
@@ -79492,6 +80525,30 @@ struct UGFxData_StartMenu_TA_execOnLoginFailed_Params
 struct UGFxData_StartMenu_TA_execHandleLoginCancelled_Params
 {
 	// class UOnlineSubsystem*                         OnlineSub;                                        // 0x0000 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.GFxData_StartMenu_TA.IsEpicGamesStoreBuild
+// [0x00080002] 
+struct UGFxData_StartMenu_TA_execIsEpicGamesStoreBuild_Params
+{
+	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.GFxData_StartMenu_TA.ContinueOffline
+// [0x00080003] 
+struct UGFxData_StartMenu_TA_execContinueOffline_Params
+{
+	int32_t                                            ControllerIndex;                                  // 0x0000 (0x0004) [0x0000000000000080] (CPF_Parm)    
+	uint8_t                                          padding0[4];                                      // 0x0004 (0x0004) PADDING TO SUPPORT 1 BYTE ALIGNMENT
+	class UOnlinePlayer_X*                             OnlinePlayer;                                     // 0x0008 (0x0008) [0x0000000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.GFxData_StartMenu_TA.HasEpicGamesStoreLoginFailed
+// [0x00080003] 
+struct UGFxData_StartMenu_TA_execHasEpicGamesStoreLoginFailed_Params
+{
+	class UOnlinePlayer_X*                             OnlinePlayer;                                     // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	bool                                               ReturnValue : 1;                                  // 0x0008 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
 // Function TAGame.GFxData_StartMenu_TA.HandlePrimaryPlayerLoginFailed
@@ -79583,6 +80640,84 @@ struct UGFxData_StartMenu_TA_execSyncOnlineData_Params
 // [0x08020003] 
 struct UGFxData_StartMenu_TA_execProgressToMainMenu_Params
 {
+};
+
+// Function TAGame.GFxData_StartMenu_TA.OnStartupVideoFinished
+// [0x10020002] 
+struct UGFxData_StartMenu_TA_execOnStartupVideoFinished_Params
+{
+};
+
+// Function TAGame.GFxData_StartMenu_TA.HandleStartupVideoFinished
+// [0x00040003] 
+struct UGFxData_StartMenu_TA_execHandleStartupVideoFinished_Params
+{
+	class UGFxVideoScene_TA*                           Scene;                                            // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.GFxData_StartMenu_TA.GetMetrics
+// [0x00080002] 
+struct UGFxData_StartMenu_TA_execGetMetrics_Params
+{
+	class UStartupVideoMetrics_TA*                     ReturnValue;                                      // 0x0000 (0x0008) [0x0000000004000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_EditInline)
+};
+
+// Function TAGame.GFxData_StartMenu_TA.CloseStartupVideo
+// [0x00080003] 
+struct UGFxData_StartMenu_TA_execCloseStartupVideo_Params
+{
+};
+
+// Function TAGame.GFxData_StartMenu_TA.IsStartupVideoPlaying
+// [0x00040003] 
+struct UGFxData_StartMenu_TA_execIsStartupVideoPlaying_Params
+{
+	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// class UGFxShell_TA*                             TAShell;                                          // 0x0008 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.GFxData_StartMenu_TA.StopStartupVideo
+// [0x08020003] 
+struct UGFxData_StartMenu_TA_execStopStartupVideo_Params
+{
+};
+
+// Function TAGame.GFxData_StartMenu_TA.MarkStartupVideoSeen
+// [0x00040003] 
+struct UGFxData_StartMenu_TA_execMarkStartupVideoSeen_Params
+{
+	class UUISavedValues_TA*                           SavedValues;                                      // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	class FString                                      VideoName;                                        // 0x0008 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	// class TArray<class FString>                     Seen;                                             // 0x0018 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
+// Function TAGame.GFxData_StartMenu_TA.HasSeenStartupVideo
+// [0x00040003] 
+struct UGFxData_StartMenu_TA_execHasSeenStartupVideo_Params
+{
+	class UUISavedValues_TA*                           SavedValues;                                      // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	class FString                                      VideoName;                                        // 0x0008 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0018 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// class TArray<class FString>                     Seen;                                             // 0x0020 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// int32_t                                         I;                                                // 0x0030 (0x0004) [0x0000000000000000]               
+};
+
+// Function TAGame.GFxData_StartMenu_TA.GetSeenStartupVideos
+// [0x00040003] 
+struct UGFxData_StartMenu_TA_execGetSeenStartupVideos_Params
+{
+	class UUISavedValues_TA*                           SavedValues;                                      // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	class TArray<class FString>                        ReturnValue;                                      // 0x0008 (0x0010) [0x0000000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+	// class TArray<class FString>                     Seen;                                             // 0x0018 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
+// Function TAGame.GFxData_StartMenu_TA.PlayStartupVideo
+// [0x08020003] 
+struct UGFxData_StartMenu_TA_execPlayStartupVideo_Params
+{
+	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// class UUISavedValues_TA*                        SavedValues;                                      // 0x0008 (0x0008) [0x0000000000000000]               
+	// class UGFxShell_TA*                             TAShell;                                          // 0x0010 (0x0008) [0x0000000000000000]               
 };
 
 // Function TAGame.GFxData_StartMenu_TA.TitleScreenClicked
@@ -84465,8 +85600,16 @@ struct UMenuTreeNode_Playlist_TA_execSetGatedPlaylistsInfo_Params
 struct UMenuTreeNode_Playlist_TA_execUpdateLock_Params
 {
 	// class UError*                                   AntiCheatError;                                   // 0x0000 (0x0008) [0x0001000000000000]               
-	// class UGFxData_LocalPlayer_TA*                  GFxLocalPlayer;                                   // 0x0008 (0x0008) [0x0000000000000000]               
-	// class UGFxData_TourEvent_TA*                    TournamentEvent;                                  // 0x0010 (0x0008) [0x0000000000000000]               
+	// class UGFxDataStore_X*                          DataStore;                                        // 0x0008 (0x0008) [0x0000000004000000] (CPF_EditInline)
+	// class UGFxData_Party_TA*                        Party;                                            // 0x0010 (0x0008) [0x0000000000000000]               
+	// class UGFxData_Party_TA*                        NoneCoalescing_0x1;                               // 0x0018 (0x0008) [0x0000000000000000]               
+	// class UGFxData_OnlineMatchStatus_TA*            MatchStatus;                                      // 0x0020 (0x0008) [0x0000000000000000]               
+	// class UGFxData_OnlineMatchStatus_TA*            NoneCoalescing_0x2;                               // 0x0028 (0x0008) [0x0000000000000000]               
+	// class UGFxData_TourEvent_TA*                    TournamentEvent;                                  // 0x0030 (0x0008) [0x0000000000000000]               
+	// class UGFxData_Matchmaking_TA*                  Matchmaking;                                      // 0x0038 (0x0008) [0x0000000000000000]               
+	// class UGFxData_Matchmaking_TA*                  NoneCoalescing_0x3;                               // 0x0040 (0x0008) [0x0000000000000000]               
+	// class UGFxData_LocalPlayer_TA*                  GFxLocalPlayer;                                   // 0x0048 (0x0008) [0x0000000000000000]               
+	// class UGFxData_LocalPlayer_TA*                  NoneCoalescing_0x4;                               // 0x0050 (0x0008) [0x0000000000000000]               
 };
 
 // Function TAGame.MenuTreeNode_Playlist_TA.UpdateSelected
@@ -84674,6 +85817,15 @@ struct UMTXGarageCatalogCache_TA_exec__MTXGarageCatalogCache_TA__CatalogResponse
 // [0x00020003] 
 struct UMTXGarageCatalogCache_TA_execMarkInjectedProductsOwnershipDirty_Params
 {
+};
+
+// Function TAGame.MTXGarageCatalogCache_TA.SetProductsEquippedByPreviewCar
+// [0x00420003] 
+struct UMTXGarageCatalogCache_TA_execSetProductsEquippedByPreviewCar_Params
+{
+	int32_t                                            PreviewCatalogID;                                 // 0x0000 (0x0004) [0x0000000000000080] (CPF_Parm)    
+	uint8_t                                          padding0[4];                                      // 0x0004 (0x0004) PADDING TO SUPPORT 1 BYTE ALIGNMENT
+	class TArray<struct FProductHashID>                EquippedHashIDs;                                  // 0x0008 (0x0010) [0x0000000000400182] (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
 };
 
 // Function TAGame.MTXGarageCatalogCache_TA.UpdateInjectedProductsOwnership
@@ -85410,7 +86562,7 @@ struct U__OnlineGameDedicatedServer_TA__InitReplayUpload_0x1_exec__OnlineGameDed
 };
 
 // Function TAGame.BinaryUploader_TA.UploadData
-// [0x00424003] 
+// [0x00424002] 
 struct UBinaryUploader_TA_execUploadData_Params
 {
 	class FString                                      URL;                                              // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
@@ -87107,6 +88259,8 @@ struct UPlayerInput_TA_execGetDefaultActions_Params
 	// struct FBindingAction                           StructInitializer_0x7e;                           // 0x1B78 (0x0038) [0x0000000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
 	// struct FBindingAction                           StructInitializer_0x7f;                           // 0x1BB0 (0x0038) [0x0000000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
 	// struct FBindingAction                           StructInitializer_0x80;                           // 0x1BE8 (0x0038) [0x0000000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
+	// struct FBindingAction                           StructInitializer_0x81;                           // 0x1C20 (0x0038) [0x0000000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
+	// struct FBindingAction                           StructInitializer_0x82;                           // 0x1C58 (0x0038) [0x0000000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
 };
 
 // Function TAGame.PlayerInput_TA.UpdateTargetSelect
@@ -87276,6 +88430,37 @@ struct UPlayerInput_TA_execHandleGameplaySettingsLoaded_Params
 struct UPlayerInput_TA_execHandleProfileGamepadSave_Params
 {
 	class UProfileGamepadSave_TA*                      GamepadSave;                                      // 0x0000 (0x0008) [0x0000400000000080] (CPF_Parm)    
+};
+
+// Function TAGame.PlayerInput_TA.ResetMouseFreeLookSafety
+// [0x00020003] 
+struct UPlayerInput_TA_execResetMouseFreeLookSafety_Params
+{
+};
+
+// Function TAGame.PlayerInput_TA.ApplyControllerFreeLookDeadzone
+// [0x00020003] 
+struct UPlayerInput_TA_execApplyControllerFreeLookDeadzone_Params
+{
+	float                                              Raw;                                              // 0x0000 (0x0004) [0x0001000000000080] (CPF_Parm)    
+	float                                              ReturnValue;                                      // 0x0004 (0x0004) [0x0001000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.PlayerInput_TA.ApplyMouseFreeLookSafety
+// [0x00020003] 
+struct UPlayerInput_TA_execApplyMouseFreeLookSafety_Params
+{
+	float                                              Raw;                                              // 0x0000 (0x0004) [0x0001000000000080] (CPF_Parm)    
+	float                                              ReturnValue;                                      // 0x0004 (0x0004) [0x0001000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.PlayerInput_TA.UpdateMouseFreeLookSafety
+// [0x00020003] 
+struct UPlayerInput_TA_execUpdateMouseFreeLookSafety_Params
+{
+	float                                              Pitch;                                            // 0x0000 (0x0004) [0x0001000000000080] (CPF_Parm)    
+	float                                              Yaw;                                              // 0x0004 (0x0004) [0x0001000000000080] (CPF_Parm)    
+	// float                                           DeltaTime;                                        // 0x0008 (0x0004) [0x0000000000000000]               
 };
 
 // Function TAGame.PlayerInput_TA.HandleProfilePCSave
@@ -89674,6 +90859,7 @@ struct UShopsManager_TA_execGetShopCatalogues_Params
 	class TArray<int32_t>                              ShopIDs;                                          // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 	struct FScriptDelegate                             Callback;                                         // 0x0010 (0x0020) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 	struct FScriptDelegate                             FailedCallback;                                   // 0x0030 (0x0020) [0x0000000000400090] (CPF_OptionalParm | CPF_Parm | CPF_NeedCtorLink)
+	class UAsyncTask*                                  ReturnValue;                                      // 0x0050 (0x0008) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
 // Function TAGame.ShopsManager_TA.GetShopCatalogue
@@ -89977,6 +91163,7 @@ struct UShopsService_TA_execGetShopCatalogues_Params
 	class TArray<int32_t>                              ShopIDs;                                          // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 	struct FScriptDelegate                             Callback;                                         // 0x0010 (0x0020) [0x0000000000400090] (CPF_OptionalParm | CPF_Parm | CPF_NeedCtorLink)
 	struct FScriptDelegate                             FailedCallback;                                   // 0x0030 (0x0020) [0x0000000000400090] (CPF_OptionalParm | CPF_Parm | CPF_NeedCtorLink)
+	class UAsyncTask*                                  ReturnValue;                                      // 0x0050 (0x0008) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
 // Function TAGame.ShopsService_TA.GetShopCatalogue
@@ -90078,7 +91265,8 @@ struct UShopsService_PsyNet_TA_execGetShopCatalogues_Params
 	class TArray<int32_t>                              ShopIDs;                                          // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 	struct FScriptDelegate                             Callback;                                         // 0x0010 (0x0020) [0x0000000000400090] (CPF_OptionalParm | CPF_Parm | CPF_NeedCtorLink)
 	struct FScriptDelegate                             FailedCallback;                                   // 0x0030 (0x0020) [0x0000000000400090] (CPF_OptionalParm | CPF_Parm | CPF_NeedCtorLink)
-	// class U__ShopsService_PsyNet_TA__GetShopCatalogues_0x1* _0x1;                                             // 0x0050 (0x0008) [0x0000000000000000]               
+	class UAsyncTask*                                  ReturnValue;                                      // 0x0050 (0x0008) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// class U__ShopsService_PsyNet_TA__GetShopCatalogues_0x1* _0x1;                                             // 0x0058 (0x0008) [0x0000000000000000]               
 };
 
 // Function TAGame.ShopsService_PsyNet_TA.GetShopCatalogue
@@ -96246,11 +97434,34 @@ struct UAdManager_TA_execAddBillboardMeshRequest_Params
 	// int32_t                                         RequestIndex;                                     // 0x0010 (0x0004) [0x0000000000000000]               
 };
 
+// Function TAGame.AdManager_TA.RequestAdsWithoutArenaAds
+// [0x00040003] 
+struct UAdManager_TA_execRequestAdsWithoutArenaAds_Params
+{
+	// int32_t                                         ConfigMapIndex;                                   // 0x0000 (0x0004) [0x0000000000000000]               
+	// class U__AdManager_TA__RequestAdsWithoutArenaAds_0x1* _0x1;                                             // 0x0008 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.AdManager_TA.CreateArenaAdsRequest
+// [0x00020003] 
+struct UAdManager_TA_execCreateArenaAdsRequest_Params
+{
+	class URPC_ArenaAdsGet_TA*                         ReturnValue;                                      // 0x0000 (0x0008) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// class TArray<class FString>                     AllowedContentTypes;                              // 0x0008 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class UProfileGameplaySave_TA*                  GameplaySave;                                     // 0x0018 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.AdManager_TA.RequestArenaAds
+// [0x00040003] 
+struct UAdManager_TA_execRequestArenaAds_Params
+{
+	// class U__AdManager_TA__RequestArenaAds_0x1*     _0x1;                                             // 0x0000 (0x0008) [0x0000000000000000]               
+};
+
 // Function TAGame.AdManager_TA.HandlePsyNetConnected
 // [0x00040003] 
 struct UAdManager_TA_execHandlePsyNetConnected_Params
 {
-	// int32_t                                         ConfigMapIndex;                                   // 0x0000 (0x0004) [0x0000000000000000]               
 };
 
 // Function TAGame.AdManager_TA.BatchBillboardRequestsTimer
@@ -96264,6 +97475,12 @@ struct UAdManager_TA_execBatchBillboardRequestsTimer_Params
 struct UAdManager_TA_execRequestBillboardMeshUpdate_Params
 {
 	class UStaticMeshComponent*                        Mesh;                                             // 0x0000 (0x0008) [0x0000000004000080] (CPF_Parm | CPF_EditInline)
+};
+
+// Function TAGame.AdManager_TA.MarkMapAdsResolved
+// [0x00040003] 
+struct UAdManager_TA_execMarkMapAdsResolved_Params
+{
 };
 
 // Function TAGame.AdManager_TA.CompleteBillboardMeshRequests
@@ -96293,16 +97510,52 @@ struct UAdManager_TA_execHandleOnlineImageDownloaded_Params
 {
 	class UTexture2DDynamic*                           Texture;                                          // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
 	class UError*                                      Error;                                            // 0x0008 (0x0008) [0x0000000000000080] (CPF_Parm)    
-	// int32_t                                         CachedAdIndex;                                    // 0x0010 (0x0004) [0x0000000000000000]               
+	int32_t                                            DownloadRequestID;                                // 0x0010 (0x0004) [0x0000000000000080] (CPF_Parm)    
+	// int32_t                                         CachedAdIndex;                                    // 0x0014 (0x0004) [0x0000000000000000]               
 };
 
 // Function TAGame.AdManager_TA.GetNextImage
 // [0x00040003] 
 struct UAdManager_TA_execGetNextImage_Params
 {
-	// int32_t                                         BillboardRequestIndex;                            // 0x0000 (0x0004) [0x0000000000000000]               
-	// int32_t                                         CachedAdIndex;                                    // 0x0004 (0x0004) [0x0000000000000000]               
+	// int32_t                                         CachedAdIndex;                                    // 0x0000 (0x0004) [0x0000000000000000]               
 	// uint64_t                                        DefaultCacheTime;                                 // 0x0008 (0x0008) [0x0000000000000000]               
+	// class U__AdManager_TA__GetNextImage_0x1*        _0x1;                                             // 0x0010 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.AdManager_TA.IsImageUsed
+// [0x00840003] 
+struct UAdManager_TA_execIsImageUsed_Params
+{
+	class FString                                      URL;                                              // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// struct FAdInfo                                  Ad;                                               // 0x0018 (0x0030) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
+// Function TAGame.AdManager_TA.IsUsableAd
+// [0x00040003] 
+struct UAdManager_TA_execIsUsableAd_Params
+{
+	struct FAdInfo                                     Ad;                                               // 0x0000 (0x0030) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0030 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.AdManager_TA.HasUsableAd
+// [0x00C40003] 
+struct UAdManager_TA_execHasUsableAd_Params
+{
+	class TArray<struct FAdInfo>                       InAds;                                            // 0x0000 (0x0010) [0x0000000000400182] (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// struct FAdInfo                                  Ad;                                               // 0x0018 (0x0030) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
+// Function TAGame.AdManager_TA.HandleArenaAdsResponse
+// [0x20040003] 
+struct UAdManager_TA_execHandleArenaAdsResponse_Params
+{
+	class URPC_ArenaAdsGet_TA*                         RPC;                                              // 0x0000 (0x0008) [0x0000400000000080] (CPF_Parm)    
+	int32_t                                            RequestID;                                        // 0x0008 (0x0004) [0x0000000000000080] (CPF_Parm)    
+	// class TArray<struct FAdInfo>                    ArenaAds;                                         // 0x0010 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
 };
 
 // Function TAGame.AdManager_TA.HandleGetImageURLResponse
@@ -96310,13 +97563,41 @@ struct UAdManager_TA_execGetNextImage_Params
 struct UAdManager_TA_execHandleGetImageURLResponse_Params
 {
 	class URPC_AdsGet_TA*                              RPC;                                              // 0x0000 (0x0008) [0x0000400000000080] (CPF_Parm)    
+	int32_t                                            RequestID;                                        // 0x0008 (0x0004) [0x0000000000000080] (CPF_Parm)    
 };
 
-// Function TAGame.AdManager_TA.HandleAdsFromConfig
+// Function TAGame.AdManager_TA.ApplyAds
 // [0x00040003] 
-struct UAdManager_TA_execHandleAdsFromConfig_Params
+struct UAdManager_TA_execApplyAds_Params
 {
-	int32_t                                            MapIndex;                                         // 0x0000 (0x0004) [0x0000000000000080] (CPF_Parm)    
+	class TArray<struct FAdInfo>                       InAds;                                            // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	uint8_t                                            Source;                                           // 0x0010 (0x0001) [0x0000000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.AdManager_TA.ReleaseUnusedAdImages
+// [0x00040003] 
+struct UAdManager_TA_execReleaseUnusedAdImages_Params
+{
+	// class UWebImageCache_X*                         ImageCache;                                       // 0x0000 (0x0008) [0x0000000000000000]               
+	// int32_t                                         I;                                                // 0x0008 (0x0004) [0x0000000000000000]               
+};
+
+// Function TAGame.AdManager_TA.HandleDeviceSuspend
+// [0x00040003] 
+struct UAdManager_TA_execHandleDeviceSuspend_Params
+{
+};
+
+// Function TAGame.AdManager_TA.HandlePsyNetLoggedOut
+// [0x00040003] 
+struct UAdManager_TA_execHandlePsyNetLoggedOut_Params
+{
+};
+
+// Function TAGame.AdManager_TA.CancelMapAds
+// [0x00040003] 
+struct UAdManager_TA_execCancelMapAds_Params
+{
 };
 
 // Function TAGame.AdManager_TA.ClearAllRequests
@@ -96338,6 +97619,7 @@ struct UAdManager_TA_execClearExpiredImages_Params
 // [0x400020802] 
 struct UAdManager_TA_eventConstruct_Params
 {
+	// class UOnlineSubsystem*                         OnlineSub;                                        // 0x0000 (0x0008) [0x0000000000000000]               
 };
 
 // Function TAGame.RPC_AdsGet_TA.SetLanguage
@@ -96346,6 +97628,140 @@ struct URPC_AdsGet_TA_execSetLanguage_Params
 {
 	class FString                                      InLanguage;                                       // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 	class URPC_AdsGet_TA*                              ReturnValue;                                      // 0x0010 (0x0008) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.__AdManager_TA__GetNextImage_0x1.__AdManager_TA__GetNextImage_0x1
+// [0x00020003] 
+struct U__AdManager_TA__GetNextImage_0x1_exec__AdManager_TA__GetNextImage_0x1_Params
+{
+	class UTexture2DDynamic*                           Tex;                                              // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	class UError*                                      Err;                                              // 0x0008 (0x0008) [0x0000000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.__AdManager_TA__RequestAdsWithoutArenaAds_0x1.__AdManager_TA__RequestAdsWithoutArenaAds_0x1
+// [0x00020003] 
+struct U__AdManager_TA__RequestAdsWithoutArenaAds_0x1_exec__AdManager_TA__RequestAdsWithoutArenaAds_0x1_Params
+{
+	class URPC_X*                                      RPC;                                              // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.ProfileGameplaySave_TA.__ProfileGameplaySave_TA__GetVersionDelegates_0x1
+// [0x40040003] 
+struct UProfileGameplaySave_TA_exec__ProfileGameplaySave_TA__GetVersionDelegates_0x1_Params
+{
+	class UObject*                                     SaveObj;                                          // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.ProfileGameplaySave_TA.__bAllowTargetedNews_Marketing__ChangeNotifyFunc
+// [0x00000000] 
+struct UProfileGameplaySave_TA_exec__bAllowTargetedNews_Marketing__ChangeNotifyFunc_Params
+{
+};
+
+// Function TAGame.ProfileGameplaySave_TA.__bAllowTargetedNews_Experience__ChangeNotifyFunc
+// [0x00000000] 
+struct UProfileGameplaySave_TA_exec__bAllowTargetedNews_Experience__ChangeNotifyFunc_Params
+{
+};
+
+// Function TAGame.ProfileGameplaySave_TA.__bAnonymizeOpponents__ChangeNotifyFunc
+// [0x00000000] 
+struct UProfileGameplaySave_TA_exec__bAnonymizeOpponents__ChangeNotifyFunc_Params
+{
+};
+
+// Function TAGame.ProfileGameplaySave_TA.__bAnonymizeTeammates__ChangeNotifyFunc
+// [0x00000000] 
+struct UProfileGameplaySave_TA_exec__bAnonymizeTeammates__ChangeNotifyFunc_Params
+{
+};
+
+// Function TAGame.ProfileGameplaySave_TA.__bMetric__ChangeNotifyFunc
+// [0x00000000] 
+struct UProfileGameplaySave_TA_exec__bMetric__ChangeNotifyFunc_Params
+{
+};
+
+// Function TAGame.ProfileGameplaySave_TA.GetMetricDefaultValue
+// [0x00022003] 
+struct UProfileGameplaySave_TA_execGetMetricDefaultValue_Params
+{
+	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.ProfileGameplaySave_TA.GetVersionDelegates
+// [0x400480002] 
+struct UProfileGameplaySave_TA_execGetVersionDelegates_Params
+{
+	class TArray<struct FScriptDelegate>               VersionDelegates;                                 // 0x0000 (0x0010) [0x0000000000400180] (CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+};
+
+// Function TAGame.ProfileGameplaySave_TA.GetTargetedNewsPermissions
+// [0x00020003] 
+struct UProfileGameplaySave_TA_execGetTargetedNewsPermissions_Params
+{
+	class TArray<class FString>                        ReturnValue;                                      // 0x0000 (0x0010) [0x0001000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+	// class TArray<class FString>                     Result;                                           // 0x0010 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
+// Function TAGame.ProfileGameplaySave_TA.OnCreate
+// [0x400080002] 
+struct UProfileGameplaySave_TA_execOnCreate_Params
+{
+};
+
+// Function TAGame.RPC_ArenaAdsGet_TA.GetAds
+// [0x00C20003] 
+struct URPC_ArenaAdsGet_TA_execGetAds_Params
+{
+	class TArray<struct FAdInfo>                       OutAds;                                           // 0x0000 (0x0010) [0x0000000000400180] (CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+	// struct FArenaAdContentItem                      Item;                                             // 0x0010 (0x0038) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class FString                                   URL;                                              // 0x0048 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class FString                                   TrackingId;                                       // 0x0058 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// struct FAdInfo                                  StructInitializer_0x1;                            // 0x0068 (0x0030) [0x0000000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
+};
+
+// Function TAGame.RPC_ArenaAdsGet_TA.LargestImageURL
+// [0x00C42003] 
+struct URPC_ArenaAdsGet_TA_execLargestImageURL_Params
+{
+	class TArray<struct FImageContent>                 Images;                                           // 0x0000 (0x0010) [0x0000000000400182] (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+	class FString                                      ReturnValue;                                      // 0x0010 (0x0010) [0x0000000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+	// class FString                                   URL;                                              // 0x0020 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// float                                           LargestArea;                                      // 0x0030 (0x0004) [0x0000000000000000]               
+	// struct FImageContent                            Image;                                            // 0x0038 (0x0018) [0x0000000000400000] (CPF_NeedCtorLink)
+	// float                                           Area;                                             // 0x0050 (0x0004) [0x0000000000000000]               
+};
+
+// Function TAGame.RPC_ArenaAdsGet_TA.IsAdSchema
+// [0x00042003] 
+struct URPC_ArenaAdsGet_TA_execIsAdSchema_Params
+{
+	class FString                                      SchemaName;                                       // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.RPC_ArenaAdsGet_TA.SetAllowedContentTypes
+// [0x00020003] 
+struct URPC_ArenaAdsGet_TA_execSetAllowedContentTypes_Params
+{
+	class TArray<class FString>                        InAllowedContentTypes;                            // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	class URPC_ArenaAdsGet_TA*                         ReturnValue;                                      // 0x0010 (0x0008) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.RPC_ArenaAdsGet_TA.SetMapName
+// [0x00020003] 
+struct URPC_ArenaAdsGet_TA_execSetMapName_Params
+{
+	class FString                                      inMapName;                                        // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	class URPC_ArenaAdsGet_TA*                         ReturnValue;                                      // 0x0010 (0x0008) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.__AdManager_TA__RequestArenaAds_0x1.__AdManager_TA__RequestArenaAds_0x1
+// [0x00020003] 
+struct U__AdManager_TA__RequestArenaAds_0x1_exec__AdManager_TA__RequestArenaAds_0x1_Params
+{
+	class URPC_X*                                      RPC;                                              // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
 };
 
 // Function TAGame.RumblePickups_TA.__PreviewTimeSeconds__ChangeNotifyFunc
@@ -97790,6 +99206,26 @@ struct ACameraSettingsActor_TA_execReplicateChangesToServer_Params
 {
 };
 
+// Function TAGame.CameraSettingsActor_TA.HasFreeLookAnchor
+// [0x00020103] 
+struct ACameraSettingsActor_TA_execHasFreeLookAnchor_Params
+{
+	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.CameraSettingsActor_TA.IsFreeLookAnchorOff
+// [0x00020103] 
+struct ACameraSettingsActor_TA_execIsFreeLookAnchorOff_Params
+{
+	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.CameraSettingsActor_TA.SetFreeLookAnchorOff
+// [0x00020103] 
+struct ACameraSettingsActor_TA_execSetFreeLookAnchorOff_Params
+{
+};
+
 // Function TAGame.CameraSettingsActor_TA.ServerSetFreeLookAnchorReliable
 // [0x002200C3] 
 struct ACameraSettingsActor_TA_execServerSetFreeLookAnchorReliable_Params
@@ -98340,6 +99776,13 @@ struct ACamera_TA_execInitializeFor_Params
 	class APlayerController*                           PC;                                               // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
 };
 
+// Function TAGame.Camera_TA.UpdateCamera
+// [0x400020902] 
+struct ACamera_TA_eventUpdateCamera_Params
+{
+	float                                              DeltaTime;                                        // 0x0000 (0x0004) [0x0000000000000080] (CPF_Parm)    
+};
+
 // Function TAGame.Camera_TA.EventCameraTargetChanged
 // [0x00120001] 
 struct ACamera_TA_execEventCameraTargetChanged_Params
@@ -98485,9 +99928,10 @@ struct UCameraState_Replay_TA_execIsDisabled_Params
 };
 
 // Function TAGame.CameraState_TA.TurnOffFreeLook
-// [0x00080003] 
+// [0x00024003] 
 struct UCameraState_TA_execTurnOffFreeLook_Params
 {
+	uint32_t                                           bRecentering : 1;                                 // 0x0000 (0x0004) [0x0001000000000090] [0x00000001] (CPF_OptionalParm | CPF_Parm)
 };
 
 // Function TAGame.CameraState_TA.ApplyFreeLookOffset
@@ -98546,16 +99990,33 @@ struct UCameraState_TA_execUpdateFreeLook_Params
 	float                                              DeltaTime;                                        // 0x0000 (0x0004) [0x0001000000000080] (CPF_Parm)    
 };
 
+// Function TAGame.CameraState_TA.ShouldEngageFreeLook
+// [0x00080003] 
+struct UCameraState_TA_execShouldEngageFreeLook_Params
+{
+	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// class APlayerController_TA*                     PC;                                               // 0x0008 (0x0008) [0x0000000000000000]               
+	// class UPlayerInput_TA*                          InputTA;                                          // 0x0010 (0x0008) [0x0000000000000000]               
+};
+
 // Function TAGame.CameraState_TA.IsFreeLookAllowed
 // [0x00080003] 
 struct UCameraState_TA_execIsFreeLookAllowed_Params
 {
 	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// class APlayerController_TA*                     PC;                                               // 0x0008 (0x0008) [0x0000000000000000]               
 };
 
-// Function TAGame.CameraState_TA.IsFreeLookPossible
-// [0x00080002] 
-struct UCameraState_TA_execIsFreeLookPossible_Params
+// Function TAGame.CameraState_TA.IsFreeLookEnabled
+// [0x00080003] 
+struct UCameraState_TA_execIsFreeLookEnabled_Params
+{
+	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.CameraState_TA.IsUsingRearCamera
+// [0x00080003] 
+struct UCameraState_TA_execIsUsingRearCamera_Params
 {
 	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
@@ -98567,18 +100028,8 @@ struct UCameraState_TA_execNormalizeFreeLookAxisForRemote_Params
 	float                                              Raw;                                              // 0x0000 (0x0004) [0x0001000000000080] (CPF_Parm)    
 	uint32_t                                           bDigital : 1;                                     // 0x0004 (0x0004) [0x0001000000000080] [0x00000001] (CPF_Parm)
 	uint32_t                                           bMouseAndKb : 1;                                  // 0x0008 (0x0004) [0x0001000000000080] [0x00000001] (CPF_Parm)
-	float                                              Deadzone;                                         // 0x000C (0x0004) [0x0001000000000080] (CPF_Parm)    
-	float                                              DeltaTime;                                        // 0x0010 (0x0004) [0x0001000000000080] (CPF_Parm)    
-	float                                              ReturnValue;                                      // 0x0014 (0x0004) [0x0001000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-};
-
-// Function TAGame.CameraState_TA.ApplyControllerDeadzone
-// [0x00022003] 
-struct UCameraState_TA_execApplyControllerDeadzone_Params
-{
-	float                                              Raw;                                              // 0x0000 (0x0004) [0x0001000000000080] (CPF_Parm)    
-	float                                              Deadzone;                                         // 0x0004 (0x0004) [0x0001000000000080] (CPF_Parm)    
-	float                                              ReturnValue;                                      // 0x0008 (0x0004) [0x0001000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	float                                              DeltaTime;                                        // 0x000C (0x0004) [0x0001000000000080] (CPF_Parm)    
+	float                                              ReturnValue;                                      // 0x0010 (0x0004) [0x0001000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
 // Function TAGame.CameraState_TA.GetDigitalToControllerScale
@@ -101655,7 +103106,6 @@ struct UCameraState_Car_TA_execUpdateFocus_Params
 	// struct FVector                                  Focus;                                            // 0x0030 (0x000C) [0x0000000000000000]               
 	// struct FVector                                  FocusOffset;                                      // 0x003C (0x000C) [0x0000000000000000]               
 	// struct FVector                                  Forward;                                          // 0x0048 (0x000C) [0x0000000000000000]               
-	// struct FRotator                                 CarFacingRot;                                     // 0x0054 (0x000C) [0x0000000000000000]               
 };
 
 // Function TAGame.CameraState_Car_TA.UpdateFocusWorldOffset
@@ -101722,16 +103172,21 @@ struct UCameraState_Car_TA_execUpdateValidPOV_Params
 {
 	float                                              DeltaTime;                                        // 0x0000 (0x0004) [0x0000000000000080] (CPF_Parm)    
 	struct FCameraOrientation                          OutPOV;                                           // 0x0004 (0x002C) [0x0000000000000180] (CPF_Parm | CPF_OutParm)
-	// uint32_t                                        bFreeLookAllowed : 1;                             // 0x0030 (0x0004) [0x0000000000000000] [0x00000001] 
-	// struct FRotator                                 RotationBeforeUpdate;                             // 0x0034 (0x000C) [0x0000000000000000]               
+	// uint32_t                                        bLocalCar : 1;                                    // 0x0030 (0x0004) [0x0000000000000000] [0x00000001] 
+	// uint32_t                                        bFreeLookAllowed : 1;                             // 0x0034 (0x0004) [0x0000000000000000] [0x00000001] 
+	// struct FRotator                                 RotationBeforeUpdate;                             // 0x0038 (0x000C) [0x0000000000000000]               
 };
 
 // Function TAGame.CameraState_Car_TA.UpdatePOV
-// [0x400420002] 
+// [0x400C20002] 
 struct UCameraState_Car_TA_execUpdatePOV_Params
 {
 	float                                              DeltaTime;                                        // 0x0000 (0x0004) [0x0000000000000080] (CPF_Parm)    
 	struct FCameraOrientation                          OutPOV;                                           // 0x0004 (0x002C) [0x0000000000000180] (CPF_Parm | CPF_OutParm)
+	// uint32_t                                        bStartRecenter : 1;                               // 0x0030 (0x0004) [0x0000000000000000] [0x00000001] 
+	// struct FCameraOrientation                       RecenterFromPOV;                                  // 0x0034 (0x002C) [0x0000000000000000]               
+	// struct FCameraOrientation                       RecenterDelta;                                    // 0x0060 (0x002C) [0x0000000000000000]               
+	// struct FViewTargetTransitionParams              RecenterBlendParams;                              // 0x008C (0x0010) [0x0000000000000000]               
 };
 
 // Function TAGame.CameraState_Car_TA.ResetView
@@ -101772,13 +103227,22 @@ struct UCameraState_Car_TA_execHandleCarRefUpdated_Params
 {
 };
 
+// Function TAGame.CameraState_Car_TA.ShouldRecenterOnBallCamExit
+// [0x00040003] 
+struct UCameraState_Car_TA_execShouldRecenterOnBallCamExit_Params
+{
+	class UCameraState_LookAtBall_TA*                  PrevLookAtBall;                                   // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	bool                                               ReturnValue : 1;                                  // 0x0008 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
 // Function TAGame.CameraState_Car_TA.BeginCameraState
 // [0x400824002] 
 struct UCameraState_Car_TA_execBeginCameraState_Params
 {
 	class UCameraState_X*                              PreviousState;                                    // 0x0000 (0x0008) [0x0000000000000090] (CPF_OptionalParm | CPF_Parm)
 	// class UCameraState_Car_TA*                      PrevCarState;                                     // 0x0008 (0x0008) [0x0000000000000000]               
-	// struct FRotator                                 NoneCoalescing_0x1;                               // 0x0010 (0x000C) [0x0000000000000000]               
+	// class UCameraState_LookAtBall_TA*               PrevLookAtBall;                                   // 0x0010 (0x0008) [0x0001000000000000]               
+	// struct FRotator                                 NoneCoalescing_0x1;                               // 0x0018 (0x000C) [0x0000000000000000]               
 };
 
 // Function TAGame.CameraState_CarRef_TA.GetProfileCameraSettings
@@ -103789,13 +105253,16 @@ struct UPremiumGaragePreviewSet_TA_execSetPreviewProduct_Params
 	struct FProductInstanceID                          OnlineID;                                         // 0x0008 (0x0010) [0x0000000000000090] (CPF_OptionalParm | CPF_Parm)
 	int32_t                                            TeamIdx;                                          // 0x0018 (0x0004) [0x0000000000000090] (CPF_OptionalParm | CPF_Parm)
 	uint32_t                                           bUsePrimaryBaseLoadout : 1;                       // 0x001C (0x0004) [0x0000000000000090] [0x00000001] (CPF_OptionalParm | CPF_Parm)
-	// struct FProductInstanceID                       StructInitializer_0x1;                            // 0x0020 (0x0010) [0x0000000000000102] (CPF_Const | CPF_OutParm)
-	// struct FLoadoutData                             Loadout;                                          // 0x0030 (0x0040) [0x0000000000400000] (CPF_NeedCtorLink)
-	// class UProduct_TA*                              SkinProduct;                                      // 0x0070 (0x0008) [0x0000000000000000]               
-	// class UProductAsset_Skin_TA*                    SkinAsset;                                        // 0x0078 (0x0008) [0x0000000000000000]               
-	// struct FClientLoadoutOnlineData                 OnlineLoadout;                                    // 0x0080 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	// class TArray<int32_t>                           OnlineProductIDs;                                 // 0x0090 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	// uint32_t                                        bChangedCarPart : 1;                              // 0x00A0 (0x0004) [0x0000000000000000] [0x00000001] 
+	struct FKeyedCarColorOverrides                     ESportColorOverrides;                             // 0x0020 (0x0044) [0x0000000000000090] (CPF_OptionalParm | CPF_Parm)
+	// struct FProductInstanceID                       StructInitializer_0x1;                            // 0x0068 (0x0010) [0x0000000000000102] (CPF_Const | CPF_OutParm)
+	// struct FKeyedCarColorOverrides                  StructInitializer_0x2;                            // 0x0078 (0x0044) [0x0000000000000102] (CPF_Const | CPF_OutParm)
+	// struct FLoadoutData                             Loadout;                                          // 0x00C0 (0x0040) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class UProduct_TA*                              SkinProduct;                                      // 0x0100 (0x0008) [0x0000000000000000]               
+	// class UProductAsset_Skin_TA*                    SkinAsset;                                        // 0x0108 (0x0008) [0x0000000000000000]               
+	// int32_t                                         TeamIndex;                                        // 0x0110 (0x0004) [0x0000000000000000]               
+	// struct FClientLoadoutOnlineData                 OnlineLoadout;                                    // 0x0118 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class TArray<int32_t>                           OnlineProductIDs;                                 // 0x0128 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// uint32_t                                        bChangedCarPart : 1;                              // 0x0138 (0x0004) [0x0000000000000000] [0x00000001] 
 };
 
 // Function TAGame.PremiumGaragePreviewSet_TA.SetFullLoadout
@@ -105242,6 +106709,14 @@ struct UTeamColorPreferences_TA_execEventPropertyChangeFunc_Params
 {
 };
 
+// Function TAGame.TeamColorPreferences_TA.IsPlaylistForcingDefaultColors
+// [0x00040003] 
+struct UTeamColorPreferences_TA_execIsPlaylistForcingDefaultColors_Params
+{
+	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// class UGameSettingPlaylist_TA*                  Playlist;                                         // 0x0008 (0x0008) [0x0000000000000000]               
+};
+
 // Function TAGame.TeamColorPreferences_TA.AllowCustomTeamColors
 // [0x00020003] 
 struct UTeamColorPreferences_TA_execAllowCustomTeamColors_Params
@@ -106580,16 +108055,16 @@ struct UChallengeDefaultManager_TA_exec__ChallengeDefaultManager_TA__ProcessChal
 	int32_t                                            ReturnValue;                                      // 0x0008 (0x0004) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
-// Function TAGame.ChallengeDefaultManager_TA.__ChallengeDefaultManager_TA__AddDefaultChallenges_0x1
+// Function TAGame.ChallengeDefaultManager_TA.__ChallengeDefaultManager_TA__SetFolders_0x2
 // [0x40040003] 
-struct UChallengeDefaultManager_TA_exec__ChallengeDefaultManager_TA__AddDefaultChallenges_0x1_Params
+struct UChallengeDefaultManager_TA_exec__ChallengeDefaultManager_TA__SetFolders_0x2_Params
 {
 	class UChallengeFolder_TA*                         F;                                                // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
 };
 
-// Function TAGame.ChallengeDefaultManager_TA.__ChallengeDefaultManager_TA__Cheat_SetFolders_0x1
+// Function TAGame.ChallengeDefaultManager_TA.__ChallengeDefaultManager_TA__SetFolders_0x1
 // [0x40040003] 
-struct UChallengeDefaultManager_TA_exec__ChallengeDefaultManager_TA__Cheat_SetFolders_0x1_Params
+struct UChallengeDefaultManager_TA_exec__ChallengeDefaultManager_TA__SetFolders_0x1_Params
 {
 	class UChallengeFolder_TA*                         F;                                                // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
 };
@@ -106604,6 +108079,13 @@ struct UChallengeDefaultManager_TA_execCheat_AddFolder_Params
 // Function TAGame.ChallengeDefaultManager_TA.Cheat_SetFolders
 // [0x00420003] 
 struct UChallengeDefaultManager_TA_execCheat_SetFolders_Params
+{
+	class TArray<class UChallengeFolder_TA*>           InFolders;                                        // 0x0000 (0x0010) [0x0001000000400182] (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+};
+
+// Function TAGame.ChallengeDefaultManager_TA.SetFolders
+// [0x00440003] 
+struct UChallengeDefaultManager_TA_execSetFolders_Params
 {
 	class TArray<class UChallengeFolder_TA*>           InFolders;                                        // 0x0000 (0x0010) [0x0001000000400182] (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
 };
@@ -107547,6 +109029,15 @@ struct AGameEvent_Tutorial_Basic_TA_execGetSpawnOrientation_Params
 	struct FRotator                                    out_Rotation;                                     // 0x0014 (0x000C) [0x0000000000000180] (CPF_Parm | CPF_OutParm)
 	bool                                               ReturnValue : 1;                                  // 0x0020 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 	// struct FCarSpawnData                            SpawnData;                                        // 0x0028 (0x0020) [0x0000000000000000]               
+};
+
+// Function TAGame.RPC_Challenge_TrainingComplete_TA.SetFromAerialTargets
+// [0x00020003] 
+struct URPC_Challenge_TrainingComplete_TA_execSetFromAerialTargets_Params
+{
+	int32_t                                            BestStreak;                                       // 0x0000 (0x0004) [0x0000000000000080] (CPF_Parm)    
+	uint8_t                                          padding0[4];                                      // 0x0004 (0x0004) PADDING TO SUPPORT 1 BYTE ALIGNMENT
+	class URPC_Challenge_TrainingComplete_TA*          ReturnValue;                                      // 0x0008 (0x0008) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
 // Function TAGame.RPC_Challenge_TrainingComplete_TA.SetFromCustomTrainingData
@@ -109772,43 +111263,6 @@ struct UEOSPermissions_TA_exec__EOSPermissions_TA__UpdateSaveObjectReferences_0x
 	class UObject*                                     SaveObject;                                       // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
 };
 
-// Function TAGame.EOSPermissions_TA.__EOSPermissions_TA__RequestEOSPermissions_0x1
-// [0x40040003] 
-struct UEOSPermissions_TA_exec__EOSPermissions_TA__RequestEOSPermissions_0x1_Params
-{
-	uint32_t                                           bSuccess : 1;                                     // 0x0000 (0x0004) [0x0000000000000080] [0x00000001] (CPF_Parm)
-	uint8_t                                          padding0[4];                                      // 0x0004 (0x0004) PADDING TO SUPPORT 1 BYTE ALIGNMENT
-	class FString                                      EpicAuthTicket;                                   // 0x0008 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	// class FString                                   URL;                                              // 0x0018 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	// class FString                                   ServerURL;                                        // 0x0028 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	// class UWebRequest_X*                            Request;                                          // 0x0038 (0x0008) [0x0000000000000000]               
-};
-
-// Function TAGame.EOSPermissions_TA.__EOSPermissions_TA__RequestEOSPermissions_0x2
-// [0x40040003] 
-struct UEOSPermissions_TA_exec__EOSPermissions_TA__RequestEOSPermissions_0x2_Params
-{
-	class UWebRequest_X*                               Response;                                         // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
-	// class FString                                   ResponseAsJSON;                                   // 0x0008 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	// class UEOSUserPermissionsError_TA*              ResponseAsError;                                  // 0x0018 (0x0008) [0x0000000000000000]               
-};
-
-// Function TAGame.EOSPermissions_TA.__EOSPermissions_TA__UpdatePlayerPermissions_0xc
-// [0x40040003] 
-struct UEOSPermissions_TA_exec__EOSPermissions_TA__UpdatePlayerPermissions_0xc_Params
-{
-	class FString                                      S;                                                // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	class FString                                      ReturnValue;                                      // 0x0010 (0x0010) [0x0000000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
-};
-
-// Function TAGame.EOSPermissions_TA.__EOSPermissions_TA__UpdatePlayerPermissions_0xb
-// [0x40040003] 
-struct UEOSPermissions_TA_exec__EOSPermissions_TA__UpdatePlayerPermissions_0xb_Params
-{
-	class FString                                      S;                                                // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	class FString                                      ReturnValue;                                      // 0x0010 (0x0010) [0x0000000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
-};
-
 // Function TAGame.EOSPermissions_TA.__EOSPermissions_TA__UpdatePlayerPermissions_0xa
 // [0x40040003] 
 struct UEOSPermissions_TA_exec__EOSPermissions_TA__UpdatePlayerPermissions_0xa_Params
@@ -109884,6 +111338,22 @@ struct UEOSPermissions_TA_exec__EOSPermissions_TA__UpdatePlayerPermissions_0x2_P
 // Function TAGame.EOSPermissions_TA.__EOSPermissions_TA__UpdatePlayerPermissions_0x1
 // [0x40040003] 
 struct UEOSPermissions_TA_exec__EOSPermissions_TA__UpdatePlayerPermissions_0x1_Params
+{
+	class FString                                      S;                                                // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	class FString                                      ReturnValue;                                      // 0x0010 (0x0010) [0x0000000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+};
+
+// Function TAGame.EOSPermissions_TA.__EOSPermissions_TA__UpdatePolicyChatPermissions_0x2
+// [0x40040003] 
+struct UEOSPermissions_TA_exec__EOSPermissions_TA__UpdatePolicyChatPermissions_0x2_Params
+{
+	class FString                                      S;                                                // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	class FString                                      ReturnValue;                                      // 0x0010 (0x0010) [0x0000000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+};
+
+// Function TAGame.EOSPermissions_TA.__EOSPermissions_TA__UpdatePolicyChatPermissions_0x1
+// [0x40040003] 
+struct UEOSPermissions_TA_exec__EOSPermissions_TA__UpdatePolicyChatPermissions_0x1_Params
 {
 	class FString                                      S;                                                // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 	class FString                                      ReturnValue;                                      // 0x0010 (0x0010) [0x0000000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
@@ -110020,19 +111490,20 @@ struct UEOSPermissions_TA_execGetTextChatPermissionLevel_Params
 // [0x00040003] 
 struct UEOSPermissions_TA_execGetMostRestrictiveBoolPermission_Params
 {
-	struct FK3SSetting                                 Setting;                                          // 0x0000 (0x01F0) [0x0000000000400082] (CPF_Const | CPF_Parm | CPF_NeedCtorLink)
-	uint32_t                                           bRestrictiveValue : 1;                            // 0x01F0 (0x0004) [0x0000000000000080] [0x00000001] (CPF_Parm)
-	bool                                               ReturnValue : 1;                                  // 0x01F4 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	struct FK3SSetting                                 Setting;                                          // 0x0000 (0x0210) [0x0000000000400082] (CPF_Const | CPF_Parm | CPF_NeedCtorLink)
+	uint32_t                                           bRestrictiveValue : 1;                            // 0x0210 (0x0004) [0x0000000000000080] [0x00000001] (CPF_Parm)
+	bool                                               ReturnValue : 1;                                  // 0x0214 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
 // Function TAGame.EOSPermissions_TA.GetMostRestrictiveChatPermission
 // [0x00040003] 
 struct UEOSPermissions_TA_execGetMostRestrictiveChatPermission_Params
 {
-	struct FK3SSetting                                 Setting;                                          // 0x0000 (0x01F0) [0x0000000000400082] (CPF_Const | CPF_Parm | CPF_NeedCtorLink)
-	uint8_t                                            ReturnValue;                                      // 0x01F0 (0x0001) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-	// uint8_t                                         ParentLimit;                                      // 0x01F1 (0x0001) [0x0000000000000000]               
-	// uint8_t                                         EnforcedLimit;                                    // 0x01F2 (0x0001) [0x0000000000000000]               
+	struct FK3SSetting                                 Setting;                                          // 0x0000 (0x0210) [0x0000000000400082] (CPF_Const | CPF_Parm | CPF_NeedCtorLink)
+	uint8_t                                            ReturnValue;                                      // 0x0210 (0x0001) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// uint8_t                                         ParentLimit;                                      // 0x0211 (0x0001) [0x0000000000000000]               
+	// uint8_t                                         EnforcedLimit;                                    // 0x0212 (0x0001) [0x0000000000000000]               
+	// uint8_t                                         EffectiveLevel;                                   // 0x0213 (0x0001) [0x0000000000000000]               
 };
 
 // Function TAGame.EOSPermissions_TA.OverrideSaveDataSettings
@@ -110078,20 +111549,115 @@ struct UEOSPermissions_TA_execDoStringConversion_Params
 // [0x00040003] 
 struct UEOSPermissions_TA_execLogPermission_Params
 {
-	struct FK3SSetting                                 Setting;                                          // 0x0000 (0x01F0) [0x0000000000400082] (CPF_Const | CPF_Parm | CPF_NeedCtorLink)
-	class FString                                      InterpretedValue;                                 // 0x01F0 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	struct FScriptDelegate                             ConversionDelegate;                               // 0x0200 (0x0020) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	// class FString                                   logString;                                        // 0x0220 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FK3SSetting                                 Setting;                                          // 0x0000 (0x0210) [0x0000000000400082] (CPF_Const | CPF_Parm | CPF_NeedCtorLink)
+	class FString                                      InterpretedValue;                                 // 0x0210 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	struct FScriptDelegate                             ConversionDelegate;                               // 0x0220 (0x0020) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	// class FString                                   logString;                                        // 0x0240 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
+// Function TAGame.EOSPermissions_TA.DidRemediationJustComplete
+// [0x00020003] 
+struct UEOSPermissions_TA_execDidRemediationJustComplete_Params
+{
+	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.EOSPermissions_TA.RecordPolicyDecisionTransition
+// [0x00840003] 
+struct UEOSPermissions_TA_execRecordPolicyDecisionTransition_Params
+{
+	uint32_t                                           bWasPolicyRestricted : 1;                         // 0x0000 (0x0004) [0x0001000000000080] [0x00000001] (CPF_Parm)
+	// class UPolicyRemediationMetrics_TA*             Metrics;                                          // 0x0008 (0x0008) [0x0001000004000000] (CPF_EditInline)
+	// struct FUniqueNetId                             PrimaryPlayerId;                                  // 0x0010 (0x0048) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
+// Function TAGame.EOSPermissions_TA.GetPolicyMetrics
+// [0x00040003] 
+struct UEOSPermissions_TA_execGetPolicyMetrics_Params
+{
+	class UPolicyRemediationMetrics_TA*                ReturnValue;                                      // 0x0000 (0x0008) [0x0001000004000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_EditInline)
+};
+
+// Function TAGame.EOSPermissions_TA.FinalizePolicyDecision
+// [0x00080003] 
+struct UEOSPermissions_TA_execFinalizePolicyDecision_Params
+{
+	struct FPolicyDecisionAggregation                  Acc;                                              // 0x0000 (0x0030) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	// uint32_t                                        bWasPolicyRestricted : 1;                         // 0x0030 (0x0004) [0x0000000000000000] [0x00000001] 
+};
+
+// Function TAGame.EOSPermissions_TA.CapturePolicyDecision
+// [0x00440003] 
+struct UEOSPermissions_TA_execCapturePolicyDecision_Params
+{
+	struct FK3SSetting                                 Setting;                                          // 0x0000 (0x0210) [0x0001000000400082] (CPF_Const | CPF_Parm | CPF_NeedCtorLink)
+	struct FPolicyDecisionAggregation                  Acc;                                              // 0x0210 (0x0030) [0x0001000000400180] (CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+	// uint32_t                                        bThisDecisionPresent : 1;                         // 0x0240 (0x0004) [0x0000000000000000] [0x00000001] 
+};
+
+// Function TAGame.EOSPermissions_TA.UpdatePeriodicRefreshTimer
+// [0x00040003] 
+struct UEOSPermissions_TA_execUpdatePeriodicRefreshTimer_Params
+{
+	uint32_t                                           bWasRestricted : 1;                               // 0x0000 (0x0004) [0x0001000000000080] [0x00000001] (CPF_Parm)
+};
+
+// Function TAGame.EOSPermissions_TA.PeriodicRefreshTick
+// [0x00040003] 
+struct UEOSPermissions_TA_execPeriodicRefreshTick_Params
+{
+};
+
+// Function TAGame.EOSPermissions_TA.StopPeriodicRefresh
+// [0x00040003] 
+struct UEOSPermissions_TA_execStopPeriodicRefresh_Params
+{
+};
+
+// Function TAGame.EOSPermissions_TA.StartPeriodicRefresh
+// [0x00040003] 
+struct UEOSPermissions_TA_execStartPeriodicRefresh_Params
+{
+};
+
+// Function TAGame.EOSPermissions_TA.GetCurrentRefreshIntervalSeconds
+// [0x00080003] 
+struct UEOSPermissions_TA_execGetCurrentRefreshIntervalSeconds_Params
+{
+	float                                              ReturnValue;                                      // 0x0000 (0x0004) [0x0001000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.EOSPermissions_TA.MarkPolicyRemediationOpened
+// [0x00020003] 
+struct UEOSPermissions_TA_execMarkPolicyRemediationOpened_Params
+{
+};
+
+// Function TAGame.EOSPermissions_TA.RefreshIfPolicyRestricted
+// [0x00820003] 
+struct UEOSPermissions_TA_execRefreshIfPolicyRestricted_Params
+{
+	class FString                                      Trigger;                                          // 0x0000 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	// struct FUniqueNetId                             PrimaryPlayerId;                                  // 0x0010 (0x0048) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
+// Function TAGame.EOSPermissions_TA.UpdatePolicyChatPermissions
+// [0x00880003] 
+struct UEOSPermissions_TA_execUpdatePolicyChatPermissions_Params
+{
+	// struct FPolicyDecisionAggregation               Aggregation;                                      // 0x0000 (0x0030) [0x0000000000400000] (CPF_NeedCtorLink)
+	// struct FK3SSetting                              Setting;                                          // 0x0030 (0x0210) [0x0010000000400000] (CPF_NeedCtorLink)
+	// int32_t                                         ForEachRefIndex_0x1;                              // 0x0240 (0x0004) [0x0000000000000000]               
 };
 
 // Function TAGame.EOSPermissions_TA.UpdatePlayerPermissions
 // [0x00840003] 
 struct UEOSPermissions_TA_execUpdatePlayerPermissions_Params
 {
-	// struct FK3SSetting                              Setting;                                          // 0x0000 (0x01F0) [0x0010000000400000] (CPF_NeedCtorLink)
-	// int32_t                                         ForEachRefIndex_0x1;                              // 0x01F0 (0x0004) [0x0000000000000000]               
-	// uint32_t                                        bEnforcedVoiceRecording : 1;                      // 0x01F4 (0x0004) [0x0000000000000000] [0x00000001] 
-	// uint32_t                                        bEnforcedTextRecording : 1;                       // 0x01F8 (0x0004) [0x0000000000000000] [0x00000001] 
+	// struct FK3SSetting                              Setting;                                          // 0x0000 (0x0210) [0x0010000000400000] (CPF_NeedCtorLink)
+	// int32_t                                         ForEachRefIndex_0x1;                              // 0x0210 (0x0004) [0x0000000000000000]               
+	// uint32_t                                        bEnforcedVoiceRecording : 1;                      // 0x0214 (0x0004) [0x0000000000000000] [0x00000001] 
+	// uint32_t                                        bEnforcedTextRecording : 1;                       // 0x0218 (0x0004) [0x0000000000000000] [0x00000001] 
 };
 
 // Function TAGame.EOSPermissions_TA.SetDownloadedPermissions
@@ -110107,6 +111673,7 @@ struct UEOSPermissions_TA_execRequestEOSPermissions_Params
 {
 	uint32_t                                           bPolicyValidationOnly : 1;                        // 0x0000 (0x0004) [0x0000000000000090] [0x00000001] (CPF_OptionalParm | CPF_Parm)
 	// struct FUniqueNetId                             PlayerNetId;                                      // 0x0008 (0x0048) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class U__EOSPermissions_TA__RequestEOSPermissions_0x2* _0x1;                                             // 0x0050 (0x0008) [0x0000000000000000]               
 };
 
 // Function TAGame.EOSPermissions_TA.HandlePsyNetConnected
@@ -110144,6 +111711,12 @@ struct UEOSPermissions_TA_execHandleProfileSet_Params
 	class ULocalPlayer_TA*                             InLocalPlayer;                                    // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
 };
 
+// Function TAGame.EOSPermissions_TA.HandleEpicConfigSet
+// [0x00040003] 
+struct UEOSPermissions_TA_execHandleEpicConfigSet_Params
+{
+};
+
 // Function TAGame.EOSPermissions_TA.Construct
 // [0x400020802] 
 struct UEOSPermissions_TA_eventConstruct_Params
@@ -110173,69 +111746,162 @@ struct UEOSPermissions_TA_execEventPlayerPermissionsSet_Params
 	uint8_t                                            Status;                                           // 0x0000 (0x0001) [0x0000000000000090] (CPF_OptionalParm | CPF_Parm)
 };
 
-// Function TAGame.ProfileGameplaySave_TA.__ProfileGameplaySave_TA__GetVersionDelegates_0x1
+// Function TAGame.__EOSPermissions_TA__RequestEOSPermissions_0x2.____EOSPermissions_TA__RequestEOSPermissions_0x2____EOSPermissions_TA__RequestEOSPermissions_0x1_0x1
 // [0x40040003] 
-struct UProfileGameplaySave_TA_exec__ProfileGameplaySave_TA__GetVersionDelegates_0x1_Params
+struct U__EOSPermissions_TA__RequestEOSPermissions_0x2_exec____EOSPermissions_TA__RequestEOSPermissions_0x2____EOSPermissions_TA__RequestEOSPermissions_0x1_0x1_Params
 {
-	class UObject*                                     SaveObj;                                          // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	class UWebRequest_X*                               Response;                                         // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	// class FString                                   ResponseAsJSON;                                   // 0x0008 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class UEOSUserPermissionsError_TA*              ResponseAsError;                                  // 0x0018 (0x0008) [0x0000000000000000]               
 };
 
-// Function TAGame.ProfileGameplaySave_TA.__bAllowTargetedNews_Marketing__ChangeNotifyFunc
-// [0x00000000] 
-struct UProfileGameplaySave_TA_exec__bAllowTargetedNews_Marketing__ChangeNotifyFunc_Params
-{
-};
-
-// Function TAGame.ProfileGameplaySave_TA.__bAllowTargetedNews_Experience__ChangeNotifyFunc
-// [0x00000000] 
-struct UProfileGameplaySave_TA_exec__bAllowTargetedNews_Experience__ChangeNotifyFunc_Params
-{
-};
-
-// Function TAGame.ProfileGameplaySave_TA.__bAnonymizeOpponents__ChangeNotifyFunc
-// [0x00000000] 
-struct UProfileGameplaySave_TA_exec__bAnonymizeOpponents__ChangeNotifyFunc_Params
-{
-};
-
-// Function TAGame.ProfileGameplaySave_TA.__bAnonymizeTeammates__ChangeNotifyFunc
-// [0x00000000] 
-struct UProfileGameplaySave_TA_exec__bAnonymizeTeammates__ChangeNotifyFunc_Params
-{
-};
-
-// Function TAGame.ProfileGameplaySave_TA.__bMetric__ChangeNotifyFunc
-// [0x00000000] 
-struct UProfileGameplaySave_TA_exec__bMetric__ChangeNotifyFunc_Params
-{
-};
-
-// Function TAGame.ProfileGameplaySave_TA.GetMetricDefaultValue
-// [0x00022003] 
-struct UProfileGameplaySave_TA_execGetMetricDefaultValue_Params
-{
-	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-};
-
-// Function TAGame.ProfileGameplaySave_TA.GetVersionDelegates
-// [0x400480002] 
-struct UProfileGameplaySave_TA_execGetVersionDelegates_Params
-{
-	class TArray<struct FScriptDelegate>               VersionDelegates;                                 // 0x0000 (0x0010) [0x0000000000400180] (CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
-};
-
-// Function TAGame.ProfileGameplaySave_TA.GetTargetedNewsPermissions
+// Function TAGame.__EOSPermissions_TA__RequestEOSPermissions_0x2.__EOSPermissions_TA__RequestEOSPermissions_0x1
 // [0x00020003] 
-struct UProfileGameplaySave_TA_execGetTargetedNewsPermissions_Params
+struct U__EOSPermissions_TA__RequestEOSPermissions_0x2_exec__EOSPermissions_TA__RequestEOSPermissions_0x1_Params
 {
-	class TArray<class FString>                        ReturnValue;                                      // 0x0000 (0x0010) [0x0001000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
-	// class TArray<class FString>                     Result;                                           // 0x0010 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	uint32_t                                           bSuccess : 1;                                     // 0x0000 (0x0004) [0x0000000000000080] [0x00000001] (CPF_Parm)
+	uint8_t                                          padding0[4];                                      // 0x0004 (0x0004) PADDING TO SUPPORT 1 BYTE ALIGNMENT
+	class FString                                      EpicAuthTicket;                                   // 0x0008 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	// class FString                                   URL;                                              // 0x0018 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class FString                                   ServerURL;                                        // 0x0028 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class UWebRequest_X*                            Request;                                          // 0x0038 (0x0008) [0x0000000000000000]               
 };
 
-// Function TAGame.ProfileGameplaySave_TA.OnCreate
-// [0x400080002] 
-struct UProfileGameplaySave_TA_execOnCreate_Params
+// Function TAGame.__EOSPermissions_TA__RequestEOSPermissions_0x2.__EOSPermissions_TA__RequestEOSPermissions_0x2
+// [0x00020003] 
+struct U__EOSPermissions_TA__RequestEOSPermissions_0x2_exec__EOSPermissions_TA__RequestEOSPermissions_0x2_Params
 {
+	class UWebRequest_X*                               Response;                                         // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	// class FString                                   ResponseAsJSON;                                   // 0x0008 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class UEOSUserPermissionsError_TA*              ResponseAsError;                                  // 0x0018 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.PolicyRemediationMetrics_TA.RecordChatAgeVerificationComplete
+// [0x00020003] 
+struct UPolicyRemediationMetrics_TA_execRecordChatAgeVerificationComplete_Params
+{
+	class FString                                      AgeStatus;                                        // 0x0000 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	class FString                                      AgeVerification;                                  // 0x0010 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	// class UEOSMetrics_X*                            EOSMetrics;                                       // 0x0020 (0x0008) [0x0001000000000000]               
+	// class UEOSChatAgeVerificationCompleteEvent_X*   Event;                                            // 0x0028 (0x0008) [0x0001000000000000]               
+	// class UEOSChatAgeVerificationCompleteEvent_X*   ObjectInitializer_0x1;                            // 0x0030 (0x0008) [0x0001000000000102] (CPF_Const | CPF_OutParm)
+	// class FString                                   AccountId;                                        // 0x0038 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
+// Function TAGame.PolicyRemediationMetrics_TA.RecordChatAgeVerificationStep
+// [0x00020003] 
+struct UPolicyRemediationMetrics_TA_execRecordChatAgeVerificationStep_Params
+{
+	class FString                                      EventStep;                                        // 0x0000 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	class FString                                      EventAction;                                      // 0x0010 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	// class UEOSMetrics_X*                            EOSMetrics;                                       // 0x0020 (0x0008) [0x0001000000000000]               
+	// class UEOSChatAgeVerificationStepEvent_X*       Event;                                            // 0x0028 (0x0008) [0x0001000000000000]               
+	// class UEOSChatAgeVerificationStepEvent_X*       ObjectInitializer_0x1;                            // 0x0030 (0x0008) [0x0001000000000102] (CPF_Const | CPF_OutParm)
+	// class FString                                   AccountId;                                        // 0x0038 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
+// Function TAGame.PolicyRemediationMetrics_TA.RecordChatAgeVerificationStart
+// [0x00020003] 
+struct UPolicyRemediationMetrics_TA_execRecordChatAgeVerificationStart_Params
+{
+	class FString                                      EventSource;                                      // 0x0000 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	// class UEOSMetrics_X*                            EOSMetrics;                                       // 0x0010 (0x0008) [0x0001000000000000]               
+	// class UEOSChatAgeVerificationStartEvent_X*      Event;                                            // 0x0018 (0x0008) [0x0001000000000000]               
+	// class UEOSChatAgeVerificationStartEvent_X*      ObjectInitializer_0x1;                            // 0x0020 (0x0008) [0x0001000000000102] (CPF_Const | CPF_OutParm)
+	// class FString                                   AccountId;                                        // 0x0028 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
+// Function TAGame.PolicyRemediationMetrics_TA.SetChatAgeVerificationTransferId
+// [0x00020003] 
+struct UPolicyRemediationMetrics_TA_execSetChatAgeVerificationTransferId_Params
+{
+	class FString                                      transferId;                                       // 0x0000 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+};
+
+// Function TAGame.PolicyRemediationMetrics_TA.FillClientEvent
+// [0x00040003] 
+struct UPolicyRemediationMetrics_TA_execFillClientEvent_Params
+{
+	class UEOSChatAgeVerificationClientEvent_X*        Event;                                            // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	class FString                                      AccountId;                                        // 0x0008 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	class FString                                      SessionId;                                        // 0x0018 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+};
+
+// Function TAGame.PolicyRemediationMetrics_TA.GetMetricsPlatform
+// [0x00040003] 
+struct UPolicyRemediationMetrics_TA_execGetMetricsPlatform_Params
+{
+	class FString                                      ReturnValue;                                      // 0x0000 (0x0010) [0x0001000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+};
+
+// Function TAGame.PolicyRemediationMetrics_TA.RemediationSessionCancelled
+// [0x00020003] 
+struct UPolicyRemediationMetrics_TA_execRemediationSessionCancelled_Params
+{
+	class FString                                      State;                                            // 0x0000 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	struct FUniqueNetId                                PlayerID;                                         // 0x0010 (0x0048) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+};
+
+// Function TAGame.PolicyRemediationMetrics_TA.RemediationSessionStateChanged
+// [0x00020003] 
+struct UPolicyRemediationMetrics_TA_execRemediationSessionStateChanged_Params
+{
+	class FString                                      State;                                            // 0x0000 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	struct FUniqueNetId                                PlayerID;                                         // 0x0010 (0x0048) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+};
+
+// Function TAGame.PolicyRemediationMetrics_TA.RemediationSessionCreated
+// [0x00020003] 
+struct UPolicyRemediationMetrics_TA_execRemediationSessionCreated_Params
+{
+	uint32_t                                           bSuccess : 1;                                     // 0x0000 (0x0004) [0x0001000000000080] [0x00000001] (CPF_Parm)
+	int32_t                                            ResponseCode;                                     // 0x0004 (0x0004) [0x0001000000000080] (CPF_Parm)    
+	struct FUniqueNetId                                PlayerID;                                         // 0x0008 (0x0048) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+};
+
+// Function TAGame.PolicyRemediationMetrics_TA.RefreshAttempted
+// [0x00020003] 
+struct UPolicyRemediationMetrics_TA_execRefreshAttempted_Params
+{
+	class FString                                      Trigger;                                          // 0x0000 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	struct FUniqueNetId                                PlayerID;                                         // 0x0010 (0x0048) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+};
+
+// Function TAGame.PolicyRemediationMetrics_TA.FeatureAccessed
+// [0x00020003] 
+struct UPolicyRemediationMetrics_TA_execFeatureAccessed_Params
+{
+	struct FUniqueNetId                                PlayerID;                                         // 0x0000 (0x0048) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+};
+
+// Function TAGame.PolicyRemediationMetrics_TA.RemediationCompleted
+// [0x00020003] 
+struct UPolicyRemediationMetrics_TA_execRemediationCompleted_Params
+{
+	struct FUniqueNetId                                PlayerID;                                         // 0x0000 (0x0048) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+};
+
+// Function TAGame.PolicyRemediationMetrics_TA.RemediationDismissed
+// [0x00020003] 
+struct UPolicyRemediationMetrics_TA_execRemediationDismissed_Params
+{
+	struct FUniqueNetId                                PlayerID;                                         // 0x0000 (0x0048) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+};
+
+// Function TAGame.PolicyRemediationMetrics_TA.RemediationOpened
+// [0x00020003] 
+struct UPolicyRemediationMetrics_TA_execRemediationOpened_Params
+{
+	class FString                                      URL;                                              // 0x0000 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	struct FUniqueNetId                                PlayerID;                                         // 0x0010 (0x0048) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+};
+
+// Function TAGame.PolicyRemediationMetrics_TA.GateEncountered
+// [0x00020003] 
+struct UPolicyRemediationMetrics_TA_execGateEncountered_Params
+{
+	class FString                                      DenyReason;                                       // 0x0000 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	struct FUniqueNetId                                PlayerID;                                         // 0x0010 (0x0048) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
 };
 
 // Function TAGame.EOSVoiceConfig_TA.__bEnabled__ChangeNotifyFunc
@@ -112077,6 +113743,46 @@ struct U__GameEvent_Soccar_TA__UpdateMaxChallengesIssued_0x1_exec__GameEvent_Soc
 {
 	struct FHonorDuelChallenge                         P;                                                // 0x0000 (0x0090) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
 	bool                                               ReturnValue : 1;                                  // 0x0090 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.MatchPointMetrics_TA.MatchPointSummary
+// [0x00040003] 
+struct UMatchPointMetrics_TA_execMatchPointSummary_Params
+{
+	class FString                                      MatchGUID;                                        // 0x0000 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	class TArray<struct FMatchPointRecord>             Records;                                          // 0x0010 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+};
+
+// Function TAGame.MatchPointMetrics_TA.HandleMatchEnded
+// [0x00040003] 
+struct UMatchPointMetrics_TA_execHandleMatchEnded_Params
+{
+	class AGameEvent_Soccar_TA*                        SoccarEvent;                                      // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.MatchPointMetrics_TA.RecordMatchPoint
+// [0x00820003] 
+struct UMatchPointMetrics_TA_execRecordMatchPoint_Params
+{
+	int32_t                                            TeamIndex;                                        // 0x0000 (0x0004) [0x0001000000000080] (CPF_Parm)    
+	int32_t                                            SecondsRemaining;                                 // 0x0004 (0x0004) [0x0001000000000080] (CPF_Parm)    
+	int32_t                                            Team0Score;                                       // 0x0008 (0x0004) [0x0001000000000080] (CPF_Parm)    
+	int32_t                                            Team1Score;                                       // 0x000C (0x0004) [0x0001000000000080] (CPF_Parm)    
+	// struct FMatchPointRecord                        StructInitializer_0x1;                            // 0x0010 (0x0010) [0x0001000000000102] (CPF_Const | CPF_OutParm)
+};
+
+// Function TAGame.MatchPointMetrics_TA.Construct
+// [0x400020802] 
+struct UMatchPointMetrics_TA_eventConstruct_Params
+{
+};
+
+// Function TAGame.__GameEvent_Soccar_TA__IsMercyRuleSatisfied_0x1.__GameEvent_Soccar_TA__IsMercyRuleSatisfied_0x1
+// [0x00020103] 
+struct U__GameEvent_Soccar_TA__IsMercyRuleSatisfied_0x1_exec__GameEvent_Soccar_TA__IsMercyRuleSatisfied_0x1_Params
+{
+	class ATeam_TA*                                    T;                                                // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	bool                                               ReturnValue : 1;                                  // 0x0008 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
 // Function TAGame.RPC_RequestHonorDuel_TA.SetPlaylistID
@@ -114886,6 +116592,50 @@ struct UTourServerInfo_TA_execIsTourSet_Params
 	bool                                               ReturnValue : 1;                                  // 0x00E8 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
+// Function TAGame.MannfieldReflection_TA.HandlePostLoadMap
+// [0x00040003] 
+struct UMannfieldReflection_TA_execHandlePostLoadMap_Params
+{
+	// class AWorldInfo*                               WI;                                               // 0x0000 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.MannfieldReflection_TA.IsLiveReflectionForced
+// [0x00022003] 
+struct UMannfieldReflection_TA_execIsLiveReflectionForced_Params
+{
+	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.MannfieldReflection_TA.FindWorldReflection
+// [0x00022003] 
+struct UMannfieldReflection_TA_execFindWorldReflection_Params
+{
+	class UTextureRenderTargetCube*                    ReturnValue;                                      // 0x0000 (0x0008) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.MannfieldReflection_TA.UsesMannfieldReflectionBackground
+// [0x00022003] 
+struct UMannfieldReflection_TA_execUsesMannfieldReflectionBackground_Params
+{
+	uint8_t                                            Background;                                       // 0x0000 (0x0001) [0x0000000000000080] (CPF_Parm)    
+	uint8_t                                          padding0[3];                                      // 0x0001 (0x0003) PADDING TO SUPPORT 1 BYTE ALIGNMENT
+	bool                                               ReturnValue : 1;                                  // 0x0004 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.MannfieldReflection_TA.UsesMannfieldReflectionMap
+// [0x00022003] 
+struct UMannfieldReflection_TA_execUsesMannfieldReflectionMap_Params
+{
+	class FName                                        MapName;                                          // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	bool                                               ReturnValue : 1;                                  // 0x0008 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.MannfieldReflection_TA.Construct
+// [0x400020802] 
+struct UMannfieldReflection_TA_eventConstruct_Params
+{
+};
+
 // Function TAGame.OverlayInteractionEGS_TA.HandleInputChar
 // [0x00020003] 
 struct UOverlayInteractionEGS_TA_execHandleInputChar_Params
@@ -116381,11 +118131,13 @@ struct UGFxData_MainMenu_TA_execSetPreviewProduct_Params
 	bool                                               ReturnValue : 1;                                  // 0x000C (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 	// class AGameInfo_GFxMenu_TA*                     GameInfo_GFxMenu;                                 // 0x0010 (0x0008) [0x0000000000000000]               
 	// struct FProductHashSource                       ProductSource;                                    // 0x0018 (0x0020) [0x0000000000000000]               
-	// class ACarPreviewActor_TA*                      PreviewActor;                                     // 0x0038 (0x0008) [0x0000000000000000]               
-	// class UExplosionPreviewer_TA*                   ExplosionPreview;                                 // 0x0040 (0x0008) [0x0000000004000000] (CPF_EditInline)
-	// class UMusicStingersPreviewer_TA*               MusicStingersPreviewer;                           // 0x0048 (0x0008) [0x0000000000000000]               
-	// class UPremiumGaragePreviewSet_TA*              PremiumPreview;                                   // 0x0050 (0x0008) [0x0000000000000000]               
-	// class UPostMatchCelebrationPreviewer_TA*        PostMatchPreview;                                 // 0x0058 (0x0008) [0x0000000004000000] (CPF_EditInline)
+	// struct FKeyedCarColorOverrides                  ESportColorOverrides;                             // 0x0038 (0x0044) [0x0000000000000000]               
+	// class UGFxData_Shops_TA*                        Shops;                                            // 0x0080 (0x0008) [0x0000000000000000]               
+	// class ACarPreviewActor_TA*                      PreviewActor;                                     // 0x0088 (0x0008) [0x0000000000000000]               
+	// class UExplosionPreviewer_TA*                   ExplosionPreview;                                 // 0x0090 (0x0008) [0x0000000004000000] (CPF_EditInline)
+	// class UMusicStingersPreviewer_TA*               MusicStingersPreviewer;                           // 0x0098 (0x0008) [0x0000000000000000]               
+	// class UPremiumGaragePreviewSet_TA*              PremiumPreview;                                   // 0x00A0 (0x0008) [0x0000000000000000]               
+	// class UPostMatchCelebrationPreviewer_TA*        PostMatchPreview;                                 // 0x00A8 (0x0008) [0x0000000004000000] (CPF_EditInline)
 };
 
 // Function TAGame.GFxData_MainMenu_TA.SetFullLoadout
@@ -118047,9 +119799,9 @@ struct URPC_NewsSendInteractionEvents_TA_execSetInteractionEvents_Params
 	// class TArray<class FString>                     UniqueInteractionOcurrences;                      // 0x0040 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
 	// class U__RPC_NewsSendInteractionEvents_TA__SetInteractionEvents_0x1* _0x2;                                             // 0x0050 (0x0008) [0x0000000000000000]               
 	// class TArray<class FString>                     FilterLocal_0x3;                                  // 0x0058 (0x0010) [0x0001000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
-	// class FString                                   Typestring;                                       // 0x0068 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	// struct FNewsInteractionEvent                    StructInitializer_0x1;                            // 0x0078 (0x0028) [0x0001000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
-	// class TArray<class FString>                     ArrayInitializer_0x2;                             // 0x00A0 (0x0010) [0x0001000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
+	// struct FNewsInteractionEvent                    StructInitializer_0x1;                            // 0x0068 (0x0038) [0x0001000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
+	// struct FNewsInteractionEvent                    StructInitializer_0x2;                            // 0x00A0 (0x0038) [0x0001000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
+	// class TArray<class FString>                     ArrayInitializer_0x3;                             // 0x00D8 (0x0010) [0x0001000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
 };
 
 // Function TAGame.RPC_NewsSendInteractionEvents_TA.SetPlayerID
@@ -121075,14 +122827,18 @@ struct UGFxData_BundleShopPreview_TA_execRequestBundlePreview_Params
 	int32_t                                            InShopID;                                         // 0x0000 (0x0004) [0x0001000000000080] (CPF_Parm)    
 	int32_t                                            InShopItemID;                                     // 0x0004 (0x0004) [0x0001000000000080] (CPF_Parm)    
 	int32_t                                            InCatalogueID;                                    // 0x0008 (0x0004) [0x0001000000000080] (CPF_Parm)    
-	bool                                               ReturnValue : 1;                                  // 0x000C (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-	// uint32_t                                        bNewShop : 1;                                     // 0x0010 (0x0004) [0x0000000000000000] [0x00000001] 
-	// uint32_t                                        bFoundShop : 1;                                   // 0x0014 (0x0004) [0x0000000000000000] [0x00000001] 
-	// class UGFxData_Shops_TA*                        Shop;                                             // 0x0018 (0x0008) [0x0000000000000000]               
-	// int32_t                                         ShopIndex;                                        // 0x0020 (0x0004) [0x0000000000000000]               
-	// int32_t                                         ShopItemIndex;                                    // 0x0024 (0x0004) [0x0000000000000000]               
-	// class UGFxData_ShopCatalogue_TA*                ShopCatalogue;                                    // 0x0028 (0x0008) [0x0000000000000000]               
-	// class UMTXGarageCatalogCache_TA*                MTXCatalogue;                                     // 0x0030 (0x0008) [0x0000000000000000]               
+	uint8_t                                          padding0[4];                                      // 0x000C (0x0004) PADDING TO SUPPORT 1 BYTE ALIGNMENT
+	class TArray<struct FProductHashID>                ReturnValue;                                      // 0x0010 (0x0010) [0x0001000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+	// class TArray<struct FProductHashID>             NoHashIDs;                                        // 0x0020 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// uint32_t                                        bNewShop : 1;                                     // 0x0030 (0x0004) [0x0000000000000000] [0x00000001] 
+	// uint32_t                                        bFoundShop : 1;                                   // 0x0034 (0x0004) [0x0000000000000000] [0x00000001] 
+	// class UGFxData_Shops_TA*                        Shop;                                             // 0x0038 (0x0008) [0x0000000000000000]               
+	// int32_t                                         ShopIndex;                                        // 0x0040 (0x0004) [0x0000000000000000]               
+	// int32_t                                         ShopItemIndex;                                    // 0x0044 (0x0004) [0x0000000000000000]               
+	// class UGFxData_ShopCatalogue_TA*                ShopCatalogue;                                    // 0x0048 (0x0008) [0x0000000000000000]               
+	// class UMTXGarageCatalogCache_TA*                MTXCatalogue;                                     // 0x0050 (0x0008) [0x0000000000000000]               
+	// class TArray<struct FProductHashID>             ArrayInitializer_0x1;                             // 0x0058 (0x0010) [0x0001000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
+	// class TArray<struct FProductHashID>             ArrayInitializer_0x2;                             // 0x0068 (0x0010) [0x0001000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
 };
 
 // Function TAGame.GFxData_BundleShopPreview_TA.UpdateFromShopItem
@@ -121108,26 +122864,69 @@ struct UGFxData_BundleShopPreview_TA_execUpdateFromProductIDs_Params
 	class TArray<struct FProductHashID>                ShopProductHashIDs;                               // 0x0010 (0x0010) [0x0001000000400182] (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
 	class TArray<int32_t>                              IgnoredProductIDs;                                // 0x0020 (0x0010) [0x0001000000400182] (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
 	class UShopsConfig_TA*                             ShopConfig;                                       // 0x0030 (0x0008) [0x0001000000000080] (CPF_Parm)    
-	bool                                               ReturnValue : 1;                                  // 0x0038 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-	// int32_t                                         BodyProductID;                                    // 0x003C (0x0004) [0x0000000000000000]               
-	// struct FProductHashID                           BodyProductHashID;                                // 0x0040 (0x0004) [0x0000000000000000]               
-	// int32_t                                         ProductID;                                        // 0x0044 (0x0004) [0x0000000000000000]               
-	// int32_t                                         Index;                                            // 0x0048 (0x0004) [0x0000000000000000]               
-	// class UProduct_TA*                              Product;                                          // 0x0050 (0x0008) [0x0000000000000000]               
-	// class UOnlineGameParty_TA*                      OnlineParty;                                      // 0x0058 (0x0008) [0x0000000000000000]               
-	// class UPartyMemberLoadout_TA*                   InitialLoadout;                                   // 0x0060 (0x0008) [0x0000000000000000]               
-	// int32_t                                         EquippedProductCount;                             // 0x0068 (0x0004) [0x0000000000000000]               
-	// struct FProductHashSource                       BodyProductSource;                                // 0x0070 (0x0020) [0x0000000000000000]               
-	// int32_t                                         SIndex;                                           // 0x0090 (0x0004) [0x0000000000000000]               
-	// int32_t                                         SlotProductID;                                    // 0x0094 (0x0004) [0x0000000000000000]               
-	// int32_t                                         ProductIndex;                                     // 0x0098 (0x0004) [0x0000000000000000]               
-	// struct FProductHashSource                       ProductSource;                                    // 0x00A0 (0x0020) [0x0000000000000000]               
+	struct FKeyedCarColorOverrides                     ColorOverrides;                                   // 0x0038 (0x0044) [0x0001000000000080] (CPF_Parm)    
+	bool                                               ReturnValue : 1;                                  // 0x007C (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// int32_t                                         BodyProductID;                                    // 0x0080 (0x0004) [0x0000000000000000]               
+	// struct FProductHashID                           BodyProductHashID;                                // 0x0084 (0x0004) [0x0000000000000000]               
+	// int32_t                                         ProductID;                                        // 0x0088 (0x0004) [0x0000000000000000]               
+	// int32_t                                         Index;                                            // 0x008C (0x0004) [0x0000000000000000]               
+	// class UProduct_TA*                              Product;                                          // 0x0090 (0x0008) [0x0000000000000000]               
+	// class UOnlineGameParty_TA*                      OnlineParty;                                      // 0x0098 (0x0008) [0x0000000000000000]               
+	// class UPartyMemberLoadout_TA*                   PlayerLoadout;                                    // 0x00A0 (0x0008) [0x0000000000000000]               
+	// int32_t                                         DefaultLoadoutIndex;                              // 0x00A8 (0x0004) [0x0000000000000000]               
+	// int32_t                                         EquippedProductCount;                             // 0x00AC (0x0004) [0x0000000000000000]               
+	// struct FProductHashSource                       BodyProductSource;                                // 0x00B0 (0x0020) [0x0000000000000000]               
+	// int32_t                                         SIndex;                                           // 0x00D0 (0x0004) [0x0000000000000000]               
+	// int32_t                                         SlotProductID;                                    // 0x00D4 (0x0004) [0x0000000000000000]               
+	// int32_t                                         ProductIndex;                                     // 0x00D8 (0x0004) [0x0000000000000000]               
+	// struct FProductHashSource                       ProductSource;                                    // 0x00E0 (0x0020) [0x0000000000000000]               
+	// int32_t                                         EIndex;                                           // 0x0100 (0x0004) [0x0000000000000000]               
+	// struct FProductHashSource                       EquippedSource;                                   // 0x0108 (0x0020) [0x0000000000000000]               
+};
+
+// Function TAGame.GFxData_BundleShopPreview_TA.SetEquippedByPreviewCarFlags
+// [0x00440003] 
+struct UGFxData_BundleShopPreview_TA_execSetEquippedByPreviewCarFlags_Params
+{
+	class TArray<struct FProductHashID>                HashIDs;                                          // 0x0000 (0x0010) [0x0001000000400182] (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+	int32_t                                            InShopID;                                         // 0x0010 (0x0004) [0x0001000000000080] (CPF_Parm)    
+	int32_t                                            InShopItemID;                                     // 0x0014 (0x0004) [0x0001000000000080] (CPF_Parm)    
+	int32_t                                            InCatalogueID;                                    // 0x0018 (0x0004) [0x0001000000000080] (CPF_Parm)    
+	// class UGFxData_Shops_TA*                        Shops;                                            // 0x0020 (0x0008) [0x0000000000000000]               
+	// int32_t                                         ShopIndex;                                        // 0x0028 (0x0004) [0x0000000000000000]               
+	// int32_t                                         ShopItemIndex;                                    // 0x002C (0x0004) [0x0000000000000000]               
+	// class UMTXGarageCatalogCache_TA*                Catalogue;                                        // 0x0030 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.GFxData_BundleShopPreview_TA.UpdateEquippedByPreviewCarFlagForProduct
+// [0x08020003] 
+struct UGFxData_BundleShopPreview_TA_execUpdateEquippedByPreviewCarFlagForProduct_Params
+{
+	struct FProductHashID                              InHashID;                                         // 0x0000 (0x0004) [0x0001000000000080] (CPF_Parm)    
+	int32_t                                            InShopID;                                         // 0x0004 (0x0004) [0x0001000000000080] (CPF_Parm)    
+	int32_t                                            InShopItemID;                                     // 0x0008 (0x0004) [0x0001000000000080] (CPF_Parm)    
+	int32_t                                            InCatalogueID;                                    // 0x000C (0x0004) [0x0001000000000080] (CPF_Parm)    
+	// class TArray<struct FProductHashID>             HashIDs;                                          // 0x0010 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class TArray<struct FProductHashID>             ArrayInitializer_0x1;                             // 0x0020 (0x0010) [0x0000000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
 };
 
 // Function TAGame.GFxData_BundleShopPreview_TA.DeactivateBundlePreview
 // [0x00020003] 
 struct UGFxData_BundleShopPreview_TA_execDeactivateBundlePreview_Params
 {
+	// class TArray<struct FProductHashID>             NoHashIDs;                                        // 0x0000 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
+// Function TAGame.GFxData_BundleShopPreview_TA.GetShopColorOverrides
+// [0x00C40003] 
+struct UGFxData_BundleShopPreview_TA_execGetShopColorOverrides_Params
+{
+	int32_t                                            LookupID;                                         // 0x0000 (0x0004) [0x0001000000000080] (CPF_Parm)    
+	uint8_t                                          padding0[4];                                      // 0x0004 (0x0004) PADDING TO SUPPORT 1 BYTE ALIGNMENT
+	class TArray<struct FKeyedCarColorOverrides>       ColorOverridesArray;                              // 0x0008 (0x0010) [0x0001000000400182] (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+	struct FKeyedCarColorOverrides                     ReturnValue;                                      // 0x0018 (0x0044) [0x0001000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// struct FKeyedCarColorOverrides                  ColorOverrides;                                   // 0x005C (0x0044) [0x0000000000000000]               
+	// int32_t                                         Index;                                            // 0x00A0 (0x0004) [0x0000000000000000]               
 };
 
 // Function TAGame.GFxData_BundleShopPreview_TA.HandlePartyMemberLoadoutChange
@@ -121228,6 +123027,16 @@ struct UGFxData_Map_TA_execGetMapsForGamemode_Params
 	class UGameMode_TA*                                GameMode;                                         // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
 	class TArray<struct FGFxMapData>                   OutMapArray;                                      // 0x0008 (0x0010) [0x0000000000400180] (CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
 	// class TArray<class UMapData_TA*>                RemainingMaps;                                    // 0x0018 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class UMapData_TA*                              Map;                                              // 0x0028 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.GFxData_Map_TA.UpdateAerialTargetsMapList
+// [0x08020003] 
+struct UGFxData_Map_TA_execUpdateAerialTargetsMapList_Params
+{
+	// class UMapSet_TA*                               MapSet;                                           // 0x0000 (0x0008) [0x0000000000000000]               
+	// class TArray<struct FGFxMapData>                GFxMaps;                                          // 0x0008 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class TArray<class UMapData_TA*>                SortedMaps;                                       // 0x0018 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
 	// class UMapData_TA*                              Map;                                              // 0x0028 (0x0008) [0x0000000000000000]               
 };
 
@@ -122305,6 +124114,13 @@ struct UGFxData_SaveData_TA_exec__GFxData_SaveData_TA__OnShellSet_0x1_Params
 	class UUISavedValues_TA*                           Values;                                           // 0x0000 (0x0008) [0x0000400000000080] (CPF_Parm)    
 };
 
+// Function TAGame.GFxData_SaveData_TA.ClearPersistentSaveValue
+// [0x00020003] 
+struct UGFxData_SaveData_TA_execClearPersistentSaveValue_Params
+{
+	class FName                                        Key;                                              // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+};
+
 // Function TAGame.GFxData_SaveData_TA.SaveTransientValue
 // [0x08020003] 
 struct UGFxData_SaveData_TA_execSaveTransientValue_Params
@@ -122394,12 +124210,18 @@ struct UGFxData_MenuTreeNode_GenericFolder_TA_execUpdateQuickMatchButton_Params
 {
 };
 
+// Function TAGame.GFxData_MenuTreeNode_Playlist_TA.SyncMicroEventPlaylist
+// [0x00020003] 
+struct UGFxData_MenuTreeNode_Playlist_TA_execSyncMicroEventPlaylist_Params
+{
+	// class UGFxData_Playlist_TA*                     GFxPlaylist;                                      // 0x0000 (0x0008) [0x0000000000000000]               
+};
+
 // Function TAGame.GFxData_MenuTreeNode_Playlist_TA.SetEnabled
 // [0x00020003] 
 struct UGFxData_MenuTreeNode_Playlist_TA_execSetEnabled_Params
 {
 	uint32_t                                           bValue : 1;                                       // 0x0000 (0x0004) [0x0000000000000080] [0x00000001] (CPF_Parm)
-	// class UGFxData_Playlist_TA*                     GFxPlaylist;                                      // 0x0008 (0x0008) [0x0000000000000000]               
 };
 
 // Function TAGame.GFxData_MenuTreeNode_Playlist_TA.GetCurrentPlaylistEndTime
@@ -125858,6 +127680,86 @@ struct USoundSettingsControllerSave_TA_exec__Volume__ChangeNotifyFunc_Params
 {
 };
 
+// Function TAGame.AerialTargetsSave_TA.__BoostFillType__ChangeNotifyFunc
+// [0x00000000] 
+struct UAerialTargetsSave_TA_exec__BoostFillType__ChangeNotifyFunc_Params
+{
+};
+
+// Function TAGame.AerialTargetsSave_TA.TrySetBestRun
+// [0x00020003] 
+struct UAerialTargetsSave_TA_execTrySetBestRun_Params
+{
+	class FName                                        MapName;                                          // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	uint8_t                                            InBoostMode;                                      // 0x0008 (0x0001) [0x0001000000000080] (CPF_Parm)    
+	uint8_t                                          padding0[3];                                      // 0x0009 (0x0003) PADDING TO SUPPORT 1 BYTE ALIGNMENT
+	int32_t                                            Run;                                              // 0x000C (0x0004) [0x0001000000000080] (CPF_Parm)    
+	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// int32_t                                         RunIdx;                                           // 0x0014 (0x0004) [0x0000000000000000]               
+};
+
+// Function TAGame.AerialTargetsSave_TA.ClearBestRun
+// [0x00020003] 
+struct UAerialTargetsSave_TA_execClearBestRun_Params
+{
+	class FName                                        MapName;                                          // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	uint8_t                                            InBoostMode;                                      // 0x0008 (0x0001) [0x0001000000000080] (CPF_Parm)    
+	uint8_t                                          padding0[3];                                      // 0x0009 (0x0003) PADDING TO SUPPORT 1 BYTE ALIGNMENT
+	bool                                               ReturnValue : 1;                                  // 0x000C (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// int32_t                                         RunIdx;                                           // 0x0010 (0x0004) [0x0000000000000000]               
+};
+
+// Function TAGame.AerialTargetsSave_TA.GetBestRun
+// [0x00020003] 
+struct UAerialTargetsSave_TA_execGetBestRun_Params
+{
+	class FName                                        MapName;                                          // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	uint8_t                                            InBoostMode;                                      // 0x0008 (0x0001) [0x0001000000000080] (CPF_Parm)    
+	uint8_t                                          padding0[3];                                      // 0x0009 (0x0003) PADDING TO SUPPORT 1 BYTE ALIGNMENT
+	int32_t                                            ReturnValue;                                      // 0x000C (0x0004) [0x0001000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// int32_t                                         RunIdx;                                           // 0x0010 (0x0004) [0x0000000000000000]               
+};
+
+// Function TAGame.AerialTargetsSave_TA.FindRun
+// [0x00020003] 
+struct UAerialTargetsSave_TA_execFindRun_Params
+{
+	class FName                                        MapName;                                          // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	uint8_t                                            InBoostMode;                                      // 0x0008 (0x0001) [0x0001000000000080] (CPF_Parm)    
+	uint8_t                                          padding0[3];                                      // 0x0009 (0x0003) PADDING TO SUPPORT 1 BYTE ALIGNMENT
+	int32_t                                            ReturnValue;                                      // 0x000C (0x0004) [0x0001000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// class U__AerialTargetsSave_TA__FindRun_0x1*     _0x1;                                             // 0x0010 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.Mutator_AerialTargets_TA.HandleTargetsSave
+// [0x20040003] 
+struct UMutator_AerialTargets_TA_execHandleTargetsSave_Params
+{
+	class UAerialTargetsSave_TA*                       TargetsSave;                                      // 0x0000 (0x0008) [0x0001400000000080] (CPF_Parm)    
+	// class U__Mutator_AerialTargets_TA__HandleTargetsSave_0x1* _0x1;                                             // 0x0008 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.Mutator_AerialTargets_TA.SubscribeBoostSettings
+// [0x400080002] 
+struct UMutator_AerialTargets_TA_execSubscribeBoostSettings_Params
+{
+	class UGameplaySettingsSave_TA*                    instance;                                         // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.Mutator_AerialTargets_TA.HandleLocalPlayerShell
+// [0x420080002] 
+struct UMutator_AerialTargets_TA_execHandleLocalPlayerShell_Params
+{
+	class UGFxShell_X*                                 Shell;                                            // 0x0000 (0x0008) [0x0001400000000080] (CPF_Parm)    
+};
+
+// Function TAGame.Mutator_AerialTargets_TA.Init
+// [0x400020002] 
+struct UMutator_AerialTargets_TA_execInit_Params
+{
+	class AGameEvent_TA*                               GameEvent;                                        // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+};
+
 // Function TAGame.TargetFindConfig_TA.IsActiveForPlaylist
 // [0x00020003] 
 struct UTargetFindConfig_TA_execIsActiveForPlaylist_Params
@@ -125873,6 +127775,177 @@ struct UTargetFindConfig_TA_execIsActive_Params
 {
 	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 	// uint64_t                                        CurrentTime;                                      // 0x0008 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.ClearCurrentMapBest
+// [0x08020003] 
+struct UGFxData_AerialTargets_TA_execClearCurrentMapBest_Params
+{
+	// class FName                                     CurrentMap;                                       // 0x0000 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.OnNewBestScore
+// [0x10020003] 
+struct UGFxData_AerialTargets_TA_execOnNewBestScore_Params
+{
+	int32_t                                            NewBestScore;                                     // 0x0000 (0x0004) [0x0001000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.OnTargetCollected
+// [0x10020003] 
+struct UGFxData_AerialTargets_TA_execOnTargetCollected_Params
+{
+	int32_t                                            NewScore;                                         // 0x0000 (0x0004) [0x0001000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.EndRun
+// [0x00040003] 
+struct UGFxData_AerialTargets_TA_execEndRun_Params
+{
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.HandleGameEventDestroyed
+// [0x00040003] 
+struct UGFxData_AerialTargets_TA_execHandleGameEventDestroyed_Params
+{
+	class AGameEvent_TA*                               GameEvent;                                        // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	// class UOnlinePlayer_X*                          PrimaryPlayer;                                    // 0x0008 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.HandleEnabledChanged
+// [0x00040003] 
+struct UGFxData_AerialTargets_TA_execHandleEnabledChanged_Params
+{
+	class AAerialTargetSpawner_TA*                     InSpawner;                                        // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.TryEndRun
+// [0x00040003] 
+struct UGFxData_AerialTargets_TA_execTryEndRun_Params
+{
+	class ACar_TA*                                     Car;                                              // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.HandleCarHitWorld
+// [0x00040003] 
+struct UGFxData_AerialTargets_TA_execHandleCarHitWorld_Params
+{
+	class ACar_TA*                                     Car;                                              // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	class AActor*                                      HitActor;                                         // 0x0008 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	struct FVector                                     HitNormal;                                        // 0x0010 (0x000C) [0x0001000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.HandleCarLanded
+// [0x00040003] 
+struct UGFxData_AerialTargets_TA_execHandleCarLanded_Params
+{
+	class ACar_TA*                                     Car;                                              // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.HandleCarDemolished
+// [0x00040003] 
+struct UGFxData_AerialTargets_TA_execHandleCarDemolished_Params
+{
+	class ACar_TA*                                     Car;                                              // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	struct FDemolishData                               Data;                                             // 0x0008 (0x0028) [0x0001000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.HandleTargetCollected
+// [0x00040003] 
+struct UGFxData_AerialTargets_TA_execHandleTargetCollected_Params
+{
+	class AAerialTargetSpawner_TA*                     InSpawner;                                        // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	class ACar_TA*                                     InCar;                                            // 0x0008 (0x0008) [0x0001000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.PlayMap
+// [0x08020003] 
+struct UGFxData_AerialTargets_TA_execPlayMap_Params
+{
+	class FName                                        Map;                                              // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	// class UMapSet_TA*                               MapSet;                                           // 0x0008 (0x0008) [0x0000000000000000]               
+	// int32_t                                         RandomIndex;                                      // 0x0010 (0x0004) [0x0000000000000000]               
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.RefreshBestScore
+// [0x00040003] 
+struct UGFxData_AerialTargets_TA_execRefreshBestScore_Params
+{
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.GetCurrentMap
+// [0x00040003] 
+struct UGFxData_AerialTargets_TA_execGetCurrentMap_Params
+{
+	class FName                                        ReturnValue;                                      // 0x0000 (0x0008) [0x0001000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.HandleBoostFillTypeChanged
+// [0x00040003] 
+struct UGFxData_AerialTargets_TA_execHandleBoostFillTypeChanged_Params
+{
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.HandleBoostModeChangeDeclined
+// [0x00040003] 
+struct UGFxData_AerialTargets_TA_execHandleBoostModeChangeDeclined_Params
+{
+	class UGFxModal_X*                                 Modal;                                            // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.HandleBoostModeChangeConfirmed
+// [0x00040003] 
+struct UGFxData_AerialTargets_TA_execHandleBoostModeChangeConfirmed_Params
+{
+	class UGFxModal_X*                                 Modal;                                            // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.RequestBoostFillType
+// [0x00024003] 
+struct UGFxData_AerialTargets_TA_execRequestBoostFillType_Params
+{
+	uint8_t                                            NewBoostFillType;                                 // 0x0000 (0x0001) [0x0001000000000080] (CPF_Parm)    
+	uint8_t                                          padding0[7];                                      // 0x0001 (0x0007) PADDING TO SUPPORT 1 BYTE ALIGNMENT
+	struct FScriptDelegate                             OnDeclined;                                       // 0x0008 (0x0020) [0x0001000000400090] (CPF_OptionalParm | CPF_Parm | CPF_NeedCtorLink)
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.HandleSaveLoaded
+// [0x20040003] 
+struct UGFxData_AerialTargets_TA_execHandleSaveLoaded_Params
+{
+	class UAerialTargetsSave_TA*                       InSave;                                           // 0x0000 (0x0008) [0x0001400000000080] (CPF_Parm)    
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.HandleSpawnerRemoved
+// [0x20040003] 
+struct UGFxData_AerialTargets_TA_execHandleSpawnerRemoved_Params
+{
+	class AAerialTargetSpawner_TA*                     InSpawner;                                        // 0x0000 (0x0008) [0x0001400000000080] (CPF_Parm)    
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.HandleSpawnerAdded
+// [0x20040003] 
+struct UGFxData_AerialTargets_TA_execHandleSpawnerAdded_Params
+{
+	class AAerialTargetSpawner_TA*                     InSpawner;                                        // 0x0000 (0x0008) [0x0001400000000080] (CPF_Parm)    
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.OnRemoved
+// [0x400080802] 
+struct UGFxData_AerialTargets_TA_eventOnRemoved_Params
+{
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.OnShellSet
+// [0x400080802] 
+struct UGFxData_AerialTargets_TA_eventOnShellSet_Params
+{
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.OnBoostFillTypeDeclined
+// [0x00120001] 
+struct UGFxData_AerialTargets_TA_execOnBoostFillTypeDeclined_Params
+{
 };
 
 // Function TAGame.GFxData_ShopAds_TA.HandleConfigChanged
@@ -126182,6 +128255,136 @@ struct UGFxData_SplitscreenMatch_TA_execStartSearch_Params
 	// struct FCustomMatchSettings                     Settings;                                         // 0x0000 (0x0088) [0x0000000000400000] (CPF_NeedCtorLink)
 };
 
+// Function TAGame.GFxVideoScene_TA.CloseScene
+// [0x00020003] 
+struct UGFxVideoScene_TA_execCloseScene_Params
+{
+};
+
+// Function TAGame.GFxVideoScene_TA.OnClipFinished
+// [0x00020003] 
+struct UGFxVideoScene_TA_execOnClipFinished_Params
+{
+	class UGFxBinkVideo*                               FinishedVideo;                                    // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	uint32_t                                           bStopped : 1;                                     // 0x0008 (0x0004) [0x0000000000000080] [0x00000001] (CPF_Parm)
+};
+
+// Function TAGame.GFxVideoScene_TA.HandleSceneClosed
+// [0x00040003] 
+struct UGFxVideoScene_TA_execHandleSceneClosed_Params
+{
+	class UGFxMoviePlayer_X*                           ClosedScene;                                      // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.GFxVideoScene_TA.ApplyExternalUIPause
+// [0x00080002] 
+struct UGFxVideoScene_TA_execApplyExternalUIPause_Params
+{
+	uint32_t                                           bPaused : 1;                                      // 0x0000 (0x0004) [0x0000000000000080] [0x00000001] (CPF_Parm)
+};
+
+// Function TAGame.GFxVideoScene_TA.HandleEOSExternalUIChange
+// [0x00020003] 
+struct UGFxVideoScene_TA_execHandleEOSExternalUIChange_Params
+{
+	uint32_t                                           bIsOpening : 1;                                   // 0x0000 (0x0004) [0x0000000000000080] [0x00000001] (CPF_Parm)
+};
+
+// Function TAGame.GFxVideoScene_TA.HandlePlatformExternalUIChange
+// [0x00020003] 
+struct UGFxVideoScene_TA_execHandlePlatformExternalUIChange_Params
+{
+	uint32_t                                           bIsOpening : 1;                                   // 0x0000 (0x0004) [0x0000000000000080] [0x00000001] (CPF_Parm)
+};
+
+// Function TAGame.GFxVideoScene_TA.ClearExternalUIDelegates
+// [0x00040003] 
+struct UGFxVideoScene_TA_execClearExternalUIDelegates_Params
+{
+};
+
+// Function TAGame.GFxVideoScene_TA.AddExternalUIDelegates
+// [0x00040003] 
+struct UGFxVideoScene_TA_execAddExternalUIDelegates_Params
+{
+};
+
+// Function TAGame.GFxVideoScene_TA.GetEOSSystemInterface
+// [0x00042003] 
+struct UGFxVideoScene_TA_execGetEOSSystemInterface_Params
+{
+	class UOnlineSystemInterface*                      ReturnValue;                                      // 0x0000 (0x0010) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// class UOnline_X*                                OnlineX;                                          // 0x0010 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.GFxVideoScene_TA.GetPlatformSystemInterface
+// [0x00042003] 
+struct UGFxVideoScene_TA_execGetPlatformSystemInterface_Params
+{
+	class UOnlineSystemInterface*                      ReturnValue;                                      // 0x0000 (0x0010) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.GFxVideoScene_TA.StopVideo
+// [0x00040003] 
+struct UGFxVideoScene_TA_execStopVideo_Params
+{
+};
+
+// Function TAGame.GFxVideoScene_TA.PopUISoundState
+// [0x00040003] 
+struct UGFxVideoScene_TA_execPopUISoundState_Params
+{
+};
+
+// Function TAGame.GFxVideoScene_TA.PushUISoundState
+// [0x00040003] 
+struct UGFxVideoScene_TA_execPushUISoundState_Params
+{
+	class FName                                        UISoundState;                                     // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	class UGFxShell_X*                                 ForShell;                                         // 0x0008 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	// class UGFxEngine_TA*                            GFxEngine;                                        // 0x0010 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.GFxVideoScene_TA.PlayFullscreenVideo
+// [0x00026003] 
+struct UGFxVideoScene_TA_execPlayFullscreenVideo_Params
+{
+	class ULocalPlayer_X*                              ForPlayer;                                        // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	class FString                                      VideoName;                                        // 0x0008 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	uint32_t                                           bLoop : 1;                                        // 0x0018 (0x0004) [0x0000000000000090] [0x00000001] (CPF_OptionalParm | CPF_Parm)
+	class FName                                        UISoundState;                                     // 0x001C (0x0008) [0x0000000000000090] (CPF_OptionalParm | CPF_Parm)
+	uint32_t                                           bBeneathShell : 1;                                // 0x0024 (0x0004) [0x0000000000000090] [0x00000001] (CPF_OptionalParm | CPF_Parm)
+	class UGFxVideoScene_TA*                           ReturnValue;                                      // 0x0028 (0x0008) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// class UGFxShell_TA*                             TargetShell;                                      // 0x0030 (0x0008) [0x0000000000000000]               
+	// class UGFxVideoScene_TA*                        Scene;                                            // 0x0038 (0x0008) [0x0000000000000000]               
+	// class USwfMovie*                                Swf;                                              // 0x0040 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.GFxVideoScene_TA.OnVideoFinished
+// [0x00120001] 
+struct UGFxVideoScene_TA_execOnVideoFinished_Params
+{
+	class UGFxVideoScene_TA*                           Scene;                                            // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.StartupVideoMetrics_TA.Skipped
+// [0x00020002] 
+struct UStartupVideoMetrics_TA_execSkipped_Params
+{
+};
+
+// Function TAGame.StartupVideoMetrics_TA.Completed
+// [0x00020002] 
+struct UStartupVideoMetrics_TA_execCompleted_Params
+{
+};
+
+// Function TAGame.StartupVideoMetrics_TA.Impression
+// [0x00020002] 
+struct UStartupVideoMetrics_TA_execImpression_Params
+{
+};
+
 // Function TAGame.GFxData_SupportACreator_TA.__GFxData_SupportACreator_TA__GetSupportedCreator_0x1
 // [0x40040003] 
 struct UGFxData_SupportACreator_TA_exec__GFxData_SupportACreator_TA__GetSupportedCreator_0x1_Params
@@ -126420,9 +128623,9 @@ struct UGFxData_ThankYouMessageManager_TA_execIsConfigEnabled_Params
 	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
-// Function TAGame.GFxData_OneTimeMainMenuMessage_TA.__GFxData_OneTimeMainMenuMessage_TA__HandleUISaveDataLoaded_0x1
+// Function TAGame.GFxData_OneTimeMainMenuMessage_TA.__GFxData_OneTimeMainMenuMessage_TA__ContinueGating_0x1
 // [0x40040003] 
-struct UGFxData_OneTimeMainMenuMessage_TA_exec__GFxData_OneTimeMainMenuMessage_TA__HandleUISaveDataLoaded_0x1_Params
+struct UGFxData_OneTimeMainMenuMessage_TA_exec__GFxData_OneTimeMainMenuMessage_TA__ContinueGating_0x1_Params
 {
 	class FName                                        instance;                                         // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
 };
@@ -126441,13 +128644,19 @@ struct UGFxData_OneTimeMainMenuMessage_TA_execGetQueue_Params
 };
 
 // Function TAGame.GFxData_OneTimeMainMenuMessage_TA.NotifyMessageDismissed
-// [0x08020003] 
+// [0x08020002] 
 struct UGFxData_OneTimeMainMenuMessage_TA_execNotifyMessageDismissed_Params
 {
 };
 
+// Function TAGame.GFxData_OneTimeMainMenuMessage_TA.SkipDisplay
+// [0x00080003] 
+struct UGFxData_OneTimeMainMenuMessage_TA_execSkipDisplay_Params
+{
+};
+
 // Function TAGame.GFxData_OneTimeMainMenuMessage_TA.TriggerDisplay
-// [0x00020003] 
+// [0x00020002] 
 struct UGFxData_OneTimeMainMenuMessage_TA_execTriggerDisplay_Params
 {
 };
@@ -126465,6 +128674,22 @@ struct UGFxData_OneTimeMainMenuMessage_TA_execHandleItemNotificationsFinished_Pa
 	class UGFxData_MultiItemDrops_TA*                  DropNotifications;                                // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
 };
 
+// Function TAGame.GFxData_OneTimeMainMenuMessage_TA.TryEnterRootMenu
+// [0x00040003] 
+struct UGFxData_OneTimeMainMenuMessage_TA_execTryEnterRootMenu_Params
+{
+	// class UGFxData_MenuStack_TA*                    MenuStack;                                        // 0x0000 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.GFxData_OneTimeMainMenuMessage_TA.HandleTopMenuChanged
+// [0x00040003] 
+struct UGFxData_OneTimeMainMenuMessage_TA_execHandleTopMenuChanged_Params
+{
+	class FName                                        PrevMenu;                                         // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	class FName                                        TopMenu;                                          // 0x0008 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	uint32_t                                           bClearingStack : 1;                               // 0x0010 (0x0004) [0x0000000000000080] [0x00000001] (CPF_Parm)
+};
+
 // Function TAGame.GFxData_OneTimeMainMenuMessage_TA.HandleUIStateChanged
 // [0x00040003] 
 struct UGFxData_OneTimeMainMenuMessage_TA_execHandleUIStateChanged_Params
@@ -126473,20 +128698,27 @@ struct UGFxData_OneTimeMainMenuMessage_TA_execHandleUIStateChanged_Params
 	uint8_t                                            UIState;                                          // 0x0008 (0x0001) [0x0000000000000080] (CPF_Parm)    
 };
 
+// Function TAGame.GFxData_OneTimeMainMenuMessage_TA.IsAtRootMenu
+// [0x00080003] 
+struct UGFxData_OneTimeMainMenuMessage_TA_execIsAtRootMenu_Params
+{
+	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// class AGameInfo_GFxMenu_TA*                     GFxMenu;                                          // 0x0008 (0x0008) [0x0000000000000000]               
+	// class UGFxData_MenuStack_TA*                    MenuStack;                                        // 0x0010 (0x0008) [0x0000000000000000]               
+};
+
 // Function TAGame.GFxData_OneTimeMainMenuMessage_TA.HandleFTEComplete
 // [0x00040003] 
 struct UGFxData_OneTimeMainMenuMessage_TA_execHandleFTEComplete_Params
 {
-	// class AGameInfo_GFxMenu_TA*                     GFxMenu;                                          // 0x0000 (0x0008) [0x0000000000000000]               
+	// class UGFxData_MenuStack_TA*                    MenuStack;                                        // 0x0000 (0x0008) [0x0000000000000000]               
 	// class UGFxData_MultiItemDrops_TA*               DropNotifications;                                // 0x0008 (0x0008) [0x0000000000000000]               
 };
 
 // Function TAGame.GFxData_OneTimeMainMenuMessage_TA.HandleUISaveDataLoaded
-// [0x00040003] 
+// [0x00080002] 
 struct UGFxData_OneTimeMainMenuMessage_TA_execHandleUISaveDataLoaded_Params
 {
-	// class UFirstTimeExperienceManager_TA*           FTEManager;                                       // 0x0000 (0x0008) [0x0000000000000000]               
-	// class FName                                     GroupName;                                        // 0x0008 (0x0008) [0x0000000000000000]               
 };
 
 // Function TAGame.GFxData_OneTimeMainMenuMessage_TA.HandleSaveManagerLoaded
@@ -126505,6 +128737,20 @@ struct UGFxData_OneTimeMainMenuMessage_TA_execIsConfigEnabled_Params
 	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
+// Function TAGame.GFxData_OneTimeMainMenuMessage_TA.ContinueGating
+// [0x00080003] 
+struct UGFxData_OneTimeMainMenuMessage_TA_execContinueGating_Params
+{
+	// class UFirstTimeExperienceManager_TA*           FTEManager;                                       // 0x0000 (0x0008) [0x0000000000000000]               
+	// class FName                                     GroupName;                                        // 0x0008 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.GFxData_OneTimeMainMenuMessage_TA.RestartGating
+// [0x00080003] 
+struct UGFxData_OneTimeMainMenuMessage_TA_execRestartGating_Params
+{
+};
+
 // Function TAGame.GFxData_OneTimeMainMenuMessage_TA.HandlePsyNetConnected
 // [0x00080002] 
 struct UGFxData_OneTimeMainMenuMessage_TA_execHandlePsyNetConnected_Params
@@ -126518,10 +128764,31 @@ struct UGFxData_OneTimeMainMenuMessage_TA_execOnMainMenuAddedToStageComplete_Par
 {
 };
 
+// Function TAGame.GFxData_OneTimeMainMenuMessage_TA.GetUISavedValues
+// [0x00080003] 
+struct UGFxData_OneTimeMainMenuMessage_TA_execGetUISavedValues_Params
+{
+	class UUISavedValues_TA*                           ReturnValue;                                      // 0x0000 (0x0008) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.GFxData_OneTimeMainMenuMessage_TA.OnRemoved
+// [0x400080802] 
+struct UGFxData_OneTimeMainMenuMessage_TA_eventOnRemoved_Params
+{
+	// class UOneTimeMainMenuMessageQueue_TA*          Queue;                                            // 0x0000 (0x0008) [0x0000000000000000]               
+};
+
 // Function TAGame.OneTimeMainMenuMessageQueue_TA.PromoteNext
 // [0x00040003] 
 struct UOneTimeMainMenuMessageQueue_TA_execPromoteNext_Params
 {
+};
+
+// Function TAGame.OneTimeMainMenuMessageQueue_TA.Withdraw
+// [0x00020003] 
+struct UOneTimeMainMenuMessageQueue_TA_execWithdraw_Params
+{
+	class UGFxData_OneTimeMainMenuMessage_TA*          Message;                                          // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
 };
 
 // Function TAGame.OneTimeMainMenuMessageQueue_TA.NotifyDismissed
@@ -128668,6 +130935,13 @@ struct AGRI_TA_eventPostBeginPlay_Params
 {
 };
 
+// Function TAGame.GRI_TA.ReplicatedEvent
+// [0x400020902] 
+struct AGRI_TA_eventReplicatedEvent_Params
+{
+	class FName                                        VarName;                                          // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+};
+
 // Function TAGame.GFxData_DemoSpawnSelection_TA.HandleDemoSpawnDataChanged
 // [0x00080003] 
 struct UGFxData_DemoSpawnSelection_TA_execHandleDemoSpawnDataChanged_Params
@@ -128757,6 +131031,24 @@ struct AGFxHUD_Soccar_TA_execHandleBallExploded_Params
 {
 	class ABall_TA*                                    Ball;                                             // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
 	// class UProductAsset_GoalExplosion_TA*           GoalExplosion;                                    // 0x0008 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.GFxHUD_Soccar_TA.HandleMatchEndReasonChanged
+// [0x00040003] 
+struct AGFxHUD_Soccar_TA_execHandleMatchEndReasonChanged_Params
+{
+};
+
+// Function TAGame.GFxHUD_Soccar_TA.HandleMatchPointTeamChanged
+// [0x00040003] 
+struct AGFxHUD_Soccar_TA_execHandleMatchPointTeamChanged_Params
+{
+};
+
+// Function TAGame.GFxHUD_Soccar_TA.HandleMercyGoalDifferenceChanged
+// [0x00040003] 
+struct AGFxHUD_Soccar_TA_execHandleMercyGoalDifferenceChanged_Params
+{
 };
 
 // Function TAGame.GFxHUD_Soccar_TA.HandleThistleMatch
@@ -129407,6 +131699,421 @@ struct UGFxData_HonorDuel_TA_execHandlePsyNetConnected_Params
 // Function TAGame.GFxData_HonorDuel_TA.OnShellSet
 // [0x400080802] 
 struct UGFxData_HonorDuel_TA_eventOnShellSet_Params
+{
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.__bRemediationActionable__ChangeNotifyFunc
+// [0x00000000] 
+struct UGFxData_PolicyRemediation_TA_exec__bRemediationActionable__ChangeNotifyFunc_Params
+{
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.__bPolicyRestricted__ChangeNotifyFunc
+// [0x00000000] 
+struct UGFxData_PolicyRemediation_TA_exec__bPolicyRestricted__ChangeNotifyFunc_Params
+{
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.GetRemediationSettingsData
+// [0x08820003] 
+struct UGFxData_PolicyRemediation_TA_execGetRemediationSettingsData_Params
+{
+	struct FRemediationSettingsData                    ReturnValue;                                      // 0x0000 (0x0020) [0x0001000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+	// struct FRemediationSettingsData                 Data;                                             // 0x0020 (0x0020) [0x0001000000400000] (CPF_NeedCtorLink)
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.GetRemediationModalData
+// [0x08820003] 
+struct UGFxData_PolicyRemediation_TA_execGetRemediationModalData_Params
+{
+	struct FRemediationModalData                       ReturnValue;                                      // 0x0000 (0x0100) [0x0001000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+	// struct FRemediationModalData                    Data;                                             // 0x0100 (0x0100) [0x0001000000400000] (CPF_NeedCtorLink)
+	// class FString                                   NoneCoalescing_0x1;                               // 0x0200 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.RequestNewRemediationCode
+// [0x08020003] 
+struct UGFxData_PolicyRemediation_TA_execRequestNewRemediationCode_Params
+{
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.OnRemediationModalDismiss
+// [0x08020003] 
+struct UGFxData_PolicyRemediation_TA_execOnRemediationModalDismiss_Params
+{
+	uint32_t                                           bUserClosed : 1;                                  // 0x0000 (0x0004) [0x0001000000000080] [0x00000001] (CPF_Parm)
+	// class UEOSPermissions_TA*                       Permissions;                                      // 0x0008 (0x0008) [0x0000000000000000]               
+	// uint32_t                                        bRestricted : 1;                                  // 0x0010 (0x0004) [0x0000000000000000] [0x00000001] 
+	// uint32_t                                        bRedeemed : 1;                                    // 0x0014 (0x0004) [0x0000000000000000] [0x00000001] 
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.SetRemediationEntryPoint
+// [0x08020003] 
+struct UGFxData_PolicyRemediation_TA_execSetRemediationEntryPoint_Params
+{
+	class FString                                      EntryPoint;                                       // 0x0000 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.OpenRemediation
+// [0x08020003] 
+struct UGFxData_PolicyRemediation_TA_execOpenRemediation_Params
+{
+	// class UEOSPermissions_TA*                       Permissions;                                      // 0x0000 (0x0008) [0x0000000000000000]               
+	// uint8_t                                         method;                                           // 0x0008 (0x0001) [0x0000000000000000]               
+	// class FString                                   URL;                                              // 0x0010 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class FString                                   NoneCoalescing_0x1;                               // 0x0020 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	// int32_t                                         QueryStart;                                       // 0x0030 (0x0004) [0x0000000000000000]               
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.DevShowRollingCode
+// [0x00020003] 
+struct UGFxData_PolicyRemediation_TA_execDevShowRollingCode_Params
+{
+	class FString                                      Code;                                             // 0x0000 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	class FString                                      URL;                                              // 0x0010 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	int32_t                                            Seconds;                                          // 0x0020 (0x0004) [0x0001000000000080] (CPF_Parm)    
+	uint8_t                                            CodeState;                                        // 0x0024 (0x0001) [0x0001000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.FormatRollingCode
+// [0x00022003] 
+struct UGFxData_PolicyRemediation_TA_execFormatRollingCode_Params
+{
+	class FString                                      Code;                                             // 0x0000 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	class FString                                      ReturnValue;                                      // 0x0010 (0x0010) [0x0001000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.OnRemediationModalDataChanged
+// [0x10040003] 
+struct UGFxData_PolicyRemediation_TA_execOnRemediationModalDataChanged_Params
+{
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.GetRollingCodeSecondsLeft
+// [0x00040003] 
+struct UGFxData_PolicyRemediation_TA_execGetRollingCodeSecondsLeft_Params
+{
+	int32_t                                            ReturnValue;                                      // 0x0000 (0x0004) [0x0001000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.SetRollingCode
+// [0x00044003] 
+struct UGFxData_PolicyRemediation_TA_execSetRollingCode_Params
+{
+	uint8_t                                            CodeState;                                        // 0x0000 (0x0001) [0x0001000000000080] (CPF_Parm)    
+	uint8_t                                          padding0[3];                                      // 0x0001 (0x0003) PADDING TO SUPPORT 1 BYTE ALIGNMENT
+	int32_t                                            Seconds;                                          // 0x0004 (0x0004) [0x0001000000000080] (CPF_Parm)    
+	uint32_t                                           bAllPlatforms : 1;                                // 0x0008 (0x0004) [0x0001000000000090] [0x00000001] (CPF_OptionalParm | CPF_Parm)
+	// float                                           NewExpiresAt;                                     // 0x000C (0x0004) [0x0000000000000000]               
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.DrawQRCode
+// [0x00040003] 
+struct UGFxData_PolicyRemediation_TA_execDrawQRCode_Params
+{
+	class FString                                      URL;                                              // 0x0000 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	// int32_t                                         QRVersion;                                        // 0x0010 (0x0004) [0x0000000000000000]               
+	// class FString                                   NoneCoalescing_0x1;                               // 0x0018 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	// class UTexture*                                 NoneCoalescing_0x2;                               // 0x0028 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.ShowRemediationUrl
+// [0x00040003] 
+struct UGFxData_PolicyRemediation_TA_execShowRemediationUrl_Params
+{
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.HandleSessionUpdated
+// [0x00040003] 
+struct UGFxData_PolicyRemediation_TA_execHandleSessionUpdated_Params
+{
+	class UPolicyRemediationSession_TA*                Session;                                          // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	// class FString                                   Code;                                             // 0x0008 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class FString                                   URL;                                              // 0x0018 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// uint32_t                                        bRedeemed : 1;                                    // 0x0028 (0x0004) [0x0000000000000000] [0x00000001] 
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.StopPolicyRemediationSession
+// [0x00040003] 
+struct UGFxData_PolicyRemediation_TA_execStopPolicyRemediationSession_Params
+{
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.StartPolicyRemediationSession
+// [0x00040003] 
+struct UGFxData_PolicyRemediation_TA_execStartPolicyRemediationSession_Params
+{
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.HandleEpicConfigSet
+// [0x00040003] 
+struct UGFxData_PolicyRemediation_TA_execHandleEpicConfigSet_Params
+{
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.HandlePlayerPermissionsChanged
+// [0x00044003] 
+struct UGFxData_PolicyRemediation_TA_execHandlePlayerPermissionsChanged_Params
+{
+	uint8_t                                            Status;                                           // 0x0000 (0x0001) [0x0001000000000090] (CPF_OptionalParm | CPF_Parm)
+	// class UEOSPermissions_TA*                       Permissions;                                      // 0x0008 (0x0008) [0x0000000000000000]               
+	// class FString                                   CachedUrl;                                        // 0x0010 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class FString                                   NewURL;                                           // 0x0020 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class FString                                   NoneCoalescing_0x1;                               // 0x0030 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// uint32_t                                        bNewActionable : 1;                               // 0x0040 (0x0004) [0x0000000000000000] [0x00000001] 
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.HandleGameplaySaveSet
+// [0x00040003] 
+struct UGFxData_PolicyRemediation_TA_execHandleGameplaySaveSet_Params
+{
+	class UProfileGameplaySave_TA*                     GameplaySave;                                     // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.ShouldTriggerIntroModal
+// [0x00040003] 
+struct UGFxData_PolicyRemediation_TA_execShouldTriggerIntroModal_Params
+{
+	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// class UProfileGameplaySave_TA*                  GameplaySave;                                     // 0x0008 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.ShowIntroModal
+// [0x00020003] 
+struct UGFxData_PolicyRemediation_TA_execShowIntroModal_Params
+{
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.GetSession
+// [0x00040003] 
+struct UGFxData_PolicyRemediation_TA_execGetSession_Params
+{
+	class UPolicyRemediationSession_TA*                ReturnValue;                                      // 0x0000 (0x0008) [0x0001000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.GetCaptureProtection
+// [0x00040003] 
+struct UGFxData_PolicyRemediation_TA_execGetCaptureProtection_Params
+{
+	class UCaptureProtection_X*                        ReturnValue;                                      // 0x0000 (0x0008) [0x0001000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.GetPolicyMetrics
+// [0x00040003] 
+struct UGFxData_PolicyRemediation_TA_execGetPolicyMetrics_Params
+{
+	class UPolicyRemediationMetrics_TA*                ReturnValue;                                      // 0x0000 (0x0008) [0x0001000004000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_EditInline)
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.OnShowIntroModal
+// [0x10040003] 
+struct UGFxData_PolicyRemediation_TA_execOnShowIntroModal_Params
+{
+	// class UProfileGameplaySave_TA*                  GameplaySave;                                     // 0x0000 (0x0008) [0x0000000000000000]               
+	// uint32_t                                        bPreviouslyIssued : 1;                            // 0x0008 (0x0004) [0x0000000000000000] [0x00000001] 
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.HandleMainMenuAddedToStage
+// [0x00040003] 
+struct UGFxData_PolicyRemediation_TA_execHandleMainMenuAddedToStage_Params
+{
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.OnRemoved
+// [0x400080802] 
+struct UGFxData_PolicyRemediation_TA_eventOnRemoved_Params
+{
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.OnShellSet
+// [0x400080802] 
+struct UGFxData_PolicyRemediation_TA_eventOnShellSet_Params
+{
+	// class UEOSPermissions_TA*                       Permissions;                                      // 0x0000 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.ApplyFlipSideConfig
+// [0x20020003] 
+struct UGFxData_FlipSideManager_TA_execApplyFlipSideConfig_Params
+{
+	class UFlipSideConfig_TA*                          InConfigData;                                     // 0x0000 (0x0008) [0x0001400000000080] (CPF_Parm)    
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.DevSimulateNewContentVersion
+// [0x00020003] 
+struct UGFxData_FlipSideManager_TA_execDevSimulateNewContentVersion_Params
+{
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.ClearShownState
+// [0x00024003] 
+struct UGFxData_FlipSideManager_TA_execClearShownState_Params
+{
+	uint32_t                                           bApplyConfigData : 1;                             // 0x0000 (0x0004) [0x0001000000000090] [0x00000001] (CPF_OptionalParm | CPF_Parm)
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.HandleConfigChanged
+// [0x20020003] 
+struct UGFxData_FlipSideManager_TA_execHandleConfigChanged_Params
+{
+	class UFlipSideConfig_TA*                          InConfigData;                                     // 0x0000 (0x0008) [0x0001400000000080] (CPF_Parm)    
+	// uint32_t                                        bModalContentChanged : 1;                         // 0x0008 (0x0004) [0x0000000000000000] [0x00000001] 
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.NotifyGarageDismissed
+// [0x08020003] 
+struct UGFxData_FlipSideManager_TA_execNotifyGarageDismissed_Params
+{
+	// int32_t                                         SavedVersion;                                     // 0x0000 (0x0004) [0x0000000000000000]               
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.CreateGarageRow
+// [0x00040003] 
+struct UGFxData_FlipSideManager_TA_execCreateGarageRow_Params
+{
+	class UFlipSideData_TA*                            FlipSideData;                                     // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.QueueGarageRow
+// [0x00040003] 
+struct UGFxData_FlipSideManager_TA_execQueueGarageRow_Params
+{
+	class UFlipSideData_TA*                            FlipSideData;                                     // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	// class UAsyncTask*                               ImagesTask;                                       // 0x0008 (0x0008) [0x0000000000000000]               
+	// class U__GFxData_FlipSideManager_TA__QueueGarageRow_0x1* _0x1;                                             // 0x0010 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.CreateRow
+// [0x00040003] 
+struct UGFxData_FlipSideManager_TA_execCreateRow_Params
+{
+	class UFlipSideData_TA*                            FlipSideData;                                     // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	// class UGFxData_FlipSideData_TA*                 GFxFlipSideData;                                  // 0x0008 (0x0008) [0x0001000000000000]               
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.HandleMainMenuImagesReady
+// [0x00040003] 
+struct UGFxData_FlipSideManager_TA_execHandleMainMenuImagesReady_Params
+{
+	class UAsyncTask*                                  WaitTask;                                         // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.WatchMainMenuImages
+// [0x00040003] 
+struct UGFxData_FlipSideManager_TA_execWatchMainMenuImages_Params
+{
+	class TArray<class UAsyncTask*>                    PageTasks;                                        // 0x0000 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	// class TArray<class UAsyncTask*>                 Pending;                                          // 0x0010 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class UAsyncTask*                               PageTask;                                         // 0x0020 (0x0008) [0x0000000000000000]               
+	// class U__GFxData_FlipSideManager_TA__WatchMainMenuImages_0x1* _0x1;                                             // 0x0028 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.CreateFlipSideGFXData
+// [0x00040003] 
+struct UGFxData_FlipSideManager_TA_execCreateFlipSideGFXData_Params
+{
+	// uint32_t                                        GarageContentShown : 1;                           // 0x0000 (0x0004) [0x0000000000000000] [0x00000001] 
+	// class TArray<class UAsyncTask*>                 MainMenuTasks;                                    // 0x0008 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class UFlipSideData_TA*                         FlipSideData;                                     // 0x0018 (0x0008) [0x0001000000000000]               
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.InitConfigData
+// [0x00040003] 
+struct UGFxData_FlipSideManager_TA_execInitConfigData_Params
+{
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.ClearFlipSideRows
+// [0x00040003] 
+struct UGFxData_FlipSideManager_TA_execClearFlipSideRows_Params
+{
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.NotifyMessageDismissed
+// [0x408020002] 
+struct UGFxData_FlipSideManager_TA_execNotifyMessageDismissed_Params
+{
+	// int32_t                                         SavedVersion;                                     // 0x0000 (0x0004) [0x0000000000000000]               
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.OnShowMessage
+// [0x410020002] 
+struct UGFxData_FlipSideManager_TA_execOnShowMessage_Params
+{
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.FinishImageWait
+// [0x00040003] 
+struct UGFxData_FlipSideManager_TA_execFinishImageWait_Params
+{
+	class UAsyncTask*                                  WaitTask;                                         // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	bool                                               ReturnValue : 1;                                  // 0x0008 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.HandleAbandonedImagesReady
+// [0x00040003] 
+struct UGFxData_FlipSideManager_TA_execHandleAbandonedImagesReady_Params
+{
+	class UAsyncTask*                                  WaitTask;                                         // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.HandleImagesTimeout
+// [0x00080003] 
+struct UGFxData_FlipSideManager_TA_execHandleImagesTimeout_Params
+{
+	// class U__GFxData_FlipSideManager_TA__HandleImagesTimeout_0x1* _0x1;                                             // 0x0000 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.RequestDisplayModal
+// [0x08020003] 
+struct UGFxData_FlipSideManager_TA_execRequestDisplayModal_Params
+{
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.HandleImagesFailed
+// [0x00040003] 
+struct UGFxData_FlipSideManager_TA_execHandleImagesFailed_Params
+{
+	class UAsyncTask*                                  WaitTask;                                         // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.HandleImagesReady
+// [0x00040003] 
+struct UGFxData_FlipSideManager_TA_execHandleImagesReady_Params
+{
+	class UAsyncTask*                                  WaitTask;                                         // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.AreMainMenuImagesReady
+// [0x00040003] 
+struct UGFxData_FlipSideManager_TA_execAreMainMenuImagesReady_Params
+{
+	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.TriggerDisplay
+// [0x400020002] 
+struct UGFxData_FlipSideManager_TA_execTriggerDisplay_Params
+{
+	// class U__GFxData_FlipSideManager_TA__TriggerDisplay_0x1* _0x1;                                             // 0x0000 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.HandleUISaveDataLoaded
+// [0x400080002] 
+struct UGFxData_FlipSideManager_TA_execHandleUISaveDataLoaded_Params
+{
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.IsConfigEnabled
+// [0x400080002] 
+struct UGFxData_FlipSideManager_TA_execIsConfigEnabled_Params
+{
+	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.OnShellSet
+// [0x400080802] 
+struct UGFxData_FlipSideManager_TA_eventOnShellSet_Params
 {
 };
 
@@ -132561,6 +135268,139 @@ struct UPlayerActivityTracker_TA_eventConstruct_Params
 {
 };
 
+// Function TAGame.PolicyRemediationSession_TA.__PolicyRemediationSession_TA__SendRequest_0x2
+// [0x40040003] 
+struct UPolicyRemediationSession_TA_exec__PolicyRemediationSession_TA__SendRequest_0x2_Params
+{
+	class UWebRequest_X*                               Completed;                                        // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.PolicyRemediationSession_TA.GetPolicyMetrics
+// [0x00040003] 
+struct UPolicyRemediationSession_TA_execGetPolicyMetrics_Params
+{
+	class UPolicyRemediationMetrics_TA*                ReturnValue;                                      // 0x0000 (0x0008) [0x0001000004000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_EditInline)
+};
+
+// Function TAGame.PolicyRemediationSession_TA.ClearTimers
+// [0x00040003] 
+struct UPolicyRemediationSession_TA_execClearTimers_Params
+{
+};
+
+// Function TAGame.PolicyRemediationSession_TA.Finish
+// [0x00040003] 
+struct UPolicyRemediationSession_TA_execFinish_Params
+{
+	uint32_t                                           bInFailed : 1;                                    // 0x0000 (0x0004) [0x0001000000000080] [0x00000001] (CPF_Parm)
+};
+
+// Function TAGame.PolicyRemediationSession_TA.GetPollIntervalSeconds
+// [0x00040003] 
+struct UPolicyRemediationSession_TA_execGetPollIntervalSeconds_Params
+{
+	float                                              ReturnValue;                                      // 0x0000 (0x0004) [0x0001000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.PolicyRemediationSession_TA.HandleRequestFailed
+// [0x00040003] 
+struct UPolicyRemediationSession_TA_execHandleRequestFailed_Params
+{
+	int32_t                                            ResponseCode;                                     // 0x0000 (0x0004) [0x0001000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.PolicyRemediationSession_TA.RenewSession
+// [0x00040003] 
+struct UPolicyRemediationSession_TA_execRenewSession_Params
+{
+};
+
+// Function TAGame.PolicyRemediationSession_TA.HandleResponse
+// [0x00080003] 
+struct UPolicyRemediationSession_TA_execHandleResponse_Params
+{
+	int32_t                                            ResponseCode;                                     // 0x0000 (0x0004) [0x0001000000000080] (CPF_Parm)    
+	uint8_t                                          padding0[4];                                      // 0x0004 (0x0004) PADDING TO SUPPORT 1 BYTE ALIGNMENT
+	class FString                                      Body;                                             // 0x0008 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	// class UPolicyRemediationSessionResponse_TA*     NewResponse;                                      // 0x0018 (0x0008) [0x0001000000000000]               
+	// uint32_t                                        bWasCreate : 1;                                   // 0x0020 (0x0004) [0x0000000000000000] [0x00000001] 
+	// uint8_t                                         NewState;                                         // 0x0024 (0x0001) [0x0000000000000000]               
+};
+
+// Function TAGame.PolicyRemediationSession_TA.HandleRequestTimeout
+// [0x00080003] 
+struct UPolicyRemediationSession_TA_execHandleRequestTimeout_Params
+{
+};
+
+// Function TAGame.PolicyRemediationSession_TA.SendRequest
+// [0x00880002] 
+struct UPolicyRemediationSession_TA_execSendRequest_Params
+{
+	class FString                                      Verb;                                             // 0x0000 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	class FString                                      URL;                                              // 0x0010 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	class FString                                      Body;                                             // 0x0020 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	// struct FUniqueNetId                             PlayerNetId;                                      // 0x0030 (0x0048) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class U__PolicyRemediationSession_TA__SendRequest_0x1* _0x1;                                             // 0x0078 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.PolicyRemediationSession_TA.BuildURL
+// [0x00040003] 
+struct UPolicyRemediationSession_TA_execBuildURL_Params
+{
+	class FString                                      Path;                                             // 0x0000 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	class FString                                      ReturnValue;                                      // 0x0010 (0x0010) [0x0001000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+};
+
+// Function TAGame.PolicyRemediationSession_TA.Poll
+// [0x00080003] 
+struct UPolicyRemediationSession_TA_execPoll_Params
+{
+};
+
+// Function TAGame.PolicyRemediationSession_TA.CreateSession
+// [0x00040003] 
+struct UPolicyRemediationSession_TA_execCreateSession_Params
+{
+};
+
+// Function TAGame.PolicyRemediationSession_TA.GetCodeSecondsRemaining
+// [0x00022003] 
+struct UPolicyRemediationSession_TA_execGetCodeSecondsRemaining_Params
+{
+	class FString                                      codeExpiresAt;                                    // 0x0000 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	uint64_t                                           Now;                                              // 0x0010 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	int32_t                                            ReturnValue;                                      // 0x0018 (0x0004) [0x0001000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// uint64_t                                        expiresAt;                                        // 0x0020 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.PolicyRemediationSession_TA.ParseState
+// [0x00022003] 
+struct UPolicyRemediationSession_TA_execParseState_Params
+{
+	class FString                                      InState;                                          // 0x0000 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	uint8_t                                            ReturnValue;                                      // 0x0010 (0x0001) [0x0001000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.PolicyRemediationSession_TA.Cancel
+// [0x00020003] 
+struct UPolicyRemediationSession_TA_execCancel_Params
+{
+};
+
+// Function TAGame.PolicyRemediationSession_TA.Start
+// [0x00020003] 
+struct UPolicyRemediationSession_TA_execStart_Params
+{
+};
+
+// Function TAGame.PolicyRemediationSession_TA.EventSessionUpdated
+// [0x00120001] 
+struct UPolicyRemediationSession_TA_execEventSessionUpdated_Params
+{
+	class UPolicyRemediationSession_TA*                Session;                                          // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+};
+
 // Function TAGame.OnlinePlayerAuthentication_TA.OnLoginSuccessRPC
 // [0x420080002] 
 struct UOnlinePlayerAuthentication_TA_execOnLoginSuccessRPC_Params
@@ -132865,6 +135705,15 @@ struct AAntiCheatMessenger_TA_execHandleIncomingMessagePart_Params
 	// uint32_t                                        bMessageReady : 1;                                // 0x0028 (0x0004) [0x0000000000000000] [0x00000001] 
 	// class TArray<class FString>                     MessageParts;                                     // 0x0030 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
 	// class FString                                   CompleteMessage;                                  // 0x0040 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
+// Function TAGame.AntiCheatMessenger_TA.IsValidMessagePart
+// [0x00022003] 
+struct AAntiCheatMessenger_TA_execIsValidMessagePart_Params
+{
+	int32_t                                            PartNum;                                          // 0x0000 (0x0004) [0x0001000000000080] (CPF_Parm)    
+	int32_t                                            TotalParts;                                       // 0x0004 (0x0004) [0x0001000000000080] (CPF_Parm)    
+	bool                                               ReturnValue : 1;                                  // 0x0008 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
 // Function TAGame.AntiCheatMessenger_TA.SendPendingOutgoingMessage
@@ -135389,12 +138238,19 @@ struct USeqAct_MainMenuSwitch_TA_eventGetObjClassVersion_Params
 	int32_t                                            ReturnValue;                                      // 0x0000 (0x0004) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
+// Function TAGame.SeqAct_MainMenuSwitch_TA.GetMainMenuBackground
+// [0x00022003] 
+struct USeqAct_MainMenuSwitch_TA_execGetMainMenuBackground_Params
+{
+	uint8_t                                            ReturnValue;                                      // 0x0000 (0x0001) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// uint8_t                                         Background;                                       // 0x0001 (0x0001) [0x0000000000000000]               
+	// class UUIConfig_TA*                             UIConfig;                                         // 0x0008 (0x0008) [0x0000000000000000]               
+};
+
 // Function TAGame.SeqAct_MainMenuSwitch_TA.Activated
 // [0x400020802] 
 struct USeqAct_MainMenuSwitch_TA_eventActivated_Params
 {
-	// int32_t                                         OutIndex;                                         // 0x0000 (0x0004) [0x0000000000000000]               
-	// class UUIConfig_TA*                             UIConfig;                                         // 0x0008 (0x0008) [0x0000000000000000]               
 };
 
 // Function TAGame.SeqAct_MatchCountdown_TA.HandleCountdown
@@ -135578,7 +138434,8 @@ struct USeqAct_SetPostProcess_TA_eventActivated_Params
 	// class UObject*                                  O;                                                // 0x0000 (0x0008) [0x0000000000000000]               
 	// class UPostProcessChain*                        Chain;                                            // 0x0008 (0x0008) [0x0000000000000000]               
 	// int32_t                                         ChainIdx;                                         // 0x0010 (0x0004) [0x0000000000000000]               
-	// class APlayerControllerBase_TA*                 PC;                                               // 0x0018 (0x0008) [0x0000000000000000]               
+	// class AShowroomLook_TA*                         Showroom;                                         // 0x0018 (0x0008) [0x0000000000000000]               
+	// class APlayerControllerBase_TA*                 PC;                                               // 0x0020 (0x0008) [0x0000000000000000]               
 };
 
 // Function TAGame.SeqAct_SetReplayCamera_TA.Activated
@@ -137749,6 +140606,14 @@ struct U__MatchStatsExporter_TA__UpdateGameEventState_0x1_exec__MatchStatsExport
 	bool                                               ReturnValue : 1;                                  // 0x0008 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
+// Function TAGame.__AerialTargetsSave_TA__FindRun_0x1.__AerialTargetsSave_TA__FindRun_0x1
+// [0x00020003] 
+struct U__AerialTargetsSave_TA__FindRun_0x1_exec__AerialTargetsSave_TA__FindRun_0x1_Params
+{
+	struct FMapBestRun                                 P;                                                // 0x0000 (0x0010) [0x0001000000000080] (CPF_Parm)    
+	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
 // Function TAGame.AntiCheatMetrics_TA.MatchTerminated
 // [0x00020003] 
 struct UAntiCheatMetrics_TA_execMatchTerminated_Params
@@ -137797,69 +140662,88 @@ struct U__AntiCheatMessenger_TA__HandleIncomingMessagePart_0x1_exec__AntiCheatMe
 	bool                                               ReturnValue : 1;                                  // 0x0018 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
-// Function TAGame.__HonorDuelStatusSync_TA__GetStatus_0x1.__HonorDuelStatusSync_TA__GetStatus_0x1
+// Function TAGame.MannfieldReflectionActor_TA.Destroyed
+// [0x400020902] 
+struct AMannfieldReflectionActor_TA_eventDestroyed_Params
+{
+};
+
+// Function TAGame.MannfieldReflectionActor_TA.Tick
+// [0x400020902] 
+struct AMannfieldReflectionActor_TA_eventTick_Params
+{
+	float                                              DeltaTime;                                        // 0x0000 (0x0004) [0x0000000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.MannfieldReflectionActor_TA.PostBeginPlay
+// [0x400020902] 
+struct AMannfieldReflectionActor_TA_eventPostBeginPlay_Params
+{
+	// class TArray<class UTexture2D*>                 Faces;                                            // 0x0000 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// int32_t                                         FaceIdx;                                          // 0x0010 (0x0004) [0x0000000000000000]               
+};
+
+// Function TAGame.FlipSideData_TA.__FlipSideData_TA__Init_0x2
+// [0x40040003] 
+struct UFlipSideData_TA_exec__FlipSideData_TA__Init_0x2_Params
+{
+	class UTexture2DDynamic*                           SyncedTexture;                                    // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.FlipSideData_TA.__FlipSideData_TA__Init_0x1
+// [0x40040003] 
+struct UFlipSideData_TA_exec__FlipSideData_TA__Init_0x1_Params
+{
+	class UTexture2DDynamic*                           SyncedTexture;                                    // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.FlipSideData_TA.Init
+// [0x00020002] 
+struct UFlipSideData_TA_execInit_Params
+{
+	class UAsyncTask*                                  ReturnValue;                                      // 0x0000 (0x0008) [0x0001000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// class UWebImageCache_X*                         WebImageCache;                                    // 0x0008 (0x0008) [0x0000000000000000]               
+	// class TArray<class UAsyncTask*>                 Tasks;                                            // 0x0010 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class UAsyncTask*                               BackgroundTask;                                   // 0x0020 (0x0008) [0x0000000000000000]               
+	// class UAsyncTask*                               DetailIconTask;                                   // 0x0028 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.__GFxData_FlipSideManager_TA__QueueGarageRow_0x1.__GFxData_FlipSideManager_TA__QueueGarageRow_0x1
 // [0x00020003] 
-struct U__HonorDuelStatusSync_TA__GetStatus_0x1_exec__HonorDuelStatusSync_TA__GetStatus_0x1_Params
+struct U__GFxData_FlipSideManager_TA__QueueGarageRow_0x1_exec__GFxData_FlipSideManager_TA__QueueGarageRow_0x1_Params
 {
-	struct FPlayerStatus                               P;                                                // 0x0000 (0x0068) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	bool                                               ReturnValue : 1;                                  // 0x0068 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
-// Function TAGame.__HonorDuelStatusSync_TA__SetStatus_0x1.__HonorDuelStatusSync_TA__SetStatus_0x1
+// Function TAGame.GFxData_FlipSideData_TA.Init
 // [0x00020003] 
-struct U__HonorDuelStatusSync_TA__SetStatus_0x1_exec__HonorDuelStatusSync_TA__SetStatus_0x1_Params
+struct UGFxData_FlipSideData_TA_execInit_Params
 {
-	struct FPlayerStatus                               P;                                                // 0x0000 (0x0068) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	bool                                               ReturnValue : 1;                                  // 0x0068 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	class UFlipSideData_TA*                            FlipSideData;                                     // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
 };
 
-// Function TAGame.__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1.__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1
+// Function TAGame.__GFxData_FlipSideManager_TA__WatchMainMenuImages_0x1.__GFxData_FlipSideManager_TA__WatchMainMenuImages_0x1
 // [0x00020003] 
-struct U__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1_exec__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1_Params
+struct U__GFxData_FlipSideManager_TA__WatchMainMenuImages_0x1_exec__GFxData_FlipSideManager_TA__WatchMainMenuImages_0x1_Params
 {
-	struct FPlayerStatus                               P;                                                // 0x0000 (0x0068) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	bool                                               ReturnValue : 1;                                  // 0x0068 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
-// Function TAGame.RPC_GetPlayerStatus_TA.OnSuccess
-// [0x400880802] 
-struct URPC_GetPlayerStatus_TA_eventOnSuccess_Params
-{
-	// struct FPlayerStatus                            Status;                                           // 0x0000 (0x0068) [0x0010000000400000] (CPF_NeedCtorLink)
-	// int32_t                                         ForEachRefIndex_0x1;                              // 0x0068 (0x0004) [0x0000000000000000]               
-	// class FString                                   StatusString;                                     // 0x0070 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-};
-
-// Function TAGame.RPC_GetPlayerStatus_TA.SetPlayerIDs
+// Function TAGame.__GFxData_FlipSideManager_TA__HandleImagesTimeout_0x1.__GFxData_FlipSideManager_TA__HandleImagesTimeout_0x1
 // [0x00020003] 
-struct URPC_GetPlayerStatus_TA_execSetPlayerIDs_Params
+struct U__GFxData_FlipSideManager_TA__HandleImagesTimeout_0x1_exec__GFxData_FlipSideManager_TA__HandleImagesTimeout_0x1_Params
 {
-	class TArray<struct FUniqueNetId>                  InIds;                                            // 0x0000 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	class URPC_GetPlayerStatus_TA*                     ReturnValue;                                      // 0x0010 (0x0008) [0x0001000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
-// Function TAGame.__HonorDuelStatusSync_TA__HasStatus_0x1.__HonorDuelStatusSync_TA__HasStatus_0x1
+// Function TAGame.__GFxData_FlipSideManager_TA__TriggerDisplay_0x1.__GFxData_FlipSideManager_TA__TriggerDisplay_0x2
 // [0x00020003] 
-struct U__HonorDuelStatusSync_TA__HasStatus_0x1_exec__HonorDuelStatusSync_TA__HasStatus_0x1_Params
+struct U__GFxData_FlipSideManager_TA__TriggerDisplay_0x1_exec__GFxData_FlipSideManager_TA__TriggerDisplay_0x2_Params
 {
-	struct FPlayerStatus                               P;                                                // 0x0000 (0x0068) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	bool                                               ReturnValue : 1;                                  // 0x0068 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	class UError*                                      ImageError;                                       // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
 };
 
-// Function TAGame.__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1.__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1
+// Function TAGame.__GFxData_FlipSideManager_TA__TriggerDisplay_0x1.__GFxData_FlipSideManager_TA__TriggerDisplay_0x1
 // [0x00020003] 
-struct U__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1_exec__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1_Params
+struct U__GFxData_FlipSideManager_TA__TriggerDisplay_0x1_exec__GFxData_FlipSideManager_TA__TriggerDisplay_0x1_Params
 {
-	struct FPlayerStatus                               P;                                                // 0x0000 (0x0068) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	bool                                               ReturnValue : 1;                                  // 0x0068 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-};
-
-// Function TAGame.ProductStat_CrossbarHits_TA.OnStatEvent
-// [0x400084002] 
-struct UProductStat_CrossbarHits_TA_execOnStatEvent_Params
-{
-	class UStatEvent_TA*                               StatEvent;                                        // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
-	int32_t                                            Count;                                            // 0x0008 (0x0004) [0x0001000000000090] (CPF_OptionalParm | CPF_Parm)
 };
 
 // Function TAGame.HonorDuelMatchNotification_TA.ClickDeny
@@ -137933,11 +140817,101 @@ struct U__GFxData_HonorDuel_TA__HandleHonorDuelMatchStarted_0x1_exec__GFxData_Ho
 	bool                                               ReturnValue : 1;                                  // 0x0008 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
+// Function TAGame.__HonorDuelStatusSync_TA__GetStatus_0x1.__HonorDuelStatusSync_TA__GetStatus_0x1
+// [0x00020003] 
+struct U__HonorDuelStatusSync_TA__GetStatus_0x1_exec__HonorDuelStatusSync_TA__GetStatus_0x1_Params
+{
+	struct FPlayerStatus                               P;                                                // 0x0000 (0x0068) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0068 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1.__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1
+// [0x00020003] 
+struct U__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1_exec__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1_Params
+{
+	struct FPlayerStatus                               P;                                                // 0x0000 (0x0068) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0068 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.RPC_GetPlayerStatus_TA.OnSuccess
+// [0x400880802] 
+struct URPC_GetPlayerStatus_TA_eventOnSuccess_Params
+{
+	// struct FPlayerStatus                            Status;                                           // 0x0000 (0x0068) [0x0010000000400000] (CPF_NeedCtorLink)
+	// int32_t                                         ForEachRefIndex_0x1;                              // 0x0068 (0x0004) [0x0000000000000000]               
+	// class FString                                   StatusString;                                     // 0x0070 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
+// Function TAGame.RPC_GetPlayerStatus_TA.SetPlayerIDs
+// [0x00020003] 
+struct URPC_GetPlayerStatus_TA_execSetPlayerIDs_Params
+{
+	class TArray<struct FUniqueNetId>                  InIds;                                            // 0x0000 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	class URPC_GetPlayerStatus_TA*                     ReturnValue;                                      // 0x0010 (0x0008) [0x0001000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.__HonorDuelStatusSync_TA__SetStatus_0x1.__HonorDuelStatusSync_TA__SetStatus_0x1
+// [0x00020003] 
+struct U__HonorDuelStatusSync_TA__SetStatus_0x1_exec__HonorDuelStatusSync_TA__SetStatus_0x1_Params
+{
+	struct FPlayerStatus                               P;                                                // 0x0000 (0x0068) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0068 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.__HonorDuelStatusSync_TA__HasStatus_0x1.__HonorDuelStatusSync_TA__HasStatus_0x1
+// [0x00020003] 
+struct U__HonorDuelStatusSync_TA__HasStatus_0x1_exec__HonorDuelStatusSync_TA__HasStatus_0x1_Params
+{
+	struct FPlayerStatus                               P;                                                // 0x0000 (0x0068) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0068 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1.__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1
+// [0x00020003] 
+struct U__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1_exec__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1_Params
+{
+	struct FPlayerStatus                               P;                                                // 0x0000 (0x0068) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0068 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.ProductStat_CrossbarHits_TA.OnStatEvent
+// [0x400084002] 
+struct UProductStat_CrossbarHits_TA_execOnStatEvent_Params
+{
+	class UStatEvent_TA*                               StatEvent;                                        // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	int32_t                                            Count;                                            // 0x0008 (0x0004) [0x0001000000000090] (CPF_OptionalParm | CPF_Parm)
+};
+
+// Function TAGame.__PolicyRemediationSession_TA__SendRequest_0x1.____PolicyRemediationSession_TA__SendRequest_0x1____PolicyRemediationSession_TA__SendRequest_0x1_0x1
+// [0x40040003] 
+struct U__PolicyRemediationSession_TA__SendRequest_0x1_exec____PolicyRemediationSession_TA__SendRequest_0x1____PolicyRemediationSession_TA__SendRequest_0x1_0x1_Params
+{
+	class UWebRequest_X*                               Completed;                                        // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.__PolicyRemediationSession_TA__SendRequest_0x1.__PolicyRemediationSession_TA__SendRequest_0x1
+// [0x00020003] 
+struct U__PolicyRemediationSession_TA__SendRequest_0x1_exec__PolicyRemediationSession_TA__SendRequest_0x1_Params
+{
+	uint32_t                                           bSuccess : 1;                                     // 0x0000 (0x0004) [0x0001000000000080] [0x00000001] (CPF_Parm)
+	uint8_t                                          padding0[4];                                      // 0x0004 (0x0004) PADDING TO SUPPORT 1 BYTE ALIGNMENT
+	class FString                                      EpicAuthTicket;                                   // 0x0008 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	// class UWebRequest_X*                            Request;                                          // 0x0018 (0x0008) [0x0000000000000000]               
+};
+
 // Function TAGame.__SpecialEvent_TA__SyncImageForIndex_0x1.__SpecialEvent_TA__SyncImageForIndex_0x1
 // [0x00020003] 
 struct U__SpecialEvent_TA__SyncImageForIndex_0x1_exec__SpecialEvent_TA__SyncImageForIndex_0x1_Params
 {
 	class UTexture2DDynamic*                           Texture;                                          // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1.____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1
+// [0x00020003] 
+struct U____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1_exec____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1_Params
+{
+	struct FPersonaDataId                              C;                                                // 0x0000 (0x0058) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0058 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
 // Function TAGame.__Ball_Blade_TA__UpdateTargetCar_0x5.__Ball_Blade_TA__UpdateTargetCar_0x5
@@ -137954,6 +140928,266 @@ struct U__Ball_Blade_TA__MoveGrabbedPRIAfterGrabber_0x1_exec__Ball_Blade_TA__Mov
 {
 	class APRI_TA*                                     P;                                                // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
 	bool                                               ReturnValue : 1;                                  // 0x0008 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.AerialTargetSpawner_TA.IsPlacementClear
+// [0x00840003] 
+struct AAerialTargetSpawner_TA_execIsPlacementClear_Params
+{
+	struct FVector                                     TestLocation;                                     // 0x0000 (0x000C) [0x0001000000000080] (CPF_Parm)    
+	bool                                               ReturnValue : 1;                                  // 0x000C (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// struct FVector                                  TestExtent;                                       // 0x0010 (0x000C) [0x0000000000000000]               
+	// struct FVector                                  TraceFrom;                                        // 0x001C (0x000C) [0x0000000000000000]               
+};
+
+// Function TAGame.AerialTargetSpawner_TA.IsWithinSpawnHeights
+// [0x00040003] 
+struct AAerialTargetSpawner_TA_execIsWithinSpawnHeights_Params
+{
+	struct FVector                                     TestLocation;                                     // 0x0000 (0x000C) [0x0001000000000080] (CPF_Parm)    
+	float                                              MaxSpawnHeight;                                   // 0x000C (0x0004) [0x0001000000000080] (CPF_Parm)    
+	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// float                                           Height;                                           // 0x0014 (0x0004) [0x0000000000000000]               
+};
+
+// Function TAGame.AerialTargetSpawner_TA.IsInsideField
+// [0x00840003] 
+struct AAerialTargetSpawner_TA_execIsInsideField_Params
+{
+	struct FVector                                     TestLocation;                                     // 0x0000 (0x000C) [0x0001000000000080] (CPF_Parm)    
+	struct FVector                                     Extent;                                           // 0x000C (0x000C) [0x0001000000000080] (CPF_Parm)    
+	bool                                               ReturnValue : 1;                                  // 0x0018 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// struct FVector                                  LocalOffset;                                      // 0x001C (0x000C) [0x0000000000000000]               
+};
+
+// Function TAGame.AerialTargetSpawner_TA.FindPlacementAnywhere
+// [0x00C40003] 
+struct AAerialTargetSpawner_TA_execFindPlacementAnywhere_Params
+{
+	struct FVector                                     OutLocation;                                      // 0x0000 (0x000C) [0x0001000000000180] (CPF_Parm | CPF_OutParm)
+	struct FVector                                     Extent;                                           // 0x000C (0x000C) [0x0001000000000080] (CPF_Parm)    
+	float                                              MaxSpawnHeight;                                   // 0x0018 (0x0004) [0x0001000000000080] (CPF_Parm)    
+	bool                                               ReturnValue : 1;                                  // 0x001C (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// int32_t                                         Attempt;                                          // 0x0020 (0x0004) [0x0000000000000000]               
+	// struct FVector                                  LocalOffset;                                      // 0x0024 (0x000C) [0x0000000000000000]               
+	// struct FVector                                  Candidate;                                        // 0x0030 (0x000C) [0x0000000000000000]               
+	// float                                           Height;                                           // 0x003C (0x0004) [0x0000000000000000]               
+};
+
+// Function TAGame.AerialTargetSpawner_TA.FindPlacementNearFieldCenter
+// [0x00C40003] 
+struct AAerialTargetSpawner_TA_execFindPlacementNearFieldCenter_Params
+{
+	struct FVector                                     OutLocation;                                      // 0x0000 (0x000C) [0x0001000000000180] (CPF_Parm | CPF_OutParm)
+	struct FVector                                     Extent;                                           // 0x000C (0x000C) [0x0001000000000080] (CPF_Parm)    
+	bool                                               ReturnValue : 1;                                  // 0x0018 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// int32_t                                         Attempt;                                          // 0x001C (0x0004) [0x0000000000000000]               
+	// struct FVector                                  Direction;                                        // 0x0020 (0x000C) [0x0000000000000000]               
+	// struct FVector                                  Candidate;                                        // 0x002C (0x000C) [0x0000000000000000]               
+};
+
+// Function TAGame.AerialTargetSpawner_TA.GetAxisSteer
+// [0x00040003] 
+struct AAerialTargetSpawner_TA_execGetAxisSteer_Params
+{
+	float                                              Offset;                                           // 0x0000 (0x0004) [0x0001000000000080] (CPF_Parm)    
+	float                                              AxisExtent;                                       // 0x0004 (0x0004) [0x0001000000000080] (CPF_Parm)    
+	float                                              ReturnValue;                                      // 0x0008 (0x0004) [0x0001000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// float                                           Room;                                             // 0x000C (0x0004) [0x0000000000000000]               
+};
+
+// Function TAGame.AerialTargetSpawner_TA.GetInwardSteer
+// [0x00C40003] 
+struct AAerialTargetSpawner_TA_execGetInwardSteer_Params
+{
+	struct FVector                                     Origin;                                           // 0x0000 (0x000C) [0x0001000000000080] (CPF_Parm)    
+	struct FVector                                     Extent;                                           // 0x000C (0x000C) [0x0001000000000080] (CPF_Parm)    
+	struct FVector                                     OutInward;                                        // 0x0018 (0x000C) [0x0001000000000180] (CPF_Parm | CPF_OutParm)
+	float                                              ReturnValue;                                      // 0x0024 (0x0004) [0x0001000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// struct FVector                                  LocalOffset;                                      // 0x0028 (0x000C) [0x0000000000000000]               
+	// float                                           SteerX;                                           // 0x0034 (0x0004) [0x0000000000000000]               
+	// float                                           SteerY;                                           // 0x0038 (0x0004) [0x0000000000000000]               
+	// struct FVector                                  LocalInward;                                      // 0x003C (0x000C) [0x0000000000000000]               
+};
+
+// Function TAGame.AerialTargetSpawner_TA.GetAimYaw
+// [0x00840003] 
+struct AAerialTargetSpawner_TA_execGetAimYaw_Params
+{
+	struct FVector                                     Origin;                                           // 0x0000 (0x000C) [0x0001000000000080] (CPF_Parm)    
+	struct FVector                                     Extent;                                           // 0x000C (0x000C) [0x0001000000000080] (CPF_Parm)    
+	int32_t                                            ReturnValue;                                      // 0x0018 (0x0004) [0x0001000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// int32_t                                         HeadingYaw;                                       // 0x001C (0x0004) [0x0000000000000000]               
+	// struct FVector                                  Inward;                                           // 0x0020 (0x000C) [0x0000000000000000]               
+	// float                                           Steer;                                            // 0x002C (0x0004) [0x0000000000000000]               
+};
+
+// Function TAGame.AerialTargetSpawner_TA.FindPlacementNearPoint
+// [0x00C40003] 
+struct AAerialTargetSpawner_TA_execFindPlacementNearPoint_Params
+{
+	struct FVector                                     OutLocation;                                      // 0x0000 (0x000C) [0x0001000000000180] (CPF_Parm | CPF_OutParm)
+	struct FVector                                     Origin;                                           // 0x000C (0x000C) [0x0001000000000080] (CPF_Parm)    
+	struct FVector                                     Extent;                                           // 0x0018 (0x000C) [0x0001000000000080] (CPF_Parm)    
+	float                                              MaxSpawnHeight;                                   // 0x0024 (0x0004) [0x0001000000000080] (CPF_Parm)    
+	bool                                               ReturnValue : 1;                                  // 0x0028 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// int32_t                                         AimYaw;                                           // 0x002C (0x0004) [0x0000000000000000]               
+	// int32_t                                         Attempt;                                          // 0x0030 (0x0004) [0x0000000000000000]               
+	// float                                           Widen;                                            // 0x0034 (0x0004) [0x0000000000000000]               
+	// int32_t                                         ArcUnrRot;                                        // 0x0038 (0x0004) [0x0000000000000000]               
+	// struct FVector                                  Direction;                                        // 0x003C (0x000C) [0x0000000000000000]               
+	// struct FVector                                  Candidate;                                        // 0x0048 (0x000C) [0x0000000000000000]               
+};
+
+// Function TAGame.AerialTargetSpawner_TA.GetRandomAirLocation
+// [0x00820003] 
+struct AAerialTargetSpawner_TA_execGetRandomAirLocation_Params
+{
+	struct FVector                                     ReturnValue;                                      // 0x0000 (0x000C) [0x0001000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// struct FVector                                  FieldExtent;                                      // 0x000C (0x000C) [0x0000000000000000]               
+	// struct FVector                                  Extent;                                           // 0x0018 (0x000C) [0x0000000000000000]               
+	// float                                           MaxSpawnHeight;                                   // 0x0024 (0x0004) [0x0000000000000000]               
+	// struct FVector                                  Placement;                                        // 0x0028 (0x000C) [0x0000000000000000]               
+	// struct FVector                                  Fallback;                                         // 0x0034 (0x000C) [0x0000000000000000]               
+};
+
+// Function TAGame.AerialTargetSpawner_TA.HandleTargetCollected
+// [0x00040003] 
+struct AAerialTargetSpawner_TA_execHandleTargetCollected_Params
+{
+	class AAerialTarget_TA*                            Target;                                           // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	class ACar_TA*                                     Car;                                              // 0x0008 (0x0008) [0x0001000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.AerialTargetSpawner_TA.DespawnPreviews
+// [0x00040003] 
+struct AAerialTargetSpawner_TA_execDespawnPreviews_Params
+{
+	// class AAerialTargetPreview_TA*                  Preview;                                          // 0x0000 (0x0008) [0x0001000000000000]               
+};
+
+// Function TAGame.AerialTargetSpawner_TA.DespawnTargets
+// [0x00040003] 
+struct AAerialTargetSpawner_TA_execDespawnTargets_Params
+{
+};
+
+// Function TAGame.AerialTargetSpawner_TA.UpdateSpawnHeading
+// [0x00840003] 
+struct AAerialTargetSpawner_TA_execUpdateSpawnHeading_Params
+{
+	struct FVector                                     NewAnchor;                                        // 0x0000 (0x000C) [0x0001000000000080] (CPF_Parm)    
+	// struct FVector                                  Travelled;                                        // 0x000C (0x000C) [0x0000000000000000]               
+};
+
+// Function TAGame.AerialTargetSpawner_TA.AdvanceSpawnAnchor
+// [0x00040003] 
+struct AAerialTargetSpawner_TA_execAdvanceSpawnAnchor_Params
+{
+	struct FVector                                     NewAnchor;                                        // 0x0000 (0x000C) [0x0001000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.AerialTargetSpawner_TA.SpawnPreview
+// [0x00840003] 
+struct AAerialTargetSpawner_TA_execSpawnPreview_Params
+{
+	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// class AAerialTargetPreview_TA*                  PreviewArchetype;                                 // 0x0008 (0x0008) [0x0001000000000000]               
+	// struct FVector                                  PreviousLocation;                                 // 0x0010 (0x000C) [0x0000000000000000]               
+	// class AAerialTargetPreview_TA*                  Preview;                                          // 0x0020 (0x0008) [0x0001000000000000]               
+};
+
+// Function TAGame.AerialTargetSpawner_TA.RefreshPreviewStyling
+// [0x00040003] 
+struct AAerialTargetSpawner_TA_execRefreshPreviewStyling_Params
+{
+	// int32_t                                         Index;                                            // 0x0000 (0x0004) [0x0000000000000000]               
+	// float                                           Alpha;                                            // 0x0004 (0x0004) [0x0000000000000000]               
+};
+
+// Function TAGame.AerialTargetSpawner_TA.RefillPreviews
+// [0x00040003] 
+struct AAerialTargetSpawner_TA_execRefillPreviews_Params
+{
+};
+
+// Function TAGame.AerialTargetSpawner_TA.ConsumePreviewHead
+// [0x00440003] 
+struct AAerialTargetSpawner_TA_execConsumePreviewHead_Params
+{
+	struct FVector                                     OutLocation;                                      // 0x0000 (0x000C) [0x0001000000000180] (CPF_Parm | CPF_OutParm)
+	struct FRotator                                    OutRotation;                                      // 0x000C (0x000C) [0x0001000000000180] (CPF_Parm | CPF_OutParm)
+	bool                                               ReturnValue : 1;                                  // 0x0018 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// class AAerialTargetPreview_TA*                  Head;                                             // 0x0020 (0x0008) [0x0001000000000000]               
+};
+
+// Function TAGame.AerialTargetSpawner_TA.SpawnTarget
+// [0x00840003] 
+struct AAerialTargetSpawner_TA_execSpawnTarget_Params
+{
+	// class AAerialTarget_TA*                         TargetArchetype;                                  // 0x0000 (0x0008) [0x0001000000000000]               
+	// struct FVector                                  SpawnLocation;                                    // 0x0008 (0x000C) [0x0000000000000000]               
+	// struct FRotator                                 SpawnRotation;                                    // 0x0014 (0x000C) [0x0000000000000000]               
+	// uint32_t                                        bTookPreview : 1;                                 // 0x0020 (0x0004) [0x0000000000000000] [0x00000001] 
+};
+
+// Function TAGame.AerialTargetSpawner_TA.SetEnabled
+// [0x00020003] 
+struct AAerialTargetSpawner_TA_execSetEnabled_Params
+{
+	uint32_t                                           bNewEnabled : 1;                                  // 0x0000 (0x0004) [0x0001000000000080] [0x00000001] (CPF_Parm)
+};
+
+// Function TAGame.AerialTargetSpawner_TA.HandleStartNewRound
+// [0x00040003] 
+struct AAerialTargetSpawner_TA_execHandleStartNewRound_Params
+{
+	class AGameEvent_Soccar_TA*                        instance;                                         // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.AerialTargetSpawner_TA.HandleGameEventSet
+// [0x00040003] 
+struct AAerialTargetSpawner_TA_execHandleGameEventSet_Params
+{
+};
+
+// Function TAGame.AerialTargetSpawner_TA.HandlePylonSet
+// [0x00040003] 
+struct AAerialTargetSpawner_TA_execHandlePylonSet_Params
+{
+};
+
+// Function TAGame.AerialTargetSpawner_TA.Destroyed
+// [0x400020902] 
+struct AAerialTargetSpawner_TA_eventDestroyed_Params
+{
+};
+
+// Function TAGame.AerialTargetSpawner_TA.PreBeginPlay
+// [0x400020902] 
+struct AAerialTargetSpawner_TA_eventPreBeginPlay_Params
+{
+};
+
+// Function TAGame.AerialTargetSpawner_TA.EventEnabledChanged
+// [0x00120001] 
+struct AAerialTargetSpawner_TA_execEventEnabledChanged_Params
+{
+	class AAerialTargetSpawner_TA*                     Spawner;                                          // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.AerialTargetSpawner_TA.EventTargetCollected
+// [0x00120001] 
+struct AAerialTargetSpawner_TA_execEventTargetCollected_Params
+{
+	class AAerialTargetSpawner_TA*                     Spawner;                                          // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	class ACar_TA*                                     Car;                                              // 0x0008 (0x0008) [0x0001000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.__Mutator_AerialTargets_TA__HandleTargetsSave_0x1.__Mutator_AerialTargets_TA__HandleTargetsSave_0x1
+// [0x00020003] 
+struct U__Mutator_AerialTargets_TA__HandleTargetsSave_0x1_exec__Mutator_AerialTargets_TA__HandleTargetsSave_0x1_Params
+{
 };
 
 // Function TAGame.__SocketCommandManager_TA__ProcessCommand_0x1.__SocketCommandManager_TA__ProcessCommand_0x1
@@ -138130,12 +141364,296 @@ struct U__TargetFindConfig_TA__IsActiveForPlaylist_0x1_exec__TargetFindConfig_TA
 	bool                                               ReturnValue : 1;                                  // 0x0004 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
-// Function TAGame.____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1.____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1
-// [0x00020003] 
-struct U____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1_exec____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1_Params
+// Function TAGame.AerialTarget_TA.Collect
+// [0x00080003] 
+struct AAerialTarget_TA_execCollect_Params
 {
-	struct FPersonaDataId                              C;                                                // 0x0000 (0x0058) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	bool                                               ReturnValue : 1;                                  // 0x0058 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	class ACar_TA*                                     Car;                                              // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.AerialTarget_TA.CanCollect
+// [0x00080003] 
+struct AAerialTarget_TA_execCanCollect_Params
+{
+	class ACar_TA*                                     Car;                                              // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	bool                                               ReturnValue : 1;                                  // 0x0008 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.AerialTarget_TA.DrawDebugCollectVolume
+// [0x00840003] 
+struct AAerialTarget_TA_execDrawDebugCollectVolume_Params
+{
+	// struct FVector                                  CapOffset;                                        // 0x0000 (0x000C) [0x0000000000000000]               
+};
+
+// Function TAGame.AerialTarget_TA.ClipToEndCaps
+// [0x00440003] 
+struct AAerialTarget_TA_execClipToEndCaps_Params
+{
+	float                                              StartAxial;                                       // 0x0000 (0x0004) [0x0001000000000080] (CPF_Parm)    
+	float                                              DeltaAxial;                                       // 0x0004 (0x0004) [0x0001000000000080] (CPF_Parm)    
+	float                                              HalfDepth;                                        // 0x0008 (0x0004) [0x0001000000000080] (CPF_Parm)    
+	float                                              EnterTime;                                        // 0x000C (0x0004) [0x0001000000000180] (CPF_Parm | CPF_OutParm)
+	float                                              ExitTime;                                         // 0x0010 (0x0004) [0x0001000000000180] (CPF_Parm | CPF_OutParm)
+	bool                                               ReturnValue : 1;                                  // 0x0014 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// float                                           FirstCap;                                         // 0x0018 (0x0004) [0x0000000000000000]               
+	// float                                           SecondCap;                                        // 0x001C (0x0004) [0x0000000000000000]               
+};
+
+// Function TAGame.AerialTarget_TA.ClipToCylinderWall
+// [0x00440003] 
+struct AAerialTarget_TA_execClipToCylinderWall_Params
+{
+	struct FVector                                     StartRadial;                                      // 0x0000 (0x000C) [0x0001000000000080] (CPF_Parm)    
+	struct FVector                                     DeltaRadial;                                      // 0x000C (0x000C) [0x0001000000000080] (CPF_Parm)    
+	float                                              Radius;                                           // 0x0018 (0x0004) [0x0001000000000080] (CPF_Parm)    
+	float                                              EnterTime;                                        // 0x001C (0x0004) [0x0001000000000180] (CPF_Parm | CPF_OutParm)
+	float                                              ExitTime;                                         // 0x0020 (0x0004) [0x0001000000000180] (CPF_Parm | CPF_OutParm)
+	bool                                               ReturnValue : 1;                                  // 0x0024 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// float                                           A;                                                // 0x0028 (0x0004) [0x0000000000000000]               
+	// float                                           C;                                                // 0x002C (0x0004) [0x0000000000000000]               
+	// float                                           B;                                                // 0x0030 (0x0004) [0x0000000000000000]               
+	// float                                           Discriminant;                                     // 0x0034 (0x0004) [0x0000000000000000]               
+	// float                                           RootSpread;                                       // 0x0038 (0x0004) [0x0000000000000000]               
+};
+
+// Function TAGame.AerialTarget_TA.RadialLength
+// [0x00040003] 
+struct AAerialTarget_TA_execRadialLength_Params
+{
+	struct FVector                                     Direction;                                        // 0x0000 (0x000C) [0x0001000000000080] (CPF_Parm)    
+	struct FVector                                     Axis;                                             // 0x000C (0x000C) [0x0001000000000080] (CPF_Parm)    
+	float                                              ReturnValue;                                      // 0x0018 (0x0004) [0x0001000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.AerialTarget_TA.InflateForCar
+// [0x00C40003] 
+struct AAerialTarget_TA_execInflateForCar_Params
+{
+	class ACar_TA*                                     Car;                                              // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	struct FVector                                     Axis;                                             // 0x0008 (0x000C) [0x0001000000000080] (CPF_Parm)    
+	float                                              Radius;                                           // 0x0014 (0x0004) [0x0001000000000180] (CPF_Parm | CPF_OutParm)
+	float                                              HalfDepth;                                        // 0x0018 (0x0004) [0x0001000000000180] (CPF_Parm | CPF_OutParm)
+	// struct FVector                                  Extent;                                           // 0x001C (0x000C) [0x0000000000000000]               
+	// struct FVector                                  CarX;                                             // 0x0028 (0x000C) [0x0000000000000000]               
+	// struct FVector                                  CarY;                                             // 0x0034 (0x000C) [0x0000000000000000]               
+	// struct FVector                                  CarZ;                                             // 0x0040 (0x000C) [0x0000000000000000]               
+};
+
+// Function TAGame.AerialTarget_TA.SweepHitsCollectVolume
+// [0x00840003] 
+struct AAerialTarget_TA_execSweepHitsCollectVolume_Params
+{
+	struct FVector                                     StartWS;                                          // 0x0000 (0x000C) [0x0001000000000080] (CPF_Parm)    
+	struct FVector                                     EndWS;                                            // 0x000C (0x000C) [0x0001000000000080] (CPF_Parm)    
+	class ACar_TA*                                     Car;                                              // 0x0018 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	bool                                               ReturnValue : 1;                                  // 0x0020 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// struct FVector                                  Axis;                                             // 0x0024 (0x000C) [0x0000000000000000]               
+	// struct FVector                                  LocalStart;                                       // 0x0030 (0x000C) [0x0000000000000000]               
+	// struct FVector                                  LocalDelta;                                       // 0x003C (0x000C) [0x0000000000000000]               
+	// float                                           StartAxial;                                       // 0x0048 (0x0004) [0x0000000000000000]               
+	// float                                           DeltaAxial;                                       // 0x004C (0x0004) [0x0000000000000000]               
+	// struct FVector                                  StartRadial;                                      // 0x0050 (0x000C) [0x0000000000000000]               
+	// struct FVector                                  DeltaRadial;                                      // 0x005C (0x000C) [0x0000000000000000]               
+	// float                                           Radius;                                           // 0x0068 (0x0004) [0x0000000000000000]               
+	// float                                           HalfDepth;                                        // 0x006C (0x0004) [0x0000000000000000]               
+	// float                                           EnterTime;                                        // 0x0070 (0x0004) [0x0000000000000000]               
+	// float                                           ExitTime;                                         // 0x0074 (0x0004) [0x0000000000000000]               
+};
+
+// Function TAGame.AerialTarget_TA.TryCollect
+// [0x00840003] 
+struct AAerialTarget_TA_execTryCollect_Params
+{
+	class ACar_TA*                                     Car;                                              // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	float                                              DeltaTime;                                        // 0x0008 (0x0004) [0x0001000000000080] (CPF_Parm)    
+	bool                                               ReturnValue : 1;                                  // 0x000C (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// struct FVector                                  CarCenter;                                        // 0x0010 (0x000C) [0x0000000000000000]               
+};
+
+// Function TAGame.AerialTarget_TA.Touch
+// [0x400020802] 
+struct AAerialTarget_TA_eventTouch_Params
+{
+	class AActor*                                      Other;                                            // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	class UPrimitiveComponent*                         OtherComp;                                        // 0x0008 (0x0008) [0x0001000004000080] (CPF_Parm | CPF_EditInline)
+	struct FVector                                     HitLocation;                                      // 0x0010 (0x000C) [0x0001000000000080] (CPF_Parm)    
+	struct FVector                                     HitNormal;                                        // 0x001C (0x000C) [0x0001000000000080] (CPF_Parm)    
+	// class ACar_TA*                                  Car;                                              // 0x0028 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.AerialTarget_TA.Tick
+// [0x400820902] 
+struct AAerialTarget_TA_eventTick_Params
+{
+	float                                              DeltaTime;                                        // 0x0000 (0x0004) [0x0001000000000080] (CPF_Parm)    
+	// struct FRotator                                 NewRotation;                                      // 0x0004 (0x000C) [0x0000000000000000]               
+	// struct FVector                                  NewLocation;                                      // 0x0010 (0x000C) [0x0000000000000000]               
+	// class ACar_TA*                                  TouchingCar;                                      // 0x0020 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.AerialTarget_TA.Destroyed
+// [0x400020902] 
+struct AAerialTarget_TA_eventDestroyed_Params
+{
+};
+
+// Function TAGame.AerialTarget_TA.PushFocusTowards
+// [0x00820003] 
+struct AAerialTarget_TA_execPushFocusTowards_Params
+{
+	struct FVector                                     NextLocationWS;                                   // 0x0000 (0x000C) [0x0001000000000080] (CPF_Parm)    
+	// struct FVector                                  delta;                                            // 0x000C (0x000C) [0x0000000000000000]               
+	// float                                           Span;                                             // 0x0018 (0x0004) [0x0000000000000000]               
+};
+
+// Function TAGame.AerialTarget_TA.FaceTowards
+// [0x00820003] 
+struct AAerialTarget_TA_execFaceTowards_Params
+{
+	struct FVector                                     NextLocationWS;                                   // 0x0000 (0x000C) [0x0001000000000080] (CPF_Parm)    
+	// struct FVector                                  delta;                                            // 0x000C (0x000C) [0x0000000000000000]               
+	// struct FRotator                                 NewRotation;                                      // 0x0018 (0x000C) [0x0000000000000000]               
+};
+
+// Function TAGame.AerialTarget_TA.GetRingMeshRadius
+// [0x00040003] 
+struct AAerialTarget_TA_execGetRingMeshRadius_Params
+{
+	float                                              ReturnValue;                                      // 0x0000 (0x0004) [0x0001000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// float                                           MeshRadius;                                       // 0x0004 (0x0004) [0x0000000000000000]               
+};
+
+// Function TAGame.AerialTarget_TA.PostBeginPlay
+// [0x400020902] 
+struct AAerialTarget_TA_eventPostBeginPlay_Params
+{
+	// float                                           BroadphaseRadius;                                 // 0x0000 (0x0004) [0x0000000000000000]               
+};
+
+// Function TAGame.AerialTarget_TA.EventCollected
+// [0x00120001] 
+struct AAerialTarget_TA_execEventCollected_Params
+{
+	class AAerialTarget_TA*                            Target;                                           // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	class ACar_TA*                                     Car;                                              // 0x0008 (0x0008) [0x0001000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.AerialTargetPreview_TA.GetDashCount
+// [0x00040003] 
+struct AAerialTargetPreview_TA_execGetDashCount_Params
+{
+	float                                              TrailLength;                                      // 0x0000 (0x0004) [0x0001000000000080] (CPF_Parm)    
+	int32_t                                            ReturnValue;                                      // 0x0004 (0x0004) [0x0001000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function TAGame.AerialTargetPreview_TA.BuildTrail
+// [0x00840003] 
+struct AAerialTargetPreview_TA_execBuildTrail_Params
+{
+	// struct FVector                                  FromOrigin;                                       // 0x0000 (0x000C) [0x0000000000000000]               
+	// struct FVector                                  Direction;                                        // 0x000C (0x000C) [0x0000000000000000]               
+	// struct FVector                                  TrailStart;                                       // 0x0018 (0x000C) [0x0000000000000000]               
+	// int32_t                                         DashCount;                                        // 0x0024 (0x0004) [0x0000000000000000]               
+	// int32_t                                         DashIndex;                                        // 0x0028 (0x0004) [0x0000000000000000]               
+	// struct FVector                                  DashLocation;                                     // 0x002C (0x000C) [0x0000000000000000]               
+};
+
+// Function TAGame.AerialTargetPreview_TA.FlatDirectionTo
+// [0x00840003] 
+struct AAerialTargetPreview_TA_execFlatDirectionTo_Params
+{
+	struct FVector                                     FromWS;                                           // 0x0000 (0x000C) [0x0001000000000080] (CPF_Parm)    
+	struct FVector                                     ToWS;                                             // 0x000C (0x000C) [0x0001000000000080] (CPF_Parm)    
+	struct FVector                                     ReturnValue;                                      // 0x0018 (0x000C) [0x0001000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// struct FVector                                  delta;                                            // 0x0024 (0x000C) [0x0000000000000000]               
+};
+
+// Function TAGame.AerialTargetPreview_TA.GetFacingDirection
+// [0x00840003] 
+struct AAerialTargetPreview_TA_execGetFacingDirection_Params
+{
+	struct FVector                                     Incoming;                                         // 0x0000 (0x000C) [0x0001000000000080] (CPF_Parm)    
+	struct FVector                                     ReturnValue;                                      // 0x000C (0x000C) [0x0001000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// struct FVector                                  Outgoing;                                         // 0x0018 (0x000C) [0x0000000000000000]               
+	// struct FVector                                  Bisector;                                         // 0x0024 (0x000C) [0x0000000000000000]               
+};
+
+// Function TAGame.AerialTargetPreview_TA.RefreshFacing
+// [0x00840003] 
+struct AAerialTargetPreview_TA_execRefreshFacing_Params
+{
+	// struct FVector                                  Incoming;                                         // 0x0000 (0x000C) [0x0000000000000000]               
+};
+
+// Function TAGame.AerialTargetPreview_TA.SetNextTarget
+// [0x00020003] 
+struct AAerialTargetPreview_TA_execSetNextTarget_Params
+{
+	struct FVector                                     NextLocationWS;                                   // 0x0000 (0x000C) [0x0001000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.AerialTargetPreview_TA.SetPreviousTarget
+// [0x00020003] 
+struct AAerialTargetPreview_TA_execSetPreviousTarget_Params
+{
+	struct FVector                                     PreviousLocationWS;                               // 0x0000 (0x000C) [0x0001000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.AerialTargetPreview_TA.ApplyTrailColor
+// [0x00840003] 
+struct AAerialTargetPreview_TA_execApplyTrailColor_Params
+{
+	// struct FLinearColor                             TrailColor;                                       // 0x0000 (0x0010) [0x0000000000000000]               
+	// class UMaterialInstanceConstant*                TrailMaterial;                                    // 0x0010 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.AerialTargetPreview_TA.SetLead
+// [0x00020003] 
+struct AAerialTargetPreview_TA_execSetLead_Params
+{
+	uint32_t                                           bIsLead : 1;                                      // 0x0000 (0x0004) [0x0001000000000080] [0x00000001] (CPF_Parm)
+};
+
+// Function TAGame.AerialTargetPreview_TA.InitDashTrail
+// [0x00040003] 
+struct AAerialTargetPreview_TA_execInitDashTrail_Params
+{
+	// int32_t                                         ElementIndex;                                     // 0x0000 (0x0004) [0x0000000000000000]               
+};
+
+// Function TAGame.AerialTargetPreview_TA.ApplyFade
+// [0x00840003] 
+struct AAerialTargetPreview_TA_execApplyFade_Params
+{
+	// struct FLinearColor                             RingColor;                                        // 0x0000 (0x0010) [0x0000000000000000]               
+	// class UMaterialInstanceConstant*                PreviewMaterial;                                  // 0x0010 (0x0008) [0x0000000000000000]               
+};
+
+// Function TAGame.AerialTargetPreview_TA.SetFade
+// [0x00020003] 
+struct AAerialTargetPreview_TA_execSetFade_Params
+{
+	float                                              Alpha;                                            // 0x0000 (0x0004) [0x0001000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.AerialTargetPreview_TA.InstancePreviewMaterials
+// [0x00040003] 
+struct AAerialTargetPreview_TA_execInstancePreviewMaterials_Params
+{
+	// int32_t                                         ElementIndex;                                     // 0x0000 (0x0004) [0x0000000000000000]               
+};
+
+// Function TAGame.AerialTargetPreview_TA.PostBeginPlay
+// [0x400020902] 
+struct AAerialTargetPreview_TA_eventPostBeginPlay_Params
+{
+};
+
+// Function TAGame.AerialTargetPreview_TA.PreBeginPlay
+// [0x400020902] 
+struct AAerialTargetPreview_TA_eventPreBeginPlay_Params
+{
 };
 
 // Function TAGame.__RPC_NewsSendInteractionEvents_TA__SetInteractionEvents_0x1.__RPC_NewsSendInteractionEvents_TA__SetInteractionEvents_0x1
@@ -138330,6 +141848,43 @@ struct UGFxData_DevMenu_TA_execHandleClearUISavedValueKey_Params
 	// class UUISavedValues_TA*                        SavedValues;                                      // 0x0020 (0x0008) [0x0000000000000000]               
 };
 
+// Function TAGame.GFxData_DevMenu_TA.ExecuteCheat
+// [0x08020003] 
+struct UGFxData_DevMenu_TA_execExecuteCheat_Params
+{
+	int32_t                                            Index;                                            // 0x0000 (0x0004) [0x0000000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.GFxData_DevMenu_TA.GetCheatButtons
+// [0x08020003] 
+struct UGFxData_DevMenu_TA_execGetCheatButtons_Params
+{
+	class TArray<struct FDevCheatButton>               ReturnValue;                                      // 0x0000 (0x0010) [0x0000000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+};
+
+// Function TAGame.GFxData_DevMenu_TA.ExecuteAction
+// [0x00040003] 
+struct UGFxData_DevMenu_TA_execExecuteAction_Params
+{
+	class FName                                        Action;                                           // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+};
+
+// Function TAGame.GFxData_DevMenu_TA.AddCheatButton
+// [0x00840003] 
+struct UGFxData_DevMenu_TA_execAddCheatButton_Params
+{
+	class FString                                      Label;                                            // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	class FString                                      Desc;                                             // 0x0010 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	class FName                                        Action;                                           // 0x0020 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	// struct FDevCheatButton                          Button;                                           // 0x0028 (0x0028) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
+// Function TAGame.GFxData_DevMenu_TA.OnShellSet
+// [0x400080802] 
+struct UGFxData_DevMenu_TA_eventOnShellSet_Params
+{
+};
+
 // Function TAGame.GFxData_DevMenu_TA.OpenClearUISavedValueKey
 // [0x08020003] 
 struct UGFxData_DevMenu_TA_execOpenClearUISavedValueKey_Params
@@ -138349,6 +141904,13 @@ struct UGFxData_SpecialEventManager_TA_execHandleEventConfigChanged_Params
 // [0x400080802] 
 struct UGFxData_SpecialEventManager_TA_eventOnShellSet_Params
 {
+};
+
+// Function TAGame.Mutator_SpawnTargets_TA.Init
+// [0x400020002] 
+struct UMutator_SpawnTargets_TA_execInit_Params
+{
+	class AGameEvent_TA*                               GameEvent;                                        // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
 };
 
 // Function TAGame.RPC_DebugResetWorldCup26Country_TA.SetPlayerID

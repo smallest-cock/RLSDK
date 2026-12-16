@@ -1,12 +1,12 @@
 /*
 #############################################################################################
-# Rocket League SDK (RLSDK) Season 24 (v2.79)
-# Generated with RLSDKGenerator v1.1.5 on 12/13/2026 08:21PM
+# Rocket League SDK (RLSDK) Season 25 (v2.80)
+# Generated with RLSDKGenerator v1.1.5 on 12/15/2026 04:40PM
 # ========================================================================================= #
 # File: GameDefines.hpp
 # ========================================================================================= #
-# Psyonix Build ID: 261031.63733.533021
-# Build Date: Oct 31 2026 18:08:23
+# Psyonix Build ID: 261208.8323.537086
+# Build Date: Dec 15 2026 09:33:18
 # ========================================================================================= #
 # Credits: ItsBranK, TheFeckless, SSLow
 # Links: www.github.com/smallest-cock/RLSDK-Generator, discord.gg/d5ahhQmJbJ
@@ -337,15 +337,15 @@ enum EClassCastFlag : uint32_t
 # ========================================================================================= #
 */
 
-#define BUILDDATE_OFFSET         static_cast<uintptr_t>(0x0223B198)
-#define GPSYONIXBUILDID_OFFSET   static_cast<uintptr_t>(0x0223B188)
-#define GMALLOC_OFFSET           static_cast<uintptr_t>(0x0233D8D0)
-#define GNAMES_OFFSET            static_cast<uintptr_t>(0x02476938)
-#define GOBJECTS_OFFSET          static_cast<uintptr_t>(0x02476980)
+#define BUILDDATE_OFFSET         static_cast<uintptr_t>(0x02280198)
+#define GPSYONIXBUILDID_OFFSET   static_cast<uintptr_t>(0x02280188)
+#define GMALLOC_OFFSET           static_cast<uintptr_t>(0x02391380)
+#define GNAMES_OFFSET            static_cast<uintptr_t>(0x024C1E88)
+#define GOBJECTS_OFFSET          static_cast<uintptr_t>(0x024C1ED0)
 
 // Game Build Info
-#define GPSYONIXBUILDID_STRING "261031.63733.533021"
-#define BUILDDATE_STRING       "Oct 31 2026 18:08:23"
+#define GPSYONIXBUILDID_STRING "261208.8323.537086"
+#define BUILDDATE_STRING       "Dec 15 2026 09:33:18"
 
 // Process Event
 #define ProcessEvent_Pattern	(const uint8_t*)""

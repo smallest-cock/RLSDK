@@ -1,12 +1,12 @@
 /*
 #############################################################################################
-# Rocket League SDK (RLSDK) Season 24 (v2.79)
-# Generated with RLSDKGenerator v1.1.5 on 12/13/2026 08:21PM
+# Rocket League SDK (RLSDK) Season 25 (v2.80)
+# Generated with RLSDKGenerator v1.1.5 on 12/15/2026 04:40PM
 # ========================================================================================= #
 # File: ProjectX_classes.hpp
 # ========================================================================================= #
-# Psyonix Build ID: 261031.63733.533021
-# Build Date: Oct 31 2026 18:08:23
+# Psyonix Build ID: 261208.8323.537086
+# Build Date: Dec 15 2026 09:33:18
 # ========================================================================================= #
 # Credits: ItsBranK, TheFeckless, SSLow
 # Links: www.github.com/smallest-cock/RLSDK-Generator, discord.gg/d5ahhQmJbJ
@@ -1477,6 +1477,7 @@ public:
 	static bool ParseCommandlineInt(const class FString& Param, int32_t& outOutValue);
 	static bool ParseCommandlineParam(const class FString& Param);
 	void InitOnlineGame(class UOnlineSubsystem* NewOnlineSubsystem);
+	static void SetCaptureProtection(bool bEnabled);
 	static bool IsUsingNullRHI();
 	static bool IsAuthoritative();
 	static bool IsNetServer();
@@ -1774,6 +1775,8 @@ public:
 	void AttemptRelogin();
 	void HandleLoginFailed(uint8_t PlayerNum, EOnlineServerConnectionStatus ErrorCode);
 	void Logout(const struct FScriptDelegate& optionalCallback);
+	void LogMissingLauncherExchangeCode();
+	static bool IsMissingEpicLauncherExchangeCode();
 	void Login(const class FString& LoginName, const class FString& LoginPassword);
 	void OnRemoved();
 	void InitPlayer();
@@ -3075,14 +3078,16 @@ public:
 };
 
 // Class ProjectX.ContentConfig_X
-// 0x0010 (0x0078 - 0x0088)
+// 0x0014 (0x0078 - 0x008C)
 class UContentConfig_X : public UOnlineConfig_X
 {
 public:
 	class TArray<struct FContentPair>                  ContentMap;                                    // 0x0078 (0x0010) [0x0000004000400000] (CPF_NeedCtorLink | CPF_PrivateWrite)
+	uint32_t                                           bFromLocalSave : 1;                            // 0x0088 (0x0004) [0x0000000000002000] [0x100000001] (CPF_Transient)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class ProjectX.ContentConfig_X"))
+	class TArray<struct FEncryptedKeyIndex> GetKeysStillDelivered();
 	void Undo();
 	void Apply();
 	static bool IsContentEncrypted(const class FName& PackageName);
@@ -3090,7 +3095,7 @@ public:
 	static bool IsEncryptionKeySetAtIndex(const struct FEncryptedKeyIndex& KeyIndex);
 	static bool EncryptedKeyIndexIsValid(const struct FEncryptedKeyIndex& KeyIndex);
 	static struct FEncryptedKeyIndex FindKeyIndex(const class FName& ContentKeyName);
-	void UndoNative();
+	void UndoNative(class TArray<struct FEncryptedKeyIndex>& outKeysStillDelivered);
 	void ApplyNative();
 };
 
@@ -3591,39 +3596,37 @@ public:
 };
 
 // Class ProjectX.PlayerInput_X
-// 0x01B0 (0x0318 - 0x04C8)
+// 0x01A8 (0x0318 - 0x04C0)
 class UPlayerInput_X : public UPlayerInput
 {
 public:
 	float                                              GamepadDeadzone;                               // 0x0318 (0x0004) [0x0000000000004000] (CPF_Config)  
-	float                                              GamepadFreeLookDeadzone;                       // 0x031C (0x0004) [0x0001000000004000] (CPF_Config)  
-	uint32_t                                           bDeviceOwnerIsGamepad : 1;                     // 0x0320 (0x0004) [0x0001008000002000] [0x00000001] (CPF_Transient | CPF_ProtectedWrite)
-	uint32_t                                           bDebugInput : 1;                               // 0x0320 (0x0004) [0x0000000000002000] [0x00000002] (CPF_Transient)
-	uint32_t                                           bAbsorbCurrentKeyPress : 1;                    // 0x0320 (0x0004) [0x0000000000002002] [0x00000004] (CPF_Const | CPF_Transient)
-	uint8_t                                          UnknownData00[0x4];                            // 0x0324 (0x0004) MISSED OFFSET
-	class TArray<class FName>                          DeviceOwnedAxes;                               // 0x0328 (0x0010) [0x0001008000402000] (CPF_Transient | CPF_NeedCtorLink | CPF_ProtectedWrite)
-	class TArray<struct FGamepadDeadzoneSettings>      GamepadDeadzones;                              // 0x0338 (0x0010) [0x0000000000404000] (CPF_Config | CPF_NeedCtorLink)
-	float                                              KeyboardAxisBlendTime;                         // 0x0348 (0x0004) [0x0000000000004000] (CPF_Config)  
-	uint8_t                                          UnknownData01[0x4];                            // 0x034C (0x0004) MISSED OFFSET
-	class TArray<struct FKeyboardAxisBlendSettings>    KeyboardAxisBlendTimes;                        // 0x0350 (0x0010) [0x0000000000404000] (CPF_Config | CPF_NeedCtorLink)
-	class FName                                        CurrentKey;                                    // 0x0360 (0x0008) [0x0000000000002002] (CPF_Const | CPF_Transient)
-	class FName                                        ActiveDPadButton;                              // 0x0368 (0x0008) [0x0000000000002002] (CPF_Const | CPF_Transient)
-	class FName                                        LastDoubleTapKey;                              // 0x0370 (0x0008) [0x0000000000002002] (CPF_Const | CPF_Transient)
-	class TArray<class FName>                          DisabledActions;                               // 0x0378 (0x0010) [0x0000000000402002] (CPF_Const | CPF_Transient | CPF_NeedCtorLink)
-	class TArray<class FName>                          DisabledActionsUntilNextUse;                   // 0x0388 (0x0010) [0x0000000000402002] (CPF_Const | CPF_Transient | CPF_NeedCtorLink)
-	class TArray<struct FBindingAction>                Actions;                                       // 0x0398 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	class UControlPreset_X*                            ControlPreset;                                 // 0x03A8 (0x0008) [0x0000000000000000]               
-	class TArray<struct FPlayerBinding>                PCBindings;                                    // 0x03B0 (0x0010) [0x0000000000404000] (CPF_Config | CPF_NeedCtorLink)
-	class TArray<struct FPlayerBinding>                GamepadBindings;                               // 0x03C0 (0x0010) [0x0000000000404000] (CPF_Config | CPF_NeedCtorLink)
-	class TArray<struct FPlayerBinding>                SteamInputBindings;                            // 0x03D0 (0x0010) [0x0000000000404000] (CPF_Config | CPF_NeedCtorLink)
-	float                                              TapTime;                                       // 0x03E0 (0x0004) [0x0000000000004000] (CPF_Config)  
-	float                                              DoubleTapTime;                                 // 0x03E4 (0x0004) [0x0000000000004000] (CPF_Config)  
-	class TArray<struct FPointer>                      HeldBindings;                                  // 0x03E8 (0x0010) [0x0000000000003000] (CPF_Native | CPF_Transient)
-	uint8_t                                          UnknownData02[0x50];                          // 0x03F8 (0x0050) MISSED OFFSET
-	struct FScriptDelegate                             __EventActionToggled__Delegate;                // 0x0448 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventBindingsChanged__Delegate;              // 0x0468 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventSetBindingsToUserBindings__Delegate;    // 0x0488 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-	struct FScriptDelegate                             __EventInitialized__Delegate;                  // 0x04A8 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	uint32_t                                           bDeviceOwnerIsGamepad : 1;                     // 0x031C (0x0004) [0x0001008000002000] [0x00000001] (CPF_Transient | CPF_ProtectedWrite)
+	uint32_t                                           bDebugInput : 1;                               // 0x031C (0x0004) [0x0000000000002000] [0x00000002] (CPF_Transient)
+	uint32_t                                           bAbsorbCurrentKeyPress : 1;                    // 0x031C (0x0004) [0x0000000000002002] [0x00000004] (CPF_Const | CPF_Transient)
+	class TArray<class FName>                          DeviceOwnedAxes;                               // 0x0320 (0x0010) [0x0001008000402000] (CPF_Transient | CPF_NeedCtorLink | CPF_ProtectedWrite)
+	class TArray<struct FGamepadDeadzoneSettings>      GamepadDeadzones;                              // 0x0330 (0x0010) [0x0000000000404000] (CPF_Config | CPF_NeedCtorLink)
+	float                                              KeyboardAxisBlendTime;                         // 0x0340 (0x0004) [0x0000000000004000] (CPF_Config)  
+	uint8_t                                          UnknownData00[0x4];                            // 0x0344 (0x0004) MISSED OFFSET
+	class TArray<struct FKeyboardAxisBlendSettings>    KeyboardAxisBlendTimes;                        // 0x0348 (0x0010) [0x0000000000404000] (CPF_Config | CPF_NeedCtorLink)
+	class FName                                        CurrentKey;                                    // 0x0358 (0x0008) [0x0000000000002002] (CPF_Const | CPF_Transient)
+	class FName                                        ActiveDPadButton;                              // 0x0360 (0x0008) [0x0000000000002002] (CPF_Const | CPF_Transient)
+	class FName                                        LastDoubleTapKey;                              // 0x0368 (0x0008) [0x0000000000002002] (CPF_Const | CPF_Transient)
+	class TArray<class FName>                          DisabledActions;                               // 0x0370 (0x0010) [0x0000000000402002] (CPF_Const | CPF_Transient | CPF_NeedCtorLink)
+	class TArray<class FName>                          DisabledActionsUntilNextUse;                   // 0x0380 (0x0010) [0x0000000000402002] (CPF_Const | CPF_Transient | CPF_NeedCtorLink)
+	class TArray<struct FBindingAction>                Actions;                                       // 0x0390 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	class UControlPreset_X*                            ControlPreset;                                 // 0x03A0 (0x0008) [0x0000000000000000]               
+	class TArray<struct FPlayerBinding>                PCBindings;                                    // 0x03A8 (0x0010) [0x0000000000404000] (CPF_Config | CPF_NeedCtorLink)
+	class TArray<struct FPlayerBinding>                GamepadBindings;                               // 0x03B8 (0x0010) [0x0000000000404000] (CPF_Config | CPF_NeedCtorLink)
+	class TArray<struct FPlayerBinding>                SteamInputBindings;                            // 0x03C8 (0x0010) [0x0000000000404000] (CPF_Config | CPF_NeedCtorLink)
+	float                                              TapTime;                                       // 0x03D8 (0x0004) [0x0000000000004000] (CPF_Config)  
+	float                                              DoubleTapTime;                                 // 0x03DC (0x0004) [0x0000000000004000] (CPF_Config)  
+	class TArray<struct FPointer>                      HeldBindings;                                  // 0x03E0 (0x0010) [0x0000000000003000] (CPF_Native | CPF_Transient)
+	uint8_t                                          UnknownData01[0x50];                          // 0x03F0 (0x0050) MISSED OFFSET
+	struct FScriptDelegate                             __EventActionToggled__Delegate;                // 0x0440 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventBindingsChanged__Delegate;              // 0x0460 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventSetBindingsToUserBindings__Delegate;    // 0x0480 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventInitialized__Delegate;                  // 0x04A0 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class ProjectX.PlayerInput_X"))
@@ -4001,7 +4004,7 @@ public:
 };
 
 // Class ProjectX.PsyNetStaticData_X
-// 0x00D0 (0x0070 - 0x0140)
+// 0x00D8 (0x0070 - 0x0148)
 class UPsyNetStaticData_X : public UComponent
 {
 public:
@@ -4023,8 +4026,10 @@ public:
 	class FString                                      PsyConfigSecret;                               // 0x00F8 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
 	class FString                                      PsyConfigAltEnv;                               // 0x0108 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
 	float                                              BlockingSyncStartTime;                         // 0x0118 (0x0004) [0x0000000000000000]               
-	uint8_t                                          UnknownData01[0x4];                            // 0x011C (0x0004) MISSED OFFSET
-	struct FScriptDelegate                             __EventLoaded__Delegate;                       // 0x0120 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+	float                                              RequestSyncCooldownSeconds;                    // 0x011C (0x0004) [0x0000000000000002] (CPF_Const)   
+	float                                              LastRequestSyncTime;                           // 0x0120 (0x0004) [0x0000000000002000] (CPF_Transient)
+	uint8_t                                          UnknownData01[0x4];                            // 0x0124 (0x0004) MISSED OFFSET
+	struct FScriptDelegate                             __EventLoaded__Delegate;                       // 0x0128 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class ProjectX.PsyNetStaticData_X"))
@@ -4047,6 +4052,7 @@ public:
 	void HandleGetURL(const class FString& URL);
 	void Sync();
 	void ForceFullBlockingSync();
+	void RequestSync();
 	void ForceWebDataResync();
 	void HandleCacheExpired(class UCacheTimer_X* Timer);
 	void UpdateLinkConnection(bool bHasConnection);
@@ -4085,7 +4091,8 @@ public:
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class ProjectX.QREnconder_X"))
-	static class UTexture* BuildForURL(const class FString& URL, class UObject* optionalOwner, int32_t optionalScaleFactor);
+	static bool UpdateForURL(class UTexture* Target, const class FString& URL, int32_t optionalScaleFactor, int32_t optionalVersion);
+	static class UTexture* BuildForURL(const class FString& URL, class UObject* optionalOwner, int32_t optionalScaleFactor, int32_t optionalVersion);
 };
 
 // Class ProjectX.RadialBlurComponent_X
@@ -4854,6 +4861,8 @@ public:
 	bool __OnlineGameReservations_X__SyncClubDetails_0x1(const struct FReservationPlayerData& P);
 	void __OnlineGameReservations_X__HandlePublicReservation_0x2(const struct FReservationData& P);
 	void __OnlineGameReservations_X__HandlePublicReservation_0x1(const struct FReservationData& P);
+	void __OnlineGameReservations_X__LockReservedParties_0x2(const struct FReservationPlayerData& P);
+	bool __OnlineGameReservations_X__LockReservedParties_0x1(const struct FReservationPlayerData& P);
 	struct FUniqueNetId __OnlineGameReservations_X__IsFull_0x2(const struct FReservationData& P);
 	bool __OnlineGameReservations_X__IsFull_0x1(const struct FReservationData& P);
 	struct FUniqueNetId __OnlineGameReservations_X__HasTimeoutPlayers_0x2(const struct FReservationData& P);
@@ -4938,6 +4947,7 @@ public:
 	void HandleMapNotFound(const class FString& MapName);
 	void NotAllPlayersJoined();
 	void DisconnectExistingPlayers(class UAddReservationMessage_X* ReservationMessage);
+	void LockReservedParties(class UAddReservationMessage_X* Message);
 	void SetPlayers(class TArray<struct FReservationData>& outTempPlayers);
 	void HandleClubSyncComplete(class UOnlineClubProvider_X* instance);
 	class TArray<struct FReservationData> AddPlayersFromReservationMessage(class UAddReservationMessage_X* ReservationMessage, class UIReservationConnection_X* Connection);
@@ -4961,7 +4971,6 @@ public:
 	void SyncClubDetails(class UAddReservationMessage_X* ReservationMessage, bool bIsPrivateMatchReservation);
 	void HandleBeaconReservationMessage(class UIReservationConnection_X* Connection, class UAddReservationMessage_X* Message);
 	bool IsCheatingReservationMessage(class UIReservationConnection_X* Connection, class UAddReservationMessage_X* Message);
-	void RecordReservation(class UAddReservationMessage_X* Message);
 	void HandleRegionPingMessage(class UIReservationConnection_X* Connection, class URegionPingMessage_X* Message);
 	void HandlePingMessage(class UIReservationConnection_X* Connection, class UPingMessage_X* Message);
 	void HandleMatchStartedChanged();
@@ -6160,7 +6169,7 @@ public:
 };
 
 // Class ProjectX.EpicConfig_X
-// 0x0150 (0x0078 - 0x01C8)
+// 0x02B0 (0x0078 - 0x0328)
 class UEpicConfig_X : public UOnlineConfig_X
 {
 public:
@@ -6186,17 +6195,45 @@ public:
 	uint8_t                                          UnknownData00[0x3];                            // 0x0101 (0x0003) MISSED OFFSET
 	struct FPlayerPermissions                          DefaultPermissions;                            // 0x0104 (0x0010) [0x0000000000000000]               
 	uint8_t                                          UnknownData01[0x4];                            // 0x0114 (0x0004) MISSED OFFSET
-	class FString                                      ForgotPinURL;                                  // 0x0118 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	class FString                                      ParentalControlsURL;                           // 0x0128 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	class FString                                      PrivacyPolicyURL;                              // 0x0138 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	class FString                                      ActivateURL;                                   // 0x0148 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	class FString                                      AccountURL;                                    // 0x0158 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	class FString                                      TOSURL;                                        // 0x0168 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	class FString                                      EOSAccessTokenURL;                             // 0x0178 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	class FString                                      EOSAccessContentString;                        // 0x0188 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	class FString                                      PublicKeyURL;                                  // 0x0198 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
-	class FString                                      SandboxId;                                     // 0x01A8 (0x0010) [0x0000000000404001] (CPF_Edit | CPF_Config | CPF_NeedCtorLink)
-	class FString                                      DeploymentId;                                  // 0x01B8 (0x0010) [0x0000000000404001] (CPF_Edit | CPF_Config | CPF_NeedCtorLink)
+	class FString                                      DefaultPolicyRemediationURL;                   // 0x0118 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      PolicyRemediationModalTitle;                   // 0x0128 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      PolicyRemediationModalBody;                    // 0x0138 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      PolicyRemediationModalSubBody;                 // 0x0148 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      PolicyRemediationModalConfirmLabel;            // 0x0158 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      PolicyRemediationModalUrlTextUpper;            // 0x0168 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      PolicyRemediationModalUrlTextLower;            // 0x0178 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      PolicyRemediationModalScanQRText;              // 0x0188 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      PolicyRemediationModalContinueOnDeviceText;    // 0x0198 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      PolicyRemediationModalRetryPromptText;         // 0x01A8 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      PolicyRemediationModalNewCodeLabel;            // 0x01B8 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      PolicyRemediationPrivacyPolicyText;            // 0x01C8 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      PolicyRemediationPrivacyPolicyURL;             // 0x01D8 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      PolicyRemediationSupportUrl;                   // 0x01E8 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      PolicyRemediationVisibleUrl;                   // 0x01F8 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      PolicyRemediationSettingsButtonLabel;          // 0x0208 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      PolicyRemediationSettingsDescription;          // 0x0218 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	float                                              SlowPolicyRefreshIntervalSeconds;              // 0x0228 (0x0004) [0x0001000000000000]               
+	float                                              FastPolicyRefreshIntervalSeconds;              // 0x022C (0x0004) [0x0001000000000000]               
+	class FString                                      PolicyRemediationSessionHostURL;               // 0x0230 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      PolicyRemediationSessionCreateURL;             // 0x0240 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      PolicyRemediationSessionPollURL;               // 0x0250 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	float                                              PolicyRemediationMinPollIntervalSeconds;       // 0x0260 (0x0004) [0x0001000000000000]               
+	float                                              PolicyRemediationRequestTimeoutSeconds;        // 0x0264 (0x0004) [0x0001000000000000]               
+	int32_t                                            PolicyRemediationMaxRequestFailures;           // 0x0268 (0x0004) [0x0001000000000000]               
+	int32_t                                            PolicyRemediationMaxAutoRenewals;              // 0x026C (0x0004) [0x0001000000000000]               
+	int32_t                                            PolicyRemediationCodeRotationSeconds;          // 0x0270 (0x0004) [0x0001000000000000]               
+	int32_t                                            PolicyRemediationQRVersion;                    // 0x0274 (0x0004) [0x0001000000000000]               
+	class FString                                      ForgotPinURL;                                  // 0x0278 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	class FString                                      ParentalControlsURL;                           // 0x0288 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	class FString                                      PrivacyPolicyURL;                              // 0x0298 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	class FString                                      ActivateURL;                                   // 0x02A8 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	class FString                                      AccountURL;                                    // 0x02B8 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	class FString                                      TOSURL;                                        // 0x02C8 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	class FString                                      EOSAccessTokenURL;                             // 0x02D8 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	class FString                                      EOSAccessContentString;                        // 0x02E8 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	class FString                                      PublicKeyURL;                                  // 0x02F8 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      SandboxId;                                     // 0x0308 (0x0010) [0x0000000000404001] (CPF_Edit | CPF_Config | CPF_NeedCtorLink)
+	class FString                                      DeploymentId;                                  // 0x0318 (0x0010) [0x0000000000404001] (CPF_Edit | CPF_Config | CPF_NeedCtorLink)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class ProjectX.EpicConfig_X"))
@@ -6462,8 +6499,9 @@ public:
 	uint64_t                                           JoinTimestamp;                                 // 0x00C0 (0x0008) [0x0000000000000000]               
 	uint64_t                                           LeaveTimestamp;                                // 0x00C8 (0x0008) [0x0000000000000000]               
 	uint32_t                                           InParty : 1;                                   // 0x00D0 (0x0004) [0x0000000040000000] [0x00000001] (CPF_DataBinding)
-	uint32_t                                           bAbandoned : 1;                                // 0x00D0 (0x0004) [0x0000000000000000] [0x00000002] 
-	uint32_t                                           bMvp : 1;                                      // 0x00D0 (0x0004) [0x0000000040000000] [0x00000004] (CPF_DataBinding)
+	uint32_t                                           bPartyLocked : 1;                              // 0x00D0 (0x0004) [0x0000000000002000] [0x00000002] (CPF_Transient)
+	uint32_t                                           bAbandoned : 1;                                // 0x00D0 (0x0004) [0x0000000000000000] [0x00000004] 
+	uint32_t                                           bMvp : 1;                                      // 0x00D0 (0x0004) [0x0000000040000000] [0x00000008] (CPF_DataBinding)
 	uint8_t                                          UnknownData00[0x4];                            // 0x00D4 (0x0004) MISSED OFFSET
 	struct FUniqueNetId                                PartyLeaderID;                                 // 0x00D8 (0x0048) [0x0000000000400000] (CPF_NeedCtorLink)
 	int32_t                                            LastTeam;                                      // 0x0120 (0x0004) [0x0000000040000000] (CPF_DataBinding)
@@ -6487,13 +6525,14 @@ public:
 };
 
 // Class ProjectX.MatchRecorder_X
-// 0x0018 (0x0060 - 0x0078)
+// 0x0028 (0x0060 - 0x0088)
 class UMatchRecorder_X : public UObject
 {
 public:
 	class UClass*                                      MatchDataClass;                                // 0x0060 (0x0008) [0x0000000000000001] (CPF_Edit)    
 	class UClass*                                      PlayerDataClass;                               // 0x0068 (0x0008) [0x0000000000000001] (CPF_Edit)    
 	class UMatchData_X*                                Match;                                         // 0x0070 (0x0008) [0x0000000000000000]               
+	class TArray<struct FPsyNetBeaconPartyReservation> MatchmadeParties;                              // 0x0078 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class ProjectX.MatchRecorder_X"))
@@ -6506,7 +6545,14 @@ public:
 	class TArray<class UMatchPlayerData_X*> GetAbandonedPlayers();
 	class UMatchPlayerData_X* GetPlayerData(const struct FUniqueNetId& PlayerID);
 	void RemovePlayer(const struct FUniqueNetId& PlayerID);
+	static bool IsPartyMember(const struct FUniqueNetId& PlayerID, struct FPsyNetBeaconPartyReservation& outParty);
+	struct FUniqueNetId ResolvePartyID(const struct FUniqueNetId& PlayerID, const struct FUniqueNetId& PartyID);
+	bool HasTeammateInParty(int32_t PlayerIdx, class TArray<struct FCurrentPartyInfo>& outPlayers);
+	void LockCurrentParties(class TArray<struct FCurrentPartyInfo>& outPlayers);
+	void LockCurrentParty(const struct FUniqueNetId& PlayerID, const struct FUniqueNetId& CurrentPartyLeader);
+	void LockParty(const struct FUniqueNetId& PlayerID);
 	void ReservePlayer(const struct FUniqueNetId& PlayerID, const struct FUniqueNetId& PartyID);
+	void AddMatchmadeParties(class TArray<struct FPsyNetBeaconPartyReservation>& outParties);
 	void AddPlayer(const struct FUniqueNetId& PlayerID, const class FString& PlayerName);
 	class FString MatchGUID();
 	void eventConstruct();
@@ -8445,18 +8491,6 @@ public:
 	void __OnlineGameReservations_X__GetMigrationReservationData_0x1(const struct FReservationData& P);
 };
 
-// Class ProjectX.__OnlineGameReservations_X__RecordReservation_0x1
-// 0x0008 (0x0060 - 0x0068)
-class U__OnlineGameReservations_X__RecordReservation_0x1 : public UObject
-{
-public:
-	class UAddReservationMessage_X*                    Message;                                       // 0x0060 (0x0008) [0x0000000000000000]               
-
-public:
-    STATIC_CLASS_GETTER(UObject::FindClass("Class ProjectX.__OnlineGameReservations_X__RecordReservation_0x1"))
-	void __OnlineGameReservations_X__RecordReservation_0x1(const struct FReservationPlayerData& P);
-};
-
 // Class ProjectX.__OnlineGameReservations_X__SetPlayersWithMigrationData_0x2
 // 0x0118 (0x0060 - 0x0178)
 class U__OnlineGameReservations_X__SetPlayersWithMigrationData_0x2 : public UObject
@@ -10384,6 +10418,7 @@ public:
 	class UWebImageDownload_X* StartSync(const class FString& URL);
 	void HandleUncachedImageDownload(class UTAsyncResult__Texture2DDynamic* Task, class UTexture2DDynamic* Texture);
 	class UTAsyncResult__Texture2DDynamic* SyncUncachedImage(const class FString& URL, bool bSRGB);
+	void ReleaseImage(const class FString& URL);
 	class UWebImageDownload_X* GetDownload(const class FString& URL);
 	class UTAsyncResult__Texture2DDynamic* SyncImageSRGB(const class FString& URL);
 	class UTAsyncResult__Texture2DDynamic* SyncImage(const class FString& URL);
@@ -10733,6 +10768,7 @@ public:
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class ProjectX.CameraStateBlender_X"))
+	bool BlendOutDelta(const struct FCameraOrientation& delta, const struct FViewTargetTransitionParams& BlendParams);
 	bool IsTransitioning();
 	void BlendCameraState(float DeltaTime, struct FCameraOrientation& outOutPOV);
 	void PostProcessPOV(float DeltaTime, struct FCameraOrientation& outOutPOV);
@@ -12712,7 +12748,7 @@ public:
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class ProjectX.SystemMetrics_X"))
-	void Specs(const struct FOSMetrics& OS, const struct FCpuMetrics& CPU, const struct FMemoryMetrics& Memory, const struct FVideoCardMetrics& Video, const struct FNetworkAdapterMetrics& Network);
+	void Specs(const struct FOSMetrics& OS, const struct FCpuMetrics& CPU, const struct FMemoryMetrics& Memory, const struct FVideoCardMetrics& video, const struct FNetworkAdapterMetrics& Network);
 	void RecordSpecs();
 };
 
@@ -15269,6 +15305,23 @@ public:
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class ProjectX.FlatbufferMetrics_X"))
 	void Upload(const class FString& MatchGUID, int32_t SizeBytes, float UploadDuration, bool bSuccess);
+};
+
+// Class ProjectX.CaptureProtection_X
+// 0x0030 (0x0060 - 0x0090)
+class UCaptureProtection_X : public UObject
+{
+public:
+	class TArray<class FName>                          ActiveReasons;                                 // 0x0060 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
+	struct FScriptDelegate                             __EventProtectionChanged__Delegate;            // 0x0070 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class ProjectX.CaptureProtection_X"))
+	void SetActive(bool bActive);
+	bool IsActive();
+	void Release(const class FName& Reason);
+	void Acquire(const class FName& Reason);
+	void EventProtectionChanged(bool bActive);
 };
 
 /*

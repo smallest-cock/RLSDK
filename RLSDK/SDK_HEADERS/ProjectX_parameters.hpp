@@ -1,12 +1,12 @@
 /*
 #############################################################################################
-# Rocket League SDK (RLSDK) Season 24 (v2.79)
-# Generated with RLSDKGenerator v1.1.5 on 12/13/2026 08:21PM
+# Rocket League SDK (RLSDK) Season 25 (v2.80)
+# Generated with RLSDKGenerator v1.1.5 on 12/15/2026 04:40PM
 # ========================================================================================= #
 # File: ProjectX_parameters.hpp
 # ========================================================================================= #
-# Psyonix Build ID: 261031.63733.533021
-# Build Date: Oct 31 2026 18:08:23
+# Psyonix Build ID: 261208.8323.537086
+# Build Date: Dec 15 2026 09:33:18
 # ========================================================================================= #
 # Credits: ItsBranK, TheFeckless, SSLow
 # Links: www.github.com/smallest-cock/RLSDK-Generator, discord.gg/d5ahhQmJbJ
@@ -2223,6 +2223,13 @@ struct UEngineShare_X_execInitOnlineGame_Params
 	class UOnlineSubsystem*                            NewOnlineSubsystem;                               // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
 };
 
+// Function ProjectX.EngineShare_X.SetCaptureProtection
+// [0x00022401] 
+struct UEngineShare_X_execSetCaptureProtection_Params
+{
+	uint32_t                                           bEnabled : 1;                                     // 0x0000 (0x0004) [0x0000000000000080] [0x00000001] (CPF_Parm)
+};
+
 // Function ProjectX.EngineShare_X.IsUsingNullRHI
 // [0x00022401] 
 struct UEngineShare_X_execIsUsingNullRHI_Params
@@ -3158,6 +3165,23 @@ struct UOnlinePlayer_X_execHandleLoginFailed_Params
 struct UOnlinePlayer_X_execLogout_Params
 {
 	struct FScriptDelegate                             Callback;                                         // 0x0000 (0x0020) [0x0000000000400090] (CPF_OptionalParm | CPF_Parm | CPF_NeedCtorLink)
+};
+
+// Function ProjectX.OnlinePlayer_X.LogMissingLauncherExchangeCode
+// [0x00040003] 
+struct UOnlinePlayer_X_execLogMissingLauncherExchangeCode_Params
+{
+	// class FString                                   PasswordParam;                                    // 0x0000 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// uint32_t                                        bEGLv2 : 1;                                       // 0x0010 (0x0004) [0x0000000000000000] [0x00000001] 
+	// uint32_t                                        bEGLv2ApiPath : 1;                                // 0x0014 (0x0004) [0x0000000000000000] [0x00000001] 
+};
+
+// Function ProjectX.OnlinePlayer_X.IsMissingEpicLauncherExchangeCode
+// [0x00022003] 
+struct UOnlinePlayer_X_execIsMissingEpicLauncherExchangeCode_Params
+{
+	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// class FString                                   ExchangeCode;                                     // 0x0008 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
 };
 
 // Function ProjectX.OnlinePlayer_X.Login
@@ -6533,10 +6557,21 @@ struct UClassPropertyConfig_X_execApply_Params
 {
 };
 
+// Function ProjectX.ContentConfig_X.GetKeysStillDelivered
+// [0x00840003] 
+struct UContentConfig_X_execGetKeysStillDelivered_Params
+{
+	class TArray<struct FEncryptedKeyIndex>            ReturnValue;                                      // 0x0000 (0x0010) [0x0000000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+	// class TArray<struct FEncryptedKeyIndex>         KeysStillDelivered;                               // 0x0010 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class UContentConfig_X*                         Other;                                            // 0x0020 (0x0008) [0x0000000000000000]               
+	// struct FContentPair                             Pair;                                             // 0x0028 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
 // Function ProjectX.ContentConfig_X.Undo
 // [0x400020002] 
 struct UContentConfig_X_execUndo_Params
 {
+	// class TArray<struct FEncryptedKeyIndex>         KeysStillDelivered;                               // 0x0000 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
 };
 
 // Function ProjectX.ContentConfig_X.Apply
@@ -6588,9 +6623,10 @@ struct UContentConfig_X_execFindKeyIndex_Params
 };
 
 // Function ProjectX.ContentConfig_X.UndoNative
-// [0x00020401] 
+// [0x00420401] 
 struct UContentConfig_X_execUndoNative_Params
 {
+	class TArray<struct FEncryptedKeyIndex>            KeysStillDelivered;                               // 0x0000 (0x0010) [0x0000000000400182] (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
 };
 
 // Function ProjectX.ContentConfig_X.ApplyNative
@@ -8804,6 +8840,13 @@ struct UPsyNetStaticData_X_execForceFullBlockingSync_Params
 {
 };
 
+// Function ProjectX.PsyNetStaticData_X.RequestSync
+// [0x00020003] 
+struct UPsyNetStaticData_X_execRequestSync_Params
+{
+	// float                                           Now;                                              // 0x0000 (0x0004) [0x0000000000000000]               
+};
+
 // Function ProjectX.PsyNetStaticData_X.ForceWebDataResync
 // [0x00020003] 
 struct UPsyNetStaticData_X_execForceWebDataResync_Params
@@ -8909,6 +8952,17 @@ struct UPsyNetUrl_X_execGetURL_Params
 	class FString                                      ReturnValue;                                      // 0x0008 (0x0010) [0x0000000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
 };
 
+// Function ProjectX.QREnconder_X.UpdateForURL
+// [0x00026401] 
+struct UQREnconder_X_execUpdateForURL_Params
+{
+	class UTexture*                                    Target;                                           // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	class FString                                      URL;                                              // 0x0008 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	int32_t                                            ScaleFactor;                                      // 0x0018 (0x0004) [0x0000000000000090] (CPF_OptionalParm | CPF_Parm)
+	int32_t                                            Version;                                          // 0x001C (0x0004) [0x0000000000000090] (CPF_OptionalParm | CPF_Parm)
+	bool                                               ReturnValue : 1;                                  // 0x0020 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
 // Function ProjectX.QREnconder_X.BuildForURL
 // [0x00026401] 
 struct UQREnconder_X_execBuildForURL_Params
@@ -8916,7 +8970,7 @@ struct UQREnconder_X_execBuildForURL_Params
 	class FString                                      URL;                                              // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 	class UObject*                                     Owner;                                            // 0x0010 (0x0008) [0x0000000000000090] (CPF_OptionalParm | CPF_Parm)
 	int32_t                                            ScaleFactor;                                      // 0x0018 (0x0004) [0x0000000000000090] (CPF_OptionalParm | CPF_Parm)
-	uint8_t                                          padding0[4];                                      // 0x001C (0x0004) PADDING TO SUPPORT 1 BYTE ALIGNMENT
+	int32_t                                            Version;                                          // 0x001C (0x0004) [0x0000000000000090] (CPF_OptionalParm | CPF_Parm)
 	class UTexture*                                    ReturnValue;                                      // 0x0020 (0x0008) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
@@ -11011,6 +11065,21 @@ struct UOnlineGameReservations_X_exec__OnlineGameReservations_X__HandlePublicRes
 	struct FReservationData                            P;                                                // 0x0000 (0x0110) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 };
 
+// Function ProjectX.OnlineGameReservations_X.__OnlineGameReservations_X__LockReservedParties_0x2
+// [0x40040003] 
+struct UOnlineGameReservations_X_exec__OnlineGameReservations_X__LockReservedParties_0x2_Params
+{
+	struct FReservationPlayerData                      P;                                                // 0x0000 (0x00A0) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+};
+
+// Function ProjectX.OnlineGameReservations_X.__OnlineGameReservations_X__LockReservedParties_0x1
+// [0x40040003] 
+struct UOnlineGameReservations_X_exec__OnlineGameReservations_X__LockReservedParties_0x1_Params
+{
+	struct FReservationPlayerData                      P;                                                // 0x0000 (0x00A0) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x00A0 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
 // Function ProjectX.OnlineGameReservations_X.__OnlineGameReservations_X__IsFull_0x2
 // [0x40040003] 
 struct UOnlineGameReservations_X_exec__OnlineGameReservations_X__IsFull_0x2_Params
@@ -11729,6 +11798,14 @@ struct UOnlineGameReservations_X_execDisconnectExistingPlayers_Params
 	// struct FReservationPlayerData                   PlayerData;                                       // 0x0008 (0x00A0) [0x0000000000400000] (CPF_NeedCtorLink)
 };
 
+// Function ProjectX.OnlineGameReservations_X.LockReservedParties
+// [0x00040003] 
+struct UOnlineGameReservations_X_execLockReservedParties_Params
+{
+	class UAddReservationMessage_X*                    Message;                                          // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	// class TArray<struct FReservationPlayerData>     FilterLocal_0x1;                                  // 0x0008 (0x0010) [0x0000000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
+};
+
 // Function ProjectX.OnlineGameReservations_X.SetPlayers
 // [0x00480003] 
 struct UOnlineGameReservations_X_execSetPlayers_Params
@@ -11937,14 +12014,6 @@ struct UOnlineGameReservations_X_execIsCheatingReservationMessage_Params
 	class UAddReservationMessage_X*                    Message;                                          // 0x0010 (0x0008) [0x0000000000000080] (CPF_Parm)    
 	bool                                               ReturnValue : 1;                                  // 0x0018 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 	// class UPsyNetBeaconConnection_X*                BeaconConnection;                                 // 0x0020 (0x0008) [0x0000000000000000]               
-};
-
-// Function ProjectX.OnlineGameReservations_X.RecordReservation
-// [0x00040003] 
-struct UOnlineGameReservations_X_execRecordReservation_Params
-{
-	class UAddReservationMessage_X*                    Message;                                          // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
-	// class U__OnlineGameReservations_X__RecordReservation_0x1* _0x1;                                             // 0x0008 (0x0008) [0x0000000000000000]               
 };
 
 // Function ProjectX.OnlineGameReservations_X.HandleRegionPingMessage
@@ -15044,13 +15113,80 @@ struct UMatchRecorder_X_execRemovePlayer_Params
 	// class UMatchPlayerData_X*                       Player;                                           // 0x0048 (0x0008) [0x0000000000000000]               
 };
 
-// Function ProjectX.MatchRecorder_X.ReservePlayer
+// Function ProjectX.MatchRecorder_X.IsPartyMember
+// [0x00442003] 
+struct UMatchRecorder_X_execIsPartyMember_Params
+{
+	struct FPsyNetBeaconPartyReservation               Party;                                            // 0x0000 (0x0010) [0x0000000000400182] (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+	struct FUniqueNetId                                PlayerID;                                         // 0x0010 (0x0048) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0058 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function ProjectX.MatchRecorder_X.ResolvePartyID
+// [0x00840003] 
+struct UMatchRecorder_X_execResolvePartyID_Params
+{
+	struct FUniqueNetId                                PlayerID;                                         // 0x0000 (0x0048) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	struct FUniqueNetId                                PartyID;                                          // 0x0048 (0x0048) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	struct FUniqueNetId                                ReturnValue;                                      // 0x0090 (0x0048) [0x0000000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+	// struct FPsyNetBeaconPartyReservation            Party;                                            // 0x00D8 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class UMatchPlayerData_X*                       Other;                                            // 0x00E8 (0x0008) [0x0000000000000000]               
+};
+
+// Function ProjectX.MatchRecorder_X.HasTeammateInParty
+// [0x00440003] 
+struct UMatchRecorder_X_execHasTeammateInParty_Params
+{
+	class TArray<struct FCurrentPartyInfo>             Players;                                          // 0x0000 (0x0010) [0x0000000000400182] (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+	int32_t                                            PlayerIdx;                                        // 0x0010 (0x0004) [0x0000000000000080] (CPF_Parm)    
+	bool                                               ReturnValue : 1;                                  // 0x0014 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// class UMatchPlayerData_X*                       Player;                                           // 0x0018 (0x0008) [0x0000000000000000]               
+	// class UMatchPlayerData_X*                       Other;                                            // 0x0020 (0x0008) [0x0000000000000000]               
+	// int32_t                                         OtherIdx;                                         // 0x0028 (0x0004) [0x0000000000000000]               
+};
+
+// Function ProjectX.MatchRecorder_X.LockCurrentParties
+// [0x00C20003] 
+struct UMatchRecorder_X_execLockCurrentParties_Params
+{
+	class TArray<struct FCurrentPartyInfo>             Players;                                          // 0x0000 (0x0010) [0x0000000000400182] (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+	// int32_t                                         PlayerIdx;                                        // 0x0010 (0x0004) [0x0000000000000000]               
+	// struct FUniqueNetId                             NoParty;                                          // 0x0018 (0x0048) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
+// Function ProjectX.MatchRecorder_X.LockCurrentParty
 // [0x00020003] 
+struct UMatchRecorder_X_execLockCurrentParty_Params
+{
+	struct FUniqueNetId                                PlayerID;                                         // 0x0000 (0x0048) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	struct FUniqueNetId                                CurrentPartyLeader;                               // 0x0048 (0x0048) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	// class UMatchPlayerData_X*                       Player;                                           // 0x0090 (0x0008) [0x0000000000000000]               
+};
+
+// Function ProjectX.MatchRecorder_X.LockParty
+// [0x00020003] 
+struct UMatchRecorder_X_execLockParty_Params
+{
+	struct FUniqueNetId                                PlayerID;                                         // 0x0000 (0x0048) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	// class UMatchPlayerData_X*                       Player;                                           // 0x0048 (0x0008) [0x0000000000000000]               
+};
+
+// Function ProjectX.MatchRecorder_X.ReservePlayer
+// [0x00820003] 
 struct UMatchRecorder_X_execReservePlayer_Params
 {
 	struct FUniqueNetId                                PlayerID;                                         // 0x0000 (0x0048) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 	struct FUniqueNetId                                PartyID;                                          // 0x0048 (0x0048) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 	// class UMatchPlayerData_X*                       Player;                                           // 0x0090 (0x0008) [0x0000000000000000]               
+	// struct FUniqueNetId                             NewPartyID;                                       // 0x0098 (0x0048) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
+// Function ProjectX.MatchRecorder_X.AddMatchmadeParties
+// [0x00420003] 
+struct UMatchRecorder_X_execAddMatchmadeParties_Params
+{
+	class TArray<struct FPsyNetBeaconPartyReservation> Parties;                                          // 0x0000 (0x0010) [0x0000000000400182] (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+	// int32_t                                         PartyIdx;                                         // 0x0010 (0x0004) [0x0000000000000000]               
 };
 
 // Function ProjectX.MatchRecorder_X.AddPlayer
@@ -21521,13 +21657,6 @@ struct U__OnlineGameReservations_X__GetMigrationReservationData_0x1_exec__Online
 	// struct FMigrationReservationData                StructInitializer_0x1;                            // 0x0110 (0x0108) [0x0000000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
 };
 
-// Function ProjectX.__OnlineGameReservations_X__RecordReservation_0x1.__OnlineGameReservations_X__RecordReservation_0x1
-// [0x00020003] 
-struct U__OnlineGameReservations_X__RecordReservation_0x1_exec__OnlineGameReservations_X__RecordReservation_0x1_Params
-{
-	struct FReservationPlayerData                      P;                                                // 0x0000 (0x00A0) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-};
-
 // Function ProjectX.__OnlineGameReservations_X__SetPlayersWithMigrationData_0x2.__OnlineGameReservations_X__SetPlayersWithMigrationData_0x3
 // [0x00020003] 
 struct U__OnlineGameReservations_X__SetPlayersWithMigrationData_0x2_exec__OnlineGameReservations_X__SetPlayersWithMigrationData_0x3_Params
@@ -25132,6 +25261,13 @@ struct UWebImageCache_X_execSyncUncachedImage_Params
 	// class U__WebImageCache_X__SyncUncachedImage_0x1* _0x1;                                             // 0x0030 (0x0008) [0x0000000000000000]               
 };
 
+// Function ProjectX.WebImageCache_X.ReleaseImage
+// [0x00020003] 
+struct UWebImageCache_X_execReleaseImage_Params
+{
+	class FString                                      URL;                                              // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+};
+
 // Function ProjectX.WebImageCache_X.GetDownload
 // [0x00020003] 
 struct UWebImageCache_X_execGetDownload_Params
@@ -25517,6 +25653,15 @@ struct UCacheTimer_X_execIsExpired_Params
 struct UCacheTimer_X_execEventExpired_Params
 {
 	class UCacheTimer_X*                               Timer;                                            // 0x0000 (0x0008) [0x0000000004000080] (CPF_Parm | CPF_EditInline)
+};
+
+// Function ProjectX.CameraStateBlender_X.BlendOutDelta
+// [0x00020003] 
+struct UCameraStateBlender_X_execBlendOutDelta_Params
+{
+	struct FCameraOrientation                          delta;                                            // 0x0000 (0x002C) [0x0001000000000080] (CPF_Parm)    
+	struct FViewTargetTransitionParams                 BlendParams;                                      // 0x002C (0x0010) [0x0001000000000080] (CPF_Parm)    
+	bool                                               ReturnValue : 1;                                  // 0x003C (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
 // Function ProjectX.CameraStateBlender_X.IsTransitioning
@@ -28851,7 +28996,7 @@ struct USystemMetrics_X_execSpecs_Params
 	struct FCpuMetrics                                 CPU;                                              // 0x0030 (0x0040) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 	struct FMemoryMetrics                              Memory;                                           // 0x0070 (0x0004) [0x0000000000000080] (CPF_Parm)    
 	uint8_t                                          padding0[4];                                      // 0x0074 (0x0004) PADDING TO SUPPORT 1 BYTE ALIGNMENT
-	struct FVideoCardMetrics                           Video;                                            // 0x0078 (0x0018) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	struct FVideoCardMetrics                           video;                                            // 0x0078 (0x0018) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 	struct FNetworkAdapterMetrics                      Network;                                          // 0x0090 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 };
 
@@ -28862,7 +29007,7 @@ struct USystemMetrics_X_execRecordSpecs_Params
 	// struct FOSMetrics                               OS;                                               // 0x0000 (0x0030) [0x0000000000400000] (CPF_NeedCtorLink)
 	// struct FCpuMetrics                              CPU;                                              // 0x0030 (0x0040) [0x0000000000400000] (CPF_NeedCtorLink)
 	// struct FMemoryMetrics                           Memory;                                           // 0x0070 (0x0004) [0x0000000000000000]               
-	// struct FVideoCardMetrics                        Video;                                            // 0x0078 (0x0018) [0x0000000000400000] (CPF_NeedCtorLink)
+	// struct FVideoCardMetrics                        video;                                            // 0x0078 (0x0018) [0x0000000000400000] (CPF_NeedCtorLink)
 	// struct FNetworkAdapterMetrics                   Network;                                          // 0x0090 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
 };
 
@@ -31972,6 +32117,41 @@ struct UFlatbufferMetrics_X_execUpload_Params
 	int32_t                                            SizeBytes;                                        // 0x0010 (0x0004) [0x0000000000000080] (CPF_Parm)    
 	float                                              UploadDuration;                                   // 0x0014 (0x0004) [0x0000000000000080] (CPF_Parm)    
 	uint32_t                                           bSuccess : 1;                                     // 0x0018 (0x0004) [0x0000000000000080] [0x00000001] (CPF_Parm)
+};
+
+// Function ProjectX.CaptureProtection_X.SetActive
+// [0x00040003] 
+struct UCaptureProtection_X_execSetActive_Params
+{
+	uint32_t                                           bActive : 1;                                      // 0x0000 (0x0004) [0x0000000000000080] [0x00000001] (CPF_Parm)
+};
+
+// Function ProjectX.CaptureProtection_X.IsActive
+// [0x00020003] 
+struct UCaptureProtection_X_execIsActive_Params
+{
+	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function ProjectX.CaptureProtection_X.Release
+// [0x00020003] 
+struct UCaptureProtection_X_execRelease_Params
+{
+	class FName                                        Reason;                                           // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+};
+
+// Function ProjectX.CaptureProtection_X.Acquire
+// [0x00020003] 
+struct UCaptureProtection_X_execAcquire_Params
+{
+	class FName                                        Reason;                                           // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+};
+
+// Function ProjectX.CaptureProtection_X.EventProtectionChanged
+// [0x00120001] 
+struct UCaptureProtection_X_execEventProtectionChanged_Params
+{
+	uint32_t                                           bActive : 1;                                      // 0x0000 (0x0004) [0x0000000000000080] [0x00000001] (CPF_Parm)
 };
 
 /*

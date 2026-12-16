@@ -1,12 +1,12 @@
 /*
 #############################################################################################
-# Rocket League SDK (RLSDK) Season 24 (v2.79)
-# Generated with RLSDKGenerator v1.1.5 on 12/13/2026 08:21PM
+# Rocket League SDK (RLSDK) Season 25 (v2.80)
+# Generated with RLSDKGenerator v1.1.5 on 12/15/2026 04:40PM
 # ========================================================================================= #
 # File: TAGame_structs.hpp
 # ========================================================================================= #
-# Psyonix Build ID: 261031.63733.533021
-# Build Date: Oct 31 2026 18:08:23
+# Psyonix Build ID: 261208.8323.537086
+# Build Date: Dec 15 2026 09:33:18
 # ========================================================================================= #
 # Credits: ItsBranK, TheFeckless, SSLow
 # Links: www.github.com/smallest-cock/RLSDK-Generator, discord.gg/d5ahhQmJbJ
@@ -233,6 +233,13 @@ struct FClientLoadoutOnlineProduct
 struct FClientLoadoutOnlineData
 {
 	class TArray<struct FClientLoadoutOnlineProduct>   Products;                                      // 0x0000 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
+// ScriptStruct TAGame._Types_TA.PolicyRemediationSessionRequest
+// Size: 0x0010
+struct FPolicyRemediationSessionRequest
+{
+	class FString                                      Purpose;                                       // 0x0000 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
 };
 
 // ScriptStruct TAGame._Types_TA.InputRate
@@ -1680,6 +1687,24 @@ struct FOnlineFreeplayOption
 	class FString                                      LocalizationDescription;                       // 0x0038 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
 };
 
+// ScriptStruct TAGame._ShopTypes_TA.CarColorOverrides
+// Size: 0x0040
+struct FCarColorOverrides
+{
+	struct FLinearColor                                BlueTeamPrimaryColor;                          // 0x0000 (0x0010) [0x0000000000000000]               
+	struct FLinearColor                                BlueTeamAccentColor;                           // 0x0010 (0x0010) [0x0000000000000000]               
+	struct FLinearColor                                OrangeTeamPrimaryColor;                        // 0x0020 (0x0010) [0x0000000000000000]               
+	struct FLinearColor                                OrangeTeamAccentColor;                         // 0x0030 (0x0010) [0x0000000000000000]               
+};
+
+// ScriptStruct TAGame._ShopTypes_TA.KeyedCarColorOverrides
+// Size: 0x0044
+struct FKeyedCarColorOverrides
+{
+	int32_t                                            Id;                                            // 0x0000 (0x0004) [0x0000000000000000]               
+	struct FCarColorOverrides                          ColorOverrides;                                // 0x0004 (0x0040) [0x0000000000000000]               
+};
+
 // ScriptStruct TAGame._ShopTypes_TA.ItemShopNotificationData
 // Size: 0x0048
 struct FItemShopNotificationData
@@ -1733,7 +1758,8 @@ struct FShopDeliverable
 	struct FProductHashID                              HashID;                                        // 0x0018 (0x0004) [0x0000000040000000] (CPF_DataBinding)
 	uint32_t                                           IsOwned : 1;                                   // 0x001C (0x0004) [0x0000000040000000] [0x00000001] (CPF_DataBinding)
 	uint32_t                                           bOwnedUntradeable : 1;                         // 0x001C (0x0004) [0x0000000040000000] [0x00000002] (CPF_DataBinding)
-	uint32_t                                           bIsInjectedProduct : 1;                        // 0x001C (0x0004) [0x0000000000000000] [0x00000004] 
+	uint32_t                                           bEquippedByPreviewCar : 1;                     // 0x001C (0x0004) [0x0000000040000000] [0x00000004] (CPF_DataBinding)
+	uint32_t                                           bIsInjectedProduct : 1;                        // 0x001C (0x0004) [0x0000000000000000] [0x00000008] 
 	struct FOnlineProductData                          Product;                                       // 0x0020 (0x0040) [0x0000000000400000] (CPF_NeedCtorLink)
 };
 
@@ -2670,7 +2696,8 @@ struct FMTXProduct
 {
 	int32_t                                            ProductID;                                     // 0x0000 (0x0004) [0x0000000000000000]               
 	struct FProductHashID                              HashID;                                        // 0x0004 (0x0004) [0x0000000040000000] (CPF_DataBinding)
-	uint32_t                                           bIsOwned : 1;                                  // 0x0008 (0x0004) [0x0000000040000000] [0x100000001] (CPF_DataBinding)
+	uint32_t                                           bIsOwned : 1;                                  // 0x0008 (0x0004) [0x0000000040000000] [0x00000001] (CPF_DataBinding)
+	uint32_t                                           bEquippedByPreviewCar : 1;                     // 0x0008 (0x0004) [0x0000000040000000] [0x100000002] (CPF_DataBinding)
 };
 
 // ScriptStruct TAGame.MTXGarageUtils_TA.MTXPurchaseInfo
@@ -3253,12 +3280,14 @@ struct FActorOverflowEvent
 };
 
 // ScriptStruct TAGame.AdManager_TA.CachedAdImageData
-// Size: 0x0020
+// Size: 0x0028 (0x0024 PropertySize + 0x0004 padding to satisfy MinAlignment of 8)
 struct FCachedAdImageData
 {
 	class FString                                      ImageURL;                                      // 0x0000 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
 	uint64_t                                           CacheEndTime;                                  // 0x0010 (0x0008) [0x0000000000002000] (CPF_Transient)
 	class UTexture2DDynamic*                           ImageTexture;                                  // 0x0018 (0x0008) [0x0000000000002000] (CPF_Transient)
+	uint32_t                                           bUnusedOnLastMap : 1;                          // 0x0020 (0x0004) [0x0000000000002000] [0x00000001] (CPF_Transient)
+	uint8_t                                          MinAlignmentPadding[0x4];                      // 0x0024 (0x0004) PADDING FOR MINALIGNMENT
 };
 
 // ScriptStruct TAGame.AdManager_TA.BillboardData
@@ -3281,13 +3310,14 @@ struct FBillboardUpdateRequestData
 };
 
 // ScriptStruct TAGame.RPC_AdsGet_TA.AdInfo
-// Size: 0x0020
+// Size: 0x0030
 struct FAdInfo
 {
 	class FString                                      URL;                                           // 0x0000 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
 	int32_t                                            ZoneID;                                        // 0x0010 (0x0004) [0x0000000000000000]               
 	uint8_t                                          UnknownData00[0x4];                            // 0x0014 (0x0004) MISSED OFFSET
 	uint64_t                                           UTCEndTime;                                    // 0x0018 (0x0008) [0x0000000000000000]               
+	class FString                                      TrackingId;                                    // 0x0020 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
 };
 
 // ScriptStruct TAGame.AdManagerConfig_TA.MapAds
@@ -4318,7 +4348,7 @@ struct FK3SDefinition
 };
 
 // ScriptStruct TAGame.K3SUserPermissions_TA.K3SSetting
-// Size: 0x01F0 (0x01EC PropertySize + 0x0004 padding to satisfy MinAlignment of 8)
+// Size: 0x0210
 struct FK3SSetting
 {
 	struct FK3SDefinition                              Definition;                                    // 0x0000 (0x0178) [0x0000000000400000] (CPF_NeedCtorLink)
@@ -4333,7 +4363,10 @@ struct FK3SSetting
 	uint32_t                                           ParentLimitFromOrgLevel : 1;                   // 0x01E8 (0x0004) [0x0000000000000000] [0x00000001] 
 	uint32_t                                           PreferredValueFromOrgLevel : 1;                // 0x01E8 (0x0004) [0x0000000000000000] [0x00000002] 
 	uint32_t                                           IsOrgLevel : 1;                                // 0x01E8 (0x0004) [0x0000000000000000] [0x00000004] 
-	uint8_t                                          MinAlignmentPadding[0x4];                      // 0x01EC (0x0004) PADDING FOR MINALIGNMENT
+	uint32_t                                           Allowed : 1;                                   // 0x01E8 (0x0004) [0x0001000000000000] [0x00000008] 
+	uint8_t                                          UnknownData00[0x4];                            // 0x01EC (0x0004) MISSED OFFSET
+	class FString                                      DenyReason;                                    // 0x01F0 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class TArray<struct FK3SRemediation>               Remediation;                                   // 0x0200 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
 };
 
 // ScriptStruct TAGame.K3SUserPermissions_TA.K3SResponse
@@ -7320,30 +7353,22 @@ struct FCrossbarHitData
 	struct FBallLastTouchData                          BallLastTouch;                                 // 0x0028 (0x0020) [0x0001000000400000] (CPF_NeedCtorLink)
 };
 
-// ScriptStruct TAGame.AntiCheatMessenger_TA.AntiCheatMessage
+// ScriptStruct TAGame.RPC_ArenaAdsGet_TA.ArenaAdContent
 // Size: 0x0018
-struct FAntiCheatMessage
+struct FArenaAdContent
 {
-	int32_t                                            MessageId;                                     // 0x0000 (0x0004) [0x0001000000000000]               
+	int32_t                                            ZoneID;                                        // 0x0000 (0x0004) [0x0000000000000000]               
 	uint8_t                                          UnknownData00[0x4];                            // 0x0004 (0x0004) MISSED OFFSET
-	class TArray<class FString>                        MessageParts;                                  // 0x0008 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class TArray<struct FImageContent>                 Image;                                         // 0x0008 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
 };
 
-// ScriptStruct TAGame.CustomScoreboardConfig_TA.ScoreboardGameModeDef
-// Size: 0x0010
-struct FScoreboardGameModeDef
+// ScriptStruct TAGame.RPC_ArenaAdsGet_TA.ArenaAdContentItem
+// Size: 0x0038
+struct FArenaAdContentItem
 {
-	class FName                                        ModeID;                                        // 0x0000 (0x0008) [0x0001000000000000]               
-	class UClass*                                      GameInfoClass;                                 // 0x0008 (0x0008) [0x0001000000000000]               
-};
-
-// ScriptStruct TAGame.CustomScoreboardConfig_TA.ScoreboardStatRestriction
-// Size: 0x0018
-struct FScoreboardStatRestriction
-{
-	uint8_t                                            Stat;                                          // 0x0000 (0x0001) [0x0001000000000000]               
-	uint8_t                                          UnknownData00[0x7];                            // 0x0001 (0x0007) MISSED OFFSET
-	class TArray<class FName>                          ModeIDs;                                       // 0x0008 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+	class FString                                      ContentSchemaName;                             // 0x0000 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FArenaAdContent                             ContentFields;                                 // 0x0010 (0x0018) [0x0000000000400000] (CPF_NeedCtorLink)
+	class TArray<struct FNewsPlacement>                Placements;                                    // 0x0028 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
 };
 
 // ScriptStruct TAGame.ProfileScoreboardSave_TA.ScoreboardModePreference
@@ -7354,16 +7379,23 @@ struct FScoreboardModePreference
 	class TArray<uint8_t>                              Stats;                                         // 0x0008 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
 };
 
-// ScriptStruct TAGame.DemoSpawnSelectMetrics_TA.DemoSpawnEvent
-// Size: 0x0058
-struct FDemoSpawnEvent
+// ScriptStruct TAGame.AerialTargetsSave_TA.MapBestRun
+// Size: 0x0010
+struct FMapBestRun
 {
-	struct FUniqueNetId                                PlayerID;                                      // 0x0000 (0x0048) [0x0001000000400000] (CPF_NeedCtorLink)
-	uint8_t                                            Preference;                                    // 0x0048 (0x0001) [0x0001000000000000]               
-	uint8_t                                          UnknownData00[0x3];                            // 0x0049 (0x0003) MISSED OFFSET
-	int32_t                                            TeamNum;                                       // 0x004C (0x0004) [0x0001000000000000]               
-	float                                              SecondsRemaining;                              // 0x0050 (0x0004) [0x0001000000000000]               
-	uint32_t                                           bOverTime : 1;                                 // 0x0054 (0x0004) [0x0001000000000000] [0x00000001] 
+	class FName                                        MapName;                                       // 0x0000 (0x0008) [0x0001000000000000]               
+	uint8_t                                            BoostMode;                                     // 0x0008 (0x0001) [0x0001000000000000]               
+	uint8_t                                          UnknownData00[0x3];                            // 0x0009 (0x0003) MISSED OFFSET
+	int32_t                                            Run;                                           // 0x000C (0x0004) [0x0001000000000000]               
+};
+
+// ScriptStruct TAGame.AntiCheatMessenger_TA.AntiCheatMessage
+// Size: 0x0018
+struct FAntiCheatMessage
+{
+	int32_t                                            MessageId;                                     // 0x0000 (0x0004) [0x0001000000000000]               
+	uint8_t                                          UnknownData00[0x4];                            // 0x0004 (0x0004) MISSED OFFSET
+	class TArray<class FString>                        MessageParts;                                  // 0x0008 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
 };
 
 // ScriptStruct TAGame.GFxData_CustomScoreboardMenu_TA.GFxScoreboardStatOption
@@ -7382,6 +7414,78 @@ struct FGFxScoreboardGameMode
 	class FString                                      Title;                                         // 0x0000 (0x0010) [0x0001000040400000] (CPF_NeedCtorLink | CPF_DataBinding)
 	int32_t                                            ModeIndex;                                     // 0x0010 (0x0004) [0x0001000040000000] (CPF_DataBinding)
 	uint8_t                                          MinAlignmentPadding[0x4];                      // 0x0014 (0x0004) PADDING FOR MINALIGNMENT
+};
+
+// ScriptStruct TAGame.GFxData_PolicyRemediation_TA.RemediationSettingsData
+// Size: 0x0020
+struct FRemediationSettingsData
+{
+	class FString                                      ButtonLabel;                                   // 0x0000 (0x0010) [0x0001000040400000] (CPF_NeedCtorLink | CPF_DataBinding)
+	class FString                                      Description;                                   // 0x0010 (0x0010) [0x0001000040400000] (CPF_NeedCtorLink | CPF_DataBinding)
+};
+
+// ScriptStruct TAGame.GFxData_PolicyRemediation_TA.RemediationModalData
+// Size: 0x0100 (0x00FD PropertySize + 0x0003 padding to satisfy MinAlignment of 8)
+struct FRemediationModalData
+{
+	class UTexture*                                    QRCodeTexture;                                 // 0x0000 (0x0008) [0x0001000040000000] (CPF_DataBinding)
+	class FString                                      Title;                                         // 0x0008 (0x0010) [0x0001000040400000] (CPF_NeedCtorLink | CPF_DataBinding)
+	class FString                                      BodyText;                                      // 0x0018 (0x0010) [0x0001000040400000] (CPF_NeedCtorLink | CPF_DataBinding)
+	class FString                                      SubBodyText;                                   // 0x0028 (0x0010) [0x0001000040400000] (CPF_NeedCtorLink | CPF_DataBinding)
+	class FString                                      ConfirmLabel;                                  // 0x0038 (0x0010) [0x0001000040400000] (CPF_NeedCtorLink | CPF_DataBinding)
+	class FString                                      UrlTextUpper;                                  // 0x0048 (0x0010) [0x0001000040400000] (CPF_NeedCtorLink | CPF_DataBinding)
+	class FString                                      UrlTextLower;                                  // 0x0058 (0x0010) [0x0001000040400000] (CPF_NeedCtorLink | CPF_DataBinding)
+	class FString                                      ScanQRText;                                    // 0x0068 (0x0010) [0x0001000040400000] (CPF_NeedCtorLink | CPF_DataBinding)
+	class FString                                      ContinueOnDeviceText;                          // 0x0078 (0x0010) [0x0001000040400000] (CPF_NeedCtorLink | CPF_DataBinding)
+	class FString                                      RetryPromptText;                               // 0x0088 (0x0010) [0x0001000040400000] (CPF_NeedCtorLink | CPF_DataBinding)
+	class FString                                      NewCodeLabel;                                  // 0x0098 (0x0010) [0x0001000040400000] (CPF_NeedCtorLink | CPF_DataBinding)
+	class FString                                      PrivacyPolicyText;                             // 0x00A8 (0x0010) [0x0001000040400000] (CPF_NeedCtorLink | CPF_DataBinding)
+	class FString                                      PrivacyPolicyURL;                              // 0x00B8 (0x0010) [0x0001000040400000] (CPF_NeedCtorLink | CPF_DataBinding)
+	class FString                                      SupportUrl;                                    // 0x00C8 (0x0010) [0x0001000040400000] (CPF_NeedCtorLink | CPF_DataBinding)
+	class FString                                      VisibleUrl;                                    // 0x00D8 (0x0010) [0x0001000040400000] (CPF_NeedCtorLink | CPF_DataBinding)
+	class FString                                      PolicyRemediationRollingCode;                  // 0x00E8 (0x0010) [0x0001000040400000] (CPF_NeedCtorLink | CPF_DataBinding)
+	int32_t                                            PolicyRemediationRollingCodeTime;              // 0x00F8 (0x0004) [0x0001000040000000] (CPF_DataBinding)
+	uint8_t                                            PolicyRemediationRollingCodeState;             // 0x00FC (0x0001) [0x0001000040000000] (CPF_DataBinding)
+	uint8_t                                          MinAlignmentPadding[0x3];                      // 0x00FD (0x0003) PADDING FOR MINALIGNMENT
+};
+
+// ScriptStruct TAGame.CustomScoreboardConfig_TA.ScoreboardStatRestriction
+// Size: 0x0018
+struct FScoreboardStatRestriction
+{
+	uint8_t                                            Stat;                                          // 0x0000 (0x0001) [0x0001000000000000]               
+	uint8_t                                          UnknownData00[0x7];                            // 0x0001 (0x0007) MISSED OFFSET
+	class TArray<class FName>                          ModeIDs;                                       // 0x0008 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
+};
+
+// ScriptStruct TAGame.CustomScoreboardConfig_TA.ScoreboardGameModeDef
+// Size: 0x0010
+struct FScoreboardGameModeDef
+{
+	class FName                                        ModeID;                                        // 0x0000 (0x0008) [0x0001000000000000]               
+	class UClass*                                      GameInfoClass;                                 // 0x0008 (0x0008) [0x0001000000000000]               
+};
+
+// ScriptStruct TAGame.DemoSpawnSelectMetrics_TA.DemoSpawnEvent
+// Size: 0x0058
+struct FDemoSpawnEvent
+{
+	struct FUniqueNetId                                PlayerID;                                      // 0x0000 (0x0048) [0x0001000000400000] (CPF_NeedCtorLink)
+	uint8_t                                            Preference;                                    // 0x0048 (0x0001) [0x0001000000000000]               
+	uint8_t                                          UnknownData00[0x3];                            // 0x0049 (0x0003) MISSED OFFSET
+	int32_t                                            TeamNum;                                       // 0x004C (0x0004) [0x0001000000000000]               
+	float                                              SecondsRemaining;                              // 0x0050 (0x0004) [0x0001000000000000]               
+	uint32_t                                           bOverTime : 1;                                 // 0x0054 (0x0004) [0x0001000000000000] [0x00000001] 
+};
+
+// ScriptStruct TAGame.MatchPointMetrics_TA.MatchPointRecord
+// Size: 0x0010
+struct FMatchPointRecord
+{
+	int32_t                                            TeamIndex;                                     // 0x0000 (0x0004) [0x0001000000000000]               
+	int32_t                                            SecondsRemaining;                              // 0x0004 (0x0004) [0x0001000000000000]               
+	int32_t                                            Team0Score;                                    // 0x0008 (0x0004) [0x0001000000000000]               
+	int32_t                                            Team1Score;                                    // 0x000C (0x0004) [0x0001000000000000]               
 };
 
 // ScriptStruct TAGame.SettingsSnapshotManager_TA.ProductData
@@ -7422,13 +7526,23 @@ struct FSpecialEventStoreConfigs
 };
 
 // ScriptStruct TAGame.RPC_NewsSendInteractionEvents_TA.NewsInteractionEvent
-// Size: 0x0028 (0x0024 PropertySize + 0x0004 padding to satisfy MinAlignment of 8)
+// Size: 0x0038 (0x0034 PropertySize + 0x0004 padding to satisfy MinAlignment of 8)
 struct FNewsInteractionEvent
 {
 	class FString                                      TrackingId;                                    // 0x0000 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
 	class FString                                      Type;                                          // 0x0010 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
-	int32_t                                            Count;                                         // 0x0020 (0x0004) [0x0001000000000000]               
-	uint8_t                                          MinAlignmentPadding[0x4];                      // 0x0024 (0x0004) PADDING FOR MINALIGNMENT
+	class FString                                      actionType;                                    // 0x0020 (0x0010) [0x0021000000400000] (CPF_NeedCtorLink)
+	int32_t                                            Count;                                         // 0x0030 (0x0004) [0x0021000000000000]               
+	uint8_t                                          MinAlignmentPadding[0x4];                      // 0x0034 (0x0004) PADDING FOR MINALIGNMENT
+};
+
+// ScriptStruct TAGame.GFxData_DevMenu_TA.DevCheatButton
+// Size: 0x0028
+struct FDevCheatButton
+{
+	class FString                                      Label;                                         // 0x0000 (0x0010) [0x0000000040400000] (CPF_NeedCtorLink | CPF_DataBinding)
+	class FString                                      Desc;                                          // 0x0010 (0x0010) [0x0000000040400000] (CPF_NeedCtorLink | CPF_DataBinding)
+	class FName                                        Action;                                        // 0x0020 (0x0008) [0x0000000000000000]               
 };
 
 /*

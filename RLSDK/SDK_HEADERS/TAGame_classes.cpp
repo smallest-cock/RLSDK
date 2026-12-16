@@ -1,12 +1,12 @@
 /*
 #############################################################################################
-# Rocket League SDK (RLSDK) Season 24 (v2.79)
-# Generated with RLSDKGenerator v1.1.5 on 12/13/2026 08:21PM
+# Rocket League SDK (RLSDK) Season 25 (v2.80)
+# Generated with RLSDKGenerator v1.1.5 on 12/15/2026 04:40PM
 # ========================================================================================= #
 # File: TAGame_classes.cpp
 # ========================================================================================= #
-# Psyonix Build ID: 261031.63733.533021
-# Build Date: Oct 31 2026 18:08:23
+# Psyonix Build ID: 261208.8323.537086
+# Build Date: Dec 15 2026 09:33:18
 # ========================================================================================= #
 # Credits: ItsBranK, TheFeckless, SSLow
 # Links: www.github.com/smallest-cock/RLSDK-Generator, discord.gg/d5ahhQmJbJ
@@ -3242,6 +3242,38 @@ void APlayerControllerBase_TA::eventReceivedPlayer()
 	this->ProcessEvent(uFnReceivedPlayer, &ReceivedPlayer_Params, nullptr);
 };
 
+// Function TAGame.PlayerControllerBase_TA.DebugDrawAllHitboxes
+// [0x00020103] (FUNC_Final | FUNC_Defined | FUNC_Simulated | FUNC_Public)
+// Parameter Info:
+void APlayerControllerBase_TA::DebugDrawAllHitboxes()
+{
+    static UFunction* uFnDebugDrawAllHitboxes = nullptr;
+    if (!uFnDebugDrawAllHitboxes)
+        uFnDebugDrawAllHitboxes = UFunction::FindFunction("Function TAGame.PlayerControllerBase_TA.DebugDrawAllHitboxes");
+
+	APlayerControllerBase_TA_execDebugDrawAllHitboxes_Params DebugDrawAllHitboxes_Params;
+	memset(&DebugDrawAllHitboxes_Params, 0, sizeof(DebugDrawAllHitboxes_Params));
+
+	this->ProcessEvent(uFnDebugDrawAllHitboxes, &DebugDrawAllHitboxes_Params, nullptr);
+};
+
+// Function TAGame.PlayerControllerBase_TA.ShowAllHitboxes
+// [0x00024203] (FUNC_Final | FUNC_Defined | FUNC_Exec | FUNC_HasOptionalParms | FUNC_Public)
+// Parameter Info:
+// uint32_t                       bShow                          (CPF_OptionalParm | CPF_Parm)
+void APlayerControllerBase_TA::ShowAllHitboxes(bool bShow)
+{
+    static UFunction* uFnShowAllHitboxes = nullptr;
+    if (!uFnShowAllHitboxes)
+        uFnShowAllHitboxes = UFunction::FindFunction("Function TAGame.PlayerControllerBase_TA.ShowAllHitboxes");
+
+	APlayerControllerBase_TA_execShowAllHitboxes_Params ShowAllHitboxes_Params;
+	memset(&ShowAllHitboxes_Params, 0, sizeof(ShowAllHitboxes_Params));
+	ShowAllHitboxes_Params.bShow = bShow;
+
+	this->ProcessEvent(uFnShowAllHitboxes, &ShowAllHitboxes_Params, nullptr);
+};
+
 // Function TAGame.PlayerControllerBase_TA.PostBeginPlay
 // [0x400020902] (FUNC_Defined | FUNC_Simulated | FUNC_Event | FUNC_Public)
 // Parameter Info:
@@ -5863,6 +5895,104 @@ void APlayerController_TA::TargetSelectRight()
 	this->ProcessEvent(uFnTargetSelectRight, &TargetSelectRight_Params, nullptr);
 };
 
+// Function TAGame.PlayerController_TA.PressFreeLookRecenter
+// [0x00020203] (FUNC_Final | FUNC_Defined | FUNC_Exec | FUNC_Public)
+// Parameter Info:
+void APlayerController_TA::PressFreeLookRecenter()
+{
+    static UFunction* uFnPressFreeLookRecenter = nullptr;
+    if (!uFnPressFreeLookRecenter)
+        uFnPressFreeLookRecenter = UFunction::FindFunction("Function TAGame.PlayerController_TA.PressFreeLookRecenter");
+
+	APlayerController_TA_execPressFreeLookRecenter_Params PressFreeLookRecenter_Params;
+	memset(&PressFreeLookRecenter_Params, 0, sizeof(PressFreeLookRecenter_Params));
+
+	this->ProcessEvent(uFnPressFreeLookRecenter, &PressFreeLookRecenter_Params, nullptr);
+};
+
+// Function TAGame.PlayerController_TA.FreeLookUsesRecenterKey
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+bool APlayerController_TA::FreeLookUsesRecenterKey()
+{
+    static UFunction* uFnFreeLookUsesRecenterKey = nullptr;
+    if (!uFnFreeLookUsesRecenterKey)
+        uFnFreeLookUsesRecenterKey = UFunction::FindFunction("Function TAGame.PlayerController_TA.FreeLookUsesRecenterKey");
+
+	APlayerController_TA_execFreeLookUsesRecenterKey_Params FreeLookUsesRecenterKey_Params;
+	memset(&FreeLookUsesRecenterKey_Params, 0, sizeof(FreeLookUsesRecenterKey_Params));
+
+	this->ProcessEvent(uFnFreeLookUsesRecenterKey, &FreeLookUsesRecenterKey_Params, nullptr);
+	return FreeLookUsesRecenterKey_Params.ReturnValue;
+};
+
+// Function TAGame.PlayerController_TA.FreeLookRequiresHeldKey
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+bool APlayerController_TA::FreeLookRequiresHeldKey()
+{
+    static UFunction* uFnFreeLookRequiresHeldKey = nullptr;
+    if (!uFnFreeLookRequiresHeldKey)
+        uFnFreeLookRequiresHeldKey = UFunction::FindFunction("Function TAGame.PlayerController_TA.FreeLookRequiresHeldKey");
+
+	APlayerController_TA_execFreeLookRequiresHeldKey_Params FreeLookRequiresHeldKey_Params;
+	memset(&FreeLookRequiresHeldKey_Params, 0, sizeof(FreeLookRequiresHeldKey_Params));
+
+	this->ProcessEvent(uFnFreeLookRequiresHeldKey, &FreeLookRequiresHeldKey_Params, nullptr);
+	return FreeLookRequiresHeldKey_Params.ReturnValue;
+};
+
+// Function TAGame.PlayerController_TA.CanFreeLookKeyLeaveBallCam
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class UCameraState_LookAtBall_TA* LookAtBall                     (CPF_Parm)
+bool APlayerController_TA::CanFreeLookKeyLeaveBallCam(class UCameraState_LookAtBall_TA* LookAtBall)
+{
+    static UFunction* uFnCanFreeLookKeyLeaveBallCam = nullptr;
+    if (!uFnCanFreeLookKeyLeaveBallCam)
+        uFnCanFreeLookKeyLeaveBallCam = UFunction::FindFunction("Function TAGame.PlayerController_TA.CanFreeLookKeyLeaveBallCam");
+
+	APlayerController_TA_execCanFreeLookKeyLeaveBallCam_Params CanFreeLookKeyLeaveBallCam_Params;
+	memset(&CanFreeLookKeyLeaveBallCam_Params, 0, sizeof(CanFreeLookKeyLeaveBallCam_Params));
+	CanFreeLookKeyLeaveBallCam_Params.LookAtBall = LookAtBall;
+
+	this->ProcessEvent(uFnCanFreeLookKeyLeaveBallCam, &CanFreeLookKeyLeaveBallCam_Params, nullptr);
+	return CanFreeLookKeyLeaveBallCam_Params.ReturnValue;
+};
+
+// Function TAGame.PlayerController_TA.ReleaseHoldToFreeLook
+// [0x00020203] (FUNC_Final | FUNC_Defined | FUNC_Exec | FUNC_Public)
+// Parameter Info:
+void APlayerController_TA::ReleaseHoldToFreeLook()
+{
+    static UFunction* uFnReleaseHoldToFreeLook = nullptr;
+    if (!uFnReleaseHoldToFreeLook)
+        uFnReleaseHoldToFreeLook = UFunction::FindFunction("Function TAGame.PlayerController_TA.ReleaseHoldToFreeLook");
+
+	APlayerController_TA_execReleaseHoldToFreeLook_Params ReleaseHoldToFreeLook_Params;
+	memset(&ReleaseHoldToFreeLook_Params, 0, sizeof(ReleaseHoldToFreeLook_Params));
+
+	this->ProcessEvent(uFnReleaseHoldToFreeLook, &ReleaseHoldToFreeLook_Params, nullptr);
+};
+
+// Function TAGame.PlayerController_TA.PressHoldToFreeLook
+// [0x00020203] (FUNC_Final | FUNC_Defined | FUNC_Exec | FUNC_Public)
+// Parameter Info:
+void APlayerController_TA::PressHoldToFreeLook()
+{
+    static UFunction* uFnPressHoldToFreeLook = nullptr;
+    if (!uFnPressHoldToFreeLook)
+        uFnPressHoldToFreeLook = UFunction::FindFunction("Function TAGame.PlayerController_TA.PressHoldToFreeLook");
+
+	APlayerController_TA_execPressHoldToFreeLook_Params PressHoldToFreeLook_Params;
+	memset(&PressHoldToFreeLook_Params, 0, sizeof(PressHoldToFreeLook_Params));
+
+	this->ProcessEvent(uFnPressHoldToFreeLook, &PressHoldToFreeLook_Params, nullptr);
+};
+
 // Function TAGame.PlayerController_TA.ReleaseRearCamera
 // [0x00020203] (FUNC_Final | FUNC_Defined | FUNC_Exec | FUNC_Public)
 // Parameter Info:
@@ -6445,8 +6575,7 @@ void APlayerController_TA::ReplicateFreeLookAnchor(class ACameraSettingsActor_TA
 // [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
 // Parameter Info:
 // bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-// float                          DeltaTime                      (CPF_Parm)
-bool APlayerController_TA::ShouldExitBallCamFromFreeLook(float DeltaTime)
+bool APlayerController_TA::ShouldExitBallCamFromFreeLook()
 {
     static UFunction* uFnShouldExitBallCamFromFreeLook = nullptr;
     if (!uFnShouldExitBallCamFromFreeLook)
@@ -6454,7 +6583,6 @@ bool APlayerController_TA::ShouldExitBallCamFromFreeLook(float DeltaTime)
 
 	APlayerController_TA_execShouldExitBallCamFromFreeLook_Params ShouldExitBallCamFromFreeLook_Params;
 	memset(&ShouldExitBallCamFromFreeLook_Params, 0, sizeof(ShouldExitBallCamFromFreeLook_Params));
-	memcpy_s(&ShouldExitBallCamFromFreeLook_Params.DeltaTime, sizeof(ShouldExitBallCamFromFreeLook_Params.DeltaTime), &DeltaTime, sizeof(DeltaTime));
 
 	this->ProcessEvent(uFnShouldExitBallCamFromFreeLook, &ShouldExitBallCamFromFreeLook_Params, nullptr);
 	return ShouldExitBallCamFromFreeLook_Params.ReturnValue;
@@ -10151,6 +10279,21 @@ void ABall_TA::SetBallGravityScale(float InBallGravityScale)
 	memcpy_s(&SetBallGravityScale_Params.InBallGravityScale, sizeof(SetBallGravityScale_Params.InBallGravityScale), &InBallGravityScale, sizeof(InBallGravityScale));
 
 	this->ProcessEvent(uFnSetBallGravityScale, &SetBallGravityScale_Params, nullptr);
+};
+
+// Function TAGame.Ball_TA.ReInitRBPhysIfNotFrozen
+// [0x00040103] (FUNC_Final | FUNC_Defined | FUNC_Simulated | FUNC_Private)
+// Parameter Info:
+void ABall_TA::ReInitRBPhysIfNotFrozen()
+{
+    static UFunction* uFnReInitRBPhysIfNotFrozen = nullptr;
+    if (!uFnReInitRBPhysIfNotFrozen)
+        uFnReInitRBPhysIfNotFrozen = UFunction::FindFunction("Function TAGame.Ball_TA.ReInitRBPhysIfNotFrozen");
+
+	ABall_TA_execReInitRBPhysIfNotFrozen_Params ReInitRBPhysIfNotFrozen_Params;
+	memset(&ReInitRBPhysIfNotFrozen_Params, 0, sizeof(ReInitRBPhysIfNotFrozen_Params));
+
+	this->ProcessEvent(uFnReInitRBPhysIfNotFrozen, &ReInitRBPhysIfNotFrozen_Params, nullptr);
 };
 
 // Function TAGame.Ball_TA.SetBallScale
@@ -17280,6 +17423,23 @@ int32_t UCertifiedStatDatabase_TA::GetStatId(const class FName& StatName)
 	return GetStatId_Params.ReturnValue;
 };
 
+// Function TAGame.ChallengeFolder_TA.__ChallengeFolder_TA__ShutDown_0x1
+// [0x40040003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_Lambda)
+// Parameter Info:
+// class UChallengeFolder_TA*     F                              (CPF_Parm)
+void UChallengeFolder_TA::__ChallengeFolder_TA__ShutDown_0x1(class UChallengeFolder_TA* F)
+{
+    static UFunction* uFn__ChallengeFolder_TA__ShutDown_0x1 = nullptr;
+    if (!uFn__ChallengeFolder_TA__ShutDown_0x1)
+        uFn__ChallengeFolder_TA__ShutDown_0x1 = UFunction::FindFunction("Function TAGame.ChallengeFolder_TA.__ChallengeFolder_TA__ShutDown_0x1");
+
+	UChallengeFolder_TA_exec__ChallengeFolder_TA__ShutDown_0x1_Params __ChallengeFolder_TA__ShutDown_0x1_Params;
+	memset(&__ChallengeFolder_TA__ShutDown_0x1_Params, 0, sizeof(__ChallengeFolder_TA__ShutDown_0x1_Params));
+	__ChallengeFolder_TA__ShutDown_0x1_Params.F = F;
+
+	this->ProcessEvent(uFn__ChallengeFolder_TA__ShutDown_0x1, &__ChallengeFolder_TA__ShutDown_0x1_Params, nullptr);
+};
+
 // Function TAGame.ChallengeFolder_TA.HasValidChallengeID
 // [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
 // Parameter Info:
@@ -17509,6 +17669,21 @@ void UChallengeFolder_TA::RequestImage(const class FString& ImageURL)
 	memcpy_s(&RequestImage_Params.ImageURL, sizeof(RequestImage_Params.ImageURL), &ImageURL, sizeof(ImageURL));
 
 	this->ProcessEvent(uFnRequestImage, &RequestImage_Params, nullptr);
+};
+
+// Function TAGame.ChallengeFolder_TA.ShutDown
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+void UChallengeFolder_TA::ShutDown()
+{
+    static UFunction* uFnShutDown = nullptr;
+    if (!uFnShutDown)
+        uFnShutDown = UFunction::FindFunction("Function TAGame.ChallengeFolder_TA.ShutDown");
+
+	UChallengeFolder_TA_execShutDown_Params ShutDown_Params;
+	memset(&ShutDown_Params, 0, sizeof(ShutDown_Params));
+
+	this->ProcessEvent(uFnShutDown, &ShutDown_Params, nullptr);
 };
 
 // Function TAGame.ChallengeFolder_TA.Init
@@ -28332,6 +28507,21 @@ void UGameViewportClient_TA::NotifyConnectionError(EProgressMessageType MessageT
 	this->ProcessEvent(uFnNotifyConnectionError, &NotifyConnectionError_Params, nullptr);
 };
 
+// Function TAGame.GameViewportClient_TA.ResetLocalPlayerInput
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void UGameViewportClient_TA::ResetLocalPlayerInput()
+{
+    static UFunction* uFnResetLocalPlayerInput = nullptr;
+    if (!uFnResetLocalPlayerInput)
+        uFnResetLocalPlayerInput = UFunction::FindFunction("Function TAGame.GameViewportClient_TA.ResetLocalPlayerInput");
+
+	UGameViewportClient_TA_execResetLocalPlayerInput_Params ResetLocalPlayerInput_Params;
+	memset(&ResetLocalPlayerInput_Params, 0, sizeof(ResetLocalPlayerInput_Params));
+
+	this->ProcessEvent(uFnResetLocalPlayerInput, &ResetLocalPlayerInput_Params, nullptr);
+};
+
 // Function TAGame.GameViewportClient_TA.HandleExternalUIChanged
 // [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
 // Parameter Info:
@@ -29135,6 +29325,27 @@ void UGFxData_ShopCatalogue_TA::UpdateInjectedItemsOwnership(class UProductDatab
 	UpdateInjectedItemsOwnership_Params.OfflineItems = OfflineItems;
 
 	this->ProcessEvent(uFnUpdateInjectedItemsOwnership, &UpdateInjectedItemsOwnership_Params, nullptr);
+};
+
+// Function TAGame.GFxData_ShopCatalogue_TA.SetDeliverablesEquippedByPreviewCar
+// [0x00C20003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_HasOutParms | FUNC_HasDefaults)
+// Parameter Info:
+// int32_t                        PreviewShopItemID              (CPF_Parm)
+// class TArray<struct FProductHashID> EquippedHashIDs                (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+void UGFxData_ShopCatalogue_TA::SetDeliverablesEquippedByPreviewCar(int32_t PreviewShopItemID, class TArray<struct FProductHashID>& EquippedHashIDs)
+{
+    static UFunction* uFnSetDeliverablesEquippedByPreviewCar = nullptr;
+    if (!uFnSetDeliverablesEquippedByPreviewCar)
+        uFnSetDeliverablesEquippedByPreviewCar = UFunction::FindFunction("Function TAGame.GFxData_ShopCatalogue_TA.SetDeliverablesEquippedByPreviewCar");
+
+	UGFxData_ShopCatalogue_TA_execSetDeliverablesEquippedByPreviewCar_Params SetDeliverablesEquippedByPreviewCar_Params;
+	memset(&SetDeliverablesEquippedByPreviewCar_Params, 0, sizeof(SetDeliverablesEquippedByPreviewCar_Params));
+	memcpy_s(&SetDeliverablesEquippedByPreviewCar_Params.PreviewShopItemID, sizeof(SetDeliverablesEquippedByPreviewCar_Params.PreviewShopItemID), &PreviewShopItemID, sizeof(PreviewShopItemID));
+	memcpy_s(&SetDeliverablesEquippedByPreviewCar_Params.EquippedHashIDs, sizeof(SetDeliverablesEquippedByPreviewCar_Params.EquippedHashIDs), &EquippedHashIDs, sizeof(EquippedHashIDs));
+
+	this->ProcessEvent(uFnSetDeliverablesEquippedByPreviewCar, &SetDeliverablesEquippedByPreviewCar_Params, nullptr);
+
+	memcpy_s(&EquippedHashIDs, sizeof(EquippedHashIDs), &SetDeliverablesEquippedByPreviewCar_Params.EquippedHashIDs, sizeof(SetDeliverablesEquippedByPreviewCar_Params.EquippedHashIDs));
 };
 
 // Function TAGame.GFxData_ShopCatalogue_TA.IsDeliverableSubset
@@ -30139,6 +30350,29 @@ void UGFxData_Shops_TA::OpenedPurchaseShopItem(int32_t ShopItemID)
 	this->ProcessEvent(uFnOpenedPurchaseShopItem, &OpenedPurchaseShopItem_Params, nullptr);
 };
 
+// Function TAGame.GFxData_Shops_TA.GetShopESportTeamColorOverrides
+// [0x00420003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_HasOutParms)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class UOnlineProduct_TA*       OnlineProduct                  (CPF_Parm)
+// struct FKeyedCarColorOverrides OutOverrides                   (CPF_Parm | CPF_OutParm)
+bool UGFxData_Shops_TA::GetShopESportTeamColorOverrides(class UOnlineProduct_TA* OnlineProduct, struct FKeyedCarColorOverrides& OutOverrides)
+{
+    static UFunction* uFnGetShopESportTeamColorOverrides = nullptr;
+    if (!uFnGetShopESportTeamColorOverrides)
+        uFnGetShopESportTeamColorOverrides = UFunction::FindFunction("Function TAGame.GFxData_Shops_TA.GetShopESportTeamColorOverrides");
+
+	UGFxData_Shops_TA_execGetShopESportTeamColorOverrides_Params GetShopESportTeamColorOverrides_Params;
+	memset(&GetShopESportTeamColorOverrides_Params, 0, sizeof(GetShopESportTeamColorOverrides_Params));
+	GetShopESportTeamColorOverrides_Params.OnlineProduct = OnlineProduct;
+	memcpy_s(&GetShopESportTeamColorOverrides_Params.OutOverrides, sizeof(GetShopESportTeamColorOverrides_Params.OutOverrides), &OutOverrides, sizeof(OutOverrides));
+
+	this->ProcessEvent(uFnGetShopESportTeamColorOverrides, &GetShopESportTeamColorOverrides_Params, nullptr);
+
+	memcpy_s(&OutOverrides, sizeof(OutOverrides), &GetShopESportTeamColorOverrides_Params.OutOverrides, sizeof(GetShopESportTeamColorOverrides_Params.OutOverrides));
+	return GetShopESportTeamColorOverrides_Params.ReturnValue;
+};
+
 // Function TAGame.GFxData_Shops_TA.PreviewShopItem
 // [0x08820003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_HasDefaults | FUNC_K2Override)
 // Parameter Info:
@@ -30509,6 +30743,23 @@ void UGFxData_Shops_TA::HandleGetShopCataloguesSuccess(const class TArray<int32_
 	this->ProcessEvent(uFnHandleGetShopCataloguesSuccess, &HandleGetShopCataloguesSuccess_Params, nullptr);
 
 	memcpy_s(&RequestCatalogues, sizeof(RequestCatalogues), &HandleGetShopCataloguesSuccess_Params.RequestCatalogues, sizeof(HandleGetShopCataloguesSuccess_Params.RequestCatalogues));
+};
+
+// Function TAGame.GFxData_Shops_TA.TrackCatalogueRequest
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class UAsyncTask*              Request                        (CPF_Parm)
+void UGFxData_Shops_TA::TrackCatalogueRequest(class UAsyncTask* Request)
+{
+    static UFunction* uFnTrackCatalogueRequest = nullptr;
+    if (!uFnTrackCatalogueRequest)
+        uFnTrackCatalogueRequest = UFunction::FindFunction("Function TAGame.GFxData_Shops_TA.TrackCatalogueRequest");
+
+	UGFxData_Shops_TA_execTrackCatalogueRequest_Params TrackCatalogueRequest_Params;
+	memset(&TrackCatalogueRequest_Params, 0, sizeof(TrackCatalogueRequest_Params));
+	TrackCatalogueRequest_Params.Request = Request;
+
+	this->ProcessEvent(uFnTrackCatalogueRequest, &TrackCatalogueRequest_Params, nullptr);
 };
 
 // Function TAGame.GFxData_Shops_TA.LoadCataloguesByIndex
@@ -36902,6 +37153,30 @@ struct FMTXPurchaseInfo UMTXGarageUtils_TA::CatalogInfoItemToPurchaseInfoItem(cl
 	ProductsConfig = CatalogInfoItemToPurchaseInfoItem_Params.ProductsConfig;
 	ShopConfig = CatalogInfoItemToPurchaseInfoItem_Params.ShopConfig;
 	return CatalogInfoItemToPurchaseInfoItem_Params.ReturnValue;
+};
+
+// Function TAGame.MTXGarageUtils_TA.SetEquippedByPreviewCar
+// [0x00C22003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public | FUNC_HasOutParms | FUNC_HasDefaults)
+// Parameter Info:
+// int32_t                        PreviewCatalogID               (CPF_Parm)
+// class TArray<struct FMTXPurchaseInfo> PurchaseInfos                  (CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+// class TArray<struct FProductHashID> EquippedHashIDs                (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+void UMTXGarageUtils_TA::SetEquippedByPreviewCar(int32_t PreviewCatalogID, class TArray<struct FMTXPurchaseInfo>& PurchaseInfos, class TArray<struct FProductHashID>& EquippedHashIDs)
+{
+    static UFunction* uFnSetEquippedByPreviewCar = nullptr;
+    if (!uFnSetEquippedByPreviewCar)
+        uFnSetEquippedByPreviewCar = UFunction::FindFunction("Function TAGame.MTXGarageUtils_TA.SetEquippedByPreviewCar");
+
+	UMTXGarageUtils_TA_execSetEquippedByPreviewCar_Params SetEquippedByPreviewCar_Params;
+	memset(&SetEquippedByPreviewCar_Params, 0, sizeof(SetEquippedByPreviewCar_Params));
+	memcpy_s(&SetEquippedByPreviewCar_Params.PreviewCatalogID, sizeof(SetEquippedByPreviewCar_Params.PreviewCatalogID), &PreviewCatalogID, sizeof(PreviewCatalogID));
+	memcpy_s(&SetEquippedByPreviewCar_Params.PurchaseInfos, sizeof(SetEquippedByPreviewCar_Params.PurchaseInfos), &PurchaseInfos, sizeof(PurchaseInfos));
+	memcpy_s(&SetEquippedByPreviewCar_Params.EquippedHashIDs, sizeof(SetEquippedByPreviewCar_Params.EquippedHashIDs), &EquippedHashIDs, sizeof(EquippedHashIDs));
+
+	UMTXGarageUtils_TA::StaticClass()->ProcessEvent(uFnSetEquippedByPreviewCar, &SetEquippedByPreviewCar_Params, nullptr);
+
+	memcpy_s(&PurchaseInfos, sizeof(PurchaseInfos), &SetEquippedByPreviewCar_Params.PurchaseInfos, sizeof(SetEquippedByPreviewCar_Params.PurchaseInfos));
+	memcpy_s(&EquippedHashIDs, sizeof(EquippedHashIDs), &SetEquippedByPreviewCar_Params.EquippedHashIDs, sizeof(SetEquippedByPreviewCar_Params.EquippedHashIDs));
 };
 
 // Function TAGame.MTXGarageUtils_TA.UpdateInjectedItemsOwnership
@@ -44123,6 +44398,23 @@ class UProductAssetLoader_TA* UProductAssetLoader_TA::GetInstance()
 	return GetInstance_Params.ReturnValue;
 };
 
+// Function TAGame.ProductAssetLoader_TA.EventModifiedPackageSkipped
+// [0x00120001] (FUNC_Final | FUNC_Public | FUNC_Delegate)
+// Parameter Info:
+// class UProduct_TA*             Product                        (CPF_Parm)
+void UProductAssetLoader_TA::EventModifiedPackageSkipped(class UProduct_TA* Product)
+{
+    static UFunction* uFnEventModifiedPackageSkipped = nullptr;
+    if (!uFnEventModifiedPackageSkipped)
+        uFnEventModifiedPackageSkipped = UFunction::FindFunction("Function TAGame.ProductAssetLoader_TA.EventModifiedPackageSkipped");
+
+	UProductAssetLoader_TA_execEventModifiedPackageSkipped_Params EventModifiedPackageSkipped_Params;
+	memset(&EventModifiedPackageSkipped_Params, 0, sizeof(EventModifiedPackageSkipped_Params));
+	EventModifiedPackageSkipped_Params.Product = Product;
+
+	this->ProcessEvent(uFnEventModifiedPackageSkipped, &EventModifiedPackageSkipped_Params, nullptr);
+};
+
 // Function TAGame.ProductAssetReferenceBase_TA.LoadAndGetAsset
 // [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
 // Parameter Info:
@@ -47334,6 +47626,27 @@ class TArray<struct FProductHashID> UProductFilter_TA::GetSortedHashIDs(EProduct
 	return GetSortedHashIDs_Params.ReturnValue;
 };
 
+// Function TAGame.ProductFilter_TA.GetSlotQuantities
+// [0x00422401] (FUNC_Final | FUNC_Native | FUNC_Static | FUNC_Public | FUNC_HasOutParms)
+// Parameter Info:
+// class TArray<int32_t>          ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+// struct FProductFilter          Filter                         (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+class TArray<int32_t> UProductFilter_TA::GetSlotQuantities(struct FProductFilter& Filter)
+{
+    static UFunction* uFnGetSlotQuantities = nullptr;
+    if (!uFnGetSlotQuantities)
+        uFnGetSlotQuantities = UFunction::FindFunction("Function TAGame.ProductFilter_TA.GetSlotQuantities");
+
+	UProductFilter_TA_execGetSlotQuantities_Params GetSlotQuantities_Params;
+	memset(&GetSlotQuantities_Params, 0, sizeof(GetSlotQuantities_Params));
+	memcpy_s(&GetSlotQuantities_Params.Filter, sizeof(GetSlotQuantities_Params.Filter), &Filter, sizeof(Filter));
+
+	UProductFilter_TA::StaticClass()->ProcessEvent(uFnGetSlotQuantities, &GetSlotQuantities_Params, nullptr);
+
+	memcpy_s(&Filter, sizeof(Filter), &GetSlotQuantities_Params.Filter, sizeof(GetSlotQuantities_Params.Filter));
+	return GetSlotQuantities_Params.ReturnValue;
+};
+
 // Function TAGame.ProductFilter_TA.FilterProducts
 // [0x00426401] (FUNC_Final | FUNC_Native | FUNC_Static | FUNC_HasOptionalParms | FUNC_Public | FUNC_HasOutParms)
 // Parameter Info:
@@ -47651,6 +47964,44 @@ void UProductLoader_TA::HandleAssetLoaded(const struct FAssetLoadResult& Result)
 	memcpy_s(&HandleAssetLoaded_Params.Result, sizeof(HandleAssetLoaded_Params.Result), &Result, sizeof(Result));
 
 	this->ProcessEvent(uFnHandleAssetLoaded, &HandleAssetLoaded_Params, nullptr);
+};
+
+// Function TAGame.ProductLoader_TA.ReportBodyFailure
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class FName                    MetricsID                      (CPF_Parm)
+// class FString                  LogLabel                       (CPF_Parm | CPF_NeedCtorLink)
+// class FString                  Details                        (CPF_Parm | CPF_NeedCtorLink)
+void UProductLoader_TA::ReportBodyFailure(const class FName& MetricsID, const class FString& LogLabel, const class FString& Details)
+{
+    static UFunction* uFnReportBodyFailure = nullptr;
+    if (!uFnReportBodyFailure)
+        uFnReportBodyFailure = UFunction::FindFunction("Function TAGame.ProductLoader_TA.ReportBodyFailure");
+
+	UProductLoader_TA_execReportBodyFailure_Params ReportBodyFailure_Params;
+	memset(&ReportBodyFailure_Params, 0, sizeof(ReportBodyFailure_Params));
+	memcpy_s(&ReportBodyFailure_Params.MetricsID, sizeof(ReportBodyFailure_Params.MetricsID), &MetricsID, sizeof(MetricsID));
+	memcpy_s(&ReportBodyFailure_Params.LogLabel, sizeof(ReportBodyFailure_Params.LogLabel), &LogLabel, sizeof(LogLabel));
+	memcpy_s(&ReportBodyFailure_Params.Details, sizeof(ReportBodyFailure_Params.Details), &Details, sizeof(Details));
+
+	this->ProcessEvent(uFnReportBodyFailure, &ReportBodyFailure_Params, nullptr);
+};
+
+// Function TAGame.ProductLoader_TA.HandleBodyFailed
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// struct FAssetLoadResult        Result                         (CPF_Parm)
+void UProductLoader_TA::HandleBodyFailed(const struct FAssetLoadResult& Result)
+{
+    static UFunction* uFnHandleBodyFailed = nullptr;
+    if (!uFnHandleBodyFailed)
+        uFnHandleBodyFailed = UFunction::FindFunction("Function TAGame.ProductLoader_TA.HandleBodyFailed");
+
+	UProductLoader_TA_execHandleBodyFailed_Params HandleBodyFailed_Params;
+	memset(&HandleBodyFailed_Params, 0, sizeof(HandleBodyFailed_Params));
+	memcpy_s(&HandleBodyFailed_Params.Result, sizeof(HandleBodyFailed_Params.Result), &Result, sizeof(Result));
+
+	this->ProcessEvent(uFnHandleBodyFailed, &HandleBodyFailed_Params, nullptr);
 };
 
 // Function TAGame.ProductLoader_TA.HandleBodyLoaded
@@ -58154,6 +58505,30 @@ void USeqCond_IsFeatureEnabled_TA::eventActivated()
 	this->ProcessEvent(uFnActivated, &Activated_Params, nullptr);
 };
 
+// Function TAGame.ShopsConfig_TA.ApplyColorOverrides
+// [0x00C22003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public | FUNC_HasOutParms | FUNC_HasDefaults)
+// Parameter Info:
+// int32_t                        TeamIndex                      (CPF_Parm)
+// struct FLoadoutData            Loadout                        (CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+// struct FCarColorOverrides      ColorOverrides                 (CPF_Const | CPF_Parm | CPF_OutParm)
+void UShopsConfig_TA::ApplyColorOverrides(int32_t TeamIndex, struct FLoadoutData& Loadout, struct FCarColorOverrides& ColorOverrides)
+{
+    static UFunction* uFnApplyColorOverrides = nullptr;
+    if (!uFnApplyColorOverrides)
+        uFnApplyColorOverrides = UFunction::FindFunction("Function TAGame.ShopsConfig_TA.ApplyColorOverrides");
+
+	UShopsConfig_TA_execApplyColorOverrides_Params ApplyColorOverrides_Params;
+	memset(&ApplyColorOverrides_Params, 0, sizeof(ApplyColorOverrides_Params));
+	memcpy_s(&ApplyColorOverrides_Params.TeamIndex, sizeof(ApplyColorOverrides_Params.TeamIndex), &TeamIndex, sizeof(TeamIndex));
+	memcpy_s(&ApplyColorOverrides_Params.Loadout, sizeof(ApplyColorOverrides_Params.Loadout), &Loadout, sizeof(Loadout));
+	memcpy_s(&ApplyColorOverrides_Params.ColorOverrides, sizeof(ApplyColorOverrides_Params.ColorOverrides), &ColorOverrides, sizeof(ColorOverrides));
+
+	UShopsConfig_TA::StaticClass()->ProcessEvent(uFnApplyColorOverrides, &ApplyColorOverrides_Params, nullptr);
+
+	memcpy_s(&Loadout, sizeof(Loadout), &ApplyColorOverrides_Params.Loadout, sizeof(ApplyColorOverrides_Params.Loadout));
+	memcpy_s(&ColorOverrides, sizeof(ColorOverrides), &ApplyColorOverrides_Params.ColorOverrides, sizeof(ApplyColorOverrides_Params.ColorOverrides));
+};
+
 // Function TAGame.ShopsConfig_TA.BuildDisallowedBundlePreviewProductsSet
 // [0x00020401] (FUNC_Final | FUNC_Native | FUNC_Public)
 // Parameter Info:
@@ -58254,6 +58629,531 @@ void UShopsConfig_TA::Apply()
 	memset(&Apply_Params, 0, sizeof(Apply_Params));
 
 	this->ProcessEvent(uFnApply, &Apply_Params, nullptr);
+};
+
+// Function TAGame.ShowroomLook_TA.SetPlayersPostProcess
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+// class TArray<class UPostProcessChain*> Chains                         (CPF_Parm | CPF_NeedCtorLink)
+void AShowroomLook_TA::SetPlayersPostProcess(const class TArray<class UPostProcessChain*>& Chains)
+{
+    static UFunction* uFnSetPlayersPostProcess = nullptr;
+    if (!uFnSetPlayersPostProcess)
+        uFnSetPlayersPostProcess = UFunction::FindFunction("Function TAGame.ShowroomLook_TA.SetPlayersPostProcess");
+
+	AShowroomLook_TA_execSetPlayersPostProcess_Params SetPlayersPostProcess_Params;
+	memset(&SetPlayersPostProcess_Params, 0, sizeof(SetPlayersPostProcess_Params));
+	memcpy_s(&SetPlayersPostProcess_Params.Chains, sizeof(SetPlayersPostProcess_Params.Chains), &Chains, sizeof(Chains));
+
+	this->ProcessEvent(uFnSetPlayersPostProcess, &SetPlayersPostProcess_Params, nullptr);
+};
+
+// Function TAGame.ShowroomLook_TA.RestoreBackgroundPostProcess
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+void AShowroomLook_TA::RestoreBackgroundPostProcess()
+{
+    static UFunction* uFnRestoreBackgroundPostProcess = nullptr;
+    if (!uFnRestoreBackgroundPostProcess)
+        uFnRestoreBackgroundPostProcess = UFunction::FindFunction("Function TAGame.ShowroomLook_TA.RestoreBackgroundPostProcess");
+
+	AShowroomLook_TA_execRestoreBackgroundPostProcess_Params RestoreBackgroundPostProcess_Params;
+	memset(&RestoreBackgroundPostProcess_Params, 0, sizeof(RestoreBackgroundPostProcess_Params));
+
+	this->ProcessEvent(uFnRestoreBackgroundPostProcess, &RestoreBackgroundPostProcess_Params, nullptr);
+};
+
+// Function TAGame.ShowroomLook_TA.ApplyShowroomPostProcess
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+void AShowroomLook_TA::ApplyShowroomPostProcess()
+{
+    static UFunction* uFnApplyShowroomPostProcess = nullptr;
+    if (!uFnApplyShowroomPostProcess)
+        uFnApplyShowroomPostProcess = UFunction::FindFunction("Function TAGame.ShowroomLook_TA.ApplyShowroomPostProcess");
+
+	AShowroomLook_TA_execApplyShowroomPostProcess_Params ApplyShowroomPostProcess_Params;
+	memset(&ApplyShowroomPostProcess_Params, 0, sizeof(ApplyShowroomPostProcess_Params));
+
+	this->ProcessEvent(uFnApplyShowroomPostProcess, &ApplyShowroomPostProcess_Params, nullptr);
+};
+
+// Function TAGame.ShowroomLook_TA.SetComponentEnabled
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+// class UActorComponent*         Component                      (CPF_Parm | CPF_EditInline)
+// uint32_t                       bEnabled                       (CPF_Parm)
+void AShowroomLook_TA::SetComponentEnabled(class UActorComponent* Component, bool bEnabled)
+{
+    static UFunction* uFnSetComponentEnabled = nullptr;
+    if (!uFnSetComponentEnabled)
+        uFnSetComponentEnabled = UFunction::FindFunction("Function TAGame.ShowroomLook_TA.SetComponentEnabled");
+
+	AShowroomLook_TA_execSetComponentEnabled_Params SetComponentEnabled_Params;
+	memset(&SetComponentEnabled_Params, 0, sizeof(SetComponentEnabled_Params));
+	SetComponentEnabled_Params.Component = Component;
+	SetComponentEnabled_Params.bEnabled = bEnabled;
+
+	this->ProcessEvent(uFnSetComponentEnabled, &SetComponentEnabled_Params, nullptr);
+};
+
+// Function TAGame.ShowroomLook_TA.IsComponentEnabled
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class UActorComponent*         Component                      (CPF_Parm | CPF_EditInline)
+bool AShowroomLook_TA::IsComponentEnabled(class UActorComponent* Component)
+{
+    static UFunction* uFnIsComponentEnabled = nullptr;
+    if (!uFnIsComponentEnabled)
+        uFnIsComponentEnabled = UFunction::FindFunction("Function TAGame.ShowroomLook_TA.IsComponentEnabled");
+
+	AShowroomLook_TA_execIsComponentEnabled_Params IsComponentEnabled_Params;
+	memset(&IsComponentEnabled_Params, 0, sizeof(IsComponentEnabled_Params));
+	IsComponentEnabled_Params.Component = Component;
+
+	this->ProcessEvent(uFnIsComponentEnabled, &IsComponentEnabled_Params, nullptr);
+	return IsComponentEnabled_Params.ReturnValue;
+};
+
+// Function TAGame.ShowroomLook_TA.AddGlobalLight
+// [0x00480003] (FUNC_Final | FUNC_Defined | FUNC_Protected | FUNC_HasOutParms)
+// Parameter Info:
+// class ULightComponent*         LightComp                      (CPF_Parm | CPF_EditInline)
+// class TArray<class UActorComponent*> FoundComponents                (CPF_Parm | CPF_OutParm | CPF_NeedCtorLink | CPF_EditInline)
+void AShowroomLook_TA::AddGlobalLight(class ULightComponent* LightComp, class TArray<class UActorComponent*>& FoundComponents)
+{
+    static UFunction* uFnAddGlobalLight = nullptr;
+    if (!uFnAddGlobalLight)
+        uFnAddGlobalLight = UFunction::FindFunction("Function TAGame.ShowroomLook_TA.AddGlobalLight");
+
+	AShowroomLook_TA_execAddGlobalLight_Params AddGlobalLight_Params;
+	memset(&AddGlobalLight_Params, 0, sizeof(AddGlobalLight_Params));
+	AddGlobalLight_Params.LightComp = LightComp;
+	memcpy_s(&AddGlobalLight_Params.FoundComponents, sizeof(AddGlobalLight_Params.FoundComponents), &FoundComponents, sizeof(FoundComponents));
+
+	this->ProcessEvent(uFnAddGlobalLight, &AddGlobalLight_Params, nullptr);
+
+	memcpy_s(&FoundComponents, sizeof(FoundComponents), &AddGlobalLight_Params.FoundComponents, sizeof(AddGlobalLight_Params.FoundComponents));
+};
+
+// Function TAGame.ShowroomLook_TA.GetBackgroundComponents
+// [0x00484003] (FUNC_Final | FUNC_Defined | FUNC_HasOptionalParms | FUNC_Protected | FUNC_HasOutParms)
+// Parameter Info:
+// uint32_t                       bSkipCapturingLevels           (CPF_OptionalParm | CPF_Parm)
+// class TArray<class UActorComponent*> FoundComponents                (CPF_Parm | CPF_OutParm | CPF_NeedCtorLink | CPF_EditInline)
+void AShowroomLook_TA::GetBackgroundComponents(bool bSkipCapturingLevels, class TArray<class UActorComponent*>& FoundComponents)
+{
+    static UFunction* uFnGetBackgroundComponents = nullptr;
+    if (!uFnGetBackgroundComponents)
+        uFnGetBackgroundComponents = UFunction::FindFunction("Function TAGame.ShowroomLook_TA.GetBackgroundComponents");
+
+	AShowroomLook_TA_execGetBackgroundComponents_Params GetBackgroundComponents_Params;
+	memset(&GetBackgroundComponents_Params, 0, sizeof(GetBackgroundComponents_Params));
+	GetBackgroundComponents_Params.bSkipCapturingLevels = bSkipCapturingLevels;
+	memcpy_s(&GetBackgroundComponents_Params.FoundComponents, sizeof(GetBackgroundComponents_Params.FoundComponents), &FoundComponents, sizeof(FoundComponents));
+
+	this->ProcessEvent(uFnGetBackgroundComponents, &GetBackgroundComponents_Params, nullptr);
+
+	memcpy_s(&FoundComponents, sizeof(FoundComponents), &GetBackgroundComponents_Params.FoundComponents, sizeof(GetBackgroundComponents_Params.FoundComponents));
+};
+
+// Function TAGame.ShowroomLook_TA.RestoreBackground
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+void AShowroomLook_TA::RestoreBackground()
+{
+    static UFunction* uFnRestoreBackground = nullptr;
+    if (!uFnRestoreBackground)
+        uFnRestoreBackground = UFunction::FindFunction("Function TAGame.ShowroomLook_TA.RestoreBackground");
+
+	AShowroomLook_TA_execRestoreBackground_Params RestoreBackground_Params;
+	memset(&RestoreBackground_Params, 0, sizeof(RestoreBackground_Params));
+
+	this->ProcessEvent(uFnRestoreBackground, &RestoreBackground_Params, nullptr);
+};
+
+// Function TAGame.ShowroomLook_TA.SuppressBackground
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+void AShowroomLook_TA::SuppressBackground()
+{
+    static UFunction* uFnSuppressBackground = nullptr;
+    if (!uFnSuppressBackground)
+        uFnSuppressBackground = UFunction::FindFunction("Function TAGame.ShowroomLook_TA.SuppressBackground");
+
+	AShowroomLook_TA_execSuppressBackground_Params SuppressBackground_Params;
+	memset(&SuppressBackground_Params, 0, sizeof(SuppressBackground_Params));
+
+	this->ProcessEvent(uFnSuppressBackground, &SuppressBackground_Params, nullptr);
+};
+
+// Function TAGame.ShowroomLook_TA.SetActive
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+// uint32_t                       bNewActive                     (CPF_Parm)
+void AShowroomLook_TA::SetActive(bool bNewActive)
+{
+    static UFunction* uFnSetActive = nullptr;
+    if (!uFnSetActive)
+        uFnSetActive = UFunction::FindFunction("Function TAGame.ShowroomLook_TA.SetActive");
+
+	AShowroomLook_TA_execSetActive_Params SetActive_Params;
+	memset(&SetActive_Params, 0, sizeof(SetActive_Params));
+	SetActive_Params.bNewActive = bNewActive;
+
+	this->ProcessEvent(uFnSetActive, &SetActive_Params, nullptr);
+};
+
+// Function TAGame.ShowroomLook_TA.IsViewInShowroom
+// [0x00880003] (FUNC_Final | FUNC_Defined | FUNC_Protected | FUNC_HasDefaults)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+bool AShowroomLook_TA::IsViewInShowroom()
+{
+    static UFunction* uFnIsViewInShowroom = nullptr;
+    if (!uFnIsViewInShowroom)
+        uFnIsViewInShowroom = UFunction::FindFunction("Function TAGame.ShowroomLook_TA.IsViewInShowroom");
+
+	AShowroomLook_TA_execIsViewInShowroom_Params IsViewInShowroom_Params;
+	memset(&IsViewInShowroom_Params, 0, sizeof(IsViewInShowroom_Params));
+
+	this->ProcessEvent(uFnIsViewInShowroom, &IsViewInShowroom_Params, nullptr);
+	return IsViewInShowroom_Params.ReturnValue;
+};
+
+// Function TAGame.ShowroomLook_TA.GetPrimaryPlayerController
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+// class APlayerController*       ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+class APlayerController* AShowroomLook_TA::GetPrimaryPlayerController()
+{
+    static UFunction* uFnGetPrimaryPlayerController = nullptr;
+    if (!uFnGetPrimaryPlayerController)
+        uFnGetPrimaryPlayerController = UFunction::FindFunction("Function TAGame.ShowroomLook_TA.GetPrimaryPlayerController");
+
+	AShowroomLook_TA_execGetPrimaryPlayerController_Params GetPrimaryPlayerController_Params;
+	memset(&GetPrimaryPlayerController_Params, 0, sizeof(GetPrimaryPlayerController_Params));
+
+	this->ProcessEvent(uFnGetPrimaryPlayerController, &GetPrimaryPlayerController_Params, nullptr);
+	return GetPrimaryPlayerController_Params.ReturnValue;
+};
+
+// Function TAGame.ShowroomLook_TA.AddRequest
+// [0x00480003] (FUNC_Final | FUNC_Defined | FUNC_Protected | FUNC_HasOutParms)
+// Parameter Info:
+// class TArray<class UPostProcessChain*> Current                        (CPF_Parm | CPF_NeedCtorLink)
+// uint32_t                       bReplaceCurrentChain           (CPF_Parm)
+// class TArray<class UPostProcessChain*> Result                         (CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+// class TArray<class UPostProcessChain*> Chains                         (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+void AShowroomLook_TA::AddRequest(const class TArray<class UPostProcessChain*>& Current, bool bReplaceCurrentChain, class TArray<class UPostProcessChain*>& Result, class TArray<class UPostProcessChain*>& Chains)
+{
+    static UFunction* uFnAddRequest = nullptr;
+    if (!uFnAddRequest)
+        uFnAddRequest = UFunction::FindFunction("Function TAGame.ShowroomLook_TA.AddRequest");
+
+	AShowroomLook_TA_execAddRequest_Params AddRequest_Params;
+	memset(&AddRequest_Params, 0, sizeof(AddRequest_Params));
+	memcpy_s(&AddRequest_Params.Current, sizeof(AddRequest_Params.Current), &Current, sizeof(Current));
+	AddRequest_Params.bReplaceCurrentChain = bReplaceCurrentChain;
+	memcpy_s(&AddRequest_Params.Result, sizeof(AddRequest_Params.Result), &Result, sizeof(Result));
+	memcpy_s(&AddRequest_Params.Chains, sizeof(AddRequest_Params.Chains), &Chains, sizeof(Chains));
+
+	this->ProcessEvent(uFnAddRequest, &AddRequest_Params, nullptr);
+
+	memcpy_s(&Result, sizeof(Result), &AddRequest_Params.Result, sizeof(AddRequest_Params.Result));
+	memcpy_s(&Chains, sizeof(Chains), &AddRequest_Params.Chains, sizeof(AddRequest_Params.Chains));
+};
+
+// Function TAGame.ShowroomLook_TA.RequestBackgroundPostProcess
+// [0x00420003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_HasOutParms)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class USequenceOp*             Requester                      (CPF_Parm)
+// uint32_t                       bReplaceCurrentChain           (CPF_Parm)
+// class TArray<class UPostProcessChain*> Chains                         (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+bool AShowroomLook_TA::RequestBackgroundPostProcess(class USequenceOp* Requester, bool bReplaceCurrentChain, class TArray<class UPostProcessChain*>& Chains)
+{
+    static UFunction* uFnRequestBackgroundPostProcess = nullptr;
+    if (!uFnRequestBackgroundPostProcess)
+        uFnRequestBackgroundPostProcess = UFunction::FindFunction("Function TAGame.ShowroomLook_TA.RequestBackgroundPostProcess");
+
+	AShowroomLook_TA_execRequestBackgroundPostProcess_Params RequestBackgroundPostProcess_Params;
+	memset(&RequestBackgroundPostProcess_Params, 0, sizeof(RequestBackgroundPostProcess_Params));
+	RequestBackgroundPostProcess_Params.Requester = Requester;
+	RequestBackgroundPostProcess_Params.bReplaceCurrentChain = bReplaceCurrentChain;
+	memcpy_s(&RequestBackgroundPostProcess_Params.Chains, sizeof(RequestBackgroundPostProcess_Params.Chains), &Chains, sizeof(Chains));
+
+	this->ProcessEvent(uFnRequestBackgroundPostProcess, &RequestBackgroundPostProcess_Params, nullptr);
+
+	memcpy_s(&Chains, sizeof(Chains), &RequestBackgroundPostProcess_Params.Chains, sizeof(RequestBackgroundPostProcess_Params.Chains));
+	return RequestBackgroundPostProcess_Params.ReturnValue;
+};
+
+// Function TAGame.ShowroomLook_TA.Tick
+// [0x400020902] (FUNC_Defined | FUNC_Simulated | FUNC_Event | FUNC_Public)
+// Parameter Info:
+// float                          DeltaTime                      (CPF_Parm)
+void AShowroomLook_TA::eventTick(float DeltaTime)
+{
+    static UFunction* uFnTick = nullptr;
+    if (!uFnTick)
+        uFnTick = UFunction::FindFunction("Function TAGame.ShowroomLook_TA.Tick");
+
+	AShowroomLook_TA_eventTick_Params Tick_Params;
+	memset(&Tick_Params, 0, sizeof(Tick_Params));
+	memcpy_s(&Tick_Params.DeltaTime, sizeof(Tick_Params.DeltaTime), &DeltaTime, sizeof(DeltaTime));
+
+	this->ProcessEvent(uFnTick, &Tick_Params, nullptr);
+};
+
+// Function TAGame.ShowroomLook_TA.Destroyed
+// [0x400020902] (FUNC_Defined | FUNC_Simulated | FUNC_Event | FUNC_Public)
+// Parameter Info:
+void AShowroomLook_TA::eventDestroyed()
+{
+    static UFunction* uFnDestroyed = nullptr;
+    if (!uFnDestroyed)
+        uFnDestroyed = UFunction::FindFunction("Function TAGame.ShowroomLook_TA.Destroyed");
+
+	AShowroomLook_TA_eventDestroyed_Params Destroyed_Params;
+	memset(&Destroyed_Params, 0, sizeof(Destroyed_Params));
+
+	this->ProcessEvent(uFnDestroyed, &Destroyed_Params, nullptr);
+};
+
+// Function TAGame.ShowroomLook_TA.DumpWorldReflection
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FString                  Directory                      (CPF_Parm | CPF_NeedCtorLink)
+bool AShowroomLook_TA::DumpWorldReflection(const class FString& Directory)
+{
+    static UFunction* uFnDumpWorldReflection = nullptr;
+    if (!uFnDumpWorldReflection)
+        uFnDumpWorldReflection = UFunction::FindFunction("Function TAGame.ShowroomLook_TA.DumpWorldReflection");
+
+	AShowroomLook_TA_execDumpWorldReflection_Params DumpWorldReflection_Params;
+	memset(&DumpWorldReflection_Params, 0, sizeof(DumpWorldReflection_Params));
+	memcpy_s(&DumpWorldReflection_Params.Directory, sizeof(DumpWorldReflection_Params.Directory), &Directory, sizeof(Directory));
+
+	this->ProcessEvent(uFnDumpWorldReflection, &DumpWorldReflection_Params, nullptr);
+	return DumpWorldReflection_Params.ReturnValue;
+};
+
+// Function TAGame.ShowroomLook_TA.UsesBakedWorldReflection
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+bool AShowroomLook_TA::UsesBakedWorldReflection()
+{
+    static UFunction* uFnUsesBakedWorldReflection = nullptr;
+    if (!uFnUsesBakedWorldReflection)
+        uFnUsesBakedWorldReflection = UFunction::FindFunction("Function TAGame.ShowroomLook_TA.UsesBakedWorldReflection");
+
+	AShowroomLook_TA_execUsesBakedWorldReflection_Params UsesBakedWorldReflection_Params;
+	memset(&UsesBakedWorldReflection_Params, 0, sizeof(UsesBakedWorldReflection_Params));
+
+	this->ProcessEvent(uFnUsesBakedWorldReflection, &UsesBakedWorldReflection_Params, nullptr);
+	return UsesBakedWorldReflection_Params.ReturnValue;
+};
+
+// Function TAGame.ShowroomLook_TA.DumpReflection
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FString                  Directory                      (CPF_Parm | CPF_NeedCtorLink)
+bool AShowroomLook_TA::DumpReflection(const class FString& Directory)
+{
+    static UFunction* uFnDumpReflection = nullptr;
+    if (!uFnDumpReflection)
+        uFnDumpReflection = UFunction::FindFunction("Function TAGame.ShowroomLook_TA.DumpReflection");
+
+	AShowroomLook_TA_execDumpReflection_Params DumpReflection_Params;
+	memset(&DumpReflection_Params, 0, sizeof(DumpReflection_Params));
+	memcpy_s(&DumpReflection_Params.Directory, sizeof(DumpReflection_Params.Directory), &Directory, sizeof(Directory));
+
+	this->ProcessEvent(uFnDumpReflection, &DumpReflection_Params, nullptr);
+	return DumpReflection_Params.ReturnValue;
+};
+
+// Function TAGame.ShowroomLook_TA.UsesBakedReflection
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+bool AShowroomLook_TA::UsesBakedReflection()
+{
+    static UFunction* uFnUsesBakedReflection = nullptr;
+    if (!uFnUsesBakedReflection)
+        uFnUsesBakedReflection = UFunction::FindFunction("Function TAGame.ShowroomLook_TA.UsesBakedReflection");
+
+	AShowroomLook_TA_execUsesBakedReflection_Params UsesBakedReflection_Params;
+	memset(&UsesBakedReflection_Params, 0, sizeof(UsesBakedReflection_Params));
+
+	this->ProcessEvent(uFnUsesBakedReflection, &UsesBakedReflection_Params, nullptr);
+	return UsesBakedReflection_Params.ReturnValue;
+};
+
+// Function TAGame.ShowroomLook_TA.GetReflectionTarget
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// class UTextureRenderTargetCube* ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+class UTextureRenderTargetCube* AShowroomLook_TA::GetReflectionTarget()
+{
+    static UFunction* uFnGetReflectionTarget = nullptr;
+    if (!uFnGetReflectionTarget)
+        uFnGetReflectionTarget = UFunction::FindFunction("Function TAGame.ShowroomLook_TA.GetReflectionTarget");
+
+	AShowroomLook_TA_execGetReflectionTarget_Params GetReflectionTarget_Params;
+	memset(&GetReflectionTarget_Params, 0, sizeof(GetReflectionTarget_Params));
+
+	this->ProcessEvent(uFnGetReflectionTarget, &GetReflectionTarget_Params, nullptr);
+	return GetReflectionTarget_Params.ReturnValue;
+};
+
+// Function TAGame.ShowroomLook_TA.GetBakedFaces
+// [0x00480003] (FUNC_Final | FUNC_Defined | FUNC_Protected | FUNC_HasOutParms)
+// Parameter Info:
+// uint32_t                       bWorld                         (CPF_Parm)
+// class TArray<class UTexture2D*> Faces                          (CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+void AShowroomLook_TA::GetBakedFaces(bool bWorld, class TArray<class UTexture2D*>& Faces)
+{
+    static UFunction* uFnGetBakedFaces = nullptr;
+    if (!uFnGetBakedFaces)
+        uFnGetBakedFaces = UFunction::FindFunction("Function TAGame.ShowroomLook_TA.GetBakedFaces");
+
+	AShowroomLook_TA_execGetBakedFaces_Params GetBakedFaces_Params;
+	memset(&GetBakedFaces_Params, 0, sizeof(GetBakedFaces_Params));
+	GetBakedFaces_Params.bWorld = bWorld;
+	memcpy_s(&GetBakedFaces_Params.Faces, sizeof(GetBakedFaces_Params.Faces), &Faces, sizeof(Faces));
+
+	this->ProcessEvent(uFnGetBakedFaces, &GetBakedFaces_Params, nullptr);
+
+	memcpy_s(&Faces, sizeof(Faces), &GetBakedFaces_Params.Faces, sizeof(GetBakedFaces_Params.Faces));
+};
+
+// Function TAGame.ShowroomLook_TA.UpdateBakedReflection
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+void AShowroomLook_TA::UpdateBakedReflection()
+{
+    static UFunction* uFnUpdateBakedReflection = nullptr;
+    if (!uFnUpdateBakedReflection)
+        uFnUpdateBakedReflection = UFunction::FindFunction("Function TAGame.ShowroomLook_TA.UpdateBakedReflection");
+
+	AShowroomLook_TA_execUpdateBakedReflection_Params UpdateBakedReflection_Params;
+	memset(&UpdateBakedReflection_Params, 0, sizeof(UpdateBakedReflection_Params));
+
+	this->ProcessEvent(uFnUpdateBakedReflection, &UpdateBakedReflection_Params, nullptr);
+};
+
+// Function TAGame.ShowroomLook_TA.StopLiveCapture
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+void AShowroomLook_TA::StopLiveCapture()
+{
+    static UFunction* uFnStopLiveCapture = nullptr;
+    if (!uFnStopLiveCapture)
+        uFnStopLiveCapture = UFunction::FindFunction("Function TAGame.ShowroomLook_TA.StopLiveCapture");
+
+	AShowroomLook_TA_execStopLiveCapture_Params StopLiveCapture_Params;
+	memset(&StopLiveCapture_Params, 0, sizeof(StopLiveCapture_Params));
+
+	this->ProcessEvent(uFnStopLiveCapture, &StopLiveCapture_Params, nullptr);
+};
+
+// Function TAGame.ShowroomLook_TA.UpdateWorldReflectionHold
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+void AShowroomLook_TA::UpdateWorldReflectionHold()
+{
+    static UFunction* uFnUpdateWorldReflectionHold = nullptr;
+    if (!uFnUpdateWorldReflectionHold)
+        uFnUpdateWorldReflectionHold = UFunction::FindFunction("Function TAGame.ShowroomLook_TA.UpdateWorldReflectionHold");
+
+	AShowroomLook_TA_execUpdateWorldReflectionHold_Params UpdateWorldReflectionHold_Params;
+	memset(&UpdateWorldReflectionHold_Params, 0, sizeof(UpdateWorldReflectionHold_Params));
+
+	this->ProcessEvent(uFnUpdateWorldReflectionHold, &UpdateWorldReflectionHold_Params, nullptr);
+};
+
+// Function TAGame.ShowroomLook_TA.HandleMainMenuBackgroundChanged
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void AShowroomLook_TA::HandleMainMenuBackgroundChanged()
+{
+    static UFunction* uFnHandleMainMenuBackgroundChanged = nullptr;
+    if (!uFnHandleMainMenuBackgroundChanged)
+        uFnHandleMainMenuBackgroundChanged = UFunction::FindFunction("Function TAGame.ShowroomLook_TA.HandleMainMenuBackgroundChanged");
+
+	AShowroomLook_TA_execHandleMainMenuBackgroundChanged_Params HandleMainMenuBackgroundChanged_Params;
+	memset(&HandleMainMenuBackgroundChanged_Params, 0, sizeof(HandleMainMenuBackgroundChanged_Params));
+
+	this->ProcessEvent(uFnHandleMainMenuBackgroundChanged, &HandleMainMenuBackgroundChanged_Params, nullptr);
+};
+
+// Function TAGame.ShowroomLook_TA.HandleUIConfigRemoved
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class UObject*                 Obj                            (CPF_Parm)
+void AShowroomLook_TA::HandleUIConfigRemoved(class UObject* Obj)
+{
+    static UFunction* uFnHandleUIConfigRemoved = nullptr;
+    if (!uFnHandleUIConfigRemoved)
+        uFnHandleUIConfigRemoved = UFunction::FindFunction("Function TAGame.ShowroomLook_TA.HandleUIConfigRemoved");
+
+	AShowroomLook_TA_execHandleUIConfigRemoved_Params HandleUIConfigRemoved_Params;
+	memset(&HandleUIConfigRemoved_Params, 0, sizeof(HandleUIConfigRemoved_Params));
+	HandleUIConfigRemoved_Params.Obj = Obj;
+
+	this->ProcessEvent(uFnHandleUIConfigRemoved, &HandleUIConfigRemoved_Params, nullptr);
+};
+
+// Function TAGame.ShowroomLook_TA.HandleUIConfigAdded
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class UObject*                 Obj                            (CPF_Parm)
+void AShowroomLook_TA::HandleUIConfigAdded(class UObject* Obj)
+{
+    static UFunction* uFnHandleUIConfigAdded = nullptr;
+    if (!uFnHandleUIConfigAdded)
+        uFnHandleUIConfigAdded = UFunction::FindFunction("Function TAGame.ShowroomLook_TA.HandleUIConfigAdded");
+
+	AShowroomLook_TA_execHandleUIConfigAdded_Params HandleUIConfigAdded_Params;
+	memset(&HandleUIConfigAdded_Params, 0, sizeof(HandleUIConfigAdded_Params));
+	HandleUIConfigAdded_Params.Obj = Obj;
+
+	this->ProcessEvent(uFnHandleUIConfigAdded, &HandleUIConfigAdded_Params, nullptr);
+};
+
+// Function TAGame.ShowroomLook_TA.PostBeginPlay
+// [0x400020902] (FUNC_Defined | FUNC_Simulated | FUNC_Event | FUNC_Public)
+// Parameter Info:
+void AShowroomLook_TA::eventPostBeginPlay()
+{
+    static UFunction* uFnPostBeginPlay = nullptr;
+    if (!uFnPostBeginPlay)
+        uFnPostBeginPlay = UFunction::FindFunction("Function TAGame.ShowroomLook_TA.PostBeginPlay");
+
+	AShowroomLook_TA_eventPostBeginPlay_Params PostBeginPlay_Params;
+	memset(&PostBeginPlay_Params, 0, sizeof(PostBeginPlay_Params));
+
+	this->ProcessEvent(uFnPostBeginPlay, &PostBeginPlay_Params, nullptr);
+};
+
+// Function TAGame.ShowroomLook_TA.PreBeginPlay
+// [0x400020902] (FUNC_Defined | FUNC_Simulated | FUNC_Event | FUNC_Public)
+// Parameter Info:
+void AShowroomLook_TA::eventPreBeginPlay()
+{
+    static UFunction* uFnPreBeginPlay = nullptr;
+    if (!uFnPreBeginPlay)
+        uFnPreBeginPlay = UFunction::FindFunction("Function TAGame.ShowroomLook_TA.PreBeginPlay");
+
+	AShowroomLook_TA_eventPreBeginPlay_Params PreBeginPlay_Params;
+	memset(&PreBeginPlay_Params, 0, sizeof(PreBeginPlay_Params));
+
+	this->ProcessEvent(uFnPreBeginPlay, &PreBeginPlay_Params, nullptr);
 };
 
 // Function TAGame.SimpleSpringComponent_TA.DrawDebug
@@ -61971,6 +62871,23 @@ void ATeam_TA::NotifyKismetTeamColorChanged()
 	this->ProcessEvent(uFnNotifyKismetTeamColorChanged, &NotifyKismetTeamColorChanged_Params, nullptr);
 };
 
+// Function TAGame.Team_TA.GetColorSourceTeam
+// [0x00020103] (FUNC_Final | FUNC_Defined | FUNC_Simulated | FUNC_Public)
+// Parameter Info:
+// class ATeam_TA*                ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+class ATeam_TA* ATeam_TA::GetColorSourceTeam()
+{
+    static UFunction* uFnGetColorSourceTeam = nullptr;
+    if (!uFnGetColorSourceTeam)
+        uFnGetColorSourceTeam = UFunction::FindFunction("Function TAGame.Team_TA.GetColorSourceTeam");
+
+	ATeam_TA_execGetColorSourceTeam_Params GetColorSourceTeam_Params;
+	memset(&GetColorSourceTeam_Params, 0, sizeof(GetColorSourceTeam_Params));
+
+	this->ProcessEvent(uFnGetColorSourceTeam, &GetColorSourceTeam_Params, nullptr);
+	return GetColorSourceTeam_Params.ReturnValue;
+};
+
 // Function TAGame.Team_TA.UpdateColors
 // [0x00820103] (FUNC_Final | FUNC_Defined | FUNC_Simulated | FUNC_Public | FUNC_HasDefaults)
 // Parameter Info:
@@ -64653,6 +65570,21 @@ bool AVehiclePickup_Boost_TA::CanPickup(class ACar_TA* Car)
 	return CanPickup_Params.ReturnValue;
 };
 
+// Function TAGame.VehiclePickup_Boost_TA.PostBeginPlay
+// [0x400020902] (FUNC_Defined | FUNC_Simulated | FUNC_Event | FUNC_Public)
+// Parameter Info:
+void AVehiclePickup_Boost_TA::eventPostBeginPlay()
+{
+    static UFunction* uFnPostBeginPlay = nullptr;
+    if (!uFnPostBeginPlay)
+        uFnPostBeginPlay = UFunction::FindFunction("Function TAGame.VehiclePickup_Boost_TA.PostBeginPlay");
+
+	AVehiclePickup_Boost_TA_eventPostBeginPlay_Params PostBeginPlay_Params;
+	memset(&PostBeginPlay_Params, 0, sizeof(PostBeginPlay_Params));
+
+	this->ProcessEvent(uFnPostBeginPlay, &PostBeginPlay_Params, nullptr);
+};
+
 // Function TAGame.VehicleSim_TA.RemoveTireFrictionScale
 // [0x00020401] (FUNC_Final | FUNC_Native | FUNC_Public)
 // Parameter Info:
@@ -65827,6 +66759,389 @@ void UWheelSpeedComponent_TA::eventAttached()
 	memset(&Attached_Params, 0, sizeof(Attached_Params));
 
 	this->ProcessEvent(uFnAttached, &Attached_Params, nullptr);
+};
+
+// Function TAGame.WorldReflectionHold_TA.ResumeHeldCaptures
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+// class AWorldInfo*              WI                             (CPF_Parm)
+void UWorldReflectionHold_TA::ResumeHeldCaptures(class AWorldInfo* WI)
+{
+    static UFunction* uFnResumeHeldCaptures = nullptr;
+    if (!uFnResumeHeldCaptures)
+        uFnResumeHeldCaptures = UFunction::FindFunction("Function TAGame.WorldReflectionHold_TA.ResumeHeldCaptures");
+
+	UWorldReflectionHold_TA_execResumeHeldCaptures_Params ResumeHeldCaptures_Params;
+	memset(&ResumeHeldCaptures_Params, 0, sizeof(ResumeHeldCaptures_Params));
+	ResumeHeldCaptures_Params.WI = WI;
+
+	this->ProcessEvent(uFnResumeHeldCaptures, &ResumeHeldCaptures_Params, nullptr);
+};
+
+// Function TAGame.WorldReflectionHold_TA.StopCaptures
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+void UWorldReflectionHold_TA::StopCaptures()
+{
+    static UFunction* uFnStopCaptures = nullptr;
+    if (!uFnStopCaptures)
+        uFnStopCaptures = UFunction::FindFunction("Function TAGame.WorldReflectionHold_TA.StopCaptures");
+
+	UWorldReflectionHold_TA_execStopCaptures_Params StopCaptures_Params;
+	memset(&StopCaptures_Params, 0, sizeof(StopCaptures_Params));
+
+	this->ProcessEvent(uFnStopCaptures, &StopCaptures_Params, nullptr);
+};
+
+// Function TAGame.WorldReflectionHold_TA.FindCaptures
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+// class AWorldInfo*              WI                             (CPF_Parm)
+void UWorldReflectionHold_TA::FindCaptures(class AWorldInfo* WI)
+{
+    static UFunction* uFnFindCaptures = nullptr;
+    if (!uFnFindCaptures)
+        uFnFindCaptures = UFunction::FindFunction("Function TAGame.WorldReflectionHold_TA.FindCaptures");
+
+	UWorldReflectionHold_TA_execFindCaptures_Params FindCaptures_Params;
+	memset(&FindCaptures_Params, 0, sizeof(FindCaptures_Params));
+	FindCaptures_Params.WI = WI;
+
+	this->ProcessEvent(uFnFindCaptures, &FindCaptures_Params, nullptr);
+};
+
+// Function TAGame.WorldReflectionHold_TA.DumpCaptured
+// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class AWorldInfo*              WI                             (CPF_Parm)
+// class UTextureRenderTargetCube* Cube                           (CPF_Parm)
+// class FString                  Directory                      (CPF_Parm | CPF_NeedCtorLink)
+bool UWorldReflectionHold_TA::DumpCaptured(class AWorldInfo* WI, class UTextureRenderTargetCube* Cube, const class FString& Directory)
+{
+    static UFunction* uFnDumpCaptured = nullptr;
+    if (!uFnDumpCaptured)
+        uFnDumpCaptured = UFunction::FindFunction("Function TAGame.WorldReflectionHold_TA.DumpCaptured");
+
+	UWorldReflectionHold_TA_execDumpCaptured_Params DumpCaptured_Params;
+	memset(&DumpCaptured_Params, 0, sizeof(DumpCaptured_Params));
+	DumpCaptured_Params.WI = WI;
+	DumpCaptured_Params.Cube = Cube;
+	memcpy_s(&DumpCaptured_Params.Directory, sizeof(DumpCaptured_Params.Directory), &Directory, sizeof(Directory));
+
+	UWorldReflectionHold_TA::StaticClass()->ProcessEvent(uFnDumpCaptured, &DumpCaptured_Params, nullptr);
+	return DumpCaptured_Params.ReturnValue;
+};
+
+// Function TAGame.WorldReflectionHold_TA.FreeCopySurfaces
+// [0x00080002] (FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+void UWorldReflectionHold_TA::FreeCopySurfaces()
+{
+    static UFunction* uFnFreeCopySurfaces = nullptr;
+    if (!uFnFreeCopySurfaces)
+        uFnFreeCopySurfaces = UFunction::FindFunction("Function TAGame.WorldReflectionHold_TA.FreeCopySurfaces");
+
+	UWorldReflectionHold_TA_execFreeCopySurfaces_Params FreeCopySurfaces_Params;
+	memset(&FreeCopySurfaces_Params, 0, sizeof(FreeCopySurfaces_Params));
+
+	this->ProcessEvent(uFnFreeCopySurfaces, &FreeCopySurfaces_Params, nullptr);
+};
+
+// Function TAGame.WorldReflectionHold_TA.CopyFaces
+// [0x00080002] (FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+bool UWorldReflectionHold_TA::CopyFaces()
+{
+    static UFunction* uFnCopyFaces = nullptr;
+    if (!uFnCopyFaces)
+        uFnCopyFaces = UFunction::FindFunction("Function TAGame.WorldReflectionHold_TA.CopyFaces");
+
+	UWorldReflectionHold_TA_execCopyFaces_Params CopyFaces_Params;
+	memset(&CopyFaces_Params, 0, sizeof(CopyFaces_Params));
+
+	this->ProcessEvent(uFnCopyFaces, &CopyFaces_Params, nullptr);
+	return CopyFaces_Params.ReturnValue;
+};
+
+// Function TAGame.WorldReflectionHold_TA.GetVisibleLevels
+// [0x00480002] (FUNC_Defined | FUNC_Protected | FUNC_HasOutParms)
+// Parameter Info:
+// class AWorldInfo*              WI                             (CPF_Parm)
+// class TArray<class ULevelStreaming*> Levels                         (CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+void UWorldReflectionHold_TA::GetVisibleLevels(class AWorldInfo* WI, class TArray<class ULevelStreaming*>& Levels)
+{
+    static UFunction* uFnGetVisibleLevels = nullptr;
+    if (!uFnGetVisibleLevels)
+        uFnGetVisibleLevels = UFunction::FindFunction("Function TAGame.WorldReflectionHold_TA.GetVisibleLevels");
+
+	UWorldReflectionHold_TA_execGetVisibleLevels_Params GetVisibleLevels_Params;
+	memset(&GetVisibleLevels_Params, 0, sizeof(GetVisibleLevels_Params));
+	GetVisibleLevels_Params.WI = WI;
+	memcpy_s(&GetVisibleLevels_Params.Levels, sizeof(GetVisibleLevels_Params.Levels), &Levels, sizeof(Levels));
+
+	this->ProcessEvent(uFnGetVisibleLevels, &GetVisibleLevels_Params, nullptr);
+
+	memcpy_s(&Levels, sizeof(Levels), &GetVisibleLevels_Params.Levels, sizeof(GetVisibleLevels_Params.Levels));
+};
+
+// Function TAGame.WorldReflectionHold_TA.UpdateVisibleLevels
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class AWorldInfo*              WI                             (CPF_Parm)
+bool UWorldReflectionHold_TA::UpdateVisibleLevels(class AWorldInfo* WI)
+{
+    static UFunction* uFnUpdateVisibleLevels = nullptr;
+    if (!uFnUpdateVisibleLevels)
+        uFnUpdateVisibleLevels = UFunction::FindFunction("Function TAGame.WorldReflectionHold_TA.UpdateVisibleLevels");
+
+	UWorldReflectionHold_TA_execUpdateVisibleLevels_Params UpdateVisibleLevels_Params;
+	memset(&UpdateVisibleLevels_Params, 0, sizeof(UpdateVisibleLevels_Params));
+	UpdateVisibleLevels_Params.WI = WI;
+
+	this->ProcessEvent(uFnUpdateVisibleLevels, &UpdateVisibleLevels_Params, nullptr);
+	return UpdateVisibleLevels_Params.ReturnValue;
+};
+
+// Function TAGame.WorldReflectionHold_TA.Tick
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// class AWorldInfo*              WI                             (CPF_Parm)
+void UWorldReflectionHold_TA::Tick(class AWorldInfo* WI)
+{
+    static UFunction* uFnTick = nullptr;
+    if (!uFnTick)
+        uFnTick = UFunction::FindFunction("Function TAGame.WorldReflectionHold_TA.Tick");
+
+	UWorldReflectionHold_TA_execTick_Params Tick_Params;
+	memset(&Tick_Params, 0, sizeof(Tick_Params));
+	Tick_Params.WI = WI;
+
+	this->ProcessEvent(uFnTick, &Tick_Params, nullptr);
+};
+
+// Function TAGame.WorldReflectionHold_TA.Rescan
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// class AWorldInfo*              WI                             (CPF_Parm)
+void UWorldReflectionHold_TA::Rescan(class AWorldInfo* WI)
+{
+    static UFunction* uFnRescan = nullptr;
+    if (!uFnRescan)
+        uFnRescan = UFunction::FindFunction("Function TAGame.WorldReflectionHold_TA.Rescan");
+
+	UWorldReflectionHold_TA_execRescan_Params Rescan_Params;
+	memset(&Rescan_Params, 0, sizeof(Rescan_Params));
+	Rescan_Params.WI = WI;
+
+	this->ProcessEvent(uFnRescan, &Rescan_Params, nullptr);
+};
+
+// Function TAGame.WorldReflectionHold_TA.ShutDown
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+void UWorldReflectionHold_TA::ShutDown()
+{
+    static UFunction* uFnShutDown = nullptr;
+    if (!uFnShutDown)
+        uFnShutDown = UFunction::FindFunction("Function TAGame.WorldReflectionHold_TA.ShutDown");
+
+	UWorldReflectionHold_TA_execShutDown_Params ShutDown_Params;
+	memset(&ShutDown_Params, 0, sizeof(ShutDown_Params));
+
+	this->ProcessEvent(uFnShutDown, &ShutDown_Params, nullptr);
+};
+
+// Function TAGame.WorldReflectionHold_TA.Release
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// class AWorldInfo*              WI                             (CPF_Parm)
+void UWorldReflectionHold_TA::Release(class AWorldInfo* WI)
+{
+    static UFunction* uFnRelease = nullptr;
+    if (!uFnRelease)
+        uFnRelease = UFunction::FindFunction("Function TAGame.WorldReflectionHold_TA.Release");
+
+	UWorldReflectionHold_TA_execRelease_Params Release_Params;
+	memset(&Release_Params, 0, sizeof(Release_Params));
+	Release_Params.WI = WI;
+
+	this->ProcessEvent(uFnRelease, &Release_Params, nullptr);
+};
+
+// Function TAGame.WorldReflectionHold_TA.Hold
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// class AWorldInfo*              WI                             (CPF_Parm)
+void UWorldReflectionHold_TA::Hold(class AWorldInfo* WI)
+{
+    static UFunction* uFnHold = nullptr;
+    if (!uFnHold)
+        uFnHold = UFunction::FindFunction("Function TAGame.WorldReflectionHold_TA.Hold");
+
+	UWorldReflectionHold_TA_execHold_Params Hold_Params;
+	memset(&Hold_Params, 0, sizeof(Hold_Params));
+	Hold_Params.WI = WI;
+
+	this->ProcessEvent(uFnHold, &Hold_Params, nullptr);
+};
+
+// Function TAGame.WorldReflectionHold_TA.NeedsRescan
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+bool UWorldReflectionHold_TA::NeedsRescan()
+{
+    static UFunction* uFnNeedsRescan = nullptr;
+    if (!uFnNeedsRescan)
+        uFnNeedsRescan = UFunction::FindFunction("Function TAGame.WorldReflectionHold_TA.NeedsRescan");
+
+	UWorldReflectionHold_TA_execNeedsRescan_Params NeedsRescan_Params;
+	memset(&NeedsRescan_Params, 0, sizeof(NeedsRescan_Params));
+
+	this->ProcessEvent(uFnNeedsRescan, &NeedsRescan_Params, nullptr);
+	return NeedsRescan_Params.ReturnValue;
+};
+
+// Function TAGame.WorldReflectionHold_TA.IsHeld
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+bool UWorldReflectionHold_TA::IsHeld()
+{
+    static UFunction* uFnIsHeld = nullptr;
+    if (!uFnIsHeld)
+        uFnIsHeld = UFunction::FindFunction("Function TAGame.WorldReflectionHold_TA.IsHeld");
+
+	UWorldReflectionHold_TA_execIsHeld_Params IsHeld_Params;
+	memset(&IsHeld_Params, 0, sizeof(IsHeld_Params));
+
+	this->ProcessEvent(uFnIsHeld, &IsHeld_Params, nullptr);
+	return IsHeld_Params.ReturnValue;
+};
+
+// Function TAGame.WorldReflectionHold_TA.GetTarget
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// class UTextureRenderTargetCube* ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+class UTextureRenderTargetCube* UWorldReflectionHold_TA::GetTarget()
+{
+    static UFunction* uFnGetTarget = nullptr;
+    if (!uFnGetTarget)
+        uFnGetTarget = UFunction::FindFunction("Function TAGame.WorldReflectionHold_TA.GetTarget");
+
+	UWorldReflectionHold_TA_execGetTarget_Params GetTarget_Params;
+	memset(&GetTarget_Params, 0, sizeof(GetTarget_Params));
+
+	this->ProcessEvent(uFnGetTarget, &GetTarget_Params, nullptr);
+	return GetTarget_Params.ReturnValue;
+};
+
+// Function TAGame.WorldReflectionHold_TA.Init
+// [0x00420003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_HasOutParms)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class UTextureRenderTargetCube* InTarget                       (CPF_Parm)
+// class FString                  InLogName                      (CPF_Parm | CPF_NeedCtorLink)
+// class TArray<class UTexture2D*> InFaces                        (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+bool UWorldReflectionHold_TA::Init(class UTextureRenderTargetCube* InTarget, const class FString& InLogName, class TArray<class UTexture2D*>& InFaces)
+{
+    static UFunction* uFnInit = nullptr;
+    if (!uFnInit)
+        uFnInit = UFunction::FindFunction("Function TAGame.WorldReflectionHold_TA.Init");
+
+	UWorldReflectionHold_TA_execInit_Params Init_Params;
+	memset(&Init_Params, 0, sizeof(Init_Params));
+	Init_Params.InTarget = InTarget;
+	memcpy_s(&Init_Params.InLogName, sizeof(Init_Params.InLogName), &InLogName, sizeof(InLogName));
+	memcpy_s(&Init_Params.InFaces, sizeof(Init_Params.InFaces), &InFaces, sizeof(InFaces));
+
+	this->ProcessEvent(uFnInit, &Init_Params, nullptr);
+
+	memcpy_s(&InFaces, sizeof(InFaces), &Init_Params.InFaces, sizeof(Init_Params.InFaces));
+	return Init_Params.ReturnValue;
+};
+
+// Function TAGame.WorldReflectionHold_TA.WriteReflectionFaces
+// [0x00022401] (FUNC_Final | FUNC_Native | FUNC_Static | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class UTextureRenderTargetCube* Source                         (CPF_Parm)
+// class FString                  Directory                      (CPF_Parm | CPF_NeedCtorLink)
+bool UWorldReflectionHold_TA::WriteReflectionFaces(class UTextureRenderTargetCube* Source, const class FString& Directory)
+{
+    static UFunction* uFnWriteReflectionFaces = nullptr;
+    if (!uFnWriteReflectionFaces)
+        uFnWriteReflectionFaces = UFunction::FindFunction("Function TAGame.WorldReflectionHold_TA.WriteReflectionFaces");
+
+	UWorldReflectionHold_TA_execWriteReflectionFaces_Params WriteReflectionFaces_Params;
+	memset(&WriteReflectionFaces_Params, 0, sizeof(WriteReflectionFaces_Params));
+	WriteReflectionFaces_Params.Source = Source;
+	memcpy_s(&WriteReflectionFaces_Params.Directory, sizeof(WriteReflectionFaces_Params.Directory), &Directory, sizeof(Directory));
+
+	UWorldReflectionHold_TA::StaticClass()->ProcessEvent(uFnWriteReflectionFaces, &WriteReflectionFaces_Params, nullptr);
+	return WriteReflectionFaces_Params.ReturnValue;
+};
+
+// Function TAGame.WorldReflectionHold_TA.ReleaseReflectionCopySurfaces
+// [0x00022401] (FUNC_Final | FUNC_Native | FUNC_Static | FUNC_Public)
+// Parameter Info:
+void UWorldReflectionHold_TA::ReleaseReflectionCopySurfaces()
+{
+    static UFunction* uFnReleaseReflectionCopySurfaces = nullptr;
+    if (!uFnReleaseReflectionCopySurfaces)
+        uFnReleaseReflectionCopySurfaces = UFunction::FindFunction("Function TAGame.WorldReflectionHold_TA.ReleaseReflectionCopySurfaces");
+
+	UWorldReflectionHold_TA_execReleaseReflectionCopySurfaces_Params ReleaseReflectionCopySurfaces_Params;
+	memset(&ReleaseReflectionCopySurfaces_Params, 0, sizeof(ReleaseReflectionCopySurfaces_Params));
+
+	UWorldReflectionHold_TA::StaticClass()->ProcessEvent(uFnReleaseReflectionCopySurfaces, &ReleaseReflectionCopySurfaces_Params, nullptr);
+};
+
+// Function TAGame.WorldReflectionHold_TA.ResolveReflectionSurfaces
+// [0x00022401] (FUNC_Final | FUNC_Native | FUNC_Static | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class UTextureRenderTargetCube* Cube                           (CPF_Parm)
+bool UWorldReflectionHold_TA::ResolveReflectionSurfaces(class UTextureRenderTargetCube* Cube)
+{
+    static UFunction* uFnResolveReflectionSurfaces = nullptr;
+    if (!uFnResolveReflectionSurfaces)
+        uFnResolveReflectionSurfaces = UFunction::FindFunction("Function TAGame.WorldReflectionHold_TA.ResolveReflectionSurfaces");
+
+	UWorldReflectionHold_TA_execResolveReflectionSurfaces_Params ResolveReflectionSurfaces_Params;
+	memset(&ResolveReflectionSurfaces_Params, 0, sizeof(ResolveReflectionSurfaces_Params));
+	ResolveReflectionSurfaces_Params.Cube = Cube;
+
+	UWorldReflectionHold_TA::StaticClass()->ProcessEvent(uFnResolveReflectionSurfaces, &ResolveReflectionSurfaces_Params, nullptr);
+	return ResolveReflectionSurfaces_Params.ReturnValue;
+};
+
+// Function TAGame.WorldReflectionHold_TA.CopyReflectionFaces
+// [0x00426401] (FUNC_Final | FUNC_Native | FUNC_Static | FUNC_HasOptionalParms | FUNC_Public | FUNC_HasOutParms)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class UTextureRenderTargetCube* Cube                           (CPF_Parm)
+// uint32_t                       bKeepTargetSurfaces            (CPF_OptionalParm | CPF_Parm)
+// class TArray<class UTexture2D*> BakedFaces                     (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+bool UWorldReflectionHold_TA::CopyReflectionFaces(class UTextureRenderTargetCube* Cube, bool bKeepTargetSurfaces, class TArray<class UTexture2D*>& BakedFaces)
+{
+    static UFunction* uFnCopyReflectionFaces = nullptr;
+    if (!uFnCopyReflectionFaces)
+        uFnCopyReflectionFaces = UFunction::FindFunction("Function TAGame.WorldReflectionHold_TA.CopyReflectionFaces");
+
+	UWorldReflectionHold_TA_execCopyReflectionFaces_Params CopyReflectionFaces_Params;
+	memset(&CopyReflectionFaces_Params, 0, sizeof(CopyReflectionFaces_Params));
+	CopyReflectionFaces_Params.Cube = Cube;
+	CopyReflectionFaces_Params.bKeepTargetSurfaces = bKeepTargetSurfaces;
+	memcpy_s(&CopyReflectionFaces_Params.BakedFaces, sizeof(CopyReflectionFaces_Params.BakedFaces), &BakedFaces, sizeof(BakedFaces));
+
+	UWorldReflectionHold_TA::StaticClass()->ProcessEvent(uFnCopyReflectionFaces, &CopyReflectionFaces_Params, nullptr);
+
+	memcpy_s(&BakedFaces, sizeof(BakedFaces), &CopyReflectionFaces_Params.BakedFaces, sizeof(CopyReflectionFaces_Params.BakedFaces));
+	return CopyReflectionFaces_Params.ReturnValue;
 };
 
 // Function TAGame.ConsecutiveMatchTracker_TA.__ConsecutiveMatchTracker_TA__HandleGameEnded_0x2
@@ -67100,6 +68415,23 @@ void APRI_TA::ServerSetAnonymizationSettings(bool bInAnonymizeToTeammates, bool 
 	ServerSetAnonymizationSettings_Params.bInAnonymizeToOpponents = bInAnonymizeToOpponents;
 
 	this->ProcessEvent(uFnServerSetAnonymizationSettings, &ServerSetAnonymizationSettings_Params, nullptr);
+};
+
+// Function TAGame.PRI_TA.ServerSetFlipResetDebugLog
+// [0x002200C3] (FUNC_Final | FUNC_Defined | FUNC_Net | FUNC_NetReliable | FUNC_Public | FUNC_NetServer)
+// Parameter Info:
+// uint32_t                       bValue                         (CPF_Parm)
+void APRI_TA::ServerSetFlipResetDebugLog(bool bValue)
+{
+    static UFunction* uFnServerSetFlipResetDebugLog = nullptr;
+    if (!uFnServerSetFlipResetDebugLog)
+        uFnServerSetFlipResetDebugLog = UFunction::FindFunction("Function TAGame.PRI_TA.ServerSetFlipResetDebugLog");
+
+	APRI_TA_execServerSetFlipResetDebugLog_Params ServerSetFlipResetDebugLog_Params;
+	memset(&ServerSetFlipResetDebugLog_Params, 0, sizeof(ServerSetFlipResetDebugLog_Params));
+	ServerSetFlipResetDebugLog_Params.bValue = bValue;
+
+	this->ProcessEvent(uFnServerSetFlipResetDebugLog, &ServerSetFlipResetDebugLog_Params, nullptr);
 };
 
 // Function TAGame.PRI_TA.ServerSetAutoSkipGoalReplay
@@ -71812,6 +73144,23 @@ void ACar_TA::RefreshAirDodge()
 	this->ProcessEvent(uFnRefreshAirDodge, &RefreshAirDodge_Params, nullptr);
 };
 
+// Function TAGame.Car_TA.DebugReplayStamp
+// [0x00020103] (FUNC_Final | FUNC_Defined | FUNC_Simulated | FUNC_Public)
+// Parameter Info:
+// class FString                  ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+class FString ACar_TA::DebugReplayStamp()
+{
+    static UFunction* uFnDebugReplayStamp = nullptr;
+    if (!uFnDebugReplayStamp)
+        uFnDebugReplayStamp = UFunction::FindFunction("Function TAGame.Car_TA.DebugReplayStamp");
+
+	ACar_TA_execDebugReplayStamp_Params DebugReplayStamp_Params;
+	memset(&DebugReplayStamp_Params, 0, sizeof(DebugReplayStamp_Params));
+
+	this->ProcessEvent(uFnDebugReplayStamp, &DebugReplayStamp_Params, nullptr);
+	return DebugReplayStamp_Params.ReturnValue;
+};
+
 // Function TAGame.Car_TA.OnGroundChanged
 // [0x400080902] (FUNC_Defined | FUNC_Simulated | FUNC_Event | FUNC_Protected)
 // Parameter Info:
@@ -71825,6 +73174,106 @@ void ACar_TA::eventOnGroundChanged()
 	memset(&OnGroundChanged_Params, 0, sizeof(OnGroundChanged_Params));
 
 	this->ProcessEvent(uFnOnGroundChanged, &OnGroundChanged_Params, nullptr);
+};
+
+// Function TAGame.Car_TA.DebugFlipResetPrefix
+// [0x00020103] (FUNC_Final | FUNC_Defined | FUNC_Simulated | FUNC_Public)
+// Parameter Info:
+// class FString                  ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+class FString ACar_TA::DebugFlipResetPrefix()
+{
+    static UFunction* uFnDebugFlipResetPrefix = nullptr;
+    if (!uFnDebugFlipResetPrefix)
+        uFnDebugFlipResetPrefix = UFunction::FindFunction("Function TAGame.Car_TA.DebugFlipResetPrefix");
+
+	ACar_TA_execDebugFlipResetPrefix_Params DebugFlipResetPrefix_Params;
+	memset(&DebugFlipResetPrefix_Params, 0, sizeof(DebugFlipResetPrefix_Params));
+
+	this->ProcessEvent(uFnDebugFlipResetPrefix, &DebugFlipResetPrefix_Params, nullptr);
+	return DebugFlipResetPrefix_Params.ReturnValue;
+};
+
+// Function TAGame.Car_TA.IsFlipResetDebugLogEnabled
+// [0x00020103] (FUNC_Final | FUNC_Defined | FUNC_Simulated | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+bool ACar_TA::IsFlipResetDebugLogEnabled()
+{
+    static UFunction* uFnIsFlipResetDebugLogEnabled = nullptr;
+    if (!uFnIsFlipResetDebugLogEnabled)
+        uFnIsFlipResetDebugLogEnabled = UFunction::FindFunction("Function TAGame.Car_TA.IsFlipResetDebugLogEnabled");
+
+	ACar_TA_execIsFlipResetDebugLogEnabled_Params IsFlipResetDebugLogEnabled_Params;
+	memset(&IsFlipResetDebugLogEnabled_Params, 0, sizeof(IsFlipResetDebugLogEnabled_Params));
+
+	this->ProcessEvent(uFnIsFlipResetDebugLogEnabled, &IsFlipResetDebugLogEnabled_Params, nullptr);
+	return IsFlipResetDebugLogEnabled_Params.ReturnValue;
+};
+
+// Function TAGame.Car_TA.DebugServerFlipResetStep
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// float                          DeltaTime                      (CPF_Parm)
+void ACar_TA::DebugServerFlipResetStep(float DeltaTime)
+{
+    static UFunction* uFnDebugServerFlipResetStep = nullptr;
+    if (!uFnDebugServerFlipResetStep)
+        uFnDebugServerFlipResetStep = UFunction::FindFunction("Function TAGame.Car_TA.DebugServerFlipResetStep");
+
+	ACar_TA_execDebugServerFlipResetStep_Params DebugServerFlipResetStep_Params;
+	memset(&DebugServerFlipResetStep_Params, 0, sizeof(DebugServerFlipResetStep_Params));
+	memcpy_s(&DebugServerFlipResetStep_Params.DeltaTime, sizeof(DebugServerFlipResetStep_Params.DeltaTime), &DeltaTime, sizeof(DeltaTime));
+
+	this->ProcessEvent(uFnDebugServerFlipResetStep, &DebugServerFlipResetStep_Params, nullptr);
+};
+
+// Function TAGame.Car_TA.DebugRefreshServerFlipResetLog
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+void ACar_TA::DebugRefreshServerFlipResetLog()
+{
+    static UFunction* uFnDebugRefreshServerFlipResetLog = nullptr;
+    if (!uFnDebugRefreshServerFlipResetLog)
+        uFnDebugRefreshServerFlipResetLog = UFunction::FindFunction("Function TAGame.Car_TA.DebugRefreshServerFlipResetLog");
+
+	ACar_TA_execDebugRefreshServerFlipResetLog_Params DebugRefreshServerFlipResetLog_Params;
+	memset(&DebugRefreshServerFlipResetLog_Params, 0, sizeof(DebugRefreshServerFlipResetLog_Params));
+
+	this->ProcessEvent(uFnDebugRefreshServerFlipResetLog, &DebugRefreshServerFlipResetLog_Params, nullptr);
+};
+
+// Function TAGame.Car_TA.DebugLogFlipResetStep
+// [0x00020103] (FUNC_Final | FUNC_Defined | FUNC_Simulated | FUNC_Public)
+// Parameter Info:
+void ACar_TA::DebugLogFlipResetStep()
+{
+    static UFunction* uFnDebugLogFlipResetStep = nullptr;
+    if (!uFnDebugLogFlipResetStep)
+        uFnDebugLogFlipResetStep = UFunction::FindFunction("Function TAGame.Car_TA.DebugLogFlipResetStep");
+
+	ACar_TA_execDebugLogFlipResetStep_Params DebugLogFlipResetStep_Params;
+	memset(&DebugLogFlipResetStep_Params, 0, sizeof(DebugLogFlipResetStep_Params));
+
+	this->ProcessEvent(uFnDebugLogFlipResetStep, &DebugLogFlipResetStep_Params, nullptr);
+};
+
+// Function TAGame.Car_TA.DebugFlipResetStateText
+// [0x00020103] (FUNC_Final | FUNC_Defined | FUNC_Simulated | FUNC_Public)
+// Parameter Info:
+// class FString                  ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+// uint32_t                       bWithSuspension                (CPF_Parm)
+class FString ACar_TA::DebugFlipResetStateText(bool bWithSuspension)
+{
+    static UFunction* uFnDebugFlipResetStateText = nullptr;
+    if (!uFnDebugFlipResetStateText)
+        uFnDebugFlipResetStateText = UFunction::FindFunction("Function TAGame.Car_TA.DebugFlipResetStateText");
+
+	ACar_TA_execDebugFlipResetStateText_Params DebugFlipResetStateText_Params;
+	memset(&DebugFlipResetStateText_Params, 0, sizeof(DebugFlipResetStateText_Params));
+	DebugFlipResetStateText_Params.bWithSuspension = bWithSuspension;
+
+	this->ProcessEvent(uFnDebugFlipResetStateText, &DebugFlipResetStateText_Params, nullptr);
+	return DebugFlipResetStateText_Params.ReturnValue;
 };
 
 // Function TAGame.Car_TA.FellOutOfWorld
@@ -72762,7 +74211,7 @@ void ACar_TA::OnTouchCarDemoActor()
 };
 
 // Function TAGame.Car_TA.OnRigidBodyCollision
-// [0x400080902] (FUNC_Defined | FUNC_Simulated | FUNC_Event | FUNC_Protected)
+// [0x400880902] (FUNC_Defined | FUNC_Simulated | FUNC_Event | FUNC_Protected | FUNC_HasDefaults)
 // Parameter Info:
 // struct FAccumulatedRigidBodyCollision Collision                      (CPF_Parm)
 void ACar_TA::eventOnRigidBodyCollision(const struct FAccumulatedRigidBodyCollision& Collision)
@@ -72917,7 +74366,7 @@ void ACar_TA::HandleWheelContactChanged(class UWheel_TA* Wheel)
 };
 
 // Function TAGame.Car_TA.UpdateWheelHitboxLocations
-// [0x04020103] (FUNC_Final | FUNC_Defined | FUNC_Simulated | FUNC_Public | FUNC_K2Call)
+// [0x04820103] (FUNC_Final | FUNC_Defined | FUNC_Simulated | FUNC_Public | FUNC_HasDefaults | FUNC_K2Call)
 // Parameter Info:
 // float                          DeltaTime                      (CPF_Parm)
 void ACar_TA::UpdateWheelHitboxLocations(float DeltaTime)
@@ -72946,6 +74395,21 @@ void ACar_TA::ClearDrawnHitbox()
 	memset(&ClearDrawnHitbox_Params, 0, sizeof(ClearDrawnHitbox_Params));
 
 	this->ProcessEvent(uFnClearDrawnHitbox, &ClearDrawnHitbox_Params, nullptr);
+};
+
+// Function TAGame.Car_TA.DebugUpdateForegroundWheelCircles
+// [0x04020103] (FUNC_Final | FUNC_Defined | FUNC_Simulated | FUNC_Public | FUNC_K2Call)
+// Parameter Info:
+void ACar_TA::DebugUpdateForegroundWheelCircles()
+{
+    static UFunction* uFnDebugUpdateForegroundWheelCircles = nullptr;
+    if (!uFnDebugUpdateForegroundWheelCircles)
+        uFnDebugUpdateForegroundWheelCircles = UFunction::FindFunction("Function TAGame.Car_TA.DebugUpdateForegroundWheelCircles");
+
+	ACar_TA_execDebugUpdateForegroundWheelCircles_Params DebugUpdateForegroundWheelCircles_Params;
+	memset(&DebugUpdateForegroundWheelCircles_Params, 0, sizeof(DebugUpdateForegroundWheelCircles_Params));
+
+	this->ProcessEvent(uFnDebugUpdateForegroundWheelCircles, &DebugUpdateForegroundWheelCircles_Params, nullptr);
 };
 
 // Function TAGame.Car_TA.DrawHitbox
@@ -80875,6 +82339,25 @@ bool AGameEvent_Soccar_TA::__GameEvent_Soccar_TA__UpdateTeamScores_0x1(class ATe
 	return __GameEvent_Soccar_TA__UpdateTeamScores_0x1_Params.ReturnValue;
 };
 
+// Function TAGame.GameEvent_Soccar_TA.__GameEvent_Soccar_TA__EndGame_0x1
+// [0x40040003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_Lambda)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class ATeam_TA*                T                              (CPF_Parm)
+bool AGameEvent_Soccar_TA::__GameEvent_Soccar_TA__EndGame_0x1(class ATeam_TA* T)
+{
+    static UFunction* uFn__GameEvent_Soccar_TA__EndGame_0x1 = nullptr;
+    if (!uFn__GameEvent_Soccar_TA__EndGame_0x1)
+        uFn__GameEvent_Soccar_TA__EndGame_0x1 = UFunction::FindFunction("Function TAGame.GameEvent_Soccar_TA.__GameEvent_Soccar_TA__EndGame_0x1");
+
+	AGameEvent_Soccar_TA_exec__GameEvent_Soccar_TA__EndGame_0x1_Params __GameEvent_Soccar_TA__EndGame_0x1_Params;
+	memset(&__GameEvent_Soccar_TA__EndGame_0x1_Params, 0, sizeof(__GameEvent_Soccar_TA__EndGame_0x1_Params));
+	__GameEvent_Soccar_TA__EndGame_0x1_Params.T = T;
+
+	this->ProcessEvent(uFn__GameEvent_Soccar_TA__EndGame_0x1, &__GameEvent_Soccar_TA__EndGame_0x1_Params, nullptr);
+	return __GameEvent_Soccar_TA__EndGame_0x1_Params.ReturnValue;
+};
+
 // Function TAGame.GameEvent_Soccar_TA.__GameEvent_Soccar_TA__SendHonorDuelRequest_0x2
 // [0x40040003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_Lambda)
 // Parameter Info:
@@ -83479,6 +84962,74 @@ void AGameEvent_Soccar_TA::CheckForAutoBalance()
 	this->ProcessEvent(uFnCheckForAutoBalance, &CheckForAutoBalance_Params, nullptr);
 };
 
+// Function TAGame.GameEvent_Soccar_TA.UpdateMatchPoint
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+void AGameEvent_Soccar_TA::UpdateMatchPoint()
+{
+    static UFunction* uFnUpdateMatchPoint = nullptr;
+    if (!uFnUpdateMatchPoint)
+        uFnUpdateMatchPoint = UFunction::FindFunction("Function TAGame.GameEvent_Soccar_TA.UpdateMatchPoint");
+
+	AGameEvent_Soccar_TA_execUpdateMatchPoint_Params UpdateMatchPoint_Params;
+	memset(&UpdateMatchPoint_Params, 0, sizeof(UpdateMatchPoint_Params));
+
+	this->ProcessEvent(uFnUpdateMatchPoint, &UpdateMatchPoint_Params, nullptr);
+};
+
+// Function TAGame.GameEvent_Soccar_TA.IsMatchPointKickoff
+// [0x00020103] (FUNC_Final | FUNC_Defined | FUNC_Simulated | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+bool AGameEvent_Soccar_TA::IsMatchPointKickoff()
+{
+    static UFunction* uFnIsMatchPointKickoff = nullptr;
+    if (!uFnIsMatchPointKickoff)
+        uFnIsMatchPointKickoff = UFunction::FindFunction("Function TAGame.GameEvent_Soccar_TA.IsMatchPointKickoff");
+
+	AGameEvent_Soccar_TA_execIsMatchPointKickoff_Params IsMatchPointKickoff_Params;
+	memset(&IsMatchPointKickoff_Params, 0, sizeof(IsMatchPointKickoff_Params));
+
+	this->ProcessEvent(uFnIsMatchPointKickoff, &IsMatchPointKickoff_Params, nullptr);
+	return IsMatchPointKickoff_Params.ReturnValue;
+};
+
+// Function TAGame.GameEvent_Soccar_TA.GetMatchPointTeam
+// [0x00020103] (FUNC_Final | FUNC_Defined | FUNC_Simulated | FUNC_Public)
+// Parameter Info:
+// int32_t                        ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+int32_t AGameEvent_Soccar_TA::GetMatchPointTeam()
+{
+    static UFunction* uFnGetMatchPointTeam = nullptr;
+    if (!uFnGetMatchPointTeam)
+        uFnGetMatchPointTeam = UFunction::FindFunction("Function TAGame.GameEvent_Soccar_TA.GetMatchPointTeam");
+
+	AGameEvent_Soccar_TA_execGetMatchPointTeam_Params GetMatchPointTeam_Params;
+	memset(&GetMatchPointTeam_Params, 0, sizeof(GetMatchPointTeam_Params));
+
+	this->ProcessEvent(uFnGetMatchPointTeam, &GetMatchPointTeam_Params, nullptr);
+	return GetMatchPointTeam_Params.ReturnValue;
+};
+
+// Function TAGame.GameEvent_Soccar_TA.IsMercyRuleSatisfied
+// [0x00080103] (FUNC_Final | FUNC_Defined | FUNC_Simulated | FUNC_Protected)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class ATeam_TA*                WinningTeam                    (CPF_Parm)
+bool AGameEvent_Soccar_TA::IsMercyRuleSatisfied(class ATeam_TA* WinningTeam)
+{
+    static UFunction* uFnIsMercyRuleSatisfied = nullptr;
+    if (!uFnIsMercyRuleSatisfied)
+        uFnIsMercyRuleSatisfied = UFunction::FindFunction("Function TAGame.GameEvent_Soccar_TA.IsMercyRuleSatisfied");
+
+	AGameEvent_Soccar_TA_execIsMercyRuleSatisfied_Params IsMercyRuleSatisfied_Params;
+	memset(&IsMercyRuleSatisfied_Params, 0, sizeof(IsMercyRuleSatisfied_Params));
+	IsMercyRuleSatisfied_Params.WinningTeam = WinningTeam;
+
+	this->ProcessEvent(uFnIsMercyRuleSatisfied, &IsMercyRuleSatisfied_Params, nullptr);
+	return IsMercyRuleSatisfied_Params.ReturnValue;
+};
+
 // Function TAGame.GameEvent_Soccar_TA.HasMatchWinner
 // [0x00080002] (FUNC_Defined | FUNC_Protected)
 // Parameter Info:
@@ -85819,6 +87370,38 @@ void UArenaSoundManager_TA::HandleStatEvent(class AGameEvent_Soccar_TA* InGameEv
 	HandleStatEvent_Params.StatEvent = StatEvent;
 
 	this->ProcessEvent(uFnHandleStatEvent, &HandleStatEvent_Params, nullptr);
+};
+
+// Function TAGame.ArenaSoundManager_TA.PlayMatchPointSound
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void UArenaSoundManager_TA::PlayMatchPointSound()
+{
+    static UFunction* uFnPlayMatchPointSound = nullptr;
+    if (!uFnPlayMatchPointSound)
+        uFnPlayMatchPointSound = UFunction::FindFunction("Function TAGame.ArenaSoundManager_TA.PlayMatchPointSound");
+
+	UArenaSoundManager_TA_execPlayMatchPointSound_Params PlayMatchPointSound_Params;
+	memset(&PlayMatchPointSound_Params, 0, sizeof(PlayMatchPointSound_Params));
+
+	this->ProcessEvent(uFnPlayMatchPointSound, &PlayMatchPointSound_Params, nullptr);
+};
+
+// Function TAGame.ArenaSoundManager_TA.ShouldPlayMatchPointSound
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+bool UArenaSoundManager_TA::ShouldPlayMatchPointSound()
+{
+    static UFunction* uFnShouldPlayMatchPointSound = nullptr;
+    if (!uFnShouldPlayMatchPointSound)
+        uFnShouldPlayMatchPointSound = UFunction::FindFunction("Function TAGame.ArenaSoundManager_TA.ShouldPlayMatchPointSound");
+
+	UArenaSoundManager_TA_execShouldPlayMatchPointSound_Params ShouldPlayMatchPointSound_Params;
+	memset(&ShouldPlayMatchPointSound_Params, 0, sizeof(ShouldPlayMatchPointSound_Params));
+
+	this->ProcessEvent(uFnShouldPlayMatchPointSound, &ShouldPlayMatchPointSound_Params, nullptr);
+	return ShouldPlayMatchPointSound_Params.ReturnValue;
 };
 
 // Function TAGame.ArenaSoundManager_TA.HandleGameStateChanged
@@ -95002,6 +96585,44 @@ void UCrowdSoundManagerBase_TA::__CrowdSoundManagerBase_TA__HandleGameStateChang
 	this->ProcessEvent(uFn__CrowdSoundManagerBase_TA__HandleGameStateChanged_0x1, &__CrowdSoundManagerBase_TA__HandleGameStateChanged_0x1_Params, nullptr);
 };
 
+// Function TAGame.CrowdSoundManagerBase_TA.__CrowdSoundManagerBase_TA__PlayMatchPointSound_0x1
+// [0x40040003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_Lambda)
+// Parameter Info:
+// class UAkSoundCue*             ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class UCrowdSoundsBase_TA*     S                              (CPF_Parm)
+class UAkSoundCue* UCrowdSoundManagerBase_TA::__CrowdSoundManagerBase_TA__PlayMatchPointSound_0x1(class UCrowdSoundsBase_TA* S)
+{
+    static UFunction* uFn__CrowdSoundManagerBase_TA__PlayMatchPointSound_0x1 = nullptr;
+    if (!uFn__CrowdSoundManagerBase_TA__PlayMatchPointSound_0x1)
+        uFn__CrowdSoundManagerBase_TA__PlayMatchPointSound_0x1 = UFunction::FindFunction("Function TAGame.CrowdSoundManagerBase_TA.__CrowdSoundManagerBase_TA__PlayMatchPointSound_0x1");
+
+	UCrowdSoundManagerBase_TA_exec__CrowdSoundManagerBase_TA__PlayMatchPointSound_0x1_Params __CrowdSoundManagerBase_TA__PlayMatchPointSound_0x1_Params;
+	memset(&__CrowdSoundManagerBase_TA__PlayMatchPointSound_0x1_Params, 0, sizeof(__CrowdSoundManagerBase_TA__PlayMatchPointSound_0x1_Params));
+	__CrowdSoundManagerBase_TA__PlayMatchPointSound_0x1_Params.S = S;
+
+	this->ProcessEvent(uFn__CrowdSoundManagerBase_TA__PlayMatchPointSound_0x1, &__CrowdSoundManagerBase_TA__PlayMatchPointSound_0x1_Params, nullptr);
+	return __CrowdSoundManagerBase_TA__PlayMatchPointSound_0x1_Params.ReturnValue;
+};
+
+// Function TAGame.CrowdSoundManagerBase_TA.__CrowdSoundManagerBase_TA__WillPlayMatchPointCue_0x1
+// [0x40040003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_Lambda)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class ACrowdActor_TA*          C                              (CPF_Parm)
+bool UCrowdSoundManagerBase_TA::__CrowdSoundManagerBase_TA__WillPlayMatchPointCue_0x1(class ACrowdActor_TA* C)
+{
+    static UFunction* uFn__CrowdSoundManagerBase_TA__WillPlayMatchPointCue_0x1 = nullptr;
+    if (!uFn__CrowdSoundManagerBase_TA__WillPlayMatchPointCue_0x1)
+        uFn__CrowdSoundManagerBase_TA__WillPlayMatchPointCue_0x1 = UFunction::FindFunction("Function TAGame.CrowdSoundManagerBase_TA.__CrowdSoundManagerBase_TA__WillPlayMatchPointCue_0x1");
+
+	UCrowdSoundManagerBase_TA_exec__CrowdSoundManagerBase_TA__WillPlayMatchPointCue_0x1_Params __CrowdSoundManagerBase_TA__WillPlayMatchPointCue_0x1_Params;
+	memset(&__CrowdSoundManagerBase_TA__WillPlayMatchPointCue_0x1_Params, 0, sizeof(__CrowdSoundManagerBase_TA__WillPlayMatchPointCue_0x1_Params));
+	__CrowdSoundManagerBase_TA__WillPlayMatchPointCue_0x1_Params.C = C;
+
+	this->ProcessEvent(uFn__CrowdSoundManagerBase_TA__WillPlayMatchPointCue_0x1, &__CrowdSoundManagerBase_TA__WillPlayMatchPointCue_0x1_Params, nullptr);
+	return __CrowdSoundManagerBase_TA__WillPlayMatchPointCue_0x1_Params.ReturnValue;
+};
+
 // Function TAGame.CrowdSoundManagerBase_TA.__CrowdSoundManagerBase_TA__HandleOvertimeUpdated_0x1
 // [0x40040003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_Lambda)
 // Parameter Info:
@@ -95479,6 +97100,70 @@ void UCrowdSoundManagerBase_TA::HandleOvertimeUpdated(class AGameEvent_Soccar_TA
 	HandleOvertimeUpdated_Params.InGameEvent = InGameEvent;
 
 	this->ProcessEvent(uFnHandleOvertimeUpdated, &HandleOvertimeUpdated_Params, nullptr);
+};
+
+// Function TAGame.CrowdSoundManagerBase_TA.WarnMissingMatchPointCues
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void UCrowdSoundManagerBase_TA::WarnMissingMatchPointCues()
+{
+    static UFunction* uFnWarnMissingMatchPointCues = nullptr;
+    if (!uFnWarnMissingMatchPointCues)
+        uFnWarnMissingMatchPointCues = UFunction::FindFunction("Function TAGame.CrowdSoundManagerBase_TA.WarnMissingMatchPointCues");
+
+	UCrowdSoundManagerBase_TA_execWarnMissingMatchPointCues_Params WarnMissingMatchPointCues_Params;
+	memset(&WarnMissingMatchPointCues_Params, 0, sizeof(WarnMissingMatchPointCues_Params));
+
+	this->ProcessEvent(uFnWarnMissingMatchPointCues, &WarnMissingMatchPointCues_Params, nullptr);
+};
+
+// Function TAGame.CrowdSoundManagerBase_TA.WillPlayMatchPointCue
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+bool UCrowdSoundManagerBase_TA::WillPlayMatchPointCue()
+{
+    static UFunction* uFnWillPlayMatchPointCue = nullptr;
+    if (!uFnWillPlayMatchPointCue)
+        uFnWillPlayMatchPointCue = UFunction::FindFunction("Function TAGame.CrowdSoundManagerBase_TA.WillPlayMatchPointCue");
+
+	UCrowdSoundManagerBase_TA_execWillPlayMatchPointCue_Params WillPlayMatchPointCue_Params;
+	memset(&WillPlayMatchPointCue_Params, 0, sizeof(WillPlayMatchPointCue_Params));
+
+	this->ProcessEvent(uFnWillPlayMatchPointCue, &WillPlayMatchPointCue_Params, nullptr);
+	return WillPlayMatchPointCue_Params.ReturnValue;
+};
+
+// Function TAGame.CrowdSoundManagerBase_TA.PlayMatchPointSound
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void UCrowdSoundManagerBase_TA::PlayMatchPointSound()
+{
+    static UFunction* uFnPlayMatchPointSound = nullptr;
+    if (!uFnPlayMatchPointSound)
+        uFnPlayMatchPointSound = UFunction::FindFunction("Function TAGame.CrowdSoundManagerBase_TA.PlayMatchPointSound");
+
+	UCrowdSoundManagerBase_TA_execPlayMatchPointSound_Params PlayMatchPointSound_Params;
+	memset(&PlayMatchPointSound_Params, 0, sizeof(PlayMatchPointSound_Params));
+
+	this->ProcessEvent(uFnPlayMatchPointSound, &PlayMatchPointSound_Params, nullptr);
+};
+
+// Function TAGame.CrowdSoundManagerBase_TA.ShouldPlayMatchPointSound
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+bool UCrowdSoundManagerBase_TA::ShouldPlayMatchPointSound()
+{
+    static UFunction* uFnShouldPlayMatchPointSound = nullptr;
+    if (!uFnShouldPlayMatchPointSound)
+        uFnShouldPlayMatchPointSound = UFunction::FindFunction("Function TAGame.CrowdSoundManagerBase_TA.ShouldPlayMatchPointSound");
+
+	UCrowdSoundManagerBase_TA_execShouldPlayMatchPointSound_Params ShouldPlayMatchPointSound_Params;
+	memset(&ShouldPlayMatchPointSound_Params, 0, sizeof(ShouldPlayMatchPointSound_Params));
+
+	this->ProcessEvent(uFnShouldPlayMatchPointSound, &ShouldPlayMatchPointSound_Params, nullptr);
+	return ShouldPlayMatchPointSound_Params.ReturnValue;
 };
 
 // Function TAGame.CrowdSoundManagerBase_TA.HandleGameStateChanged
@@ -104567,6 +106252,23 @@ void UMatchRecorder_TA::HandleMatchEnded(class AGameEvent_Soccar_TA* G)
 	this->ProcessEvent(uFnHandleMatchEnded, &HandleMatchEnded_Params, nullptr);
 };
 
+// Function TAGame.MatchRecorder_TA.HandleActiveRoundChanged
+// [0x00840003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_HasDefaults)
+// Parameter Info:
+// class AGameEvent_Soccar_TA*    G                              (CPF_Parm)
+void UMatchRecorder_TA::HandleActiveRoundChanged(class AGameEvent_Soccar_TA* G)
+{
+    static UFunction* uFnHandleActiveRoundChanged = nullptr;
+    if (!uFnHandleActiveRoundChanged)
+        uFnHandleActiveRoundChanged = UFunction::FindFunction("Function TAGame.MatchRecorder_TA.HandleActiveRoundChanged");
+
+	UMatchRecorder_TA_execHandleActiveRoundChanged_Params HandleActiveRoundChanged_Params;
+	memset(&HandleActiveRoundChanged_Params, 0, sizeof(HandleActiveRoundChanged_Params));
+	HandleActiveRoundChanged_Params.G = G;
+
+	this->ProcessEvent(uFnHandleActiveRoundChanged, &HandleActiveRoundChanged_Params, nullptr);
+};
+
 // Function TAGame.MatchRecorder_TA.HandleMatchStarted
 // [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
 // Parameter Info:
@@ -106494,7 +108196,7 @@ bool UOnlineGameDedicatedServer_TA::DidRematchVotePass()
 };
 
 // Function TAGame.OnlineGameDedicatedServer_TA.SalvagePendingFlatbufferSession
-// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
 // Parameter Info:
 void UOnlineGameDedicatedServer_TA::SalvagePendingFlatbufferSession()
 {
@@ -106509,7 +108211,7 @@ void UOnlineGameDedicatedServer_TA::SalvagePendingFlatbufferSession()
 };
 
 // Function TAGame.OnlineGameDedicatedServer_TA.RecordFlatbufferUploadMetric
-// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// [0x00080002] (FUNC_Defined | FUNC_Protected)
 // Parameter Info:
 // class UWebRequest_X*           Request                        (CPF_Parm)
 // int32_t                        SizeBytes                      (CPF_Parm)
@@ -106532,7 +108234,7 @@ void UOnlineGameDedicatedServer_TA::RecordFlatbufferUploadMetric(class UWebReque
 };
 
 // Function TAGame.OnlineGameDedicatedServer_TA.UploadFlatbuffersSession
-// [0x00C40003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_HasOutParms | FUNC_HasDefaults)
+// [0x00C80003] (FUNC_Final | FUNC_Defined | FUNC_Protected | FUNC_HasOutParms | FUNC_HasDefaults)
 // Parameter Info:
 // class FString                  URL                            (CPF_Parm | CPF_NeedCtorLink)
 // class TArray<struct FKeyValuePair> Headers                        (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
@@ -106552,8 +108254,25 @@ void UOnlineGameDedicatedServer_TA::UploadFlatbuffersSession(const class FString
 	memcpy_s(&Headers, sizeof(Headers), &UploadFlatbuffersSession_Params.Headers, sizeof(UploadFlatbuffersSession_Params.Headers));
 };
 
+// Function TAGame.OnlineGameDedicatedServer_TA.CreateFlatbufferUploader
+// [0x00080002] (FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+// class UBinaryUploader_TA*      ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+class UBinaryUploader_TA* UOnlineGameDedicatedServer_TA::CreateFlatbufferUploader()
+{
+    static UFunction* uFnCreateFlatbufferUploader = nullptr;
+    if (!uFnCreateFlatbufferUploader)
+        uFnCreateFlatbufferUploader = UFunction::FindFunction("Function TAGame.OnlineGameDedicatedServer_TA.CreateFlatbufferUploader");
+
+	UOnlineGameDedicatedServer_TA_execCreateFlatbufferUploader_Params CreateFlatbufferUploader_Params;
+	memset(&CreateFlatbufferUploader_Params, 0, sizeof(CreateFlatbufferUploader_Params));
+
+	this->ProcessEvent(uFnCreateFlatbufferUploader, &CreateFlatbufferUploader_Params, nullptr);
+	return CreateFlatbufferUploader_Params.ReturnValue;
+};
+
 // Function TAGame.OnlineGameDedicatedServer_TA.InitFlatbufferUpload
-// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
 // Parameter Info:
 // class URPC_GetUploadUrls_TA*   RPC                            (CPF_Parm)
 // class UMatchData_X*            Match                          (CPF_Parm)
@@ -115700,7 +117419,7 @@ void UOvertimeComponent_TA::eventAttached()
 };
 
 // Function TAGame.RecentPlayersMet_TA.RecordRecentPlayers
-// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// [0x00020002] (FUNC_Defined | FUNC_Public)
 // Parameter Info:
 void URecentPlayersMet_TA::RecordRecentPlayers()
 {
@@ -119598,6 +121317,21 @@ void AGFxHUD_TA::eventDestroyed()
 	memset(&Destroyed_Params, 0, sizeof(Destroyed_Params));
 
 	this->ProcessEvent(uFnDestroyed, &Destroyed_Params, nullptr);
+};
+
+// Function TAGame.GFxHUD_TA.ReleaseMatchMovies
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+void AGFxHUD_TA::ReleaseMatchMovies()
+{
+    static UFunction* uFnReleaseMatchMovies = nullptr;
+    if (!uFnReleaseMatchMovies)
+        uFnReleaseMatchMovies = UFunction::FindFunction("Function TAGame.GFxHUD_TA.ReleaseMatchMovies");
+
+	AGFxHUD_TA_execReleaseMatchMovies_Params ReleaseMatchMovies_Params;
+	memset(&ReleaseMatchMovies_Params, 0, sizeof(ReleaseMatchMovies_Params));
+
+	this->ProcessEvent(uFnReleaseMatchMovies, &ReleaseMatchMovies_Params, nullptr);
 };
 
 // Function TAGame.GFxHUD_TA.InitGFxData
@@ -128701,6 +130435,23 @@ void UGFxData_ChallengeManager_TA::HandleChallengesSynced(class UChallengeDefaul
 	HandleChallengesSynced_Params.ChallengeDefaultManager = ChallengeDefaultManager;
 
 	this->ProcessEvent(uFnHandleChallengesSynced, &HandleChallengesSynced_Params, nullptr);
+};
+
+// Function TAGame.GFxData_ChallengeManager_TA.HandleChallengesSyncStarted
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class UChallengeDefaultManager_TA* ChallengeDefaultManager        (CPF_Parm)
+void UGFxData_ChallengeManager_TA::HandleChallengesSyncStarted(class UChallengeDefaultManager_TA* ChallengeDefaultManager)
+{
+    static UFunction* uFnHandleChallengesSyncStarted = nullptr;
+    if (!uFnHandleChallengesSyncStarted)
+        uFnHandleChallengesSyncStarted = UFunction::FindFunction("Function TAGame.GFxData_ChallengeManager_TA.HandleChallengesSyncStarted");
+
+	UGFxData_ChallengeManager_TA_execHandleChallengesSyncStarted_Params HandleChallengesSyncStarted_Params;
+	memset(&HandleChallengesSyncStarted_Params, 0, sizeof(HandleChallengesSyncStarted_Params));
+	HandleChallengesSyncStarted_Params.ChallengeDefaultManager = ChallengeDefaultManager;
+
+	this->ProcessEvent(uFnHandleChallengesSyncStarted, &HandleChallengesSyncStarted_Params, nullptr);
 };
 
 // Function TAGame.GFxData_ChallengeManager_TA.UpdateRewardsAvailable
@@ -140131,6 +141882,23 @@ void UGFxShell_TA::__GFxShell_TA__HandleBanned_0x1(class UGFxModal_X* instance)
 	this->ProcessEvent(uFn__GFxShell_TA__HandleBanned_0x1, &__GFxShell_TA__HandleBanned_0x1_Params, nullptr);
 };
 
+// Function TAGame.GFxShell_TA.__GFxShell_TA__ShowEGSRestartLauncherModal_0x1
+// [0x40040003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_Lambda)
+// Parameter Info:
+// class UGFxModal_X*             instance                       (CPF_Parm)
+void UGFxShell_TA::__GFxShell_TA__ShowEGSRestartLauncherModal_0x1(class UGFxModal_X* instance)
+{
+    static UFunction* uFn__GFxShell_TA__ShowEGSRestartLauncherModal_0x1 = nullptr;
+    if (!uFn__GFxShell_TA__ShowEGSRestartLauncherModal_0x1)
+        uFn__GFxShell_TA__ShowEGSRestartLauncherModal_0x1 = UFunction::FindFunction("Function TAGame.GFxShell_TA.__GFxShell_TA__ShowEGSRestartLauncherModal_0x1");
+
+	UGFxShell_TA_exec__GFxShell_TA__ShowEGSRestartLauncherModal_0x1_Params __GFxShell_TA__ShowEGSRestartLauncherModal_0x1_Params;
+	memset(&__GFxShell_TA__ShowEGSRestartLauncherModal_0x1_Params, 0, sizeof(__GFxShell_TA__ShowEGSRestartLauncherModal_0x1_Params));
+	__GFxShell_TA__ShowEGSRestartLauncherModal_0x1_Params.instance = instance;
+
+	this->ProcessEvent(uFn__GFxShell_TA__ShowEGSRestartLauncherModal_0x1, &__GFxShell_TA__ShowEGSRestartLauncherModal_0x1_Params, nullptr);
+};
+
 // Function TAGame.GFxShell_TA.__GFxShell_TA__InitPlaylistSkills_0x1
 // [0x40042003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Private | FUNC_Lambda)
 // Parameter Info:
@@ -140732,6 +142500,23 @@ void UGFxShell_TA::HandlePrivilegeCheckRestriction(class UPrivilegeCheck_X* Priv
 	this->ProcessEvent(uFnHandlePrivilegeCheckRestriction, &HandlePrivilegeCheckRestriction_Params, nullptr);
 };
 
+// Function TAGame.GFxShell_TA.ShowEGSRestartLauncherModal
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class FString                  Title                          (CPF_Parm | CPF_NeedCtorLink)
+void UGFxShell_TA::ShowEGSRestartLauncherModal(const class FString& Title)
+{
+    static UFunction* uFnShowEGSRestartLauncherModal = nullptr;
+    if (!uFnShowEGSRestartLauncherModal)
+        uFnShowEGSRestartLauncherModal = UFunction::FindFunction("Function TAGame.GFxShell_TA.ShowEGSRestartLauncherModal");
+
+	UGFxShell_TA_execShowEGSRestartLauncherModal_Params ShowEGSRestartLauncherModal_Params;
+	memset(&ShowEGSRestartLauncherModal_Params, 0, sizeof(ShowEGSRestartLauncherModal_Params));
+	memcpy_s(&ShowEGSRestartLauncherModal_Params.Title, sizeof(ShowEGSRestartLauncherModal_Params.Title), &Title, sizeof(Title));
+
+	this->ProcessEvent(uFnShowEGSRestartLauncherModal, &ShowEGSRestartLauncherModal_Params, nullptr);
+};
+
 // Function TAGame.GFxShell_TA.HandleOnlineGameConnectionError
 // [0x00084003] (FUNC_Final | FUNC_Defined | FUNC_HasOptionalParms | FUNC_Protected)
 // Parameter Info:
@@ -140768,6 +142553,23 @@ void UGFxShell_TA::HandlePsyNetDisabled(class UPsyNetConnection_X* Connection)
 	this->ProcessEvent(uFnHandlePsyNetDisabled, &HandlePsyNetDisabled_Params, nullptr);
 };
 
+// Function TAGame.GFxShell_TA.HandleModifiedPackageSkipped
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class UProduct_TA*             Product                        (CPF_Parm)
+void UGFxShell_TA::HandleModifiedPackageSkipped(class UProduct_TA* Product)
+{
+    static UFunction* uFnHandleModifiedPackageSkipped = nullptr;
+    if (!uFnHandleModifiedPackageSkipped)
+        uFnHandleModifiedPackageSkipped = UFunction::FindFunction("Function TAGame.GFxShell_TA.HandleModifiedPackageSkipped");
+
+	UGFxShell_TA_execHandleModifiedPackageSkipped_Params HandleModifiedPackageSkipped_Params;
+	memset(&HandleModifiedPackageSkipped_Params, 0, sizeof(HandleModifiedPackageSkipped_Params));
+	HandleModifiedPackageSkipped_Params.Product = Product;
+
+	this->ProcessEvent(uFnHandleModifiedPackageSkipped, &HandleModifiedPackageSkipped_Params, nullptr);
+};
+
 // Function TAGame.GFxShell_TA.HandleBanned
 // [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
 // Parameter Info:
@@ -140798,6 +142600,88 @@ void UGFxShell_TA::HandlePauseChanged()
 	memset(&HandlePauseChanged_Params, 0, sizeof(HandlePauseChanged_Params));
 
 	this->ProcessEvent(uFnHandlePauseChanged, &HandlePauseChanged_Params, nullptr);
+};
+
+// Function TAGame.GFxShell_TA.OnFullscreenVideoFinished
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+// class UGFxVideoScene_TA*       Scene                          (CPF_Parm)
+void UGFxShell_TA::OnFullscreenVideoFinished(class UGFxVideoScene_TA* Scene)
+{
+    static UFunction* uFnOnFullscreenVideoFinished = nullptr;
+    if (!uFnOnFullscreenVideoFinished)
+        uFnOnFullscreenVideoFinished = UFunction::FindFunction("Function TAGame.GFxShell_TA.OnFullscreenVideoFinished");
+
+	UGFxShell_TA_execOnFullscreenVideoFinished_Params OnFullscreenVideoFinished_Params;
+	memset(&OnFullscreenVideoFinished_Params, 0, sizeof(OnFullscreenVideoFinished_Params));
+	OnFullscreenVideoFinished_Params.Scene = Scene;
+
+	this->ProcessEvent(uFnOnFullscreenVideoFinished, &OnFullscreenVideoFinished_Params, nullptr);
+};
+
+// Function TAGame.GFxShell_TA.StopFullscreenVideo
+// [0x00020002] (FUNC_Defined | FUNC_Public)
+// Parameter Info:
+void UGFxShell_TA::StopFullscreenVideo()
+{
+    static UFunction* uFnStopFullscreenVideo = nullptr;
+    if (!uFnStopFullscreenVideo)
+        uFnStopFullscreenVideo = UFunction::FindFunction("Function TAGame.GFxShell_TA.StopFullscreenVideo");
+
+	UGFxShell_TA_execStopFullscreenVideo_Params StopFullscreenVideo_Params;
+	memset(&StopFullscreenVideo_Params, 0, sizeof(StopFullscreenVideo_Params));
+
+	this->ProcessEvent(uFnStopFullscreenVideo, &StopFullscreenVideo_Params, nullptr);
+};
+
+// Function TAGame.GFxShell_TA.OpenFullscreenVideoScene
+// [0x00080002] (FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+// class UGFxVideoScene_TA*       ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FString                  VideoName                      (CPF_Parm | CPF_NeedCtorLink)
+// uint32_t                       bLoop                          (CPF_Parm)
+// class FName                    UISoundState                   (CPF_Parm)
+// uint32_t                       bBeneathShell                  (CPF_Parm)
+class UGFxVideoScene_TA* UGFxShell_TA::OpenFullscreenVideoScene(const class FString& VideoName, bool bLoop, const class FName& UISoundState, bool bBeneathShell)
+{
+    static UFunction* uFnOpenFullscreenVideoScene = nullptr;
+    if (!uFnOpenFullscreenVideoScene)
+        uFnOpenFullscreenVideoScene = UFunction::FindFunction("Function TAGame.GFxShell_TA.OpenFullscreenVideoScene");
+
+	UGFxShell_TA_execOpenFullscreenVideoScene_Params OpenFullscreenVideoScene_Params;
+	memset(&OpenFullscreenVideoScene_Params, 0, sizeof(OpenFullscreenVideoScene_Params));
+	memcpy_s(&OpenFullscreenVideoScene_Params.VideoName, sizeof(OpenFullscreenVideoScene_Params.VideoName), &VideoName, sizeof(VideoName));
+	OpenFullscreenVideoScene_Params.bLoop = bLoop;
+	memcpy_s(&OpenFullscreenVideoScene_Params.UISoundState, sizeof(OpenFullscreenVideoScene_Params.UISoundState), &UISoundState, sizeof(UISoundState));
+	OpenFullscreenVideoScene_Params.bBeneathShell = bBeneathShell;
+
+	this->ProcessEvent(uFnOpenFullscreenVideoScene, &OpenFullscreenVideoScene_Params, nullptr);
+	return OpenFullscreenVideoScene_Params.ReturnValue;
+};
+
+// Function TAGame.GFxShell_TA.PlayFullscreenVideo
+// [0x00024002] (FUNC_Defined | FUNC_HasOptionalParms | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FString                  VideoName                      (CPF_Parm | CPF_NeedCtorLink)
+// uint32_t                       bLoop                          (CPF_OptionalParm | CPF_Parm)
+// class FName                    UISoundState                   (CPF_OptionalParm | CPF_Parm)
+// uint32_t                       bBeneathShell                  (CPF_OptionalParm | CPF_Parm)
+bool UGFxShell_TA::PlayFullscreenVideo(const class FString& VideoName, bool bLoop, const class FName& UISoundState, bool bBeneathShell)
+{
+    static UFunction* uFnPlayFullscreenVideo = nullptr;
+    if (!uFnPlayFullscreenVideo)
+        uFnPlayFullscreenVideo = UFunction::FindFunction("Function TAGame.GFxShell_TA.PlayFullscreenVideo");
+
+	UGFxShell_TA_execPlayFullscreenVideo_Params PlayFullscreenVideo_Params;
+	memset(&PlayFullscreenVideo_Params, 0, sizeof(PlayFullscreenVideo_Params));
+	memcpy_s(&PlayFullscreenVideo_Params.VideoName, sizeof(PlayFullscreenVideo_Params.VideoName), &VideoName, sizeof(VideoName));
+	PlayFullscreenVideo_Params.bLoop = bLoop;
+	memcpy_s(&PlayFullscreenVideo_Params.UISoundState, sizeof(PlayFullscreenVideo_Params.UISoundState), &UISoundState, sizeof(UISoundState));
+	PlayFullscreenVideo_Params.bBeneathShell = bBeneathShell;
+
+	this->ProcessEvent(uFnPlayFullscreenVideo, &PlayFullscreenVideo_Params, nullptr);
+	return PlayFullscreenVideo_Params.ReturnValue;
 };
 
 // Function TAGame.GFxShell_TA.PopUISoundState
@@ -143945,25 +145829,6 @@ void UOnlineGameParty_TA::SendLevelAndChallengesUpdateMessage(class ULocalPlayer
 	this->ProcessEvent(uFnSendLevelAndChallengesUpdateMessage, &SendLevelAndChallengesUpdateMessage_Params, nullptr);
 };
 
-// Function TAGame.OnlineGameParty_TA.OnChallengeComplete
-// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
-// Parameter Info:
-// class UChallengeManager_TA*    ChallengeManager               (CPF_Parm)
-// class UChallenge_TA*           Challenge                      (CPF_Parm)
-void UOnlineGameParty_TA::OnChallengeComplete(class UChallengeManager_TA* ChallengeManager, class UChallenge_TA* Challenge)
-{
-    static UFunction* uFnOnChallengeComplete = nullptr;
-    if (!uFnOnChallengeComplete)
-        uFnOnChallengeComplete = UFunction::FindFunction("Function TAGame.OnlineGameParty_TA.OnChallengeComplete");
-
-	UOnlineGameParty_TA_execOnChallengeComplete_Params OnChallengeComplete_Params;
-	memset(&OnChallengeComplete_Params, 0, sizeof(OnChallengeComplete_Params));
-	OnChallengeComplete_Params.ChallengeManager = ChallengeManager;
-	OnChallengeComplete_Params.Challenge = Challenge;
-
-	this->ProcessEvent(uFnOnChallengeComplete, &OnChallengeComplete_Params, nullptr);
-};
-
 // Function TAGame.OnlineGameParty_TA.OnChallengesRequiredUpdated
 // [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
 // Parameter Info:
@@ -146480,6 +148345,23 @@ void UGFxData_Leaderboards_TA::HandleLeaderboardError(class UError* Error)
 	HandleLeaderboardError_Params.Error = Error;
 
 	this->ProcessEvent(uFnHandleLeaderboardError, &HandleLeaderboardError_Params, nullptr);
+};
+
+// Function TAGame.GFxData_Leaderboards_TA.GetTopRankRewardMessage
+// [0x08020003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_K2Override)
+// Parameter Info:
+// class FString                  ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+class FString UGFxData_Leaderboards_TA::GetTopRankRewardMessage()
+{
+    static UFunction* uFnGetTopRankRewardMessage = nullptr;
+    if (!uFnGetTopRankRewardMessage)
+        uFnGetTopRankRewardMessage = UFunction::FindFunction("Function TAGame.GFxData_Leaderboards_TA.GetTopRankRewardMessage");
+
+	UGFxData_Leaderboards_TA_execGetTopRankRewardMessage_Params GetTopRankRewardMessage_Params;
+	memset(&GetTopRankRewardMessage_Params, 0, sizeof(GetTopRankRewardMessage_Params));
+
+	this->ProcessEvent(uFnGetTopRankRewardMessage, &GetTopRankRewardMessage_Params, nullptr);
+	return GetTopRankRewardMessage_Params.ReturnValue;
 };
 
 // Function TAGame.GFxData_Leaderboards_TA.GetDisplayedRankedLeaderboards
@@ -149338,21 +151220,38 @@ bool U__GFxData_MenuTree_TA__JumpToParentBranch_0x1::__GFxData_MenuTree_TA__Jump
 	return __GFxData_MenuTree_TA__JumpToParentBranch_0x1_Params.ReturnValue;
 };
 
-// Function TAGame.__GFxData_MTXGarage_TA__HandleTopMenuChange_0x1.__GFxData_MTXGarage_TA__HandleTopMenuChange_0x1
+// Function TAGame.__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1.__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x2
 // [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
 // Parameter Info:
-// class UGFxModal_X*             instance                       (CPF_Parm)
-void U__GFxData_MTXGarage_TA__HandleTopMenuChange_0x1::__GFxData_MTXGarage_TA__HandleTopMenuChange_0x1(class UGFxModal_X* instance)
+// struct FProductInstanceID      KeyInstanceID                  (CPF_Parm)
+void U__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1::__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x2(const struct FProductInstanceID& KeyInstanceID)
 {
-    static UFunction* uFn__GFxData_MTXGarage_TA__HandleTopMenuChange_0x1 = nullptr;
-    if (!uFn__GFxData_MTXGarage_TA__HandleTopMenuChange_0x1)
-        uFn__GFxData_MTXGarage_TA__HandleTopMenuChange_0x1 = UFunction::FindFunction("Function TAGame.__GFxData_MTXGarage_TA__HandleTopMenuChange_0x1.__GFxData_MTXGarage_TA__HandleTopMenuChange_0x1");
+    static UFunction* uFn__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x2 = nullptr;
+    if (!uFn__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x2)
+        uFn__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x2 = UFunction::FindFunction("Function TAGame.__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1.__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x2");
 
-	U__GFxData_MTXGarage_TA__HandleTopMenuChange_0x1_exec__GFxData_MTXGarage_TA__HandleTopMenuChange_0x1_Params __GFxData_MTXGarage_TA__HandleTopMenuChange_0x1_Params;
-	memset(&__GFxData_MTXGarage_TA__HandleTopMenuChange_0x1_Params, 0, sizeof(__GFxData_MTXGarage_TA__HandleTopMenuChange_0x1_Params));
-	__GFxData_MTXGarage_TA__HandleTopMenuChange_0x1_Params.instance = instance;
+	U__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1_exec__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x2_Params __GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x2_Params;
+	memset(&__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x2_Params, 0, sizeof(__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x2_Params));
+	memcpy_s(&__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x2_Params.KeyInstanceID, sizeof(__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x2_Params.KeyInstanceID), &KeyInstanceID, sizeof(KeyInstanceID));
 
-	this->ProcessEvent(uFn__GFxData_MTXGarage_TA__HandleTopMenuChange_0x1, &__GFxData_MTXGarage_TA__HandleTopMenuChange_0x1_Params, nullptr);
+	this->ProcessEvent(uFn__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x2, &__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x2_Params, nullptr);
+};
+
+// Function TAGame.__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1.__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// struct FProductInstanceID      InstanceID                     (CPF_Parm)
+void U__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1::__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1(const struct FProductInstanceID& InstanceID)
+{
+    static UFunction* uFn__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1 = nullptr;
+    if (!uFn__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1)
+        uFn__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1 = UFunction::FindFunction("Function TAGame.__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1.__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1");
+
+	U__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1_exec__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1_Params __GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1_Params;
+	memset(&__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1_Params, 0, sizeof(__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1_Params));
+	memcpy_s(&__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1_Params.InstanceID, sizeof(__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1_Params.InstanceID), &InstanceID, sizeof(InstanceID));
+
+	this->ProcessEvent(uFn__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1, &__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1_Params, nullptr);
 };
 
 // Function TAGame.GFxData_MTXGarage_TA.__GFxData_MTXGarage_TA__GetKeyHashIDs_0x2
@@ -149716,6 +151615,55 @@ void UGFxData_MTXGarage_TA::HandleMTXError(class UError* Error)
 	HandleMTXError_Params.Error = Error;
 
 	this->ProcessEvent(uFnHandleMTXError, &HandleMTXError_Params, nullptr);
+};
+
+// Function TAGame.GFxData_MTXGarage_TA.HandlePascalRejection
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class UError*                  Error                          (CPF_Parm)
+void UGFxData_MTXGarage_TA::HandlePascalRejection(class UError* Error)
+{
+    static UFunction* uFnHandlePascalRejection = nullptr;
+    if (!uFnHandlePascalRejection)
+        uFnHandlePascalRejection = UFunction::FindFunction("Function TAGame.GFxData_MTXGarage_TA.HandlePascalRejection");
+
+	UGFxData_MTXGarage_TA_execHandlePascalRejection_Params HandlePascalRejection_Params;
+	memset(&HandlePascalRejection_Params, 0, sizeof(HandlePascalRejection_Params));
+	HandlePascalRejection_Params.Error = Error;
+
+	this->ProcessEvent(uFnHandlePascalRejection, &HandlePascalRejection_Params, nullptr);
+};
+
+// Function TAGame.GFxData_MTXGarage_TA.ShowPascalModal
+// [0x00020002] (FUNC_Defined | FUNC_Public)
+// Parameter Info:
+void UGFxData_MTXGarage_TA::ShowPascalModal()
+{
+    static UFunction* uFnShowPascalModal = nullptr;
+    if (!uFnShowPascalModal)
+        uFnShowPascalModal = UFunction::FindFunction("Function TAGame.GFxData_MTXGarage_TA.ShowPascalModal");
+
+	UGFxData_MTXGarage_TA_execShowPascalModal_Params ShowPascalModal_Params;
+	memset(&ShowPascalModal_Params, 0, sizeof(ShowPascalModal_Params));
+
+	this->ProcessEvent(uFnShowPascalModal, &ShowPascalModal_Params, nullptr);
+};
+
+// Function TAGame.GFxData_MTXGarage_TA.IsPascalOn
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+bool UGFxData_MTXGarage_TA::IsPascalOn()
+{
+    static UFunction* uFnIsPascalOn = nullptr;
+    if (!uFnIsPascalOn)
+        uFnIsPascalOn = UFunction::FindFunction("Function TAGame.GFxData_MTXGarage_TA.IsPascalOn");
+
+	UGFxData_MTXGarage_TA_execIsPascalOn_Params IsPascalOn_Params;
+	memset(&IsPascalOn_Params, 0, sizeof(IsPascalOn_Params));
+
+	this->ProcessEvent(uFnIsPascalOn, &IsPascalOn_Params, nullptr);
+	return IsPascalOn_Params.ReturnValue;
 };
 
 // Function TAGame.GFxData_MTXGarage_TA.OnExitDisplay
@@ -150456,27 +152404,6 @@ void UGFxData_MTXGarage_TA::UnlockContainers(const struct FProductHashID& Contai
 	this->ProcessEvent(uFnUnlockContainers, &UnlockContainers_Params, nullptr);
 };
 
-// Function TAGame.GFxData_MTXGarage_TA.HandleTopMenuChange
-// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
-// Parameter Info:
-// class FName                    PrevMenu                       (CPF_Parm)
-// class FName                    TopMenu                        (CPF_Parm)
-// uint32_t                       bClearingStack                 (CPF_Parm)
-void UGFxData_MTXGarage_TA::HandleTopMenuChange(const class FName& PrevMenu, const class FName& TopMenu, bool bClearingStack)
-{
-    static UFunction* uFnHandleTopMenuChange = nullptr;
-    if (!uFnHandleTopMenuChange)
-        uFnHandleTopMenuChange = UFunction::FindFunction("Function TAGame.GFxData_MTXGarage_TA.HandleTopMenuChange");
-
-	UGFxData_MTXGarage_TA_execHandleTopMenuChange_Params HandleTopMenuChange_Params;
-	memset(&HandleTopMenuChange_Params, 0, sizeof(HandleTopMenuChange_Params));
-	memcpy_s(&HandleTopMenuChange_Params.PrevMenu, sizeof(HandleTopMenuChange_Params.PrevMenu), &PrevMenu, sizeof(PrevMenu));
-	memcpy_s(&HandleTopMenuChange_Params.TopMenu, sizeof(HandleTopMenuChange_Params.TopMenu), &TopMenu, sizeof(TopMenu));
-	HandleTopMenuChange_Params.bClearingStack = bClearingStack;
-
-	this->ProcessEvent(uFnHandleTopMenuChange, &HandleTopMenuChange_Params, nullptr);
-};
-
 // Function TAGame.GFxData_MTXGarage_TA.AnyKeyRestricted
 // [0x00440003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_HasOutParms)
 // Parameter Info:
@@ -151037,40 +152964,6 @@ void UGFxData_MTXGarage_TA::EventCatalogReady(const struct FMTXPurchaseInfo& Inf
 	memcpy_s(&EventCatalogReady_Params.Category, sizeof(EventCatalogReady_Params.Category), &Category, sizeof(Category));
 
 	this->ProcessEvent(uFnEventCatalogReady, &EventCatalogReady_Params, nullptr);
-};
-
-// Function TAGame.__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1.__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x2
-// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
-// Parameter Info:
-// struct FProductInstanceID      KeyInstanceID                  (CPF_Parm)
-void U__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1::__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x2(const struct FProductInstanceID& KeyInstanceID)
-{
-    static UFunction* uFn__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x2 = nullptr;
-    if (!uFn__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x2)
-        uFn__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x2 = UFunction::FindFunction("Function TAGame.__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1.__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x2");
-
-	U__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1_exec__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x2_Params __GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x2_Params;
-	memset(&__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x2_Params, 0, sizeof(__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x2_Params));
-	memcpy_s(&__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x2_Params.KeyInstanceID, sizeof(__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x2_Params.KeyInstanceID), &KeyInstanceID, sizeof(KeyInstanceID));
-
-	this->ProcessEvent(uFn__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x2, &__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x2_Params, nullptr);
-};
-
-// Function TAGame.__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1.__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1
-// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
-// Parameter Info:
-// struct FProductInstanceID      InstanceID                     (CPF_Parm)
-void U__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1::__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1(const struct FProductInstanceID& InstanceID)
-{
-    static UFunction* uFn__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1 = nullptr;
-    if (!uFn__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1)
-        uFn__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1 = UFunction::FindFunction("Function TAGame.__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1.__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1");
-
-	U__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1_exec__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1_Params __GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1_Params;
-	memset(&__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1_Params, 0, sizeof(__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1_Params));
-	memcpy_s(&__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1_Params.InstanceID, sizeof(__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1_Params.InstanceID), &InstanceID, sizeof(InstanceID));
-
-	this->ProcessEvent(uFn__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1, &__GFxData_MTXGarage_TA__HandleUnlockContainersResponse_0x1_Params, nullptr);
 };
 
 // Function TAGame.__GFxData_MTXGarage_TA__RevealContainerUnlocks_0x1.__GFxData_MTXGarage_TA__RevealContainerUnlocks_0x2
@@ -151647,7 +153540,7 @@ bool UGFxData_MultiItemDrops_TA::AnyPlayerHasContainerDrops()
 };
 
 // Function TAGame.GFxData_MultiItemDrops_TA.AnyPlayerHasUnlocks
-// [0x08020003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_K2Override)
+// [0x08020002] (FUNC_Defined | FUNC_Public | FUNC_K2Override)
 // Parameter Info:
 // bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 bool UGFxData_MultiItemDrops_TA::AnyPlayerHasUnlocks()
@@ -161030,6 +162923,28 @@ void ULoadout_TA::ApplyRequiredProducts(int32_t ProductID, struct FLoadoutData& 
 	memcpy_s(&Data, sizeof(Data), &ApplyRequiredProducts_Params.Data, sizeof(ApplyRequiredProducts_Params.Data));
 };
 
+// Function TAGame.Loadout_TA.CopyChangedProductsToOnlineProducts
+// [0x00442003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Private | FUNC_HasOutParms)
+// Parameter Info:
+// struct FLoadoutData            Data                           (CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+// class TArray<int32_t>          OldProducts                    (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+void ULoadout_TA::CopyChangedProductsToOnlineProducts(struct FLoadoutData& Data, class TArray<int32_t>& OldProducts)
+{
+    static UFunction* uFnCopyChangedProductsToOnlineProducts = nullptr;
+    if (!uFnCopyChangedProductsToOnlineProducts)
+        uFnCopyChangedProductsToOnlineProducts = UFunction::FindFunction("Function TAGame.Loadout_TA.CopyChangedProductsToOnlineProducts");
+
+	ULoadout_TA_execCopyChangedProductsToOnlineProducts_Params CopyChangedProductsToOnlineProducts_Params;
+	memset(&CopyChangedProductsToOnlineProducts_Params, 0, sizeof(CopyChangedProductsToOnlineProducts_Params));
+	memcpy_s(&CopyChangedProductsToOnlineProducts_Params.Data, sizeof(CopyChangedProductsToOnlineProducts_Params.Data), &Data, sizeof(Data));
+	memcpy_s(&CopyChangedProductsToOnlineProducts_Params.OldProducts, sizeof(CopyChangedProductsToOnlineProducts_Params.OldProducts), &OldProducts, sizeof(OldProducts));
+
+	ULoadout_TA::StaticClass()->ProcessEvent(uFnCopyChangedProductsToOnlineProducts, &CopyChangedProductsToOnlineProducts_Params, nullptr);
+
+	memcpy_s(&Data, sizeof(Data), &CopyChangedProductsToOnlineProducts_Params.Data, sizeof(CopyChangedProductsToOnlineProducts_Params.Data));
+	memcpy_s(&OldProducts, sizeof(OldProducts), &CopyChangedProductsToOnlineProducts_Params.OldProducts, sizeof(CopyChangedProductsToOnlineProducts_Params.OldProducts));
+};
+
 // Function TAGame.Loadout_TA.ValidateForcedProducts
 // [0x00C22003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public | FUNC_HasOutParms | FUNC_HasDefaults)
 // Parameter Info:
@@ -165185,6 +167100,44 @@ class FString UGFxData_UserSetting_TA::OnListValueGet(class UGFxData_UserSetting
 	return OnListValueGet_Params.ReturnValue;
 };
 
+// Function TAGame.GFxData_Settings_TA.__GFxData_Settings_TA__InitCameraSettings_0x12
+// [0x40040003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_Lambda)
+// Parameter Info:
+// class UGFxData_UserSetting_TA* Setting                        (CPF_Parm)
+// float                          Value                          (CPF_Parm)
+void UGFxData_Settings_TA::__GFxData_Settings_TA__InitCameraSettings_0x12(class UGFxData_UserSetting_TA* Setting, float Value)
+{
+    static UFunction* uFn__GFxData_Settings_TA__InitCameraSettings_0x12 = nullptr;
+    if (!uFn__GFxData_Settings_TA__InitCameraSettings_0x12)
+        uFn__GFxData_Settings_TA__InitCameraSettings_0x12 = UFunction::FindFunction("Function TAGame.GFxData_Settings_TA.__GFxData_Settings_TA__InitCameraSettings_0x12");
+
+	UGFxData_Settings_TA_exec__GFxData_Settings_TA__InitCameraSettings_0x12_Params __GFxData_Settings_TA__InitCameraSettings_0x12_Params;
+	memset(&__GFxData_Settings_TA__InitCameraSettings_0x12_Params, 0, sizeof(__GFxData_Settings_TA__InitCameraSettings_0x12_Params));
+	__GFxData_Settings_TA__InitCameraSettings_0x12_Params.Setting = Setting;
+	memcpy_s(&__GFxData_Settings_TA__InitCameraSettings_0x12_Params.Value, sizeof(__GFxData_Settings_TA__InitCameraSettings_0x12_Params.Value), &Value, sizeof(Value));
+
+	this->ProcessEvent(uFn__GFxData_Settings_TA__InitCameraSettings_0x12, &__GFxData_Settings_TA__InitCameraSettings_0x12_Params, nullptr);
+};
+
+// Function TAGame.GFxData_Settings_TA.__GFxData_Settings_TA__InitCameraSettings_0x11
+// [0x40040003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_Lambda)
+// Parameter Info:
+// float                          ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class UGFxData_UserSetting_TA* instance                       (CPF_Parm)
+float UGFxData_Settings_TA::__GFxData_Settings_TA__InitCameraSettings_0x11(class UGFxData_UserSetting_TA* instance)
+{
+    static UFunction* uFn__GFxData_Settings_TA__InitCameraSettings_0x11 = nullptr;
+    if (!uFn__GFxData_Settings_TA__InitCameraSettings_0x11)
+        uFn__GFxData_Settings_TA__InitCameraSettings_0x11 = UFunction::FindFunction("Function TAGame.GFxData_Settings_TA.__GFxData_Settings_TA__InitCameraSettings_0x11");
+
+	UGFxData_Settings_TA_exec__GFxData_Settings_TA__InitCameraSettings_0x11_Params __GFxData_Settings_TA__InitCameraSettings_0x11_Params;
+	memset(&__GFxData_Settings_TA__InitCameraSettings_0x11_Params, 0, sizeof(__GFxData_Settings_TA__InitCameraSettings_0x11_Params));
+	__GFxData_Settings_TA__InitCameraSettings_0x11_Params.instance = instance;
+
+	this->ProcessEvent(uFn__GFxData_Settings_TA__InitCameraSettings_0x11, &__GFxData_Settings_TA__InitCameraSettings_0x11_Params, nullptr);
+	return __GFxData_Settings_TA__InitCameraSettings_0x11_Params.ReturnValue;
+};
+
 // Function TAGame.GFxData_Settings_TA.__GFxData_Settings_TA__InitCameraSettings_0x10
 // [0x40040003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_Lambda)
 // Parameter Info:
@@ -165227,8 +167180,8 @@ float UGFxData_Settings_TA::__GFxData_Settings_TA__InitCameraSettings_0xf(class 
 // [0x40040003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_Lambda)
 // Parameter Info:
 // class UGFxData_UserSetting_TA* Setting                        (CPF_Parm)
-// float                          Value                          (CPF_Parm)
-void UGFxData_Settings_TA::__GFxData_Settings_TA__InitCameraSettings_0xe(class UGFxData_UserSetting_TA* Setting, float Value)
+// uint32_t                       Value                          (CPF_Parm)
+void UGFxData_Settings_TA::__GFxData_Settings_TA__InitCameraSettings_0xe(class UGFxData_UserSetting_TA* Setting, bool Value)
 {
     static UFunction* uFn__GFxData_Settings_TA__InitCameraSettings_0xe = nullptr;
     if (!uFn__GFxData_Settings_TA__InitCameraSettings_0xe)
@@ -165237,7 +167190,7 @@ void UGFxData_Settings_TA::__GFxData_Settings_TA__InitCameraSettings_0xe(class U
 	UGFxData_Settings_TA_exec__GFxData_Settings_TA__InitCameraSettings_0xe_Params __GFxData_Settings_TA__InitCameraSettings_0xe_Params;
 	memset(&__GFxData_Settings_TA__InitCameraSettings_0xe_Params, 0, sizeof(__GFxData_Settings_TA__InitCameraSettings_0xe_Params));
 	__GFxData_Settings_TA__InitCameraSettings_0xe_Params.Setting = Setting;
-	memcpy_s(&__GFxData_Settings_TA__InitCameraSettings_0xe_Params.Value, sizeof(__GFxData_Settings_TA__InitCameraSettings_0xe_Params.Value), &Value, sizeof(Value));
+	__GFxData_Settings_TA__InitCameraSettings_0xe_Params.Value = Value;
 
 	this->ProcessEvent(uFn__GFxData_Settings_TA__InitCameraSettings_0xe, &__GFxData_Settings_TA__InitCameraSettings_0xe_Params, nullptr);
 };
@@ -165245,9 +167198,9 @@ void UGFxData_Settings_TA::__GFxData_Settings_TA__InitCameraSettings_0xe(class U
 // Function TAGame.GFxData_Settings_TA.__GFxData_Settings_TA__InitCameraSettings_0xd
 // [0x40040003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_Lambda)
 // Parameter Info:
-// float                          ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 // class UGFxData_UserSetting_TA* instance                       (CPF_Parm)
-float UGFxData_Settings_TA::__GFxData_Settings_TA__InitCameraSettings_0xd(class UGFxData_UserSetting_TA* instance)
+bool UGFxData_Settings_TA::__GFxData_Settings_TA__InitCameraSettings_0xd(class UGFxData_UserSetting_TA* instance)
 {
     static UFunction* uFn__GFxData_Settings_TA__InitCameraSettings_0xd = nullptr;
     if (!uFn__GFxData_Settings_TA__InitCameraSettings_0xd)
@@ -166307,6 +168260,61 @@ float UGFxData_Settings_TA::GetControllerDeadzone(class UGFxData_UserSetting_TA*
 
 	this->ProcessEvent(uFnGetControllerDeadzone, &GetControllerDeadzone_Params, nullptr);
 	return GetControllerDeadzone_Params.ReturnValue;
+};
+
+// Function TAGame.GFxData_Settings_TA.UpdateMouseFreeLookSafetyEnabled
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class UPlayerInput_X*          PlayerInput                    (CPF_Parm)
+void UGFxData_Settings_TA::UpdateMouseFreeLookSafetyEnabled(class UPlayerInput_X* PlayerInput)
+{
+    static UFunction* uFnUpdateMouseFreeLookSafetyEnabled = nullptr;
+    if (!uFnUpdateMouseFreeLookSafetyEnabled)
+        uFnUpdateMouseFreeLookSafetyEnabled = UFunction::FindFunction("Function TAGame.GFxData_Settings_TA.UpdateMouseFreeLookSafetyEnabled");
+
+	UGFxData_Settings_TA_execUpdateMouseFreeLookSafetyEnabled_Params UpdateMouseFreeLookSafetyEnabled_Params;
+	memset(&UpdateMouseFreeLookSafetyEnabled_Params, 0, sizeof(UpdateMouseFreeLookSafetyEnabled_Params));
+	UpdateMouseFreeLookSafetyEnabled_Params.PlayerInput = PlayerInput;
+
+	this->ProcessEvent(uFnUpdateMouseFreeLookSafetyEnabled, &UpdateMouseFreeLookSafetyEnabled_Params, nullptr);
+};
+
+// Function TAGame.GFxData_Settings_TA.SetMouseFreeLookSafety
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class UGFxData_UserSetting_TA* UserSetting                    (CPF_Parm)
+// float                          Value                          (CPF_Parm)
+void UGFxData_Settings_TA::SetMouseFreeLookSafety(class UGFxData_UserSetting_TA* UserSetting, float Value)
+{
+    static UFunction* uFnSetMouseFreeLookSafety = nullptr;
+    if (!uFnSetMouseFreeLookSafety)
+        uFnSetMouseFreeLookSafety = UFunction::FindFunction("Function TAGame.GFxData_Settings_TA.SetMouseFreeLookSafety");
+
+	UGFxData_Settings_TA_execSetMouseFreeLookSafety_Params SetMouseFreeLookSafety_Params;
+	memset(&SetMouseFreeLookSafety_Params, 0, sizeof(SetMouseFreeLookSafety_Params));
+	SetMouseFreeLookSafety_Params.UserSetting = UserSetting;
+	memcpy_s(&SetMouseFreeLookSafety_Params.Value, sizeof(SetMouseFreeLookSafety_Params.Value), &Value, sizeof(Value));
+
+	this->ProcessEvent(uFnSetMouseFreeLookSafety, &SetMouseFreeLookSafety_Params, nullptr);
+};
+
+// Function TAGame.GFxData_Settings_TA.GetMouseFreeLookSafety
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// float                          ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class UGFxData_UserSetting_TA* UserSetting                    (CPF_Parm)
+float UGFxData_Settings_TA::GetMouseFreeLookSafety(class UGFxData_UserSetting_TA* UserSetting)
+{
+    static UFunction* uFnGetMouseFreeLookSafety = nullptr;
+    if (!uFnGetMouseFreeLookSafety)
+        uFnGetMouseFreeLookSafety = UFunction::FindFunction("Function TAGame.GFxData_Settings_TA.GetMouseFreeLookSafety");
+
+	UGFxData_Settings_TA_execGetMouseFreeLookSafety_Params GetMouseFreeLookSafety_Params;
+	memset(&GetMouseFreeLookSafety_Params, 0, sizeof(GetMouseFreeLookSafety_Params));
+	GetMouseFreeLookSafety_Params.UserSetting = UserSetting;
+
+	this->ProcessEvent(uFnGetMouseFreeLookSafety, &GetMouseFreeLookSafety_Params, nullptr);
+	return GetMouseFreeLookSafety_Params.ReturnValue;
 };
 
 // Function TAGame.GFxData_Settings_TA.SetMouseSensitivity
@@ -168486,6 +170494,59 @@ class FString UGFxData_Settings_TA::GetOnlineFreeplayBoost(class UGFxData_UserSe
 	return GetOnlineFreeplayBoost_Params.ReturnValue;
 };
 
+// Function TAGame.GFxData_Settings_TA.RefreshAerialTargetsBoostSetting
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void UGFxData_Settings_TA::RefreshAerialTargetsBoostSetting()
+{
+    static UFunction* uFnRefreshAerialTargetsBoostSetting = nullptr;
+    if (!uFnRefreshAerialTargetsBoostSetting)
+        uFnRefreshAerialTargetsBoostSetting = UFunction::FindFunction("Function TAGame.GFxData_Settings_TA.RefreshAerialTargetsBoostSetting");
+
+	UGFxData_Settings_TA_execRefreshAerialTargetsBoostSetting_Params RefreshAerialTargetsBoostSetting_Params;
+	memset(&RefreshAerialTargetsBoostSetting_Params, 0, sizeof(RefreshAerialTargetsBoostSetting_Params));
+
+	this->ProcessEvent(uFnRefreshAerialTargetsBoostSetting, &RefreshAerialTargetsBoostSetting_Params, nullptr);
+};
+
+// Function TAGame.GFxData_Settings_TA.SetAerialTargetsBoostFillType
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class UGFxData_UserSetting_TA* UserSetting                    (CPF_Parm)
+// class FString                  Value                          (CPF_Parm | CPF_NeedCtorLink)
+void UGFxData_Settings_TA::SetAerialTargetsBoostFillType(class UGFxData_UserSetting_TA* UserSetting, const class FString& Value)
+{
+    static UFunction* uFnSetAerialTargetsBoostFillType = nullptr;
+    if (!uFnSetAerialTargetsBoostFillType)
+        uFnSetAerialTargetsBoostFillType = UFunction::FindFunction("Function TAGame.GFxData_Settings_TA.SetAerialTargetsBoostFillType");
+
+	UGFxData_Settings_TA_execSetAerialTargetsBoostFillType_Params SetAerialTargetsBoostFillType_Params;
+	memset(&SetAerialTargetsBoostFillType_Params, 0, sizeof(SetAerialTargetsBoostFillType_Params));
+	SetAerialTargetsBoostFillType_Params.UserSetting = UserSetting;
+	memcpy_s(&SetAerialTargetsBoostFillType_Params.Value, sizeof(SetAerialTargetsBoostFillType_Params.Value), &Value, sizeof(Value));
+
+	this->ProcessEvent(uFnSetAerialTargetsBoostFillType, &SetAerialTargetsBoostFillType_Params, nullptr);
+};
+
+// Function TAGame.GFxData_Settings_TA.GetAerialTargetsBoostFillType
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class FString                  ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+// class UGFxData_UserSetting_TA* UserSetting                    (CPF_Parm)
+class FString UGFxData_Settings_TA::GetAerialTargetsBoostFillType(class UGFxData_UserSetting_TA* UserSetting)
+{
+    static UFunction* uFnGetAerialTargetsBoostFillType = nullptr;
+    if (!uFnGetAerialTargetsBoostFillType)
+        uFnGetAerialTargetsBoostFillType = UFunction::FindFunction("Function TAGame.GFxData_Settings_TA.GetAerialTargetsBoostFillType");
+
+	UGFxData_Settings_TA_execGetAerialTargetsBoostFillType_Params GetAerialTargetsBoostFillType_Params;
+	memset(&GetAerialTargetsBoostFillType_Params, 0, sizeof(GetAerialTargetsBoostFillType_Params));
+	GetAerialTargetsBoostFillType_Params.UserSetting = UserSetting;
+
+	this->ProcessEvent(uFnGetAerialTargetsBoostFillType, &GetAerialTargetsBoostFillType_Params, nullptr);
+	return GetAerialTargetsBoostFillType_Params.ReturnValue;
+};
+
 // Function TAGame.GFxData_Settings_TA.SetFreeplayBoostFillType
 // [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
 // Parameter Info:
@@ -168985,6 +171046,109 @@ void UGFxData_Settings_TA::InitChatSettings()
 	memset(&InitChatSettings_Params, 0, sizeof(InitChatSettings_Params));
 
 	this->ProcessEvent(uFnInitChatSettings, &InitChatSettings_Params, nullptr);
+};
+
+// Function TAGame.GFxData_Settings_TA.HandleVoicePermissionsSet
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// ERequestResolvedStatus         Status                         (CPF_Parm)
+void UGFxData_Settings_TA::HandleVoicePermissionsSet(ERequestResolvedStatus Status)
+{
+    static UFunction* uFnHandleVoicePermissionsSet = nullptr;
+    if (!uFnHandleVoicePermissionsSet)
+        uFnHandleVoicePermissionsSet = UFunction::FindFunction("Function TAGame.GFxData_Settings_TA.HandleVoicePermissionsSet");
+
+	UGFxData_Settings_TA_execHandleVoicePermissionsSet_Params HandleVoicePermissionsSet_Params;
+	memset(&HandleVoicePermissionsSet_Params, 0, sizeof(HandleVoicePermissionsSet_Params));
+	memcpy_s(&HandleVoicePermissionsSet_Params.Status, sizeof(HandleVoicePermissionsSet_Params.Status), &Status, sizeof(Status));
+
+	this->ProcessEvent(uFnHandleVoicePermissionsSet, &HandleVoicePermissionsSet_Params, nullptr);
+};
+
+// Function TAGame.GFxData_Settings_TA.RecordSettingsFeatureAccessIfUnblocked
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// uint32_t                       bIsFeatureEnabled              (CPF_Parm)
+void UGFxData_Settings_TA::RecordSettingsFeatureAccessIfUnblocked(bool bIsFeatureEnabled)
+{
+    static UFunction* uFnRecordSettingsFeatureAccessIfUnblocked = nullptr;
+    if (!uFnRecordSettingsFeatureAccessIfUnblocked)
+        uFnRecordSettingsFeatureAccessIfUnblocked = UFunction::FindFunction("Function TAGame.GFxData_Settings_TA.RecordSettingsFeatureAccessIfUnblocked");
+
+	UGFxData_Settings_TA_execRecordSettingsFeatureAccessIfUnblocked_Params RecordSettingsFeatureAccessIfUnblocked_Params;
+	memset(&RecordSettingsFeatureAccessIfUnblocked_Params, 0, sizeof(RecordSettingsFeatureAccessIfUnblocked_Params));
+	RecordSettingsFeatureAccessIfUnblocked_Params.bIsFeatureEnabled = bIsFeatureEnabled;
+
+	this->ProcessEvent(uFnRecordSettingsFeatureAccessIfUnblocked, &RecordSettingsFeatureAccessIfUnblocked_Params, nullptr);
+};
+
+// Function TAGame.GFxData_Settings_TA.HandleChatPermissionsSet
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// ERequestResolvedStatus         Status                         (CPF_Parm)
+void UGFxData_Settings_TA::HandleChatPermissionsSet(ERequestResolvedStatus Status)
+{
+    static UFunction* uFnHandleChatPermissionsSet = nullptr;
+    if (!uFnHandleChatPermissionsSet)
+        uFnHandleChatPermissionsSet = UFunction::FindFunction("Function TAGame.GFxData_Settings_TA.HandleChatPermissionsSet");
+
+	UGFxData_Settings_TA_execHandleChatPermissionsSet_Params HandleChatPermissionsSet_Params;
+	memset(&HandleChatPermissionsSet_Params, 0, sizeof(HandleChatPermissionsSet_Params));
+	memcpy_s(&HandleChatPermissionsSet_Params.Status, sizeof(HandleChatPermissionsSet_Params.Status), &Status, sizeof(Status));
+
+	this->ProcessEvent(uFnHandleChatPermissionsSet, &HandleChatPermissionsSet_Params, nullptr);
+};
+
+// Function TAGame.GFxData_Settings_TA.RefreshChatFilterSetting
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class FName                    Id                             (CPF_Parm)
+// class FString                  LabelPrefix                    (CPF_Parm | CPF_NeedCtorLink)
+// uint32_t                       bHasTeamFilter                 (CPF_Parm)
+// EChatPermissionLevel           Level                          (CPF_Parm)
+// EChatPermissionLevel           DefaultLevel                   (CPF_Parm)
+// uint32_t                       bEnabled                       (CPF_Parm)
+void UGFxData_Settings_TA::RefreshChatFilterSetting(const class FName& Id, const class FString& LabelPrefix, bool bHasTeamFilter, EChatPermissionLevel Level, EChatPermissionLevel DefaultLevel, bool bEnabled)
+{
+    static UFunction* uFnRefreshChatFilterSetting = nullptr;
+    if (!uFnRefreshChatFilterSetting)
+        uFnRefreshChatFilterSetting = UFunction::FindFunction("Function TAGame.GFxData_Settings_TA.RefreshChatFilterSetting");
+
+	UGFxData_Settings_TA_execRefreshChatFilterSetting_Params RefreshChatFilterSetting_Params;
+	memset(&RefreshChatFilterSetting_Params, 0, sizeof(RefreshChatFilterSetting_Params));
+	memcpy_s(&RefreshChatFilterSetting_Params.Id, sizeof(RefreshChatFilterSetting_Params.Id), &Id, sizeof(Id));
+	memcpy_s(&RefreshChatFilterSetting_Params.LabelPrefix, sizeof(RefreshChatFilterSetting_Params.LabelPrefix), &LabelPrefix, sizeof(LabelPrefix));
+	RefreshChatFilterSetting_Params.bHasTeamFilter = bHasTeamFilter;
+	memcpy_s(&RefreshChatFilterSetting_Params.Level, sizeof(RefreshChatFilterSetting_Params.Level), &Level, sizeof(Level));
+	memcpy_s(&RefreshChatFilterSetting_Params.DefaultLevel, sizeof(RefreshChatFilterSetting_Params.DefaultLevel), &DefaultLevel, sizeof(DefaultLevel));
+	RefreshChatFilterSetting_Params.bEnabled = bEnabled;
+
+	this->ProcessEvent(uFnRefreshChatFilterSetting, &RefreshChatFilterSetting_Params, nullptr);
+};
+
+// Function TAGame.GFxData_Settings_TA.PopulateChatFilterValues
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class UGFxData_UserSetting_TA* Setting                        (CPF_Parm)
+// class FString                  LabelPrefix                    (CPF_Parm | CPF_NeedCtorLink)
+// uint32_t                       bHasTeamFilter                 (CPF_Parm)
+// EChatPermissionLevel           Level                          (CPF_Parm)
+// EChatPermissionLevel           DefaultLevel                   (CPF_Parm)
+void UGFxData_Settings_TA::PopulateChatFilterValues(class UGFxData_UserSetting_TA* Setting, const class FString& LabelPrefix, bool bHasTeamFilter, EChatPermissionLevel Level, EChatPermissionLevel DefaultLevel)
+{
+    static UFunction* uFnPopulateChatFilterValues = nullptr;
+    if (!uFnPopulateChatFilterValues)
+        uFnPopulateChatFilterValues = UFunction::FindFunction("Function TAGame.GFxData_Settings_TA.PopulateChatFilterValues");
+
+	UGFxData_Settings_TA_execPopulateChatFilterValues_Params PopulateChatFilterValues_Params;
+	memset(&PopulateChatFilterValues_Params, 0, sizeof(PopulateChatFilterValues_Params));
+	PopulateChatFilterValues_Params.Setting = Setting;
+	memcpy_s(&PopulateChatFilterValues_Params.LabelPrefix, sizeof(PopulateChatFilterValues_Params.LabelPrefix), &LabelPrefix, sizeof(LabelPrefix));
+	PopulateChatFilterValues_Params.bHasTeamFilter = bHasTeamFilter;
+	memcpy_s(&PopulateChatFilterValues_Params.Level, sizeof(PopulateChatFilterValues_Params.Level), &Level, sizeof(Level));
+	memcpy_s(&PopulateChatFilterValues_Params.DefaultLevel, sizeof(PopulateChatFilterValues_Params.DefaultLevel), &DefaultLevel, sizeof(DefaultLevel));
+
+	this->ProcessEvent(uFnPopulateChatFilterValues, &PopulateChatFilterValues_Params, nullptr);
 };
 
 // Function TAGame.GFxData_Settings_TA.OnCabinedModeChanged
@@ -169721,6 +171885,23 @@ float UGFxData_Settings_TA::GetAutoCamFOV(class UGFxData_UserSetting_TA* UserSet
 
 	this->ProcessEvent(uFnGetAutoCamFOV, &GetAutoCamFOV_Params, nullptr);
 	return GetAutoCamFOV_Params.ReturnValue;
+};
+
+// Function TAGame.GFxData_Settings_TA.UpdateDisableFreeLookInBallCamEnabled
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class UGFxShell_X*             InShell                        (CPF_Parm)
+void UGFxData_Settings_TA::UpdateDisableFreeLookInBallCamEnabled(class UGFxShell_X* InShell)
+{
+    static UFunction* uFnUpdateDisableFreeLookInBallCamEnabled = nullptr;
+    if (!uFnUpdateDisableFreeLookInBallCamEnabled)
+        uFnUpdateDisableFreeLookInBallCamEnabled = UFunction::FindFunction("Function TAGame.GFxData_Settings_TA.UpdateDisableFreeLookInBallCamEnabled");
+
+	UGFxData_Settings_TA_execUpdateDisableFreeLookInBallCamEnabled_Params UpdateDisableFreeLookInBallCamEnabled_Params;
+	memset(&UpdateDisableFreeLookInBallCamEnabled_Params, 0, sizeof(UpdateDisableFreeLookInBallCamEnabled_Params));
+	UpdateDisableFreeLookInBallCamEnabled_Params.InShell = InShell;
+
+	this->ProcessEvent(uFnUpdateDisableFreeLookInBallCamEnabled, &UpdateDisableFreeLookInBallCamEnabled_Params, nullptr);
 };
 
 // Function TAGame.GFxData_Settings_TA.HandleBallCamModeChanged
@@ -174679,7 +176860,7 @@ void UGFxData_StartMenu_TA::HandleSaveDataLoaded(class USaveGameManager_TA* Mana
 };
 
 // Function TAGame.GFxData_StartMenu_TA.OnPrimaryPlayerSet
-// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// [0x00080002] (FUNC_Defined | FUNC_Protected)
 // Parameter Info:
 // int32_t                        ControllerIndex                (CPF_Parm)
 void UGFxData_StartMenu_TA::OnPrimaryPlayerSet(int32_t ControllerIndex)
@@ -174696,7 +176877,7 @@ void UGFxData_StartMenu_TA::OnPrimaryPlayerSet(int32_t ControllerIndex)
 };
 
 // Function TAGame.GFxData_StartMenu_TA.GetPrimaryLocalPlayer
-// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// [0x00080002] (FUNC_Defined | FUNC_Protected)
 // Parameter Info:
 // class ULocalPlayer_TA*         ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 class ULocalPlayer_TA* UGFxData_StartMenu_TA::GetPrimaryLocalPlayer()
@@ -174762,7 +176943,7 @@ void UGFxData_StartMenu_TA::OnLoginCancelled()
 };
 
 // Function TAGame.GFxData_StartMenu_TA.OnLoginFailed
-// [0x10020003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_K2Pure)
+// [0x10020002] (FUNC_Defined | FUNC_Public | FUNC_K2Pure)
 // Parameter Info:
 void UGFxData_StartMenu_TA::OnLoginFailed()
 {
@@ -174789,6 +176970,61 @@ void UGFxData_StartMenu_TA::HandleLoginCancelled()
 	memset(&HandleLoginCancelled_Params, 0, sizeof(HandleLoginCancelled_Params));
 
 	this->ProcessEvent(uFnHandleLoginCancelled, &HandleLoginCancelled_Params, nullptr);
+};
+
+// Function TAGame.GFxData_StartMenu_TA.IsEpicGamesStoreBuild
+// [0x00080002] (FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+bool UGFxData_StartMenu_TA::IsEpicGamesStoreBuild()
+{
+    static UFunction* uFnIsEpicGamesStoreBuild = nullptr;
+    if (!uFnIsEpicGamesStoreBuild)
+        uFnIsEpicGamesStoreBuild = UFunction::FindFunction("Function TAGame.GFxData_StartMenu_TA.IsEpicGamesStoreBuild");
+
+	UGFxData_StartMenu_TA_execIsEpicGamesStoreBuild_Params IsEpicGamesStoreBuild_Params;
+	memset(&IsEpicGamesStoreBuild_Params, 0, sizeof(IsEpicGamesStoreBuild_Params));
+
+	this->ProcessEvent(uFnIsEpicGamesStoreBuild, &IsEpicGamesStoreBuild_Params, nullptr);
+	return IsEpicGamesStoreBuild_Params.ReturnValue;
+};
+
+// Function TAGame.GFxData_StartMenu_TA.ContinueOffline
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+// int32_t                        ControllerIndex                (CPF_Parm)
+// class UOnlinePlayer_X*         OnlinePlayer                   (CPF_Parm)
+void UGFxData_StartMenu_TA::ContinueOffline(int32_t ControllerIndex, class UOnlinePlayer_X* OnlinePlayer)
+{
+    static UFunction* uFnContinueOffline = nullptr;
+    if (!uFnContinueOffline)
+        uFnContinueOffline = UFunction::FindFunction("Function TAGame.GFxData_StartMenu_TA.ContinueOffline");
+
+	UGFxData_StartMenu_TA_execContinueOffline_Params ContinueOffline_Params;
+	memset(&ContinueOffline_Params, 0, sizeof(ContinueOffline_Params));
+	memcpy_s(&ContinueOffline_Params.ControllerIndex, sizeof(ContinueOffline_Params.ControllerIndex), &ControllerIndex, sizeof(ControllerIndex));
+	ContinueOffline_Params.OnlinePlayer = OnlinePlayer;
+
+	this->ProcessEvent(uFnContinueOffline, &ContinueOffline_Params, nullptr);
+};
+
+// Function TAGame.GFxData_StartMenu_TA.HasEpicGamesStoreLoginFailed
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class UOnlinePlayer_X*         OnlinePlayer                   (CPF_Parm)
+bool UGFxData_StartMenu_TA::HasEpicGamesStoreLoginFailed(class UOnlinePlayer_X* OnlinePlayer)
+{
+    static UFunction* uFnHasEpicGamesStoreLoginFailed = nullptr;
+    if (!uFnHasEpicGamesStoreLoginFailed)
+        uFnHasEpicGamesStoreLoginFailed = UFunction::FindFunction("Function TAGame.GFxData_StartMenu_TA.HasEpicGamesStoreLoginFailed");
+
+	UGFxData_StartMenu_TA_execHasEpicGamesStoreLoginFailed_Params HasEpicGamesStoreLoginFailed_Params;
+	memset(&HasEpicGamesStoreLoginFailed_Params, 0, sizeof(HasEpicGamesStoreLoginFailed_Params));
+	HasEpicGamesStoreLoginFailed_Params.OnlinePlayer = OnlinePlayer;
+
+	this->ProcessEvent(uFnHasEpicGamesStoreLoginFailed, &HasEpicGamesStoreLoginFailed_Params, nullptr);
+	return HasEpicGamesStoreLoginFailed_Params.ReturnValue;
 };
 
 // Function TAGame.GFxData_StartMenu_TA.HandlePrimaryPlayerLoginFailed
@@ -174961,6 +177197,178 @@ void UGFxData_StartMenu_TA::ProgressToMainMenu()
 	memset(&ProgressToMainMenu_Params, 0, sizeof(ProgressToMainMenu_Params));
 
 	this->ProcessEvent(uFnProgressToMainMenu, &ProgressToMainMenu_Params, nullptr);
+};
+
+// Function TAGame.GFxData_StartMenu_TA.OnStartupVideoFinished
+// [0x10020002] (FUNC_Defined | FUNC_Public | FUNC_K2Pure)
+// Parameter Info:
+void UGFxData_StartMenu_TA::OnStartupVideoFinished()
+{
+    static UFunction* uFnOnStartupVideoFinished = nullptr;
+    if (!uFnOnStartupVideoFinished)
+        uFnOnStartupVideoFinished = UFunction::FindFunction("Function TAGame.GFxData_StartMenu_TA.OnStartupVideoFinished");
+
+	UGFxData_StartMenu_TA_execOnStartupVideoFinished_Params OnStartupVideoFinished_Params;
+	memset(&OnStartupVideoFinished_Params, 0, sizeof(OnStartupVideoFinished_Params));
+
+	this->ProcessEvent(uFnOnStartupVideoFinished, &OnStartupVideoFinished_Params, nullptr);
+};
+
+// Function TAGame.GFxData_StartMenu_TA.HandleStartupVideoFinished
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class UGFxVideoScene_TA*       Scene                          (CPF_Parm)
+void UGFxData_StartMenu_TA::HandleStartupVideoFinished(class UGFxVideoScene_TA* Scene)
+{
+    static UFunction* uFnHandleStartupVideoFinished = nullptr;
+    if (!uFnHandleStartupVideoFinished)
+        uFnHandleStartupVideoFinished = UFunction::FindFunction("Function TAGame.GFxData_StartMenu_TA.HandleStartupVideoFinished");
+
+	UGFxData_StartMenu_TA_execHandleStartupVideoFinished_Params HandleStartupVideoFinished_Params;
+	memset(&HandleStartupVideoFinished_Params, 0, sizeof(HandleStartupVideoFinished_Params));
+	HandleStartupVideoFinished_Params.Scene = Scene;
+
+	this->ProcessEvent(uFnHandleStartupVideoFinished, &HandleStartupVideoFinished_Params, nullptr);
+};
+
+// Function TAGame.GFxData_StartMenu_TA.GetMetrics
+// [0x00080002] (FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+// class UStartupVideoMetrics_TA* ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_EditInline)
+class UStartupVideoMetrics_TA* UGFxData_StartMenu_TA::GetMetrics()
+{
+    static UFunction* uFnGetMetrics = nullptr;
+    if (!uFnGetMetrics)
+        uFnGetMetrics = UFunction::FindFunction("Function TAGame.GFxData_StartMenu_TA.GetMetrics");
+
+	UGFxData_StartMenu_TA_execGetMetrics_Params GetMetrics_Params;
+	memset(&GetMetrics_Params, 0, sizeof(GetMetrics_Params));
+
+	this->ProcessEvent(uFnGetMetrics, &GetMetrics_Params, nullptr);
+	return GetMetrics_Params.ReturnValue;
+};
+
+// Function TAGame.GFxData_StartMenu_TA.CloseStartupVideo
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+void UGFxData_StartMenu_TA::CloseStartupVideo()
+{
+    static UFunction* uFnCloseStartupVideo = nullptr;
+    if (!uFnCloseStartupVideo)
+        uFnCloseStartupVideo = UFunction::FindFunction("Function TAGame.GFxData_StartMenu_TA.CloseStartupVideo");
+
+	UGFxData_StartMenu_TA_execCloseStartupVideo_Params CloseStartupVideo_Params;
+	memset(&CloseStartupVideo_Params, 0, sizeof(CloseStartupVideo_Params));
+
+	this->ProcessEvent(uFnCloseStartupVideo, &CloseStartupVideo_Params, nullptr);
+};
+
+// Function TAGame.GFxData_StartMenu_TA.IsStartupVideoPlaying
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+bool UGFxData_StartMenu_TA::IsStartupVideoPlaying()
+{
+    static UFunction* uFnIsStartupVideoPlaying = nullptr;
+    if (!uFnIsStartupVideoPlaying)
+        uFnIsStartupVideoPlaying = UFunction::FindFunction("Function TAGame.GFxData_StartMenu_TA.IsStartupVideoPlaying");
+
+	UGFxData_StartMenu_TA_execIsStartupVideoPlaying_Params IsStartupVideoPlaying_Params;
+	memset(&IsStartupVideoPlaying_Params, 0, sizeof(IsStartupVideoPlaying_Params));
+
+	this->ProcessEvent(uFnIsStartupVideoPlaying, &IsStartupVideoPlaying_Params, nullptr);
+	return IsStartupVideoPlaying_Params.ReturnValue;
+};
+
+// Function TAGame.GFxData_StartMenu_TA.StopStartupVideo
+// [0x08020003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_K2Override)
+// Parameter Info:
+void UGFxData_StartMenu_TA::StopStartupVideo()
+{
+    static UFunction* uFnStopStartupVideo = nullptr;
+    if (!uFnStopStartupVideo)
+        uFnStopStartupVideo = UFunction::FindFunction("Function TAGame.GFxData_StartMenu_TA.StopStartupVideo");
+
+	UGFxData_StartMenu_TA_execStopStartupVideo_Params StopStartupVideo_Params;
+	memset(&StopStartupVideo_Params, 0, sizeof(StopStartupVideo_Params));
+
+	this->ProcessEvent(uFnStopStartupVideo, &StopStartupVideo_Params, nullptr);
+};
+
+// Function TAGame.GFxData_StartMenu_TA.MarkStartupVideoSeen
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class UUISavedValues_TA*       SavedValues                    (CPF_Parm)
+// class FString                  VideoName                      (CPF_Parm | CPF_NeedCtorLink)
+void UGFxData_StartMenu_TA::MarkStartupVideoSeen(class UUISavedValues_TA* SavedValues, const class FString& VideoName)
+{
+    static UFunction* uFnMarkStartupVideoSeen = nullptr;
+    if (!uFnMarkStartupVideoSeen)
+        uFnMarkStartupVideoSeen = UFunction::FindFunction("Function TAGame.GFxData_StartMenu_TA.MarkStartupVideoSeen");
+
+	UGFxData_StartMenu_TA_execMarkStartupVideoSeen_Params MarkStartupVideoSeen_Params;
+	memset(&MarkStartupVideoSeen_Params, 0, sizeof(MarkStartupVideoSeen_Params));
+	MarkStartupVideoSeen_Params.SavedValues = SavedValues;
+	memcpy_s(&MarkStartupVideoSeen_Params.VideoName, sizeof(MarkStartupVideoSeen_Params.VideoName), &VideoName, sizeof(VideoName));
+
+	this->ProcessEvent(uFnMarkStartupVideoSeen, &MarkStartupVideoSeen_Params, nullptr);
+};
+
+// Function TAGame.GFxData_StartMenu_TA.HasSeenStartupVideo
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class UUISavedValues_TA*       SavedValues                    (CPF_Parm)
+// class FString                  VideoName                      (CPF_Parm | CPF_NeedCtorLink)
+bool UGFxData_StartMenu_TA::HasSeenStartupVideo(class UUISavedValues_TA* SavedValues, const class FString& VideoName)
+{
+    static UFunction* uFnHasSeenStartupVideo = nullptr;
+    if (!uFnHasSeenStartupVideo)
+        uFnHasSeenStartupVideo = UFunction::FindFunction("Function TAGame.GFxData_StartMenu_TA.HasSeenStartupVideo");
+
+	UGFxData_StartMenu_TA_execHasSeenStartupVideo_Params HasSeenStartupVideo_Params;
+	memset(&HasSeenStartupVideo_Params, 0, sizeof(HasSeenStartupVideo_Params));
+	HasSeenStartupVideo_Params.SavedValues = SavedValues;
+	memcpy_s(&HasSeenStartupVideo_Params.VideoName, sizeof(HasSeenStartupVideo_Params.VideoName), &VideoName, sizeof(VideoName));
+
+	this->ProcessEvent(uFnHasSeenStartupVideo, &HasSeenStartupVideo_Params, nullptr);
+	return HasSeenStartupVideo_Params.ReturnValue;
+};
+
+// Function TAGame.GFxData_StartMenu_TA.GetSeenStartupVideos
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class TArray<class FString>    ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+// class UUISavedValues_TA*       SavedValues                    (CPF_Parm)
+class TArray<class FString> UGFxData_StartMenu_TA::GetSeenStartupVideos(class UUISavedValues_TA* SavedValues)
+{
+    static UFunction* uFnGetSeenStartupVideos = nullptr;
+    if (!uFnGetSeenStartupVideos)
+        uFnGetSeenStartupVideos = UFunction::FindFunction("Function TAGame.GFxData_StartMenu_TA.GetSeenStartupVideos");
+
+	UGFxData_StartMenu_TA_execGetSeenStartupVideos_Params GetSeenStartupVideos_Params;
+	memset(&GetSeenStartupVideos_Params, 0, sizeof(GetSeenStartupVideos_Params));
+	GetSeenStartupVideos_Params.SavedValues = SavedValues;
+
+	this->ProcessEvent(uFnGetSeenStartupVideos, &GetSeenStartupVideos_Params, nullptr);
+	return GetSeenStartupVideos_Params.ReturnValue;
+};
+
+// Function TAGame.GFxData_StartMenu_TA.PlayStartupVideo
+// [0x08020003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_K2Override)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+bool UGFxData_StartMenu_TA::PlayStartupVideo()
+{
+    static UFunction* uFnPlayStartupVideo = nullptr;
+    if (!uFnPlayStartupVideo)
+        uFnPlayStartupVideo = UFunction::FindFunction("Function TAGame.GFxData_StartMenu_TA.PlayStartupVideo");
+
+	UGFxData_StartMenu_TA_execPlayStartupVideo_Params PlayStartupVideo_Params;
+	memset(&PlayStartupVideo_Params, 0, sizeof(PlayStartupVideo_Params));
+
+	this->ProcessEvent(uFnPlayStartupVideo, &PlayStartupVideo_Params, nullptr);
+	return PlayStartupVideo_Params.ReturnValue;
 };
 
 // Function TAGame.GFxData_StartMenu_TA.TitleScreenClicked
@@ -186153,6 +188561,27 @@ void UMTXGarageCatalogCache_TA::MarkInjectedProductsOwnershipDirty()
 	this->ProcessEvent(uFnMarkInjectedProductsOwnershipDirty, &MarkInjectedProductsOwnershipDirty_Params, nullptr);
 };
 
+// Function TAGame.MTXGarageCatalogCache_TA.SetProductsEquippedByPreviewCar
+// [0x00420003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_HasOutParms)
+// Parameter Info:
+// int32_t                        PreviewCatalogID               (CPF_Parm)
+// class TArray<struct FProductHashID> EquippedHashIDs                (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+void UMTXGarageCatalogCache_TA::SetProductsEquippedByPreviewCar(int32_t PreviewCatalogID, class TArray<struct FProductHashID>& EquippedHashIDs)
+{
+    static UFunction* uFnSetProductsEquippedByPreviewCar = nullptr;
+    if (!uFnSetProductsEquippedByPreviewCar)
+        uFnSetProductsEquippedByPreviewCar = UFunction::FindFunction("Function TAGame.MTXGarageCatalogCache_TA.SetProductsEquippedByPreviewCar");
+
+	UMTXGarageCatalogCache_TA_execSetProductsEquippedByPreviewCar_Params SetProductsEquippedByPreviewCar_Params;
+	memset(&SetProductsEquippedByPreviewCar_Params, 0, sizeof(SetProductsEquippedByPreviewCar_Params));
+	memcpy_s(&SetProductsEquippedByPreviewCar_Params.PreviewCatalogID, sizeof(SetProductsEquippedByPreviewCar_Params.PreviewCatalogID), &PreviewCatalogID, sizeof(PreviewCatalogID));
+	memcpy_s(&SetProductsEquippedByPreviewCar_Params.EquippedHashIDs, sizeof(SetProductsEquippedByPreviewCar_Params.EquippedHashIDs), &EquippedHashIDs, sizeof(EquippedHashIDs));
+
+	this->ProcessEvent(uFnSetProductsEquippedByPreviewCar, &SetProductsEquippedByPreviewCar_Params, nullptr);
+
+	memcpy_s(&EquippedHashIDs, sizeof(EquippedHashIDs), &SetProductsEquippedByPreviewCar_Params.EquippedHashIDs, sizeof(SetProductsEquippedByPreviewCar_Params.EquippedHashIDs));
+};
+
 // Function TAGame.MTXGarageCatalogCache_TA.UpdateInjectedProductsOwnership
 // [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
 // Parameter Info:
@@ -187720,7 +190149,7 @@ void U__OnlineGameDedicatedServer_TA__InitReplayUpload_0x1::__OnlineGameDedicate
 };
 
 // Function TAGame.BinaryUploader_TA.UploadData
-// [0x00424003] (FUNC_Final | FUNC_Defined | FUNC_HasOptionalParms | FUNC_Public | FUNC_HasOutParms)
+// [0x00424002] (FUNC_Defined | FUNC_HasOptionalParms | FUNC_Public | FUNC_HasOutParms)
 // Parameter Info:
 // class FString                  URL                            (CPF_Parm | CPF_NeedCtorLink)
 // struct FScriptDelegate         OnComplete                     (CPF_OptionalParm | CPF_Parm | CPF_NeedCtorLink)
@@ -191632,6 +194061,78 @@ void UPlayerInput_TA::HandleProfileGamepadSave(class UProfileGamepadSave_TA* Gam
 	HandleProfileGamepadSave_Params.GamepadSave = GamepadSave;
 
 	this->ProcessEvent(uFnHandleProfileGamepadSave, &HandleProfileGamepadSave_Params, nullptr);
+};
+
+// Function TAGame.PlayerInput_TA.ResetMouseFreeLookSafety
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+void UPlayerInput_TA::ResetMouseFreeLookSafety()
+{
+    static UFunction* uFnResetMouseFreeLookSafety = nullptr;
+    if (!uFnResetMouseFreeLookSafety)
+        uFnResetMouseFreeLookSafety = UFunction::FindFunction("Function TAGame.PlayerInput_TA.ResetMouseFreeLookSafety");
+
+	UPlayerInput_TA_execResetMouseFreeLookSafety_Params ResetMouseFreeLookSafety_Params;
+	memset(&ResetMouseFreeLookSafety_Params, 0, sizeof(ResetMouseFreeLookSafety_Params));
+
+	this->ProcessEvent(uFnResetMouseFreeLookSafety, &ResetMouseFreeLookSafety_Params, nullptr);
+};
+
+// Function TAGame.PlayerInput_TA.ApplyControllerFreeLookDeadzone
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// float                          ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// float                          Raw                            (CPF_Parm)
+float UPlayerInput_TA::ApplyControllerFreeLookDeadzone(float Raw)
+{
+    static UFunction* uFnApplyControllerFreeLookDeadzone = nullptr;
+    if (!uFnApplyControllerFreeLookDeadzone)
+        uFnApplyControllerFreeLookDeadzone = UFunction::FindFunction("Function TAGame.PlayerInput_TA.ApplyControllerFreeLookDeadzone");
+
+	UPlayerInput_TA_execApplyControllerFreeLookDeadzone_Params ApplyControllerFreeLookDeadzone_Params;
+	memset(&ApplyControllerFreeLookDeadzone_Params, 0, sizeof(ApplyControllerFreeLookDeadzone_Params));
+	memcpy_s(&ApplyControllerFreeLookDeadzone_Params.Raw, sizeof(ApplyControllerFreeLookDeadzone_Params.Raw), &Raw, sizeof(Raw));
+
+	this->ProcessEvent(uFnApplyControllerFreeLookDeadzone, &ApplyControllerFreeLookDeadzone_Params, nullptr);
+	return ApplyControllerFreeLookDeadzone_Params.ReturnValue;
+};
+
+// Function TAGame.PlayerInput_TA.ApplyMouseFreeLookSafety
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// float                          ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// float                          Raw                            (CPF_Parm)
+float UPlayerInput_TA::ApplyMouseFreeLookSafety(float Raw)
+{
+    static UFunction* uFnApplyMouseFreeLookSafety = nullptr;
+    if (!uFnApplyMouseFreeLookSafety)
+        uFnApplyMouseFreeLookSafety = UFunction::FindFunction("Function TAGame.PlayerInput_TA.ApplyMouseFreeLookSafety");
+
+	UPlayerInput_TA_execApplyMouseFreeLookSafety_Params ApplyMouseFreeLookSafety_Params;
+	memset(&ApplyMouseFreeLookSafety_Params, 0, sizeof(ApplyMouseFreeLookSafety_Params));
+	memcpy_s(&ApplyMouseFreeLookSafety_Params.Raw, sizeof(ApplyMouseFreeLookSafety_Params.Raw), &Raw, sizeof(Raw));
+
+	this->ProcessEvent(uFnApplyMouseFreeLookSafety, &ApplyMouseFreeLookSafety_Params, nullptr);
+	return ApplyMouseFreeLookSafety_Params.ReturnValue;
+};
+
+// Function TAGame.PlayerInput_TA.UpdateMouseFreeLookSafety
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// float                          Pitch                          (CPF_Parm)
+// float                          Yaw                            (CPF_Parm)
+void UPlayerInput_TA::UpdateMouseFreeLookSafety(float Pitch, float Yaw)
+{
+    static UFunction* uFnUpdateMouseFreeLookSafety = nullptr;
+    if (!uFnUpdateMouseFreeLookSafety)
+        uFnUpdateMouseFreeLookSafety = UFunction::FindFunction("Function TAGame.PlayerInput_TA.UpdateMouseFreeLookSafety");
+
+	UPlayerInput_TA_execUpdateMouseFreeLookSafety_Params UpdateMouseFreeLookSafety_Params;
+	memset(&UpdateMouseFreeLookSafety_Params, 0, sizeof(UpdateMouseFreeLookSafety_Params));
+	memcpy_s(&UpdateMouseFreeLookSafety_Params.Pitch, sizeof(UpdateMouseFreeLookSafety_Params.Pitch), &Pitch, sizeof(Pitch));
+	memcpy_s(&UpdateMouseFreeLookSafety_Params.Yaw, sizeof(UpdateMouseFreeLookSafety_Params.Yaw), &Yaw, sizeof(Yaw));
+
+	this->ProcessEvent(uFnUpdateMouseFreeLookSafety, &UpdateMouseFreeLookSafety_Params, nullptr);
 };
 
 // Function TAGame.PlayerInput_TA.HandleProfilePCSave
@@ -196923,10 +199424,11 @@ class UAsyncTask* UShopsManager_TA::GetCrateShop(int32_t CrateID, const struct F
 // Function TAGame.ShopsManager_TA.GetShopCatalogues
 // [0x00024003] (FUNC_Final | FUNC_Defined | FUNC_HasOptionalParms | FUNC_Public)
 // Parameter Info:
+// class UAsyncTask*              ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 // class TArray<int32_t>          ShopIDs                        (CPF_Parm | CPF_NeedCtorLink)
 // struct FScriptDelegate         Callback                       (CPF_Parm | CPF_NeedCtorLink)
 // struct FScriptDelegate         FailedCallback                 (CPF_OptionalParm | CPF_Parm | CPF_NeedCtorLink)
-void UShopsManager_TA::GetShopCatalogues(const class TArray<int32_t>& ShopIDs, const struct FScriptDelegate& Callback, const struct FScriptDelegate& FailedCallback)
+class UAsyncTask* UShopsManager_TA::GetShopCatalogues(const class TArray<int32_t>& ShopIDs, const struct FScriptDelegate& Callback, const struct FScriptDelegate& FailedCallback)
 {
     static UFunction* uFnGetShopCatalogues = nullptr;
     if (!uFnGetShopCatalogues)
@@ -196939,6 +199441,7 @@ void UShopsManager_TA::GetShopCatalogues(const class TArray<int32_t>& ShopIDs, c
 	memcpy_s(&GetShopCatalogues_Params.FailedCallback, sizeof(GetShopCatalogues_Params.FailedCallback), &FailedCallback, sizeof(FailedCallback));
 
 	this->ProcessEvent(uFnGetShopCatalogues, &GetShopCatalogues_Params, nullptr);
+	return GetShopCatalogues_Params.ReturnValue;
 };
 
 // Function TAGame.ShopsManager_TA.GetShopCatalogue
@@ -197577,10 +200080,11 @@ class UAsyncTask* UShopsService_TA::GetCrateShop(int32_t CrateID, const struct F
 // Function TAGame.ShopsService_TA.GetShopCatalogues
 // [0x00024000] (FUNC_HasOptionalParms | FUNC_Public)
 // Parameter Info:
+// class UAsyncTask*              ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 // class TArray<int32_t>          ShopIDs                        (CPF_Parm | CPF_NeedCtorLink)
 // struct FScriptDelegate         Callback                       (CPF_OptionalParm | CPF_Parm | CPF_NeedCtorLink)
 // struct FScriptDelegate         FailedCallback                 (CPF_OptionalParm | CPF_Parm | CPF_NeedCtorLink)
-void UShopsService_TA::GetShopCatalogues(const class TArray<int32_t>& ShopIDs, const struct FScriptDelegate& Callback, const struct FScriptDelegate& FailedCallback)
+class UAsyncTask* UShopsService_TA::GetShopCatalogues(const class TArray<int32_t>& ShopIDs, const struct FScriptDelegate& Callback, const struct FScriptDelegate& FailedCallback)
 {
     static UFunction* uFnGetShopCatalogues = nullptr;
     if (!uFnGetShopCatalogues)
@@ -197593,6 +200097,7 @@ void UShopsService_TA::GetShopCatalogues(const class TArray<int32_t>& ShopIDs, c
 	memcpy_s(&GetShopCatalogues_Params.FailedCallback, sizeof(GetShopCatalogues_Params.FailedCallback), &FailedCallback, sizeof(FailedCallback));
 
 	this->ProcessEvent(uFnGetShopCatalogues, &GetShopCatalogues_Params, nullptr);
+	return GetShopCatalogues_Params.ReturnValue;
 };
 
 // Function TAGame.ShopsService_TA.GetShopCatalogue
@@ -197797,10 +200302,11 @@ class UAsyncTask* UShopsService_PsyNet_TA::GetCrateShop(int32_t CrateID, const s
 // Function TAGame.ShopsService_PsyNet_TA.GetShopCatalogues
 // [0x400024002] (FUNC_Defined | FUNC_HasOptionalParms | FUNC_Public)
 // Parameter Info:
+// class UAsyncTask*              ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 // class TArray<int32_t>          ShopIDs                        (CPF_Parm | CPF_NeedCtorLink)
 // struct FScriptDelegate         Callback                       (CPF_OptionalParm | CPF_Parm | CPF_NeedCtorLink)
 // struct FScriptDelegate         FailedCallback                 (CPF_OptionalParm | CPF_Parm | CPF_NeedCtorLink)
-void UShopsService_PsyNet_TA::GetShopCatalogues(const class TArray<int32_t>& ShopIDs, const struct FScriptDelegate& Callback, const struct FScriptDelegate& FailedCallback)
+class UAsyncTask* UShopsService_PsyNet_TA::GetShopCatalogues(const class TArray<int32_t>& ShopIDs, const struct FScriptDelegate& Callback, const struct FScriptDelegate& FailedCallback)
 {
     static UFunction* uFnGetShopCatalogues = nullptr;
     if (!uFnGetShopCatalogues)
@@ -197813,6 +200319,7 @@ void UShopsService_PsyNet_TA::GetShopCatalogues(const class TArray<int32_t>& Sho
 	memcpy_s(&GetShopCatalogues_Params.FailedCallback, sizeof(GetShopCatalogues_Params.FailedCallback), &FailedCallback, sizeof(FailedCallback));
 
 	this->ProcessEvent(uFnGetShopCatalogues, &GetShopCatalogues_Params, nullptr);
+	return GetShopCatalogues_Params.ReturnValue;
 };
 
 // Function TAGame.ShopsService_PsyNet_TA.GetShopCatalogue
@@ -211458,6 +213965,53 @@ void UAdManager_TA::AddBillboardMeshRequest(class UStaticMeshComponent* Mesh)
 	this->ProcessEvent(uFnAddBillboardMeshRequest, &AddBillboardMeshRequest_Params, nullptr);
 };
 
+// Function TAGame.AdManager_TA.RequestAdsWithoutArenaAds
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void UAdManager_TA::RequestAdsWithoutArenaAds()
+{
+    static UFunction* uFnRequestAdsWithoutArenaAds = nullptr;
+    if (!uFnRequestAdsWithoutArenaAds)
+        uFnRequestAdsWithoutArenaAds = UFunction::FindFunction("Function TAGame.AdManager_TA.RequestAdsWithoutArenaAds");
+
+	UAdManager_TA_execRequestAdsWithoutArenaAds_Params RequestAdsWithoutArenaAds_Params;
+	memset(&RequestAdsWithoutArenaAds_Params, 0, sizeof(RequestAdsWithoutArenaAds_Params));
+
+	this->ProcessEvent(uFnRequestAdsWithoutArenaAds, &RequestAdsWithoutArenaAds_Params, nullptr);
+};
+
+// Function TAGame.AdManager_TA.CreateArenaAdsRequest
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// class URPC_ArenaAdsGet_TA*     ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+class URPC_ArenaAdsGet_TA* UAdManager_TA::CreateArenaAdsRequest()
+{
+    static UFunction* uFnCreateArenaAdsRequest = nullptr;
+    if (!uFnCreateArenaAdsRequest)
+        uFnCreateArenaAdsRequest = UFunction::FindFunction("Function TAGame.AdManager_TA.CreateArenaAdsRequest");
+
+	UAdManager_TA_execCreateArenaAdsRequest_Params CreateArenaAdsRequest_Params;
+	memset(&CreateArenaAdsRequest_Params, 0, sizeof(CreateArenaAdsRequest_Params));
+
+	this->ProcessEvent(uFnCreateArenaAdsRequest, &CreateArenaAdsRequest_Params, nullptr);
+	return CreateArenaAdsRequest_Params.ReturnValue;
+};
+
+// Function TAGame.AdManager_TA.RequestArenaAds
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void UAdManager_TA::RequestArenaAds()
+{
+    static UFunction* uFnRequestArenaAds = nullptr;
+    if (!uFnRequestArenaAds)
+        uFnRequestArenaAds = UFunction::FindFunction("Function TAGame.AdManager_TA.RequestArenaAds");
+
+	UAdManager_TA_execRequestArenaAds_Params RequestArenaAds_Params;
+	memset(&RequestArenaAds_Params, 0, sizeof(RequestArenaAds_Params));
+
+	this->ProcessEvent(uFnRequestArenaAds, &RequestArenaAds_Params, nullptr);
+};
+
 // Function TAGame.AdManager_TA.HandlePsyNetConnected
 // [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
 // Parameter Info:
@@ -211505,6 +214059,21 @@ void UAdManager_TA::RequestBillboardMeshUpdate(class UStaticMeshComponent* Mesh)
 	this->ProcessEvent(uFnRequestBillboardMeshUpdate, &RequestBillboardMeshUpdate_Params, nullptr);
 };
 
+// Function TAGame.AdManager_TA.MarkMapAdsResolved
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void UAdManager_TA::MarkMapAdsResolved()
+{
+    static UFunction* uFnMarkMapAdsResolved = nullptr;
+    if (!uFnMarkMapAdsResolved)
+        uFnMarkMapAdsResolved = UFunction::FindFunction("Function TAGame.AdManager_TA.MarkMapAdsResolved");
+
+	UAdManager_TA_execMarkMapAdsResolved_Params MarkMapAdsResolved_Params;
+	memset(&MarkMapAdsResolved_Params, 0, sizeof(MarkMapAdsResolved_Params));
+
+	this->ProcessEvent(uFnMarkMapAdsResolved, &MarkMapAdsResolved_Params, nullptr);
+};
+
 // Function TAGame.AdManager_TA.CompleteBillboardMeshRequests
 // [0x00840003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_HasDefaults)
 // Parameter Info:
@@ -211544,7 +214113,8 @@ class UTexture2DDynamic* UAdManager_TA::GetCachedAdForZoneID(int32_t ZoneID)
 // Parameter Info:
 // class UTexture2DDynamic*       Texture                        (CPF_Parm)
 // class UError*                  Error                          (CPF_Parm)
-void UAdManager_TA::HandleOnlineImageDownloaded(class UTexture2DDynamic* Texture, class UError* Error)
+// int32_t                        DownloadRequestID              (CPF_Parm)
+void UAdManager_TA::HandleOnlineImageDownloaded(class UTexture2DDynamic* Texture, class UError* Error, int32_t DownloadRequestID)
 {
     static UFunction* uFnHandleOnlineImageDownloaded = nullptr;
     if (!uFnHandleOnlineImageDownloaded)
@@ -211554,6 +214124,7 @@ void UAdManager_TA::HandleOnlineImageDownloaded(class UTexture2DDynamic* Texture
 	memset(&HandleOnlineImageDownloaded_Params, 0, sizeof(HandleOnlineImageDownloaded_Params));
 	HandleOnlineImageDownloaded_Params.Texture = Texture;
 	HandleOnlineImageDownloaded_Params.Error = Error;
+	memcpy_s(&HandleOnlineImageDownloaded_Params.DownloadRequestID, sizeof(HandleOnlineImageDownloaded_Params.DownloadRequestID), &DownloadRequestID, sizeof(DownloadRequestID));
 
 	this->ProcessEvent(uFnHandleOnlineImageDownloaded, &HandleOnlineImageDownloaded_Params, nullptr);
 };
@@ -211573,11 +214144,90 @@ void UAdManager_TA::GetNextImage()
 	this->ProcessEvent(uFnGetNextImage, &GetNextImage_Params, nullptr);
 };
 
+// Function TAGame.AdManager_TA.IsImageUsed
+// [0x00840003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_HasDefaults)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FString                  URL                            (CPF_Parm | CPF_NeedCtorLink)
+bool UAdManager_TA::IsImageUsed(const class FString& URL)
+{
+    static UFunction* uFnIsImageUsed = nullptr;
+    if (!uFnIsImageUsed)
+        uFnIsImageUsed = UFunction::FindFunction("Function TAGame.AdManager_TA.IsImageUsed");
+
+	UAdManager_TA_execIsImageUsed_Params IsImageUsed_Params;
+	memset(&IsImageUsed_Params, 0, sizeof(IsImageUsed_Params));
+	memcpy_s(&IsImageUsed_Params.URL, sizeof(IsImageUsed_Params.URL), &URL, sizeof(URL));
+
+	this->ProcessEvent(uFnIsImageUsed, &IsImageUsed_Params, nullptr);
+	return IsImageUsed_Params.ReturnValue;
+};
+
+// Function TAGame.AdManager_TA.IsUsableAd
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// struct FAdInfo                 Ad                             (CPF_Parm | CPF_NeedCtorLink)
+bool UAdManager_TA::IsUsableAd(const struct FAdInfo& Ad)
+{
+    static UFunction* uFnIsUsableAd = nullptr;
+    if (!uFnIsUsableAd)
+        uFnIsUsableAd = UFunction::FindFunction("Function TAGame.AdManager_TA.IsUsableAd");
+
+	UAdManager_TA_execIsUsableAd_Params IsUsableAd_Params;
+	memset(&IsUsableAd_Params, 0, sizeof(IsUsableAd_Params));
+	memcpy_s(&IsUsableAd_Params.Ad, sizeof(IsUsableAd_Params.Ad), &Ad, sizeof(Ad));
+
+	this->ProcessEvent(uFnIsUsableAd, &IsUsableAd_Params, nullptr);
+	return IsUsableAd_Params.ReturnValue;
+};
+
+// Function TAGame.AdManager_TA.HasUsableAd
+// [0x00C40003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_HasOutParms | FUNC_HasDefaults)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class TArray<struct FAdInfo>   InAds                          (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+bool UAdManager_TA::HasUsableAd(class TArray<struct FAdInfo>& InAds)
+{
+    static UFunction* uFnHasUsableAd = nullptr;
+    if (!uFnHasUsableAd)
+        uFnHasUsableAd = UFunction::FindFunction("Function TAGame.AdManager_TA.HasUsableAd");
+
+	UAdManager_TA_execHasUsableAd_Params HasUsableAd_Params;
+	memset(&HasUsableAd_Params, 0, sizeof(HasUsableAd_Params));
+	memcpy_s(&HasUsableAd_Params.InAds, sizeof(HasUsableAd_Params.InAds), &InAds, sizeof(InAds));
+
+	this->ProcessEvent(uFnHasUsableAd, &HasUsableAd_Params, nullptr);
+
+	memcpy_s(&InAds, sizeof(InAds), &HasUsableAd_Params.InAds, sizeof(HasUsableAd_Params.InAds));
+	return HasUsableAd_Params.ReturnValue;
+};
+
+// Function TAGame.AdManager_TA.HandleArenaAdsResponse
+// [0x20040003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_EditorOnly)
+// Parameter Info:
+// class URPC_ArenaAdsGet_TA*     RPC                            (CPF_Parm)
+// int32_t                        RequestID                      (CPF_Parm)
+void UAdManager_TA::HandleArenaAdsResponse(class URPC_ArenaAdsGet_TA* RPC, int32_t RequestID)
+{
+    static UFunction* uFnHandleArenaAdsResponse = nullptr;
+    if (!uFnHandleArenaAdsResponse)
+        uFnHandleArenaAdsResponse = UFunction::FindFunction("Function TAGame.AdManager_TA.HandleArenaAdsResponse");
+
+	UAdManager_TA_execHandleArenaAdsResponse_Params HandleArenaAdsResponse_Params;
+	memset(&HandleArenaAdsResponse_Params, 0, sizeof(HandleArenaAdsResponse_Params));
+	HandleArenaAdsResponse_Params.RPC = RPC;
+	memcpy_s(&HandleArenaAdsResponse_Params.RequestID, sizeof(HandleArenaAdsResponse_Params.RequestID), &RequestID, sizeof(RequestID));
+
+	this->ProcessEvent(uFnHandleArenaAdsResponse, &HandleArenaAdsResponse_Params, nullptr);
+};
+
 // Function TAGame.AdManager_TA.HandleGetImageURLResponse
 // [0x20040003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_EditorOnly)
 // Parameter Info:
 // class URPC_AdsGet_TA*          RPC                            (CPF_Parm)
-void UAdManager_TA::HandleGetImageURLResponse(class URPC_AdsGet_TA* RPC)
+// int32_t                        RequestID                      (CPF_Parm)
+void UAdManager_TA::HandleGetImageURLResponse(class URPC_AdsGet_TA* RPC, int32_t RequestID)
 {
     static UFunction* uFnHandleGetImageURLResponse = nullptr;
     if (!uFnHandleGetImageURLResponse)
@@ -211586,25 +214236,88 @@ void UAdManager_TA::HandleGetImageURLResponse(class URPC_AdsGet_TA* RPC)
 	UAdManager_TA_execHandleGetImageURLResponse_Params HandleGetImageURLResponse_Params;
 	memset(&HandleGetImageURLResponse_Params, 0, sizeof(HandleGetImageURLResponse_Params));
 	HandleGetImageURLResponse_Params.RPC = RPC;
+	memcpy_s(&HandleGetImageURLResponse_Params.RequestID, sizeof(HandleGetImageURLResponse_Params.RequestID), &RequestID, sizeof(RequestID));
 
 	this->ProcessEvent(uFnHandleGetImageURLResponse, &HandleGetImageURLResponse_Params, nullptr);
 };
 
-// Function TAGame.AdManager_TA.HandleAdsFromConfig
+// Function TAGame.AdManager_TA.ApplyAds
 // [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
 // Parameter Info:
-// int32_t                        MapIndex                       (CPF_Parm)
-void UAdManager_TA::HandleAdsFromConfig(int32_t MapIndex)
+// class TArray<struct FAdInfo>   InAds                          (CPF_Parm | CPF_NeedCtorLink)
+// EAdsSource                     Source                         (CPF_Parm)
+void UAdManager_TA::ApplyAds(const class TArray<struct FAdInfo>& InAds, EAdsSource Source)
 {
-    static UFunction* uFnHandleAdsFromConfig = nullptr;
-    if (!uFnHandleAdsFromConfig)
-        uFnHandleAdsFromConfig = UFunction::FindFunction("Function TAGame.AdManager_TA.HandleAdsFromConfig");
+    static UFunction* uFnApplyAds = nullptr;
+    if (!uFnApplyAds)
+        uFnApplyAds = UFunction::FindFunction("Function TAGame.AdManager_TA.ApplyAds");
 
-	UAdManager_TA_execHandleAdsFromConfig_Params HandleAdsFromConfig_Params;
-	memset(&HandleAdsFromConfig_Params, 0, sizeof(HandleAdsFromConfig_Params));
-	memcpy_s(&HandleAdsFromConfig_Params.MapIndex, sizeof(HandleAdsFromConfig_Params.MapIndex), &MapIndex, sizeof(MapIndex));
+	UAdManager_TA_execApplyAds_Params ApplyAds_Params;
+	memset(&ApplyAds_Params, 0, sizeof(ApplyAds_Params));
+	memcpy_s(&ApplyAds_Params.InAds, sizeof(ApplyAds_Params.InAds), &InAds, sizeof(InAds));
+	memcpy_s(&ApplyAds_Params.Source, sizeof(ApplyAds_Params.Source), &Source, sizeof(Source));
 
-	this->ProcessEvent(uFnHandleAdsFromConfig, &HandleAdsFromConfig_Params, nullptr);
+	this->ProcessEvent(uFnApplyAds, &ApplyAds_Params, nullptr);
+};
+
+// Function TAGame.AdManager_TA.ReleaseUnusedAdImages
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void UAdManager_TA::ReleaseUnusedAdImages()
+{
+    static UFunction* uFnReleaseUnusedAdImages = nullptr;
+    if (!uFnReleaseUnusedAdImages)
+        uFnReleaseUnusedAdImages = UFunction::FindFunction("Function TAGame.AdManager_TA.ReleaseUnusedAdImages");
+
+	UAdManager_TA_execReleaseUnusedAdImages_Params ReleaseUnusedAdImages_Params;
+	memset(&ReleaseUnusedAdImages_Params, 0, sizeof(ReleaseUnusedAdImages_Params));
+
+	this->ProcessEvent(uFnReleaseUnusedAdImages, &ReleaseUnusedAdImages_Params, nullptr);
+};
+
+// Function TAGame.AdManager_TA.HandleDeviceSuspend
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void UAdManager_TA::HandleDeviceSuspend()
+{
+    static UFunction* uFnHandleDeviceSuspend = nullptr;
+    if (!uFnHandleDeviceSuspend)
+        uFnHandleDeviceSuspend = UFunction::FindFunction("Function TAGame.AdManager_TA.HandleDeviceSuspend");
+
+	UAdManager_TA_execHandleDeviceSuspend_Params HandleDeviceSuspend_Params;
+	memset(&HandleDeviceSuspend_Params, 0, sizeof(HandleDeviceSuspend_Params));
+
+	this->ProcessEvent(uFnHandleDeviceSuspend, &HandleDeviceSuspend_Params, nullptr);
+};
+
+// Function TAGame.AdManager_TA.HandlePsyNetLoggedOut
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void UAdManager_TA::HandlePsyNetLoggedOut()
+{
+    static UFunction* uFnHandlePsyNetLoggedOut = nullptr;
+    if (!uFnHandlePsyNetLoggedOut)
+        uFnHandlePsyNetLoggedOut = UFunction::FindFunction("Function TAGame.AdManager_TA.HandlePsyNetLoggedOut");
+
+	UAdManager_TA_execHandlePsyNetLoggedOut_Params HandlePsyNetLoggedOut_Params;
+	memset(&HandlePsyNetLoggedOut_Params, 0, sizeof(HandlePsyNetLoggedOut_Params));
+
+	this->ProcessEvent(uFnHandlePsyNetLoggedOut, &HandlePsyNetLoggedOut_Params, nullptr);
+};
+
+// Function TAGame.AdManager_TA.CancelMapAds
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void UAdManager_TA::CancelMapAds()
+{
+    static UFunction* uFnCancelMapAds = nullptr;
+    if (!uFnCancelMapAds)
+        uFnCancelMapAds = UFunction::FindFunction("Function TAGame.AdManager_TA.CancelMapAds");
+
+	UAdManager_TA_execCancelMapAds_Params CancelMapAds_Params;
+	memset(&CancelMapAds_Params, 0, sizeof(CancelMapAds_Params));
+
+	this->ProcessEvent(uFnCancelMapAds, &CancelMapAds_Params, nullptr);
 };
 
 // Function TAGame.AdManager_TA.ClearAllRequests
@@ -211671,6 +214384,316 @@ class URPC_AdsGet_TA* URPC_AdsGet_TA::SetLanguage(const class FString& InLanguag
 
 	this->ProcessEvent(uFnSetLanguage, &SetLanguage_Params, nullptr);
 	return SetLanguage_Params.ReturnValue;
+};
+
+// Function TAGame.__AdManager_TA__GetNextImage_0x1.__AdManager_TA__GetNextImage_0x1
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// class UTexture2DDynamic*       Tex                            (CPF_Parm)
+// class UError*                  Err                            (CPF_Parm)
+void U__AdManager_TA__GetNextImage_0x1::__AdManager_TA__GetNextImage_0x1(class UTexture2DDynamic* Tex, class UError* Err)
+{
+    static UFunction* uFn__AdManager_TA__GetNextImage_0x1 = nullptr;
+    if (!uFn__AdManager_TA__GetNextImage_0x1)
+        uFn__AdManager_TA__GetNextImage_0x1 = UFunction::FindFunction("Function TAGame.__AdManager_TA__GetNextImage_0x1.__AdManager_TA__GetNextImage_0x1");
+
+	U__AdManager_TA__GetNextImage_0x1_exec__AdManager_TA__GetNextImage_0x1_Params __AdManager_TA__GetNextImage_0x1_Params;
+	memset(&__AdManager_TA__GetNextImage_0x1_Params, 0, sizeof(__AdManager_TA__GetNextImage_0x1_Params));
+	__AdManager_TA__GetNextImage_0x1_Params.Tex = Tex;
+	__AdManager_TA__GetNextImage_0x1_Params.Err = Err;
+
+	this->ProcessEvent(uFn__AdManager_TA__GetNextImage_0x1, &__AdManager_TA__GetNextImage_0x1_Params, nullptr);
+};
+
+// Function TAGame.__AdManager_TA__RequestAdsWithoutArenaAds_0x1.__AdManager_TA__RequestAdsWithoutArenaAds_0x1
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// class URPC_X*                  RPC                            (CPF_Parm)
+void U__AdManager_TA__RequestAdsWithoutArenaAds_0x1::__AdManager_TA__RequestAdsWithoutArenaAds_0x1(class URPC_X* RPC)
+{
+    static UFunction* uFn__AdManager_TA__RequestAdsWithoutArenaAds_0x1 = nullptr;
+    if (!uFn__AdManager_TA__RequestAdsWithoutArenaAds_0x1)
+        uFn__AdManager_TA__RequestAdsWithoutArenaAds_0x1 = UFunction::FindFunction("Function TAGame.__AdManager_TA__RequestAdsWithoutArenaAds_0x1.__AdManager_TA__RequestAdsWithoutArenaAds_0x1");
+
+	U__AdManager_TA__RequestAdsWithoutArenaAds_0x1_exec__AdManager_TA__RequestAdsWithoutArenaAds_0x1_Params __AdManager_TA__RequestAdsWithoutArenaAds_0x1_Params;
+	memset(&__AdManager_TA__RequestAdsWithoutArenaAds_0x1_Params, 0, sizeof(__AdManager_TA__RequestAdsWithoutArenaAds_0x1_Params));
+	__AdManager_TA__RequestAdsWithoutArenaAds_0x1_Params.RPC = RPC;
+
+	this->ProcessEvent(uFn__AdManager_TA__RequestAdsWithoutArenaAds_0x1, &__AdManager_TA__RequestAdsWithoutArenaAds_0x1_Params, nullptr);
+};
+
+// Function TAGame.ProfileGameplaySave_TA.__ProfileGameplaySave_TA__GetVersionDelegates_0x1
+// [0x40040003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_Lambda)
+// Parameter Info:
+// class UObject*                 SaveObj                        (CPF_Parm)
+void UProfileGameplaySave_TA::__ProfileGameplaySave_TA__GetVersionDelegates_0x1(class UObject* SaveObj)
+{
+    static UFunction* uFn__ProfileGameplaySave_TA__GetVersionDelegates_0x1 = nullptr;
+    if (!uFn__ProfileGameplaySave_TA__GetVersionDelegates_0x1)
+        uFn__ProfileGameplaySave_TA__GetVersionDelegates_0x1 = UFunction::FindFunction("Function TAGame.ProfileGameplaySave_TA.__ProfileGameplaySave_TA__GetVersionDelegates_0x1");
+
+	UProfileGameplaySave_TA_exec__ProfileGameplaySave_TA__GetVersionDelegates_0x1_Params __ProfileGameplaySave_TA__GetVersionDelegates_0x1_Params;
+	memset(&__ProfileGameplaySave_TA__GetVersionDelegates_0x1_Params, 0, sizeof(__ProfileGameplaySave_TA__GetVersionDelegates_0x1_Params));
+	__ProfileGameplaySave_TA__GetVersionDelegates_0x1_Params.SaveObj = SaveObj;
+
+	this->ProcessEvent(uFn__ProfileGameplaySave_TA__GetVersionDelegates_0x1, &__ProfileGameplaySave_TA__GetVersionDelegates_0x1_Params, nullptr);
+};
+
+// Function TAGame.ProfileGameplaySave_TA.__bAllowTargetedNews_Marketing__ChangeNotifyFunc
+// [0x00000000] (FUNC_None)
+// Parameter Info:
+void UProfileGameplaySave_TA::__bAllowTargetedNews_Marketing__ChangeNotifyFunc()
+{
+    static UFunction* uFn__bAllowTargetedNews_Marketing__ChangeNotifyFunc = nullptr;
+    if (!uFn__bAllowTargetedNews_Marketing__ChangeNotifyFunc)
+        uFn__bAllowTargetedNews_Marketing__ChangeNotifyFunc = UFunction::FindFunction("Function TAGame.ProfileGameplaySave_TA.__bAllowTargetedNews_Marketing__ChangeNotifyFunc");
+
+	UProfileGameplaySave_TA_exec__bAllowTargetedNews_Marketing__ChangeNotifyFunc_Params __bAllowTargetedNews_Marketing__ChangeNotifyFunc_Params;
+	memset(&__bAllowTargetedNews_Marketing__ChangeNotifyFunc_Params, 0, sizeof(__bAllowTargetedNews_Marketing__ChangeNotifyFunc_Params));
+
+	this->ProcessEvent(uFn__bAllowTargetedNews_Marketing__ChangeNotifyFunc, &__bAllowTargetedNews_Marketing__ChangeNotifyFunc_Params, nullptr);
+};
+
+// Function TAGame.ProfileGameplaySave_TA.__bAllowTargetedNews_Experience__ChangeNotifyFunc
+// [0x00000000] (FUNC_None)
+// Parameter Info:
+void UProfileGameplaySave_TA::__bAllowTargetedNews_Experience__ChangeNotifyFunc()
+{
+    static UFunction* uFn__bAllowTargetedNews_Experience__ChangeNotifyFunc = nullptr;
+    if (!uFn__bAllowTargetedNews_Experience__ChangeNotifyFunc)
+        uFn__bAllowTargetedNews_Experience__ChangeNotifyFunc = UFunction::FindFunction("Function TAGame.ProfileGameplaySave_TA.__bAllowTargetedNews_Experience__ChangeNotifyFunc");
+
+	UProfileGameplaySave_TA_exec__bAllowTargetedNews_Experience__ChangeNotifyFunc_Params __bAllowTargetedNews_Experience__ChangeNotifyFunc_Params;
+	memset(&__bAllowTargetedNews_Experience__ChangeNotifyFunc_Params, 0, sizeof(__bAllowTargetedNews_Experience__ChangeNotifyFunc_Params));
+
+	this->ProcessEvent(uFn__bAllowTargetedNews_Experience__ChangeNotifyFunc, &__bAllowTargetedNews_Experience__ChangeNotifyFunc_Params, nullptr);
+};
+
+// Function TAGame.ProfileGameplaySave_TA.__bAnonymizeOpponents__ChangeNotifyFunc
+// [0x00000000] (FUNC_None)
+// Parameter Info:
+void UProfileGameplaySave_TA::__bAnonymizeOpponents__ChangeNotifyFunc()
+{
+    static UFunction* uFn__bAnonymizeOpponents__ChangeNotifyFunc = nullptr;
+    if (!uFn__bAnonymizeOpponents__ChangeNotifyFunc)
+        uFn__bAnonymizeOpponents__ChangeNotifyFunc = UFunction::FindFunction("Function TAGame.ProfileGameplaySave_TA.__bAnonymizeOpponents__ChangeNotifyFunc");
+
+	UProfileGameplaySave_TA_exec__bAnonymizeOpponents__ChangeNotifyFunc_Params __bAnonymizeOpponents__ChangeNotifyFunc_Params;
+	memset(&__bAnonymizeOpponents__ChangeNotifyFunc_Params, 0, sizeof(__bAnonymizeOpponents__ChangeNotifyFunc_Params));
+
+	this->ProcessEvent(uFn__bAnonymizeOpponents__ChangeNotifyFunc, &__bAnonymizeOpponents__ChangeNotifyFunc_Params, nullptr);
+};
+
+// Function TAGame.ProfileGameplaySave_TA.__bAnonymizeTeammates__ChangeNotifyFunc
+// [0x00000000] (FUNC_None)
+// Parameter Info:
+void UProfileGameplaySave_TA::__bAnonymizeTeammates__ChangeNotifyFunc()
+{
+    static UFunction* uFn__bAnonymizeTeammates__ChangeNotifyFunc = nullptr;
+    if (!uFn__bAnonymizeTeammates__ChangeNotifyFunc)
+        uFn__bAnonymizeTeammates__ChangeNotifyFunc = UFunction::FindFunction("Function TAGame.ProfileGameplaySave_TA.__bAnonymizeTeammates__ChangeNotifyFunc");
+
+	UProfileGameplaySave_TA_exec__bAnonymizeTeammates__ChangeNotifyFunc_Params __bAnonymizeTeammates__ChangeNotifyFunc_Params;
+	memset(&__bAnonymizeTeammates__ChangeNotifyFunc_Params, 0, sizeof(__bAnonymizeTeammates__ChangeNotifyFunc_Params));
+
+	this->ProcessEvent(uFn__bAnonymizeTeammates__ChangeNotifyFunc, &__bAnonymizeTeammates__ChangeNotifyFunc_Params, nullptr);
+};
+
+// Function TAGame.ProfileGameplaySave_TA.__bMetric__ChangeNotifyFunc
+// [0x00000000] (FUNC_None)
+// Parameter Info:
+void UProfileGameplaySave_TA::__bMetric__ChangeNotifyFunc()
+{
+    static UFunction* uFn__bMetric__ChangeNotifyFunc = nullptr;
+    if (!uFn__bMetric__ChangeNotifyFunc)
+        uFn__bMetric__ChangeNotifyFunc = UFunction::FindFunction("Function TAGame.ProfileGameplaySave_TA.__bMetric__ChangeNotifyFunc");
+
+	UProfileGameplaySave_TA_exec__bMetric__ChangeNotifyFunc_Params __bMetric__ChangeNotifyFunc_Params;
+	memset(&__bMetric__ChangeNotifyFunc_Params, 0, sizeof(__bMetric__ChangeNotifyFunc_Params));
+
+	this->ProcessEvent(uFn__bMetric__ChangeNotifyFunc, &__bMetric__ChangeNotifyFunc_Params, nullptr);
+};
+
+// Function TAGame.ProfileGameplaySave_TA.GetMetricDefaultValue
+// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+bool UProfileGameplaySave_TA::GetMetricDefaultValue()
+{
+    static UFunction* uFnGetMetricDefaultValue = nullptr;
+    if (!uFnGetMetricDefaultValue)
+        uFnGetMetricDefaultValue = UFunction::FindFunction("Function TAGame.ProfileGameplaySave_TA.GetMetricDefaultValue");
+
+	UProfileGameplaySave_TA_execGetMetricDefaultValue_Params GetMetricDefaultValue_Params;
+	memset(&GetMetricDefaultValue_Params, 0, sizeof(GetMetricDefaultValue_Params));
+
+	UProfileGameplaySave_TA::StaticClass()->ProcessEvent(uFnGetMetricDefaultValue, &GetMetricDefaultValue_Params, nullptr);
+	return GetMetricDefaultValue_Params.ReturnValue;
+};
+
+// Function TAGame.ProfileGameplaySave_TA.GetVersionDelegates
+// [0x400480002] (FUNC_Defined | FUNC_Protected | FUNC_HasOutParms)
+// Parameter Info:
+// class TArray<struct FScriptDelegate> VersionDelegates               (CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+void UProfileGameplaySave_TA::GetVersionDelegates(class TArray<struct FScriptDelegate>& VersionDelegates)
+{
+    static UFunction* uFnGetVersionDelegates = nullptr;
+    if (!uFnGetVersionDelegates)
+        uFnGetVersionDelegates = UFunction::FindFunction("Function TAGame.ProfileGameplaySave_TA.GetVersionDelegates");
+
+	UProfileGameplaySave_TA_execGetVersionDelegates_Params GetVersionDelegates_Params;
+	memset(&GetVersionDelegates_Params, 0, sizeof(GetVersionDelegates_Params));
+	memcpy_s(&GetVersionDelegates_Params.VersionDelegates, sizeof(GetVersionDelegates_Params.VersionDelegates), &VersionDelegates, sizeof(VersionDelegates));
+
+	this->ProcessEvent(uFnGetVersionDelegates, &GetVersionDelegates_Params, nullptr);
+
+	memcpy_s(&VersionDelegates, sizeof(VersionDelegates), &GetVersionDelegates_Params.VersionDelegates, sizeof(GetVersionDelegates_Params.VersionDelegates));
+};
+
+// Function TAGame.ProfileGameplaySave_TA.GetTargetedNewsPermissions
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// class TArray<class FString>    ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+class TArray<class FString> UProfileGameplaySave_TA::GetTargetedNewsPermissions()
+{
+    static UFunction* uFnGetTargetedNewsPermissions = nullptr;
+    if (!uFnGetTargetedNewsPermissions)
+        uFnGetTargetedNewsPermissions = UFunction::FindFunction("Function TAGame.ProfileGameplaySave_TA.GetTargetedNewsPermissions");
+
+	UProfileGameplaySave_TA_execGetTargetedNewsPermissions_Params GetTargetedNewsPermissions_Params;
+	memset(&GetTargetedNewsPermissions_Params, 0, sizeof(GetTargetedNewsPermissions_Params));
+
+	this->ProcessEvent(uFnGetTargetedNewsPermissions, &GetTargetedNewsPermissions_Params, nullptr);
+	return GetTargetedNewsPermissions_Params.ReturnValue;
+};
+
+// Function TAGame.ProfileGameplaySave_TA.OnCreate
+// [0x400080002] (FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+void UProfileGameplaySave_TA::OnCreate()
+{
+    static UFunction* uFnOnCreate = nullptr;
+    if (!uFnOnCreate)
+        uFnOnCreate = UFunction::FindFunction("Function TAGame.ProfileGameplaySave_TA.OnCreate");
+
+	UProfileGameplaySave_TA_execOnCreate_Params OnCreate_Params;
+	memset(&OnCreate_Params, 0, sizeof(OnCreate_Params));
+
+	this->ProcessEvent(uFnOnCreate, &OnCreate_Params, nullptr);
+};
+
+// Function TAGame.RPC_ArenaAdsGet_TA.GetAds
+// [0x00C20003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_HasOutParms | FUNC_HasDefaults)
+// Parameter Info:
+// class TArray<struct FAdInfo>   OutAds                         (CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+void URPC_ArenaAdsGet_TA::GetAds(class TArray<struct FAdInfo>& OutAds)
+{
+    static UFunction* uFnGetAds = nullptr;
+    if (!uFnGetAds)
+        uFnGetAds = UFunction::FindFunction("Function TAGame.RPC_ArenaAdsGet_TA.GetAds");
+
+	URPC_ArenaAdsGet_TA_execGetAds_Params GetAds_Params;
+	memset(&GetAds_Params, 0, sizeof(GetAds_Params));
+	memcpy_s(&GetAds_Params.OutAds, sizeof(GetAds_Params.OutAds), &OutAds, sizeof(OutAds));
+
+	this->ProcessEvent(uFnGetAds, &GetAds_Params, nullptr);
+
+	memcpy_s(&OutAds, sizeof(OutAds), &GetAds_Params.OutAds, sizeof(GetAds_Params.OutAds));
+};
+
+// Function TAGame.RPC_ArenaAdsGet_TA.LargestImageURL
+// [0x00C42003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Private | FUNC_HasOutParms | FUNC_HasDefaults)
+// Parameter Info:
+// class FString                  ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+// class TArray<struct FImageContent> Images                         (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+class FString URPC_ArenaAdsGet_TA::LargestImageURL(class TArray<struct FImageContent>& Images)
+{
+    static UFunction* uFnLargestImageURL = nullptr;
+    if (!uFnLargestImageURL)
+        uFnLargestImageURL = UFunction::FindFunction("Function TAGame.RPC_ArenaAdsGet_TA.LargestImageURL");
+
+	URPC_ArenaAdsGet_TA_execLargestImageURL_Params LargestImageURL_Params;
+	memset(&LargestImageURL_Params, 0, sizeof(LargestImageURL_Params));
+	memcpy_s(&LargestImageURL_Params.Images, sizeof(LargestImageURL_Params.Images), &Images, sizeof(Images));
+
+	URPC_ArenaAdsGet_TA::StaticClass()->ProcessEvent(uFnLargestImageURL, &LargestImageURL_Params, nullptr);
+
+	memcpy_s(&Images, sizeof(Images), &LargestImageURL_Params.Images, sizeof(LargestImageURL_Params.Images));
+	return LargestImageURL_Params.ReturnValue;
+};
+
+// Function TAGame.RPC_ArenaAdsGet_TA.IsAdSchema
+// [0x00042003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Private)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FString                  SchemaName                     (CPF_Parm | CPF_NeedCtorLink)
+bool URPC_ArenaAdsGet_TA::IsAdSchema(const class FString& SchemaName)
+{
+    static UFunction* uFnIsAdSchema = nullptr;
+    if (!uFnIsAdSchema)
+        uFnIsAdSchema = UFunction::FindFunction("Function TAGame.RPC_ArenaAdsGet_TA.IsAdSchema");
+
+	URPC_ArenaAdsGet_TA_execIsAdSchema_Params IsAdSchema_Params;
+	memset(&IsAdSchema_Params, 0, sizeof(IsAdSchema_Params));
+	memcpy_s(&IsAdSchema_Params.SchemaName, sizeof(IsAdSchema_Params.SchemaName), &SchemaName, sizeof(SchemaName));
+
+	URPC_ArenaAdsGet_TA::StaticClass()->ProcessEvent(uFnIsAdSchema, &IsAdSchema_Params, nullptr);
+	return IsAdSchema_Params.ReturnValue;
+};
+
+// Function TAGame.RPC_ArenaAdsGet_TA.SetAllowedContentTypes
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// class URPC_ArenaAdsGet_TA*     ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class TArray<class FString>    InAllowedContentTypes          (CPF_Parm | CPF_NeedCtorLink)
+class URPC_ArenaAdsGet_TA* URPC_ArenaAdsGet_TA::SetAllowedContentTypes(const class TArray<class FString>& InAllowedContentTypes)
+{
+    static UFunction* uFnSetAllowedContentTypes = nullptr;
+    if (!uFnSetAllowedContentTypes)
+        uFnSetAllowedContentTypes = UFunction::FindFunction("Function TAGame.RPC_ArenaAdsGet_TA.SetAllowedContentTypes");
+
+	URPC_ArenaAdsGet_TA_execSetAllowedContentTypes_Params SetAllowedContentTypes_Params;
+	memset(&SetAllowedContentTypes_Params, 0, sizeof(SetAllowedContentTypes_Params));
+	memcpy_s(&SetAllowedContentTypes_Params.InAllowedContentTypes, sizeof(SetAllowedContentTypes_Params.InAllowedContentTypes), &InAllowedContentTypes, sizeof(InAllowedContentTypes));
+
+	this->ProcessEvent(uFnSetAllowedContentTypes, &SetAllowedContentTypes_Params, nullptr);
+	return SetAllowedContentTypes_Params.ReturnValue;
+};
+
+// Function TAGame.RPC_ArenaAdsGet_TA.SetMapName
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// class URPC_ArenaAdsGet_TA*     ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FString                  inMapName                      (CPF_Parm | CPF_NeedCtorLink)
+class URPC_ArenaAdsGet_TA* URPC_ArenaAdsGet_TA::SetMapName(const class FString& inMapName)
+{
+    static UFunction* uFnSetMapName = nullptr;
+    if (!uFnSetMapName)
+        uFnSetMapName = UFunction::FindFunction("Function TAGame.RPC_ArenaAdsGet_TA.SetMapName");
+
+	URPC_ArenaAdsGet_TA_execSetMapName_Params SetMapName_Params;
+	memset(&SetMapName_Params, 0, sizeof(SetMapName_Params));
+	memcpy_s(&SetMapName_Params.inMapName, sizeof(SetMapName_Params.inMapName), &inMapName, sizeof(inMapName));
+
+	this->ProcessEvent(uFnSetMapName, &SetMapName_Params, nullptr);
+	return SetMapName_Params.ReturnValue;
+};
+
+// Function TAGame.__AdManager_TA__RequestArenaAds_0x1.__AdManager_TA__RequestArenaAds_0x1
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// class URPC_X*                  RPC                            (CPF_Parm)
+void U__AdManager_TA__RequestArenaAds_0x1::__AdManager_TA__RequestArenaAds_0x1(class URPC_X* RPC)
+{
+    static UFunction* uFn__AdManager_TA__RequestArenaAds_0x1 = nullptr;
+    if (!uFn__AdManager_TA__RequestArenaAds_0x1)
+        uFn__AdManager_TA__RequestArenaAds_0x1 = UFunction::FindFunction("Function TAGame.__AdManager_TA__RequestArenaAds_0x1.__AdManager_TA__RequestArenaAds_0x1");
+
+	U__AdManager_TA__RequestArenaAds_0x1_exec__AdManager_TA__RequestArenaAds_0x1_Params __AdManager_TA__RequestArenaAds_0x1_Params;
+	memset(&__AdManager_TA__RequestArenaAds_0x1_Params, 0, sizeof(__AdManager_TA__RequestArenaAds_0x1_Params));
+	__AdManager_TA__RequestArenaAds_0x1_Params.RPC = RPC;
+
+	this->ProcessEvent(uFn__AdManager_TA__RequestArenaAds_0x1, &__AdManager_TA__RequestArenaAds_0x1_Params, nullptr);
 };
 
 // Function TAGame.RumblePickups_TA.__PreviewTimeSeconds__ChangeNotifyFunc
@@ -215052,6 +218075,55 @@ void ACameraSettingsActor_TA::ReplicateChangesToServer()
 	this->ProcessEvent(uFnReplicateChangesToServer, &ReplicateChangesToServer_Params, nullptr);
 };
 
+// Function TAGame.CameraSettingsActor_TA.HasFreeLookAnchor
+// [0x00020103] (FUNC_Final | FUNC_Defined | FUNC_Simulated | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+bool ACameraSettingsActor_TA::HasFreeLookAnchor()
+{
+    static UFunction* uFnHasFreeLookAnchor = nullptr;
+    if (!uFnHasFreeLookAnchor)
+        uFnHasFreeLookAnchor = UFunction::FindFunction("Function TAGame.CameraSettingsActor_TA.HasFreeLookAnchor");
+
+	ACameraSettingsActor_TA_execHasFreeLookAnchor_Params HasFreeLookAnchor_Params;
+	memset(&HasFreeLookAnchor_Params, 0, sizeof(HasFreeLookAnchor_Params));
+
+	this->ProcessEvent(uFnHasFreeLookAnchor, &HasFreeLookAnchor_Params, nullptr);
+	return HasFreeLookAnchor_Params.ReturnValue;
+};
+
+// Function TAGame.CameraSettingsActor_TA.IsFreeLookAnchorOff
+// [0x00020103] (FUNC_Final | FUNC_Defined | FUNC_Simulated | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+bool ACameraSettingsActor_TA::IsFreeLookAnchorOff()
+{
+    static UFunction* uFnIsFreeLookAnchorOff = nullptr;
+    if (!uFnIsFreeLookAnchorOff)
+        uFnIsFreeLookAnchorOff = UFunction::FindFunction("Function TAGame.CameraSettingsActor_TA.IsFreeLookAnchorOff");
+
+	ACameraSettingsActor_TA_execIsFreeLookAnchorOff_Params IsFreeLookAnchorOff_Params;
+	memset(&IsFreeLookAnchorOff_Params, 0, sizeof(IsFreeLookAnchorOff_Params));
+
+	this->ProcessEvent(uFnIsFreeLookAnchorOff, &IsFreeLookAnchorOff_Params, nullptr);
+	return IsFreeLookAnchorOff_Params.ReturnValue;
+};
+
+// Function TAGame.CameraSettingsActor_TA.SetFreeLookAnchorOff
+// [0x00020103] (FUNC_Final | FUNC_Defined | FUNC_Simulated | FUNC_Public)
+// Parameter Info:
+void ACameraSettingsActor_TA::SetFreeLookAnchorOff()
+{
+    static UFunction* uFnSetFreeLookAnchorOff = nullptr;
+    if (!uFnSetFreeLookAnchorOff)
+        uFnSetFreeLookAnchorOff = UFunction::FindFunction("Function TAGame.CameraSettingsActor_TA.SetFreeLookAnchorOff");
+
+	ACameraSettingsActor_TA_execSetFreeLookAnchorOff_Params SetFreeLookAnchorOff_Params;
+	memset(&SetFreeLookAnchorOff_Params, 0, sizeof(SetFreeLookAnchorOff_Params));
+
+	this->ProcessEvent(uFnSetFreeLookAnchorOff, &SetFreeLookAnchorOff_Params, nullptr);
+};
+
 // Function TAGame.CameraSettingsActor_TA.ServerSetFreeLookAnchorReliable
 // [0x002200C3] (FUNC_Final | FUNC_Defined | FUNC_Net | FUNC_NetReliable | FUNC_Public | FUNC_NetServer)
 // Parameter Info:
@@ -216301,6 +219373,23 @@ void ACamera_TA::InitializeFor(class APlayerController* PC)
 	this->ProcessEvent(uFnInitializeFor, &InitializeFor_Params, nullptr);
 };
 
+// Function TAGame.Camera_TA.UpdateCamera
+// [0x400020902] (FUNC_Defined | FUNC_Simulated | FUNC_Event | FUNC_Public)
+// Parameter Info:
+// float                          DeltaTime                      (CPF_Parm)
+void ACamera_TA::eventUpdateCamera(float DeltaTime)
+{
+    static UFunction* uFnUpdateCamera = nullptr;
+    if (!uFnUpdateCamera)
+        uFnUpdateCamera = UFunction::FindFunction("Function TAGame.Camera_TA.UpdateCamera");
+
+	ACamera_TA_eventUpdateCamera_Params UpdateCamera_Params;
+	memset(&UpdateCamera_Params, 0, sizeof(UpdateCamera_Params));
+	memcpy_s(&UpdateCamera_Params.DeltaTime, sizeof(UpdateCamera_Params.DeltaTime), &DeltaTime, sizeof(DeltaTime));
+
+	this->ProcessEvent(uFnUpdateCamera, &UpdateCamera_Params, nullptr);
+};
+
 // Function TAGame.Camera_TA.EventCameraTargetChanged
 // [0x00120001] (FUNC_Final | FUNC_Public | FUNC_Delegate)
 // Parameter Info:
@@ -216636,9 +219725,10 @@ bool UCameraState_Replay_TA::IsDisabled(const class FName& CameraMode, const cla
 };
 
 // Function TAGame.CameraState_TA.TurnOffFreeLook
-// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// [0x00024003] (FUNC_Final | FUNC_Defined | FUNC_HasOptionalParms | FUNC_Public)
 // Parameter Info:
-void UCameraState_TA::TurnOffFreeLook()
+// uint32_t                       bRecentering                   (CPF_OptionalParm | CPF_Parm)
+void UCameraState_TA::TurnOffFreeLook(bool bRecentering)
 {
     static UFunction* uFnTurnOffFreeLook = nullptr;
     if (!uFnTurnOffFreeLook)
@@ -216646,6 +219736,7 @@ void UCameraState_TA::TurnOffFreeLook()
 
 	UCameraState_TA_execTurnOffFreeLook_Params TurnOffFreeLook_Params;
 	memset(&TurnOffFreeLook_Params, 0, sizeof(TurnOffFreeLook_Params));
+	TurnOffFreeLook_Params.bRecentering = bRecentering;
 
 	this->ProcessEvent(uFnTurnOffFreeLook, &TurnOffFreeLook_Params, nullptr);
 };
@@ -216749,6 +219840,23 @@ void UCameraState_TA::UpdateFreeLook(float DeltaTime)
 	this->ProcessEvent(uFnUpdateFreeLook, &UpdateFreeLook_Params, nullptr);
 };
 
+// Function TAGame.CameraState_TA.ShouldEngageFreeLook
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+bool UCameraState_TA::ShouldEngageFreeLook()
+{
+    static UFunction* uFnShouldEngageFreeLook = nullptr;
+    if (!uFnShouldEngageFreeLook)
+        uFnShouldEngageFreeLook = UFunction::FindFunction("Function TAGame.CameraState_TA.ShouldEngageFreeLook");
+
+	UCameraState_TA_execShouldEngageFreeLook_Params ShouldEngageFreeLook_Params;
+	memset(&ShouldEngageFreeLook_Params, 0, sizeof(ShouldEngageFreeLook_Params));
+
+	this->ProcessEvent(uFnShouldEngageFreeLook, &ShouldEngageFreeLook_Params, nullptr);
+	return ShouldEngageFreeLook_Params.ReturnValue;
+};
+
 // Function TAGame.CameraState_TA.IsFreeLookAllowed
 // [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
 // Parameter Info:
@@ -216766,21 +219874,38 @@ bool UCameraState_TA::IsFreeLookAllowed()
 	return IsFreeLookAllowed_Params.ReturnValue;
 };
 
-// Function TAGame.CameraState_TA.IsFreeLookPossible
-// [0x00080002] (FUNC_Defined | FUNC_Protected)
+// Function TAGame.CameraState_TA.IsFreeLookEnabled
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
 // Parameter Info:
 // bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-bool UCameraState_TA::IsFreeLookPossible()
+bool UCameraState_TA::IsFreeLookEnabled()
 {
-    static UFunction* uFnIsFreeLookPossible = nullptr;
-    if (!uFnIsFreeLookPossible)
-        uFnIsFreeLookPossible = UFunction::FindFunction("Function TAGame.CameraState_TA.IsFreeLookPossible");
+    static UFunction* uFnIsFreeLookEnabled = nullptr;
+    if (!uFnIsFreeLookEnabled)
+        uFnIsFreeLookEnabled = UFunction::FindFunction("Function TAGame.CameraState_TA.IsFreeLookEnabled");
 
-	UCameraState_TA_execIsFreeLookPossible_Params IsFreeLookPossible_Params;
-	memset(&IsFreeLookPossible_Params, 0, sizeof(IsFreeLookPossible_Params));
+	UCameraState_TA_execIsFreeLookEnabled_Params IsFreeLookEnabled_Params;
+	memset(&IsFreeLookEnabled_Params, 0, sizeof(IsFreeLookEnabled_Params));
 
-	this->ProcessEvent(uFnIsFreeLookPossible, &IsFreeLookPossible_Params, nullptr);
-	return IsFreeLookPossible_Params.ReturnValue;
+	this->ProcessEvent(uFnIsFreeLookEnabled, &IsFreeLookEnabled_Params, nullptr);
+	return IsFreeLookEnabled_Params.ReturnValue;
+};
+
+// Function TAGame.CameraState_TA.IsUsingRearCamera
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+bool UCameraState_TA::IsUsingRearCamera()
+{
+    static UFunction* uFnIsUsingRearCamera = nullptr;
+    if (!uFnIsUsingRearCamera)
+        uFnIsUsingRearCamera = UFunction::FindFunction("Function TAGame.CameraState_TA.IsUsingRearCamera");
+
+	UCameraState_TA_execIsUsingRearCamera_Params IsUsingRearCamera_Params;
+	memset(&IsUsingRearCamera_Params, 0, sizeof(IsUsingRearCamera_Params));
+
+	this->ProcessEvent(uFnIsUsingRearCamera, &IsUsingRearCamera_Params, nullptr);
+	return IsUsingRearCamera_Params.ReturnValue;
 };
 
 // Function TAGame.CameraState_TA.NormalizeFreeLookAxisForRemote
@@ -216790,9 +219915,8 @@ bool UCameraState_TA::IsFreeLookPossible()
 // float                          Raw                            (CPF_Parm)
 // uint32_t                       bDigital                       (CPF_Parm)
 // uint32_t                       bMouseAndKb                    (CPF_Parm)
-// float                          Deadzone                       (CPF_Parm)
 // float                          DeltaTime                      (CPF_Parm)
-float UCameraState_TA::NormalizeFreeLookAxisForRemote(float Raw, bool bDigital, bool bMouseAndKb, float Deadzone, float DeltaTime)
+float UCameraState_TA::NormalizeFreeLookAxisForRemote(float Raw, bool bDigital, bool bMouseAndKb, float DeltaTime)
 {
     static UFunction* uFnNormalizeFreeLookAxisForRemote = nullptr;
     if (!uFnNormalizeFreeLookAxisForRemote)
@@ -216803,32 +219927,10 @@ float UCameraState_TA::NormalizeFreeLookAxisForRemote(float Raw, bool bDigital, 
 	memcpy_s(&NormalizeFreeLookAxisForRemote_Params.Raw, sizeof(NormalizeFreeLookAxisForRemote_Params.Raw), &Raw, sizeof(Raw));
 	NormalizeFreeLookAxisForRemote_Params.bDigital = bDigital;
 	NormalizeFreeLookAxisForRemote_Params.bMouseAndKb = bMouseAndKb;
-	memcpy_s(&NormalizeFreeLookAxisForRemote_Params.Deadzone, sizeof(NormalizeFreeLookAxisForRemote_Params.Deadzone), &Deadzone, sizeof(Deadzone));
 	memcpy_s(&NormalizeFreeLookAxisForRemote_Params.DeltaTime, sizeof(NormalizeFreeLookAxisForRemote_Params.DeltaTime), &DeltaTime, sizeof(DeltaTime));
 
 	UCameraState_TA::StaticClass()->ProcessEvent(uFnNormalizeFreeLookAxisForRemote, &NormalizeFreeLookAxisForRemote_Params, nullptr);
 	return NormalizeFreeLookAxisForRemote_Params.ReturnValue;
-};
-
-// Function TAGame.CameraState_TA.ApplyControllerDeadzone
-// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
-// Parameter Info:
-// float                          ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-// float                          Raw                            (CPF_Parm)
-// float                          Deadzone                       (CPF_Parm)
-float UCameraState_TA::ApplyControllerDeadzone(float Raw, float Deadzone)
-{
-    static UFunction* uFnApplyControllerDeadzone = nullptr;
-    if (!uFnApplyControllerDeadzone)
-        uFnApplyControllerDeadzone = UFunction::FindFunction("Function TAGame.CameraState_TA.ApplyControllerDeadzone");
-
-	UCameraState_TA_execApplyControllerDeadzone_Params ApplyControllerDeadzone_Params;
-	memset(&ApplyControllerDeadzone_Params, 0, sizeof(ApplyControllerDeadzone_Params));
-	memcpy_s(&ApplyControllerDeadzone_Params.Raw, sizeof(ApplyControllerDeadzone_Params.Raw), &Raw, sizeof(Raw));
-	memcpy_s(&ApplyControllerDeadzone_Params.Deadzone, sizeof(ApplyControllerDeadzone_Params.Deadzone), &Deadzone, sizeof(Deadzone));
-
-	UCameraState_TA::StaticClass()->ProcessEvent(uFnApplyControllerDeadzone, &ApplyControllerDeadzone_Params, nullptr);
-	return ApplyControllerDeadzone_Params.ReturnValue;
 };
 
 // Function TAGame.CameraState_TA.GetDigitalToControllerScale
@@ -223811,7 +226913,7 @@ void UCameraState_Car_TA::UpdateValidPOV(float DeltaTime, struct FCameraOrientat
 };
 
 // Function TAGame.CameraState_Car_TA.UpdatePOV
-// [0x400420002] (FUNC_Defined | FUNC_Public | FUNC_HasOutParms)
+// [0x400C20002] (FUNC_Defined | FUNC_Public | FUNC_HasOutParms | FUNC_HasDefaults)
 // Parameter Info:
 // float                          DeltaTime                      (CPF_Parm)
 // struct FCameraOrientation      OutPOV                         (CPF_Parm | CPF_OutParm)
@@ -223923,6 +227025,25 @@ void UCameraState_Car_TA::HandleCarRefUpdated()
 	memset(&HandleCarRefUpdated_Params, 0, sizeof(HandleCarRefUpdated_Params));
 
 	this->ProcessEvent(uFnHandleCarRefUpdated, &HandleCarRefUpdated_Params, nullptr);
+};
+
+// Function TAGame.CameraState_Car_TA.ShouldRecenterOnBallCamExit
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class UCameraState_LookAtBall_TA* PrevLookAtBall                 (CPF_Parm)
+bool UCameraState_Car_TA::ShouldRecenterOnBallCamExit(class UCameraState_LookAtBall_TA* PrevLookAtBall)
+{
+    static UFunction* uFnShouldRecenterOnBallCamExit = nullptr;
+    if (!uFnShouldRecenterOnBallCamExit)
+        uFnShouldRecenterOnBallCamExit = UFunction::FindFunction("Function TAGame.CameraState_Car_TA.ShouldRecenterOnBallCamExit");
+
+	UCameraState_Car_TA_execShouldRecenterOnBallCamExit_Params ShouldRecenterOnBallCamExit_Params;
+	memset(&ShouldRecenterOnBallCamExit_Params, 0, sizeof(ShouldRecenterOnBallCamExit_Params));
+	ShouldRecenterOnBallCamExit_Params.PrevLookAtBall = PrevLookAtBall;
+
+	this->ProcessEvent(uFnShouldRecenterOnBallCamExit, &ShouldRecenterOnBallCamExit_Params, nullptr);
+	return ShouldRecenterOnBallCamExit_Params.ReturnValue;
 };
 
 // Function TAGame.CameraState_Car_TA.BeginCameraState
@@ -228246,7 +231367,8 @@ void UPremiumGaragePreviewSet_TA::SetPreviewSlotIndex(int32_t SlotIndex)
 // struct FProductInstanceID      OnlineID                       (CPF_OptionalParm | CPF_Parm)
 // int32_t                        TeamIdx                        (CPF_OptionalParm | CPF_Parm)
 // uint32_t                       bUsePrimaryBaseLoadout         (CPF_OptionalParm | CPF_Parm)
-void UPremiumGaragePreviewSet_TA::SetPreviewProduct(int32_t SlotIdx, int32_t ProductID, const struct FProductInstanceID& OnlineID, int32_t TeamIdx, bool bUsePrimaryBaseLoadout)
+// struct FKeyedCarColorOverrides ESportColorOverrides           (CPF_OptionalParm | CPF_Parm)
+void UPremiumGaragePreviewSet_TA::SetPreviewProduct(int32_t SlotIdx, int32_t ProductID, const struct FProductInstanceID& OnlineID, int32_t TeamIdx, bool bUsePrimaryBaseLoadout, const struct FKeyedCarColorOverrides& ESportColorOverrides)
 {
     static UFunction* uFnSetPreviewProduct = nullptr;
     if (!uFnSetPreviewProduct)
@@ -228259,6 +231381,7 @@ void UPremiumGaragePreviewSet_TA::SetPreviewProduct(int32_t SlotIdx, int32_t Pro
 	memcpy_s(&SetPreviewProduct_Params.OnlineID, sizeof(SetPreviewProduct_Params.OnlineID), &OnlineID, sizeof(OnlineID));
 	memcpy_s(&SetPreviewProduct_Params.TeamIdx, sizeof(SetPreviewProduct_Params.TeamIdx), &TeamIdx, sizeof(TeamIdx));
 	SetPreviewProduct_Params.bUsePrimaryBaseLoadout = bUsePrimaryBaseLoadout;
+	memcpy_s(&SetPreviewProduct_Params.ESportColorOverrides, sizeof(SetPreviewProduct_Params.ESportColorOverrides), &ESportColorOverrides, sizeof(ESportColorOverrides));
 
 	this->ProcessEvent(uFnSetPreviewProduct, &SetPreviewProduct_Params, nullptr);
 };
@@ -231255,6 +234378,23 @@ void UTeamColorPreferences_TA::EventPropertyChangeFunc()
 	memset(&EventPropertyChangeFunc_Params, 0, sizeof(EventPropertyChangeFunc_Params));
 
 	this->ProcessEvent(uFnEventPropertyChangeFunc, &EventPropertyChangeFunc_Params, nullptr);
+};
+
+// Function TAGame.TeamColorPreferences_TA.IsPlaylistForcingDefaultColors
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+bool UTeamColorPreferences_TA::IsPlaylistForcingDefaultColors()
+{
+    static UFunction* uFnIsPlaylistForcingDefaultColors = nullptr;
+    if (!uFnIsPlaylistForcingDefaultColors)
+        uFnIsPlaylistForcingDefaultColors = UFunction::FindFunction("Function TAGame.TeamColorPreferences_TA.IsPlaylistForcingDefaultColors");
+
+	UTeamColorPreferences_TA_execIsPlaylistForcingDefaultColors_Params IsPlaylistForcingDefaultColors_Params;
+	memset(&IsPlaylistForcingDefaultColors_Params, 0, sizeof(IsPlaylistForcingDefaultColors_Params));
+
+	this->ProcessEvent(uFnIsPlaylistForcingDefaultColors, &IsPlaylistForcingDefaultColors_Params, nullptr);
+	return IsPlaylistForcingDefaultColors_Params.ReturnValue;
 };
 
 // Function TAGame.TeamColorPreferences_TA.AllowCustomTeamColors
@@ -234298,38 +237438,38 @@ int32_t UChallengeDefaultManager_TA::__ChallengeDefaultManager_TA__ProcessChalle
 	return __ChallengeDefaultManager_TA__ProcessChallengesPushedNotifications_0x1_Params.ReturnValue;
 };
 
-// Function TAGame.ChallengeDefaultManager_TA.__ChallengeDefaultManager_TA__AddDefaultChallenges_0x1
+// Function TAGame.ChallengeDefaultManager_TA.__ChallengeDefaultManager_TA__SetFolders_0x2
 // [0x40040003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_Lambda)
 // Parameter Info:
 // class UChallengeFolder_TA*     F                              (CPF_Parm)
-void UChallengeDefaultManager_TA::__ChallengeDefaultManager_TA__AddDefaultChallenges_0x1(class UChallengeFolder_TA* F)
+void UChallengeDefaultManager_TA::__ChallengeDefaultManager_TA__SetFolders_0x2(class UChallengeFolder_TA* F)
 {
-    static UFunction* uFn__ChallengeDefaultManager_TA__AddDefaultChallenges_0x1 = nullptr;
-    if (!uFn__ChallengeDefaultManager_TA__AddDefaultChallenges_0x1)
-        uFn__ChallengeDefaultManager_TA__AddDefaultChallenges_0x1 = UFunction::FindFunction("Function TAGame.ChallengeDefaultManager_TA.__ChallengeDefaultManager_TA__AddDefaultChallenges_0x1");
+    static UFunction* uFn__ChallengeDefaultManager_TA__SetFolders_0x2 = nullptr;
+    if (!uFn__ChallengeDefaultManager_TA__SetFolders_0x2)
+        uFn__ChallengeDefaultManager_TA__SetFolders_0x2 = UFunction::FindFunction("Function TAGame.ChallengeDefaultManager_TA.__ChallengeDefaultManager_TA__SetFolders_0x2");
 
-	UChallengeDefaultManager_TA_exec__ChallengeDefaultManager_TA__AddDefaultChallenges_0x1_Params __ChallengeDefaultManager_TA__AddDefaultChallenges_0x1_Params;
-	memset(&__ChallengeDefaultManager_TA__AddDefaultChallenges_0x1_Params, 0, sizeof(__ChallengeDefaultManager_TA__AddDefaultChallenges_0x1_Params));
-	__ChallengeDefaultManager_TA__AddDefaultChallenges_0x1_Params.F = F;
+	UChallengeDefaultManager_TA_exec__ChallengeDefaultManager_TA__SetFolders_0x2_Params __ChallengeDefaultManager_TA__SetFolders_0x2_Params;
+	memset(&__ChallengeDefaultManager_TA__SetFolders_0x2_Params, 0, sizeof(__ChallengeDefaultManager_TA__SetFolders_0x2_Params));
+	__ChallengeDefaultManager_TA__SetFolders_0x2_Params.F = F;
 
-	this->ProcessEvent(uFn__ChallengeDefaultManager_TA__AddDefaultChallenges_0x1, &__ChallengeDefaultManager_TA__AddDefaultChallenges_0x1_Params, nullptr);
+	this->ProcessEvent(uFn__ChallengeDefaultManager_TA__SetFolders_0x2, &__ChallengeDefaultManager_TA__SetFolders_0x2_Params, nullptr);
 };
 
-// Function TAGame.ChallengeDefaultManager_TA.__ChallengeDefaultManager_TA__Cheat_SetFolders_0x1
+// Function TAGame.ChallengeDefaultManager_TA.__ChallengeDefaultManager_TA__SetFolders_0x1
 // [0x40040003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_Lambda)
 // Parameter Info:
 // class UChallengeFolder_TA*     F                              (CPF_Parm)
-void UChallengeDefaultManager_TA::__ChallengeDefaultManager_TA__Cheat_SetFolders_0x1(class UChallengeFolder_TA* F)
+void UChallengeDefaultManager_TA::__ChallengeDefaultManager_TA__SetFolders_0x1(class UChallengeFolder_TA* F)
 {
-    static UFunction* uFn__ChallengeDefaultManager_TA__Cheat_SetFolders_0x1 = nullptr;
-    if (!uFn__ChallengeDefaultManager_TA__Cheat_SetFolders_0x1)
-        uFn__ChallengeDefaultManager_TA__Cheat_SetFolders_0x1 = UFunction::FindFunction("Function TAGame.ChallengeDefaultManager_TA.__ChallengeDefaultManager_TA__Cheat_SetFolders_0x1");
+    static UFunction* uFn__ChallengeDefaultManager_TA__SetFolders_0x1 = nullptr;
+    if (!uFn__ChallengeDefaultManager_TA__SetFolders_0x1)
+        uFn__ChallengeDefaultManager_TA__SetFolders_0x1 = UFunction::FindFunction("Function TAGame.ChallengeDefaultManager_TA.__ChallengeDefaultManager_TA__SetFolders_0x1");
 
-	UChallengeDefaultManager_TA_exec__ChallengeDefaultManager_TA__Cheat_SetFolders_0x1_Params __ChallengeDefaultManager_TA__Cheat_SetFolders_0x1_Params;
-	memset(&__ChallengeDefaultManager_TA__Cheat_SetFolders_0x1_Params, 0, sizeof(__ChallengeDefaultManager_TA__Cheat_SetFolders_0x1_Params));
-	__ChallengeDefaultManager_TA__Cheat_SetFolders_0x1_Params.F = F;
+	UChallengeDefaultManager_TA_exec__ChallengeDefaultManager_TA__SetFolders_0x1_Params __ChallengeDefaultManager_TA__SetFolders_0x1_Params;
+	memset(&__ChallengeDefaultManager_TA__SetFolders_0x1_Params, 0, sizeof(__ChallengeDefaultManager_TA__SetFolders_0x1_Params));
+	__ChallengeDefaultManager_TA__SetFolders_0x1_Params.F = F;
 
-	this->ProcessEvent(uFn__ChallengeDefaultManager_TA__Cheat_SetFolders_0x1, &__ChallengeDefaultManager_TA__Cheat_SetFolders_0x1_Params, nullptr);
+	this->ProcessEvent(uFn__ChallengeDefaultManager_TA__SetFolders_0x1, &__ChallengeDefaultManager_TA__SetFolders_0x1_Params, nullptr);
 };
 
 // Function TAGame.ChallengeDefaultManager_TA.Cheat_AddFolder
@@ -234366,6 +237506,25 @@ void UChallengeDefaultManager_TA::Cheat_SetFolders(class TArray<class UChallenge
 	this->ProcessEvent(uFnCheat_SetFolders, &Cheat_SetFolders_Params, nullptr);
 
 	memcpy_s(&InFolders, sizeof(InFolders), &Cheat_SetFolders_Params.InFolders, sizeof(Cheat_SetFolders_Params.InFolders));
+};
+
+// Function TAGame.ChallengeDefaultManager_TA.SetFolders
+// [0x00440003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_HasOutParms)
+// Parameter Info:
+// class TArray<class UChallengeFolder_TA*> InFolders                      (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+void UChallengeDefaultManager_TA::SetFolders(class TArray<class UChallengeFolder_TA*>& InFolders)
+{
+    static UFunction* uFnSetFolders = nullptr;
+    if (!uFnSetFolders)
+        uFnSetFolders = UFunction::FindFunction("Function TAGame.ChallengeDefaultManager_TA.SetFolders");
+
+	UChallengeDefaultManager_TA_execSetFolders_Params SetFolders_Params;
+	memset(&SetFolders_Params, 0, sizeof(SetFolders_Params));
+	memcpy_s(&SetFolders_Params.InFolders, sizeof(SetFolders_Params.InFolders), &InFolders, sizeof(InFolders));
+
+	this->ProcessEvent(uFnSetFolders, &SetFolders_Params, nullptr);
+
+	memcpy_s(&InFolders, sizeof(InFolders), &SetFolders_Params.InFolders, sizeof(SetFolders_Params.InFolders));
 };
 
 // Function TAGame.ChallengeDefaultManager_TA.GetSubFolders
@@ -236510,6 +239669,25 @@ bool AGameEvent_Tutorial_Basic_TA::GetSpawnOrientation(class AController* ForPla
 	memcpy_s(&out_Location, sizeof(out_Location), &GetSpawnOrientation_Params.out_Location, sizeof(GetSpawnOrientation_Params.out_Location));
 	memcpy_s(&out_Rotation, sizeof(out_Rotation), &GetSpawnOrientation_Params.out_Rotation, sizeof(GetSpawnOrientation_Params.out_Rotation));
 	return GetSpawnOrientation_Params.ReturnValue;
+};
+
+// Function TAGame.RPC_Challenge_TrainingComplete_TA.SetFromAerialTargets
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// class URPC_Challenge_TrainingComplete_TA* ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// int32_t                        BestStreak                     (CPF_Parm)
+class URPC_Challenge_TrainingComplete_TA* URPC_Challenge_TrainingComplete_TA::SetFromAerialTargets(int32_t BestStreak)
+{
+    static UFunction* uFnSetFromAerialTargets = nullptr;
+    if (!uFnSetFromAerialTargets)
+        uFnSetFromAerialTargets = UFunction::FindFunction("Function TAGame.RPC_Challenge_TrainingComplete_TA.SetFromAerialTargets");
+
+	URPC_Challenge_TrainingComplete_TA_execSetFromAerialTargets_Params SetFromAerialTargets_Params;
+	memset(&SetFromAerialTargets_Params, 0, sizeof(SetFromAerialTargets_Params));
+	memcpy_s(&SetFromAerialTargets_Params.BestStreak, sizeof(SetFromAerialTargets_Params.BestStreak), &BestStreak, sizeof(BestStreak));
+
+	this->ProcessEvent(uFnSetFromAerialTargets, &SetFromAerialTargets_Params, nullptr);
+	return SetFromAerialTargets_Params.ReturnValue;
 };
 
 // Function TAGame.RPC_Challenge_TrainingComplete_TA.SetFromCustomTrainingData
@@ -241375,80 +244553,6 @@ void UEOSPermissions_TA::__EOSPermissions_TA__UpdateSaveObjectReferences_0x1(cla
 	this->ProcessEvent(uFn__EOSPermissions_TA__UpdateSaveObjectReferences_0x1, &__EOSPermissions_TA__UpdateSaveObjectReferences_0x1_Params, nullptr);
 };
 
-// Function TAGame.EOSPermissions_TA.__EOSPermissions_TA__RequestEOSPermissions_0x1
-// [0x40040003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_Lambda)
-// Parameter Info:
-// uint32_t                       bSuccess                       (CPF_Parm)
-// class FString                  EpicAuthTicket                 (CPF_Parm | CPF_NeedCtorLink)
-void UEOSPermissions_TA::__EOSPermissions_TA__RequestEOSPermissions_0x1(bool bSuccess, const class FString& EpicAuthTicket)
-{
-    static UFunction* uFn__EOSPermissions_TA__RequestEOSPermissions_0x1 = nullptr;
-    if (!uFn__EOSPermissions_TA__RequestEOSPermissions_0x1)
-        uFn__EOSPermissions_TA__RequestEOSPermissions_0x1 = UFunction::FindFunction("Function TAGame.EOSPermissions_TA.__EOSPermissions_TA__RequestEOSPermissions_0x1");
-
-	UEOSPermissions_TA_exec__EOSPermissions_TA__RequestEOSPermissions_0x1_Params __EOSPermissions_TA__RequestEOSPermissions_0x1_Params;
-	memset(&__EOSPermissions_TA__RequestEOSPermissions_0x1_Params, 0, sizeof(__EOSPermissions_TA__RequestEOSPermissions_0x1_Params));
-	__EOSPermissions_TA__RequestEOSPermissions_0x1_Params.bSuccess = bSuccess;
-	memcpy_s(&__EOSPermissions_TA__RequestEOSPermissions_0x1_Params.EpicAuthTicket, sizeof(__EOSPermissions_TA__RequestEOSPermissions_0x1_Params.EpicAuthTicket), &EpicAuthTicket, sizeof(EpicAuthTicket));
-
-	this->ProcessEvent(uFn__EOSPermissions_TA__RequestEOSPermissions_0x1, &__EOSPermissions_TA__RequestEOSPermissions_0x1_Params, nullptr);
-};
-
-// Function TAGame.EOSPermissions_TA.__EOSPermissions_TA__RequestEOSPermissions_0x2
-// [0x40040003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_Lambda)
-// Parameter Info:
-// class UWebRequest_X*           Response                       (CPF_Parm)
-void UEOSPermissions_TA::__EOSPermissions_TA__RequestEOSPermissions_0x2(class UWebRequest_X* Response)
-{
-    static UFunction* uFn__EOSPermissions_TA__RequestEOSPermissions_0x2 = nullptr;
-    if (!uFn__EOSPermissions_TA__RequestEOSPermissions_0x2)
-        uFn__EOSPermissions_TA__RequestEOSPermissions_0x2 = UFunction::FindFunction("Function TAGame.EOSPermissions_TA.__EOSPermissions_TA__RequestEOSPermissions_0x2");
-
-	UEOSPermissions_TA_exec__EOSPermissions_TA__RequestEOSPermissions_0x2_Params __EOSPermissions_TA__RequestEOSPermissions_0x2_Params;
-	memset(&__EOSPermissions_TA__RequestEOSPermissions_0x2_Params, 0, sizeof(__EOSPermissions_TA__RequestEOSPermissions_0x2_Params));
-	__EOSPermissions_TA__RequestEOSPermissions_0x2_Params.Response = Response;
-
-	this->ProcessEvent(uFn__EOSPermissions_TA__RequestEOSPermissions_0x2, &__EOSPermissions_TA__RequestEOSPermissions_0x2_Params, nullptr);
-};
-
-// Function TAGame.EOSPermissions_TA.__EOSPermissions_TA__UpdatePlayerPermissions_0xc
-// [0x40040003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_Lambda)
-// Parameter Info:
-// class FString                  ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
-// class FString                  S                              (CPF_Parm | CPF_NeedCtorLink)
-class FString UEOSPermissions_TA::__EOSPermissions_TA__UpdatePlayerPermissions_0xc(const class FString& S)
-{
-    static UFunction* uFn__EOSPermissions_TA__UpdatePlayerPermissions_0xc = nullptr;
-    if (!uFn__EOSPermissions_TA__UpdatePlayerPermissions_0xc)
-        uFn__EOSPermissions_TA__UpdatePlayerPermissions_0xc = UFunction::FindFunction("Function TAGame.EOSPermissions_TA.__EOSPermissions_TA__UpdatePlayerPermissions_0xc");
-
-	UEOSPermissions_TA_exec__EOSPermissions_TA__UpdatePlayerPermissions_0xc_Params __EOSPermissions_TA__UpdatePlayerPermissions_0xc_Params;
-	memset(&__EOSPermissions_TA__UpdatePlayerPermissions_0xc_Params, 0, sizeof(__EOSPermissions_TA__UpdatePlayerPermissions_0xc_Params));
-	memcpy_s(&__EOSPermissions_TA__UpdatePlayerPermissions_0xc_Params.S, sizeof(__EOSPermissions_TA__UpdatePlayerPermissions_0xc_Params.S), &S, sizeof(S));
-
-	this->ProcessEvent(uFn__EOSPermissions_TA__UpdatePlayerPermissions_0xc, &__EOSPermissions_TA__UpdatePlayerPermissions_0xc_Params, nullptr);
-	return __EOSPermissions_TA__UpdatePlayerPermissions_0xc_Params.ReturnValue;
-};
-
-// Function TAGame.EOSPermissions_TA.__EOSPermissions_TA__UpdatePlayerPermissions_0xb
-// [0x40040003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_Lambda)
-// Parameter Info:
-// class FString                  ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
-// class FString                  S                              (CPF_Parm | CPF_NeedCtorLink)
-class FString UEOSPermissions_TA::__EOSPermissions_TA__UpdatePlayerPermissions_0xb(const class FString& S)
-{
-    static UFunction* uFn__EOSPermissions_TA__UpdatePlayerPermissions_0xb = nullptr;
-    if (!uFn__EOSPermissions_TA__UpdatePlayerPermissions_0xb)
-        uFn__EOSPermissions_TA__UpdatePlayerPermissions_0xb = UFunction::FindFunction("Function TAGame.EOSPermissions_TA.__EOSPermissions_TA__UpdatePlayerPermissions_0xb");
-
-	UEOSPermissions_TA_exec__EOSPermissions_TA__UpdatePlayerPermissions_0xb_Params __EOSPermissions_TA__UpdatePlayerPermissions_0xb_Params;
-	memset(&__EOSPermissions_TA__UpdatePlayerPermissions_0xb_Params, 0, sizeof(__EOSPermissions_TA__UpdatePlayerPermissions_0xb_Params));
-	memcpy_s(&__EOSPermissions_TA__UpdatePlayerPermissions_0xb_Params.S, sizeof(__EOSPermissions_TA__UpdatePlayerPermissions_0xb_Params.S), &S, sizeof(S));
-
-	this->ProcessEvent(uFn__EOSPermissions_TA__UpdatePlayerPermissions_0xb, &__EOSPermissions_TA__UpdatePlayerPermissions_0xb_Params, nullptr);
-	return __EOSPermissions_TA__UpdatePlayerPermissions_0xb_Params.ReturnValue;
-};
-
 // Function TAGame.EOSPermissions_TA.__EOSPermissions_TA__UpdatePlayerPermissions_0xa
 // [0x40040003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_Lambda)
 // Parameter Info:
@@ -241637,6 +244741,44 @@ class FString UEOSPermissions_TA::__EOSPermissions_TA__UpdatePlayerPermissions_0
 
 	this->ProcessEvent(uFn__EOSPermissions_TA__UpdatePlayerPermissions_0x1, &__EOSPermissions_TA__UpdatePlayerPermissions_0x1_Params, nullptr);
 	return __EOSPermissions_TA__UpdatePlayerPermissions_0x1_Params.ReturnValue;
+};
+
+// Function TAGame.EOSPermissions_TA.__EOSPermissions_TA__UpdatePolicyChatPermissions_0x2
+// [0x40040003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_Lambda)
+// Parameter Info:
+// class FString                  ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+// class FString                  S                              (CPF_Parm | CPF_NeedCtorLink)
+class FString UEOSPermissions_TA::__EOSPermissions_TA__UpdatePolicyChatPermissions_0x2(const class FString& S)
+{
+    static UFunction* uFn__EOSPermissions_TA__UpdatePolicyChatPermissions_0x2 = nullptr;
+    if (!uFn__EOSPermissions_TA__UpdatePolicyChatPermissions_0x2)
+        uFn__EOSPermissions_TA__UpdatePolicyChatPermissions_0x2 = UFunction::FindFunction("Function TAGame.EOSPermissions_TA.__EOSPermissions_TA__UpdatePolicyChatPermissions_0x2");
+
+	UEOSPermissions_TA_exec__EOSPermissions_TA__UpdatePolicyChatPermissions_0x2_Params __EOSPermissions_TA__UpdatePolicyChatPermissions_0x2_Params;
+	memset(&__EOSPermissions_TA__UpdatePolicyChatPermissions_0x2_Params, 0, sizeof(__EOSPermissions_TA__UpdatePolicyChatPermissions_0x2_Params));
+	memcpy_s(&__EOSPermissions_TA__UpdatePolicyChatPermissions_0x2_Params.S, sizeof(__EOSPermissions_TA__UpdatePolicyChatPermissions_0x2_Params.S), &S, sizeof(S));
+
+	this->ProcessEvent(uFn__EOSPermissions_TA__UpdatePolicyChatPermissions_0x2, &__EOSPermissions_TA__UpdatePolicyChatPermissions_0x2_Params, nullptr);
+	return __EOSPermissions_TA__UpdatePolicyChatPermissions_0x2_Params.ReturnValue;
+};
+
+// Function TAGame.EOSPermissions_TA.__EOSPermissions_TA__UpdatePolicyChatPermissions_0x1
+// [0x40040003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_Lambda)
+// Parameter Info:
+// class FString                  ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+// class FString                  S                              (CPF_Parm | CPF_NeedCtorLink)
+class FString UEOSPermissions_TA::__EOSPermissions_TA__UpdatePolicyChatPermissions_0x1(const class FString& S)
+{
+    static UFunction* uFn__EOSPermissions_TA__UpdatePolicyChatPermissions_0x1 = nullptr;
+    if (!uFn__EOSPermissions_TA__UpdatePolicyChatPermissions_0x1)
+        uFn__EOSPermissions_TA__UpdatePolicyChatPermissions_0x1 = UFunction::FindFunction("Function TAGame.EOSPermissions_TA.__EOSPermissions_TA__UpdatePolicyChatPermissions_0x1");
+
+	UEOSPermissions_TA_exec__EOSPermissions_TA__UpdatePolicyChatPermissions_0x1_Params __EOSPermissions_TA__UpdatePolicyChatPermissions_0x1_Params;
+	memset(&__EOSPermissions_TA__UpdatePolicyChatPermissions_0x1_Params, 0, sizeof(__EOSPermissions_TA__UpdatePolicyChatPermissions_0x1_Params));
+	memcpy_s(&__EOSPermissions_TA__UpdatePolicyChatPermissions_0x1_Params.S, sizeof(__EOSPermissions_TA__UpdatePolicyChatPermissions_0x1_Params.S), &S, sizeof(S));
+
+	this->ProcessEvent(uFn__EOSPermissions_TA__UpdatePolicyChatPermissions_0x1, &__EOSPermissions_TA__UpdatePolicyChatPermissions_0x1_Params, nullptr);
+	return __EOSPermissions_TA__UpdatePolicyChatPermissions_0x1_Params.ReturnValue;
 };
 
 // Function TAGame.EOSPermissions_TA.GetChatFilterForPermLevel
@@ -242063,6 +245205,221 @@ void UEOSPermissions_TA::LogPermission(const struct FK3SSetting& Setting, const 
 	this->ProcessEvent(uFnLogPermission, &LogPermission_Params, nullptr);
 };
 
+// Function TAGame.EOSPermissions_TA.DidRemediationJustComplete
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+bool UEOSPermissions_TA::DidRemediationJustComplete()
+{
+    static UFunction* uFnDidRemediationJustComplete = nullptr;
+    if (!uFnDidRemediationJustComplete)
+        uFnDidRemediationJustComplete = UFunction::FindFunction("Function TAGame.EOSPermissions_TA.DidRemediationJustComplete");
+
+	UEOSPermissions_TA_execDidRemediationJustComplete_Params DidRemediationJustComplete_Params;
+	memset(&DidRemediationJustComplete_Params, 0, sizeof(DidRemediationJustComplete_Params));
+
+	this->ProcessEvent(uFnDidRemediationJustComplete, &DidRemediationJustComplete_Params, nullptr);
+	return DidRemediationJustComplete_Params.ReturnValue;
+};
+
+// Function TAGame.EOSPermissions_TA.RecordPolicyDecisionTransition
+// [0x00840003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_HasDefaults)
+// Parameter Info:
+// uint32_t                       bWasPolicyRestricted           (CPF_Parm)
+void UEOSPermissions_TA::RecordPolicyDecisionTransition(bool bWasPolicyRestricted)
+{
+    static UFunction* uFnRecordPolicyDecisionTransition = nullptr;
+    if (!uFnRecordPolicyDecisionTransition)
+        uFnRecordPolicyDecisionTransition = UFunction::FindFunction("Function TAGame.EOSPermissions_TA.RecordPolicyDecisionTransition");
+
+	UEOSPermissions_TA_execRecordPolicyDecisionTransition_Params RecordPolicyDecisionTransition_Params;
+	memset(&RecordPolicyDecisionTransition_Params, 0, sizeof(RecordPolicyDecisionTransition_Params));
+	RecordPolicyDecisionTransition_Params.bWasPolicyRestricted = bWasPolicyRestricted;
+
+	this->ProcessEvent(uFnRecordPolicyDecisionTransition, &RecordPolicyDecisionTransition_Params, nullptr);
+};
+
+// Function TAGame.EOSPermissions_TA.GetPolicyMetrics
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class UPolicyRemediationMetrics_TA* ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_EditInline)
+class UPolicyRemediationMetrics_TA* UEOSPermissions_TA::GetPolicyMetrics()
+{
+    static UFunction* uFnGetPolicyMetrics = nullptr;
+    if (!uFnGetPolicyMetrics)
+        uFnGetPolicyMetrics = UFunction::FindFunction("Function TAGame.EOSPermissions_TA.GetPolicyMetrics");
+
+	UEOSPermissions_TA_execGetPolicyMetrics_Params GetPolicyMetrics_Params;
+	memset(&GetPolicyMetrics_Params, 0, sizeof(GetPolicyMetrics_Params));
+
+	this->ProcessEvent(uFnGetPolicyMetrics, &GetPolicyMetrics_Params, nullptr);
+	return GetPolicyMetrics_Params.ReturnValue;
+};
+
+// Function TAGame.EOSPermissions_TA.FinalizePolicyDecision
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+// struct FPolicyDecisionAggregation Acc                            (CPF_Parm | CPF_NeedCtorLink)
+void UEOSPermissions_TA::FinalizePolicyDecision(const struct FPolicyDecisionAggregation& Acc)
+{
+    static UFunction* uFnFinalizePolicyDecision = nullptr;
+    if (!uFnFinalizePolicyDecision)
+        uFnFinalizePolicyDecision = UFunction::FindFunction("Function TAGame.EOSPermissions_TA.FinalizePolicyDecision");
+
+	UEOSPermissions_TA_execFinalizePolicyDecision_Params FinalizePolicyDecision_Params;
+	memset(&FinalizePolicyDecision_Params, 0, sizeof(FinalizePolicyDecision_Params));
+	memcpy_s(&FinalizePolicyDecision_Params.Acc, sizeof(FinalizePolicyDecision_Params.Acc), &Acc, sizeof(Acc));
+
+	this->ProcessEvent(uFnFinalizePolicyDecision, &FinalizePolicyDecision_Params, nullptr);
+};
+
+// Function TAGame.EOSPermissions_TA.CapturePolicyDecision
+// [0x00440003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_HasOutParms)
+// Parameter Info:
+// struct FK3SSetting             Setting                        (CPF_Const | CPF_Parm | CPF_NeedCtorLink)
+// struct FPolicyDecisionAggregation Acc                            (CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+void UEOSPermissions_TA::CapturePolicyDecision(const struct FK3SSetting& Setting, struct FPolicyDecisionAggregation& Acc)
+{
+    static UFunction* uFnCapturePolicyDecision = nullptr;
+    if (!uFnCapturePolicyDecision)
+        uFnCapturePolicyDecision = UFunction::FindFunction("Function TAGame.EOSPermissions_TA.CapturePolicyDecision");
+
+	UEOSPermissions_TA_execCapturePolicyDecision_Params CapturePolicyDecision_Params;
+	memset(&CapturePolicyDecision_Params, 0, sizeof(CapturePolicyDecision_Params));
+	memcpy_s(&CapturePolicyDecision_Params.Setting, sizeof(CapturePolicyDecision_Params.Setting), &Setting, sizeof(Setting));
+	memcpy_s(&CapturePolicyDecision_Params.Acc, sizeof(CapturePolicyDecision_Params.Acc), &Acc, sizeof(Acc));
+
+	this->ProcessEvent(uFnCapturePolicyDecision, &CapturePolicyDecision_Params, nullptr);
+
+	memcpy_s(&Acc, sizeof(Acc), &CapturePolicyDecision_Params.Acc, sizeof(CapturePolicyDecision_Params.Acc));
+};
+
+// Function TAGame.EOSPermissions_TA.UpdatePeriodicRefreshTimer
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// uint32_t                       bWasRestricted                 (CPF_Parm)
+void UEOSPermissions_TA::UpdatePeriodicRefreshTimer(bool bWasRestricted)
+{
+    static UFunction* uFnUpdatePeriodicRefreshTimer = nullptr;
+    if (!uFnUpdatePeriodicRefreshTimer)
+        uFnUpdatePeriodicRefreshTimer = UFunction::FindFunction("Function TAGame.EOSPermissions_TA.UpdatePeriodicRefreshTimer");
+
+	UEOSPermissions_TA_execUpdatePeriodicRefreshTimer_Params UpdatePeriodicRefreshTimer_Params;
+	memset(&UpdatePeriodicRefreshTimer_Params, 0, sizeof(UpdatePeriodicRefreshTimer_Params));
+	UpdatePeriodicRefreshTimer_Params.bWasRestricted = bWasRestricted;
+
+	this->ProcessEvent(uFnUpdatePeriodicRefreshTimer, &UpdatePeriodicRefreshTimer_Params, nullptr);
+};
+
+// Function TAGame.EOSPermissions_TA.PeriodicRefreshTick
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void UEOSPermissions_TA::PeriodicRefreshTick()
+{
+    static UFunction* uFnPeriodicRefreshTick = nullptr;
+    if (!uFnPeriodicRefreshTick)
+        uFnPeriodicRefreshTick = UFunction::FindFunction("Function TAGame.EOSPermissions_TA.PeriodicRefreshTick");
+
+	UEOSPermissions_TA_execPeriodicRefreshTick_Params PeriodicRefreshTick_Params;
+	memset(&PeriodicRefreshTick_Params, 0, sizeof(PeriodicRefreshTick_Params));
+
+	this->ProcessEvent(uFnPeriodicRefreshTick, &PeriodicRefreshTick_Params, nullptr);
+};
+
+// Function TAGame.EOSPermissions_TA.StopPeriodicRefresh
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void UEOSPermissions_TA::StopPeriodicRefresh()
+{
+    static UFunction* uFnStopPeriodicRefresh = nullptr;
+    if (!uFnStopPeriodicRefresh)
+        uFnStopPeriodicRefresh = UFunction::FindFunction("Function TAGame.EOSPermissions_TA.StopPeriodicRefresh");
+
+	UEOSPermissions_TA_execStopPeriodicRefresh_Params StopPeriodicRefresh_Params;
+	memset(&StopPeriodicRefresh_Params, 0, sizeof(StopPeriodicRefresh_Params));
+
+	this->ProcessEvent(uFnStopPeriodicRefresh, &StopPeriodicRefresh_Params, nullptr);
+};
+
+// Function TAGame.EOSPermissions_TA.StartPeriodicRefresh
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void UEOSPermissions_TA::StartPeriodicRefresh()
+{
+    static UFunction* uFnStartPeriodicRefresh = nullptr;
+    if (!uFnStartPeriodicRefresh)
+        uFnStartPeriodicRefresh = UFunction::FindFunction("Function TAGame.EOSPermissions_TA.StartPeriodicRefresh");
+
+	UEOSPermissions_TA_execStartPeriodicRefresh_Params StartPeriodicRefresh_Params;
+	memset(&StartPeriodicRefresh_Params, 0, sizeof(StartPeriodicRefresh_Params));
+
+	this->ProcessEvent(uFnStartPeriodicRefresh, &StartPeriodicRefresh_Params, nullptr);
+};
+
+// Function TAGame.EOSPermissions_TA.GetCurrentRefreshIntervalSeconds
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+// float                          ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+float UEOSPermissions_TA::GetCurrentRefreshIntervalSeconds()
+{
+    static UFunction* uFnGetCurrentRefreshIntervalSeconds = nullptr;
+    if (!uFnGetCurrentRefreshIntervalSeconds)
+        uFnGetCurrentRefreshIntervalSeconds = UFunction::FindFunction("Function TAGame.EOSPermissions_TA.GetCurrentRefreshIntervalSeconds");
+
+	UEOSPermissions_TA_execGetCurrentRefreshIntervalSeconds_Params GetCurrentRefreshIntervalSeconds_Params;
+	memset(&GetCurrentRefreshIntervalSeconds_Params, 0, sizeof(GetCurrentRefreshIntervalSeconds_Params));
+
+	this->ProcessEvent(uFnGetCurrentRefreshIntervalSeconds, &GetCurrentRefreshIntervalSeconds_Params, nullptr);
+	return GetCurrentRefreshIntervalSeconds_Params.ReturnValue;
+};
+
+// Function TAGame.EOSPermissions_TA.MarkPolicyRemediationOpened
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+void UEOSPermissions_TA::MarkPolicyRemediationOpened()
+{
+    static UFunction* uFnMarkPolicyRemediationOpened = nullptr;
+    if (!uFnMarkPolicyRemediationOpened)
+        uFnMarkPolicyRemediationOpened = UFunction::FindFunction("Function TAGame.EOSPermissions_TA.MarkPolicyRemediationOpened");
+
+	UEOSPermissions_TA_execMarkPolicyRemediationOpened_Params MarkPolicyRemediationOpened_Params;
+	memset(&MarkPolicyRemediationOpened_Params, 0, sizeof(MarkPolicyRemediationOpened_Params));
+
+	this->ProcessEvent(uFnMarkPolicyRemediationOpened, &MarkPolicyRemediationOpened_Params, nullptr);
+};
+
+// Function TAGame.EOSPermissions_TA.RefreshIfPolicyRestricted
+// [0x00820003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_HasDefaults)
+// Parameter Info:
+// class FString                  Trigger                        (CPF_Parm | CPF_NeedCtorLink)
+void UEOSPermissions_TA::RefreshIfPolicyRestricted(const class FString& Trigger)
+{
+    static UFunction* uFnRefreshIfPolicyRestricted = nullptr;
+    if (!uFnRefreshIfPolicyRestricted)
+        uFnRefreshIfPolicyRestricted = UFunction::FindFunction("Function TAGame.EOSPermissions_TA.RefreshIfPolicyRestricted");
+
+	UEOSPermissions_TA_execRefreshIfPolicyRestricted_Params RefreshIfPolicyRestricted_Params;
+	memset(&RefreshIfPolicyRestricted_Params, 0, sizeof(RefreshIfPolicyRestricted_Params));
+	memcpy_s(&RefreshIfPolicyRestricted_Params.Trigger, sizeof(RefreshIfPolicyRestricted_Params.Trigger), &Trigger, sizeof(Trigger));
+
+	this->ProcessEvent(uFnRefreshIfPolicyRestricted, &RefreshIfPolicyRestricted_Params, nullptr);
+};
+
+// Function TAGame.EOSPermissions_TA.UpdatePolicyChatPermissions
+// [0x00880003] (FUNC_Final | FUNC_Defined | FUNC_Protected | FUNC_HasDefaults)
+// Parameter Info:
+void UEOSPermissions_TA::UpdatePolicyChatPermissions()
+{
+    static UFunction* uFnUpdatePolicyChatPermissions = nullptr;
+    if (!uFnUpdatePolicyChatPermissions)
+        uFnUpdatePolicyChatPermissions = UFunction::FindFunction("Function TAGame.EOSPermissions_TA.UpdatePolicyChatPermissions");
+
+	UEOSPermissions_TA_execUpdatePolicyChatPermissions_Params UpdatePolicyChatPermissions_Params;
+	memset(&UpdatePolicyChatPermissions_Params, 0, sizeof(UpdatePolicyChatPermissions_Params));
+
+	this->ProcessEvent(uFnUpdatePolicyChatPermissions, &UpdatePolicyChatPermissions_Params, nullptr);
+};
+
 // Function TAGame.EOSPermissions_TA.UpdatePlayerPermissions
 // [0x00840003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_HasDefaults)
 // Parameter Info:
@@ -242193,6 +245550,21 @@ void UEOSPermissions_TA::HandleProfileSet(class ULocalPlayer_TA* InLocalPlayer)
 	this->ProcessEvent(uFnHandleProfileSet, &HandleProfileSet_Params, nullptr);
 };
 
+// Function TAGame.EOSPermissions_TA.HandleEpicConfigSet
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void UEOSPermissions_TA::HandleEpicConfigSet()
+{
+    static UFunction* uFnHandleEpicConfigSet = nullptr;
+    if (!uFnHandleEpicConfigSet)
+        uFnHandleEpicConfigSet = UFunction::FindFunction("Function TAGame.EOSPermissions_TA.HandleEpicConfigSet");
+
+	UEOSPermissions_TA_execHandleEpicConfigSet_Params HandleEpicConfigSet_Params;
+	memset(&HandleEpicConfigSet_Params, 0, sizeof(HandleEpicConfigSet_Params));
+
+	this->ProcessEvent(uFnHandleEpicConfigSet, &HandleEpicConfigSet_Params, nullptr);
+};
+
 // Function TAGame.EOSPermissions_TA.Construct
 // [0x400020802] (FUNC_Defined | FUNC_Event | FUNC_Public)
 // Parameter Info:
@@ -242261,164 +245633,334 @@ void UEOSPermissions_TA::EventPlayerPermissionsSet(ERequestResolvedStatus Status
 	this->ProcessEvent(uFnEventPlayerPermissionsSet, &EventPlayerPermissionsSet_Params, nullptr);
 };
 
-// Function TAGame.ProfileGameplaySave_TA.__ProfileGameplaySave_TA__GetVersionDelegates_0x1
+// Function TAGame.__EOSPermissions_TA__RequestEOSPermissions_0x2.____EOSPermissions_TA__RequestEOSPermissions_0x2____EOSPermissions_TA__RequestEOSPermissions_0x1_0x1
 // [0x40040003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_Lambda)
 // Parameter Info:
-// class UObject*                 SaveObj                        (CPF_Parm)
-void UProfileGameplaySave_TA::__ProfileGameplaySave_TA__GetVersionDelegates_0x1(class UObject* SaveObj)
+// class UWebRequest_X*           Response                       (CPF_Parm)
+void U__EOSPermissions_TA__RequestEOSPermissions_0x2::____EOSPermissions_TA__RequestEOSPermissions_0x2____EOSPermissions_TA__RequestEOSPermissions_0x1_0x1(class UWebRequest_X* Response)
 {
-    static UFunction* uFn__ProfileGameplaySave_TA__GetVersionDelegates_0x1 = nullptr;
-    if (!uFn__ProfileGameplaySave_TA__GetVersionDelegates_0x1)
-        uFn__ProfileGameplaySave_TA__GetVersionDelegates_0x1 = UFunction::FindFunction("Function TAGame.ProfileGameplaySave_TA.__ProfileGameplaySave_TA__GetVersionDelegates_0x1");
+    static UFunction* uFn____EOSPermissions_TA__RequestEOSPermissions_0x2____EOSPermissions_TA__RequestEOSPermissions_0x1_0x1 = nullptr;
+    if (!uFn____EOSPermissions_TA__RequestEOSPermissions_0x2____EOSPermissions_TA__RequestEOSPermissions_0x1_0x1)
+        uFn____EOSPermissions_TA__RequestEOSPermissions_0x2____EOSPermissions_TA__RequestEOSPermissions_0x1_0x1 = UFunction::FindFunction("Function TAGame.__EOSPermissions_TA__RequestEOSPermissions_0x2.____EOSPermissions_TA__RequestEOSPermissions_0x2____EOSPermissions_TA__RequestEOSPermissions_0x1_0x1");
 
-	UProfileGameplaySave_TA_exec__ProfileGameplaySave_TA__GetVersionDelegates_0x1_Params __ProfileGameplaySave_TA__GetVersionDelegates_0x1_Params;
-	memset(&__ProfileGameplaySave_TA__GetVersionDelegates_0x1_Params, 0, sizeof(__ProfileGameplaySave_TA__GetVersionDelegates_0x1_Params));
-	__ProfileGameplaySave_TA__GetVersionDelegates_0x1_Params.SaveObj = SaveObj;
+	U__EOSPermissions_TA__RequestEOSPermissions_0x2_exec____EOSPermissions_TA__RequestEOSPermissions_0x2____EOSPermissions_TA__RequestEOSPermissions_0x1_0x1_Params ____EOSPermissions_TA__RequestEOSPermissions_0x2____EOSPermissions_TA__RequestEOSPermissions_0x1_0x1_Params;
+	memset(&____EOSPermissions_TA__RequestEOSPermissions_0x2____EOSPermissions_TA__RequestEOSPermissions_0x1_0x1_Params, 0, sizeof(____EOSPermissions_TA__RequestEOSPermissions_0x2____EOSPermissions_TA__RequestEOSPermissions_0x1_0x1_Params));
+	____EOSPermissions_TA__RequestEOSPermissions_0x2____EOSPermissions_TA__RequestEOSPermissions_0x1_0x1_Params.Response = Response;
 
-	this->ProcessEvent(uFn__ProfileGameplaySave_TA__GetVersionDelegates_0x1, &__ProfileGameplaySave_TA__GetVersionDelegates_0x1_Params, nullptr);
+	this->ProcessEvent(uFn____EOSPermissions_TA__RequestEOSPermissions_0x2____EOSPermissions_TA__RequestEOSPermissions_0x1_0x1, &____EOSPermissions_TA__RequestEOSPermissions_0x2____EOSPermissions_TA__RequestEOSPermissions_0x1_0x1_Params, nullptr);
 };
 
-// Function TAGame.ProfileGameplaySave_TA.__bAllowTargetedNews_Marketing__ChangeNotifyFunc
-// [0x00000000] (FUNC_None)
-// Parameter Info:
-void UProfileGameplaySave_TA::__bAllowTargetedNews_Marketing__ChangeNotifyFunc()
-{
-    static UFunction* uFn__bAllowTargetedNews_Marketing__ChangeNotifyFunc = nullptr;
-    if (!uFn__bAllowTargetedNews_Marketing__ChangeNotifyFunc)
-        uFn__bAllowTargetedNews_Marketing__ChangeNotifyFunc = UFunction::FindFunction("Function TAGame.ProfileGameplaySave_TA.__bAllowTargetedNews_Marketing__ChangeNotifyFunc");
-
-	UProfileGameplaySave_TA_exec__bAllowTargetedNews_Marketing__ChangeNotifyFunc_Params __bAllowTargetedNews_Marketing__ChangeNotifyFunc_Params;
-	memset(&__bAllowTargetedNews_Marketing__ChangeNotifyFunc_Params, 0, sizeof(__bAllowTargetedNews_Marketing__ChangeNotifyFunc_Params));
-
-	this->ProcessEvent(uFn__bAllowTargetedNews_Marketing__ChangeNotifyFunc, &__bAllowTargetedNews_Marketing__ChangeNotifyFunc_Params, nullptr);
-};
-
-// Function TAGame.ProfileGameplaySave_TA.__bAllowTargetedNews_Experience__ChangeNotifyFunc
-// [0x00000000] (FUNC_None)
-// Parameter Info:
-void UProfileGameplaySave_TA::__bAllowTargetedNews_Experience__ChangeNotifyFunc()
-{
-    static UFunction* uFn__bAllowTargetedNews_Experience__ChangeNotifyFunc = nullptr;
-    if (!uFn__bAllowTargetedNews_Experience__ChangeNotifyFunc)
-        uFn__bAllowTargetedNews_Experience__ChangeNotifyFunc = UFunction::FindFunction("Function TAGame.ProfileGameplaySave_TA.__bAllowTargetedNews_Experience__ChangeNotifyFunc");
-
-	UProfileGameplaySave_TA_exec__bAllowTargetedNews_Experience__ChangeNotifyFunc_Params __bAllowTargetedNews_Experience__ChangeNotifyFunc_Params;
-	memset(&__bAllowTargetedNews_Experience__ChangeNotifyFunc_Params, 0, sizeof(__bAllowTargetedNews_Experience__ChangeNotifyFunc_Params));
-
-	this->ProcessEvent(uFn__bAllowTargetedNews_Experience__ChangeNotifyFunc, &__bAllowTargetedNews_Experience__ChangeNotifyFunc_Params, nullptr);
-};
-
-// Function TAGame.ProfileGameplaySave_TA.__bAnonymizeOpponents__ChangeNotifyFunc
-// [0x00000000] (FUNC_None)
-// Parameter Info:
-void UProfileGameplaySave_TA::__bAnonymizeOpponents__ChangeNotifyFunc()
-{
-    static UFunction* uFn__bAnonymizeOpponents__ChangeNotifyFunc = nullptr;
-    if (!uFn__bAnonymizeOpponents__ChangeNotifyFunc)
-        uFn__bAnonymizeOpponents__ChangeNotifyFunc = UFunction::FindFunction("Function TAGame.ProfileGameplaySave_TA.__bAnonymizeOpponents__ChangeNotifyFunc");
-
-	UProfileGameplaySave_TA_exec__bAnonymizeOpponents__ChangeNotifyFunc_Params __bAnonymizeOpponents__ChangeNotifyFunc_Params;
-	memset(&__bAnonymizeOpponents__ChangeNotifyFunc_Params, 0, sizeof(__bAnonymizeOpponents__ChangeNotifyFunc_Params));
-
-	this->ProcessEvent(uFn__bAnonymizeOpponents__ChangeNotifyFunc, &__bAnonymizeOpponents__ChangeNotifyFunc_Params, nullptr);
-};
-
-// Function TAGame.ProfileGameplaySave_TA.__bAnonymizeTeammates__ChangeNotifyFunc
-// [0x00000000] (FUNC_None)
-// Parameter Info:
-void UProfileGameplaySave_TA::__bAnonymizeTeammates__ChangeNotifyFunc()
-{
-    static UFunction* uFn__bAnonymizeTeammates__ChangeNotifyFunc = nullptr;
-    if (!uFn__bAnonymizeTeammates__ChangeNotifyFunc)
-        uFn__bAnonymizeTeammates__ChangeNotifyFunc = UFunction::FindFunction("Function TAGame.ProfileGameplaySave_TA.__bAnonymizeTeammates__ChangeNotifyFunc");
-
-	UProfileGameplaySave_TA_exec__bAnonymizeTeammates__ChangeNotifyFunc_Params __bAnonymizeTeammates__ChangeNotifyFunc_Params;
-	memset(&__bAnonymizeTeammates__ChangeNotifyFunc_Params, 0, sizeof(__bAnonymizeTeammates__ChangeNotifyFunc_Params));
-
-	this->ProcessEvent(uFn__bAnonymizeTeammates__ChangeNotifyFunc, &__bAnonymizeTeammates__ChangeNotifyFunc_Params, nullptr);
-};
-
-// Function TAGame.ProfileGameplaySave_TA.__bMetric__ChangeNotifyFunc
-// [0x00000000] (FUNC_None)
-// Parameter Info:
-void UProfileGameplaySave_TA::__bMetric__ChangeNotifyFunc()
-{
-    static UFunction* uFn__bMetric__ChangeNotifyFunc = nullptr;
-    if (!uFn__bMetric__ChangeNotifyFunc)
-        uFn__bMetric__ChangeNotifyFunc = UFunction::FindFunction("Function TAGame.ProfileGameplaySave_TA.__bMetric__ChangeNotifyFunc");
-
-	UProfileGameplaySave_TA_exec__bMetric__ChangeNotifyFunc_Params __bMetric__ChangeNotifyFunc_Params;
-	memset(&__bMetric__ChangeNotifyFunc_Params, 0, sizeof(__bMetric__ChangeNotifyFunc_Params));
-
-	this->ProcessEvent(uFn__bMetric__ChangeNotifyFunc, &__bMetric__ChangeNotifyFunc_Params, nullptr);
-};
-
-// Function TAGame.ProfileGameplaySave_TA.GetMetricDefaultValue
-// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
-// Parameter Info:
-// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-bool UProfileGameplaySave_TA::GetMetricDefaultValue()
-{
-    static UFunction* uFnGetMetricDefaultValue = nullptr;
-    if (!uFnGetMetricDefaultValue)
-        uFnGetMetricDefaultValue = UFunction::FindFunction("Function TAGame.ProfileGameplaySave_TA.GetMetricDefaultValue");
-
-	UProfileGameplaySave_TA_execGetMetricDefaultValue_Params GetMetricDefaultValue_Params;
-	memset(&GetMetricDefaultValue_Params, 0, sizeof(GetMetricDefaultValue_Params));
-
-	UProfileGameplaySave_TA::StaticClass()->ProcessEvent(uFnGetMetricDefaultValue, &GetMetricDefaultValue_Params, nullptr);
-	return GetMetricDefaultValue_Params.ReturnValue;
-};
-
-// Function TAGame.ProfileGameplaySave_TA.GetVersionDelegates
-// [0x400480002] (FUNC_Defined | FUNC_Protected | FUNC_HasOutParms)
-// Parameter Info:
-// class TArray<struct FScriptDelegate> VersionDelegates               (CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
-void UProfileGameplaySave_TA::GetVersionDelegates(class TArray<struct FScriptDelegate>& VersionDelegates)
-{
-    static UFunction* uFnGetVersionDelegates = nullptr;
-    if (!uFnGetVersionDelegates)
-        uFnGetVersionDelegates = UFunction::FindFunction("Function TAGame.ProfileGameplaySave_TA.GetVersionDelegates");
-
-	UProfileGameplaySave_TA_execGetVersionDelegates_Params GetVersionDelegates_Params;
-	memset(&GetVersionDelegates_Params, 0, sizeof(GetVersionDelegates_Params));
-	memcpy_s(&GetVersionDelegates_Params.VersionDelegates, sizeof(GetVersionDelegates_Params.VersionDelegates), &VersionDelegates, sizeof(VersionDelegates));
-
-	this->ProcessEvent(uFnGetVersionDelegates, &GetVersionDelegates_Params, nullptr);
-
-	memcpy_s(&VersionDelegates, sizeof(VersionDelegates), &GetVersionDelegates_Params.VersionDelegates, sizeof(GetVersionDelegates_Params.VersionDelegates));
-};
-
-// Function TAGame.ProfileGameplaySave_TA.GetTargetedNewsPermissions
+// Function TAGame.__EOSPermissions_TA__RequestEOSPermissions_0x2.__EOSPermissions_TA__RequestEOSPermissions_0x1
 // [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
 // Parameter Info:
-// class TArray<class FString>    ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
-class TArray<class FString> UProfileGameplaySave_TA::GetTargetedNewsPermissions()
+// uint32_t                       bSuccess                       (CPF_Parm)
+// class FString                  EpicAuthTicket                 (CPF_Parm | CPF_NeedCtorLink)
+void U__EOSPermissions_TA__RequestEOSPermissions_0x2::__EOSPermissions_TA__RequestEOSPermissions_0x1(bool bSuccess, const class FString& EpicAuthTicket)
 {
-    static UFunction* uFnGetTargetedNewsPermissions = nullptr;
-    if (!uFnGetTargetedNewsPermissions)
-        uFnGetTargetedNewsPermissions = UFunction::FindFunction("Function TAGame.ProfileGameplaySave_TA.GetTargetedNewsPermissions");
+    static UFunction* uFn__EOSPermissions_TA__RequestEOSPermissions_0x1 = nullptr;
+    if (!uFn__EOSPermissions_TA__RequestEOSPermissions_0x1)
+        uFn__EOSPermissions_TA__RequestEOSPermissions_0x1 = UFunction::FindFunction("Function TAGame.__EOSPermissions_TA__RequestEOSPermissions_0x2.__EOSPermissions_TA__RequestEOSPermissions_0x1");
 
-	UProfileGameplaySave_TA_execGetTargetedNewsPermissions_Params GetTargetedNewsPermissions_Params;
-	memset(&GetTargetedNewsPermissions_Params, 0, sizeof(GetTargetedNewsPermissions_Params));
+	U__EOSPermissions_TA__RequestEOSPermissions_0x2_exec__EOSPermissions_TA__RequestEOSPermissions_0x1_Params __EOSPermissions_TA__RequestEOSPermissions_0x1_Params;
+	memset(&__EOSPermissions_TA__RequestEOSPermissions_0x1_Params, 0, sizeof(__EOSPermissions_TA__RequestEOSPermissions_0x1_Params));
+	__EOSPermissions_TA__RequestEOSPermissions_0x1_Params.bSuccess = bSuccess;
+	memcpy_s(&__EOSPermissions_TA__RequestEOSPermissions_0x1_Params.EpicAuthTicket, sizeof(__EOSPermissions_TA__RequestEOSPermissions_0x1_Params.EpicAuthTicket), &EpicAuthTicket, sizeof(EpicAuthTicket));
 
-	this->ProcessEvent(uFnGetTargetedNewsPermissions, &GetTargetedNewsPermissions_Params, nullptr);
-	return GetTargetedNewsPermissions_Params.ReturnValue;
+	this->ProcessEvent(uFn__EOSPermissions_TA__RequestEOSPermissions_0x1, &__EOSPermissions_TA__RequestEOSPermissions_0x1_Params, nullptr);
 };
 
-// Function TAGame.ProfileGameplaySave_TA.OnCreate
-// [0x400080002] (FUNC_Defined | FUNC_Protected)
+// Function TAGame.__EOSPermissions_TA__RequestEOSPermissions_0x2.__EOSPermissions_TA__RequestEOSPermissions_0x2
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
 // Parameter Info:
-void UProfileGameplaySave_TA::OnCreate()
+// class UWebRequest_X*           Response                       (CPF_Parm)
+void U__EOSPermissions_TA__RequestEOSPermissions_0x2::__EOSPermissions_TA__RequestEOSPermissions_0x2(class UWebRequest_X* Response)
 {
-    static UFunction* uFnOnCreate = nullptr;
-    if (!uFnOnCreate)
-        uFnOnCreate = UFunction::FindFunction("Function TAGame.ProfileGameplaySave_TA.OnCreate");
+    static UFunction* uFn__EOSPermissions_TA__RequestEOSPermissions_0x2 = nullptr;
+    if (!uFn__EOSPermissions_TA__RequestEOSPermissions_0x2)
+        uFn__EOSPermissions_TA__RequestEOSPermissions_0x2 = UFunction::FindFunction("Function TAGame.__EOSPermissions_TA__RequestEOSPermissions_0x2.__EOSPermissions_TA__RequestEOSPermissions_0x2");
 
-	UProfileGameplaySave_TA_execOnCreate_Params OnCreate_Params;
-	memset(&OnCreate_Params, 0, sizeof(OnCreate_Params));
+	U__EOSPermissions_TA__RequestEOSPermissions_0x2_exec__EOSPermissions_TA__RequestEOSPermissions_0x2_Params __EOSPermissions_TA__RequestEOSPermissions_0x2_Params;
+	memset(&__EOSPermissions_TA__RequestEOSPermissions_0x2_Params, 0, sizeof(__EOSPermissions_TA__RequestEOSPermissions_0x2_Params));
+	__EOSPermissions_TA__RequestEOSPermissions_0x2_Params.Response = Response;
 
-	this->ProcessEvent(uFnOnCreate, &OnCreate_Params, nullptr);
+	this->ProcessEvent(uFn__EOSPermissions_TA__RequestEOSPermissions_0x2, &__EOSPermissions_TA__RequestEOSPermissions_0x2_Params, nullptr);
+};
+
+// Function TAGame.PolicyRemediationMetrics_TA.RecordChatAgeVerificationComplete
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// class FString                  AgeStatus                      (CPF_Parm | CPF_NeedCtorLink)
+// class FString                  AgeVerification                (CPF_Parm | CPF_NeedCtorLink)
+void UPolicyRemediationMetrics_TA::RecordChatAgeVerificationComplete(const class FString& AgeStatus, const class FString& AgeVerification)
+{
+    static UFunction* uFnRecordChatAgeVerificationComplete = nullptr;
+    if (!uFnRecordChatAgeVerificationComplete)
+        uFnRecordChatAgeVerificationComplete = UFunction::FindFunction("Function TAGame.PolicyRemediationMetrics_TA.RecordChatAgeVerificationComplete");
+
+	UPolicyRemediationMetrics_TA_execRecordChatAgeVerificationComplete_Params RecordChatAgeVerificationComplete_Params;
+	memset(&RecordChatAgeVerificationComplete_Params, 0, sizeof(RecordChatAgeVerificationComplete_Params));
+	memcpy_s(&RecordChatAgeVerificationComplete_Params.AgeStatus, sizeof(RecordChatAgeVerificationComplete_Params.AgeStatus), &AgeStatus, sizeof(AgeStatus));
+	memcpy_s(&RecordChatAgeVerificationComplete_Params.AgeVerification, sizeof(RecordChatAgeVerificationComplete_Params.AgeVerification), &AgeVerification, sizeof(AgeVerification));
+
+	this->ProcessEvent(uFnRecordChatAgeVerificationComplete, &RecordChatAgeVerificationComplete_Params, nullptr);
+};
+
+// Function TAGame.PolicyRemediationMetrics_TA.RecordChatAgeVerificationStep
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// class FString                  EventStep                      (CPF_Parm | CPF_NeedCtorLink)
+// class FString                  EventAction                    (CPF_Parm | CPF_NeedCtorLink)
+void UPolicyRemediationMetrics_TA::RecordChatAgeVerificationStep(const class FString& EventStep, const class FString& EventAction)
+{
+    static UFunction* uFnRecordChatAgeVerificationStep = nullptr;
+    if (!uFnRecordChatAgeVerificationStep)
+        uFnRecordChatAgeVerificationStep = UFunction::FindFunction("Function TAGame.PolicyRemediationMetrics_TA.RecordChatAgeVerificationStep");
+
+	UPolicyRemediationMetrics_TA_execRecordChatAgeVerificationStep_Params RecordChatAgeVerificationStep_Params;
+	memset(&RecordChatAgeVerificationStep_Params, 0, sizeof(RecordChatAgeVerificationStep_Params));
+	memcpy_s(&RecordChatAgeVerificationStep_Params.EventStep, sizeof(RecordChatAgeVerificationStep_Params.EventStep), &EventStep, sizeof(EventStep));
+	memcpy_s(&RecordChatAgeVerificationStep_Params.EventAction, sizeof(RecordChatAgeVerificationStep_Params.EventAction), &EventAction, sizeof(EventAction));
+
+	this->ProcessEvent(uFnRecordChatAgeVerificationStep, &RecordChatAgeVerificationStep_Params, nullptr);
+};
+
+// Function TAGame.PolicyRemediationMetrics_TA.RecordChatAgeVerificationStart
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// class FString                  EventSource                    (CPF_Parm | CPF_NeedCtorLink)
+void UPolicyRemediationMetrics_TA::RecordChatAgeVerificationStart(const class FString& EventSource)
+{
+    static UFunction* uFnRecordChatAgeVerificationStart = nullptr;
+    if (!uFnRecordChatAgeVerificationStart)
+        uFnRecordChatAgeVerificationStart = UFunction::FindFunction("Function TAGame.PolicyRemediationMetrics_TA.RecordChatAgeVerificationStart");
+
+	UPolicyRemediationMetrics_TA_execRecordChatAgeVerificationStart_Params RecordChatAgeVerificationStart_Params;
+	memset(&RecordChatAgeVerificationStart_Params, 0, sizeof(RecordChatAgeVerificationStart_Params));
+	memcpy_s(&RecordChatAgeVerificationStart_Params.EventSource, sizeof(RecordChatAgeVerificationStart_Params.EventSource), &EventSource, sizeof(EventSource));
+
+	this->ProcessEvent(uFnRecordChatAgeVerificationStart, &RecordChatAgeVerificationStart_Params, nullptr);
+};
+
+// Function TAGame.PolicyRemediationMetrics_TA.SetChatAgeVerificationTransferId
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// class FString                  transferId                     (CPF_Parm | CPF_NeedCtorLink)
+void UPolicyRemediationMetrics_TA::SetChatAgeVerificationTransferId(const class FString& transferId)
+{
+    static UFunction* uFnSetChatAgeVerificationTransferId = nullptr;
+    if (!uFnSetChatAgeVerificationTransferId)
+        uFnSetChatAgeVerificationTransferId = UFunction::FindFunction("Function TAGame.PolicyRemediationMetrics_TA.SetChatAgeVerificationTransferId");
+
+	UPolicyRemediationMetrics_TA_execSetChatAgeVerificationTransferId_Params SetChatAgeVerificationTransferId_Params;
+	memset(&SetChatAgeVerificationTransferId_Params, 0, sizeof(SetChatAgeVerificationTransferId_Params));
+	memcpy_s(&SetChatAgeVerificationTransferId_Params.transferId, sizeof(SetChatAgeVerificationTransferId_Params.transferId), &transferId, sizeof(transferId));
+
+	this->ProcessEvent(uFnSetChatAgeVerificationTransferId, &SetChatAgeVerificationTransferId_Params, nullptr);
+};
+
+// Function TAGame.PolicyRemediationMetrics_TA.FillClientEvent
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class UEOSChatAgeVerificationClientEvent_X* Event                          (CPF_Parm)
+// class FString                  AccountId                      (CPF_Parm | CPF_NeedCtorLink)
+// class FString                  SessionId                      (CPF_Parm | CPF_NeedCtorLink)
+void UPolicyRemediationMetrics_TA::FillClientEvent(class UEOSChatAgeVerificationClientEvent_X* Event, const class FString& AccountId, const class FString& SessionId)
+{
+    static UFunction* uFnFillClientEvent = nullptr;
+    if (!uFnFillClientEvent)
+        uFnFillClientEvent = UFunction::FindFunction("Function TAGame.PolicyRemediationMetrics_TA.FillClientEvent");
+
+	UPolicyRemediationMetrics_TA_execFillClientEvent_Params FillClientEvent_Params;
+	memset(&FillClientEvent_Params, 0, sizeof(FillClientEvent_Params));
+	FillClientEvent_Params.Event = Event;
+	memcpy_s(&FillClientEvent_Params.AccountId, sizeof(FillClientEvent_Params.AccountId), &AccountId, sizeof(AccountId));
+	memcpy_s(&FillClientEvent_Params.SessionId, sizeof(FillClientEvent_Params.SessionId), &SessionId, sizeof(SessionId));
+
+	this->ProcessEvent(uFnFillClientEvent, &FillClientEvent_Params, nullptr);
+};
+
+// Function TAGame.PolicyRemediationMetrics_TA.GetMetricsPlatform
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class FString                  ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+class FString UPolicyRemediationMetrics_TA::GetMetricsPlatform()
+{
+    static UFunction* uFnGetMetricsPlatform = nullptr;
+    if (!uFnGetMetricsPlatform)
+        uFnGetMetricsPlatform = UFunction::FindFunction("Function TAGame.PolicyRemediationMetrics_TA.GetMetricsPlatform");
+
+	UPolicyRemediationMetrics_TA_execGetMetricsPlatform_Params GetMetricsPlatform_Params;
+	memset(&GetMetricsPlatform_Params, 0, sizeof(GetMetricsPlatform_Params));
+
+	this->ProcessEvent(uFnGetMetricsPlatform, &GetMetricsPlatform_Params, nullptr);
+	return GetMetricsPlatform_Params.ReturnValue;
+};
+
+// Function TAGame.PolicyRemediationMetrics_TA.RemediationSessionCancelled
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// class FString                  State                          (CPF_Parm | CPF_NeedCtorLink)
+// struct FUniqueNetId            PlayerID                       (CPF_Parm | CPF_NeedCtorLink)
+void UPolicyRemediationMetrics_TA::RemediationSessionCancelled(const class FString& State, const struct FUniqueNetId& PlayerID)
+{
+    static UFunction* uFnRemediationSessionCancelled = nullptr;
+    if (!uFnRemediationSessionCancelled)
+        uFnRemediationSessionCancelled = UFunction::FindFunction("Function TAGame.PolicyRemediationMetrics_TA.RemediationSessionCancelled");
+
+	UPolicyRemediationMetrics_TA_execRemediationSessionCancelled_Params RemediationSessionCancelled_Params;
+	memset(&RemediationSessionCancelled_Params, 0, sizeof(RemediationSessionCancelled_Params));
+	memcpy_s(&RemediationSessionCancelled_Params.State, sizeof(RemediationSessionCancelled_Params.State), &State, sizeof(State));
+	memcpy_s(&RemediationSessionCancelled_Params.PlayerID, sizeof(RemediationSessionCancelled_Params.PlayerID), &PlayerID, sizeof(PlayerID));
+
+	this->ProcessEvent(uFnRemediationSessionCancelled, &RemediationSessionCancelled_Params, nullptr);
+};
+
+// Function TAGame.PolicyRemediationMetrics_TA.RemediationSessionStateChanged
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// class FString                  State                          (CPF_Parm | CPF_NeedCtorLink)
+// struct FUniqueNetId            PlayerID                       (CPF_Parm | CPF_NeedCtorLink)
+void UPolicyRemediationMetrics_TA::RemediationSessionStateChanged(const class FString& State, const struct FUniqueNetId& PlayerID)
+{
+    static UFunction* uFnRemediationSessionStateChanged = nullptr;
+    if (!uFnRemediationSessionStateChanged)
+        uFnRemediationSessionStateChanged = UFunction::FindFunction("Function TAGame.PolicyRemediationMetrics_TA.RemediationSessionStateChanged");
+
+	UPolicyRemediationMetrics_TA_execRemediationSessionStateChanged_Params RemediationSessionStateChanged_Params;
+	memset(&RemediationSessionStateChanged_Params, 0, sizeof(RemediationSessionStateChanged_Params));
+	memcpy_s(&RemediationSessionStateChanged_Params.State, sizeof(RemediationSessionStateChanged_Params.State), &State, sizeof(State));
+	memcpy_s(&RemediationSessionStateChanged_Params.PlayerID, sizeof(RemediationSessionStateChanged_Params.PlayerID), &PlayerID, sizeof(PlayerID));
+
+	this->ProcessEvent(uFnRemediationSessionStateChanged, &RemediationSessionStateChanged_Params, nullptr);
+};
+
+// Function TAGame.PolicyRemediationMetrics_TA.RemediationSessionCreated
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// uint32_t                       bSuccess                       (CPF_Parm)
+// int32_t                        ResponseCode                   (CPF_Parm)
+// struct FUniqueNetId            PlayerID                       (CPF_Parm | CPF_NeedCtorLink)
+void UPolicyRemediationMetrics_TA::RemediationSessionCreated(bool bSuccess, int32_t ResponseCode, const struct FUniqueNetId& PlayerID)
+{
+    static UFunction* uFnRemediationSessionCreated = nullptr;
+    if (!uFnRemediationSessionCreated)
+        uFnRemediationSessionCreated = UFunction::FindFunction("Function TAGame.PolicyRemediationMetrics_TA.RemediationSessionCreated");
+
+	UPolicyRemediationMetrics_TA_execRemediationSessionCreated_Params RemediationSessionCreated_Params;
+	memset(&RemediationSessionCreated_Params, 0, sizeof(RemediationSessionCreated_Params));
+	RemediationSessionCreated_Params.bSuccess = bSuccess;
+	memcpy_s(&RemediationSessionCreated_Params.ResponseCode, sizeof(RemediationSessionCreated_Params.ResponseCode), &ResponseCode, sizeof(ResponseCode));
+	memcpy_s(&RemediationSessionCreated_Params.PlayerID, sizeof(RemediationSessionCreated_Params.PlayerID), &PlayerID, sizeof(PlayerID));
+
+	this->ProcessEvent(uFnRemediationSessionCreated, &RemediationSessionCreated_Params, nullptr);
+};
+
+// Function TAGame.PolicyRemediationMetrics_TA.RefreshAttempted
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// class FString                  Trigger                        (CPF_Parm | CPF_NeedCtorLink)
+// struct FUniqueNetId            PlayerID                       (CPF_Parm | CPF_NeedCtorLink)
+void UPolicyRemediationMetrics_TA::RefreshAttempted(const class FString& Trigger, const struct FUniqueNetId& PlayerID)
+{
+    static UFunction* uFnRefreshAttempted = nullptr;
+    if (!uFnRefreshAttempted)
+        uFnRefreshAttempted = UFunction::FindFunction("Function TAGame.PolicyRemediationMetrics_TA.RefreshAttempted");
+
+	UPolicyRemediationMetrics_TA_execRefreshAttempted_Params RefreshAttempted_Params;
+	memset(&RefreshAttempted_Params, 0, sizeof(RefreshAttempted_Params));
+	memcpy_s(&RefreshAttempted_Params.Trigger, sizeof(RefreshAttempted_Params.Trigger), &Trigger, sizeof(Trigger));
+	memcpy_s(&RefreshAttempted_Params.PlayerID, sizeof(RefreshAttempted_Params.PlayerID), &PlayerID, sizeof(PlayerID));
+
+	this->ProcessEvent(uFnRefreshAttempted, &RefreshAttempted_Params, nullptr);
+};
+
+// Function TAGame.PolicyRemediationMetrics_TA.FeatureAccessed
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// struct FUniqueNetId            PlayerID                       (CPF_Parm | CPF_NeedCtorLink)
+void UPolicyRemediationMetrics_TA::FeatureAccessed(const struct FUniqueNetId& PlayerID)
+{
+    static UFunction* uFnFeatureAccessed = nullptr;
+    if (!uFnFeatureAccessed)
+        uFnFeatureAccessed = UFunction::FindFunction("Function TAGame.PolicyRemediationMetrics_TA.FeatureAccessed");
+
+	UPolicyRemediationMetrics_TA_execFeatureAccessed_Params FeatureAccessed_Params;
+	memset(&FeatureAccessed_Params, 0, sizeof(FeatureAccessed_Params));
+	memcpy_s(&FeatureAccessed_Params.PlayerID, sizeof(FeatureAccessed_Params.PlayerID), &PlayerID, sizeof(PlayerID));
+
+	this->ProcessEvent(uFnFeatureAccessed, &FeatureAccessed_Params, nullptr);
+};
+
+// Function TAGame.PolicyRemediationMetrics_TA.RemediationCompleted
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// struct FUniqueNetId            PlayerID                       (CPF_Parm | CPF_NeedCtorLink)
+void UPolicyRemediationMetrics_TA::RemediationCompleted(const struct FUniqueNetId& PlayerID)
+{
+    static UFunction* uFnRemediationCompleted = nullptr;
+    if (!uFnRemediationCompleted)
+        uFnRemediationCompleted = UFunction::FindFunction("Function TAGame.PolicyRemediationMetrics_TA.RemediationCompleted");
+
+	UPolicyRemediationMetrics_TA_execRemediationCompleted_Params RemediationCompleted_Params;
+	memset(&RemediationCompleted_Params, 0, sizeof(RemediationCompleted_Params));
+	memcpy_s(&RemediationCompleted_Params.PlayerID, sizeof(RemediationCompleted_Params.PlayerID), &PlayerID, sizeof(PlayerID));
+
+	this->ProcessEvent(uFnRemediationCompleted, &RemediationCompleted_Params, nullptr);
+};
+
+// Function TAGame.PolicyRemediationMetrics_TA.RemediationDismissed
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// struct FUniqueNetId            PlayerID                       (CPF_Parm | CPF_NeedCtorLink)
+void UPolicyRemediationMetrics_TA::RemediationDismissed(const struct FUniqueNetId& PlayerID)
+{
+    static UFunction* uFnRemediationDismissed = nullptr;
+    if (!uFnRemediationDismissed)
+        uFnRemediationDismissed = UFunction::FindFunction("Function TAGame.PolicyRemediationMetrics_TA.RemediationDismissed");
+
+	UPolicyRemediationMetrics_TA_execRemediationDismissed_Params RemediationDismissed_Params;
+	memset(&RemediationDismissed_Params, 0, sizeof(RemediationDismissed_Params));
+	memcpy_s(&RemediationDismissed_Params.PlayerID, sizeof(RemediationDismissed_Params.PlayerID), &PlayerID, sizeof(PlayerID));
+
+	this->ProcessEvent(uFnRemediationDismissed, &RemediationDismissed_Params, nullptr);
+};
+
+// Function TAGame.PolicyRemediationMetrics_TA.RemediationOpened
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// class FString                  URL                            (CPF_Parm | CPF_NeedCtorLink)
+// struct FUniqueNetId            PlayerID                       (CPF_Parm | CPF_NeedCtorLink)
+void UPolicyRemediationMetrics_TA::RemediationOpened(const class FString& URL, const struct FUniqueNetId& PlayerID)
+{
+    static UFunction* uFnRemediationOpened = nullptr;
+    if (!uFnRemediationOpened)
+        uFnRemediationOpened = UFunction::FindFunction("Function TAGame.PolicyRemediationMetrics_TA.RemediationOpened");
+
+	UPolicyRemediationMetrics_TA_execRemediationOpened_Params RemediationOpened_Params;
+	memset(&RemediationOpened_Params, 0, sizeof(RemediationOpened_Params));
+	memcpy_s(&RemediationOpened_Params.URL, sizeof(RemediationOpened_Params.URL), &URL, sizeof(URL));
+	memcpy_s(&RemediationOpened_Params.PlayerID, sizeof(RemediationOpened_Params.PlayerID), &PlayerID, sizeof(PlayerID));
+
+	this->ProcessEvent(uFnRemediationOpened, &RemediationOpened_Params, nullptr);
+};
+
+// Function TAGame.PolicyRemediationMetrics_TA.GateEncountered
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// class FString                  DenyReason                     (CPF_Parm | CPF_NeedCtorLink)
+// struct FUniqueNetId            PlayerID                       (CPF_Parm | CPF_NeedCtorLink)
+void UPolicyRemediationMetrics_TA::GateEncountered(const class FString& DenyReason, const struct FUniqueNetId& PlayerID)
+{
+    static UFunction* uFnGateEncountered = nullptr;
+    if (!uFnGateEncountered)
+        uFnGateEncountered = UFunction::FindFunction("Function TAGame.PolicyRemediationMetrics_TA.GateEncountered");
+
+	UPolicyRemediationMetrics_TA_execGateEncountered_Params GateEncountered_Params;
+	memset(&GateEncountered_Params, 0, sizeof(GateEncountered_Params));
+	memcpy_s(&GateEncountered_Params.DenyReason, sizeof(GateEncountered_Params.DenyReason), &DenyReason, sizeof(DenyReason));
+	memcpy_s(&GateEncountered_Params.PlayerID, sizeof(GateEncountered_Params.PlayerID), &PlayerID, sizeof(PlayerID));
+
+	this->ProcessEvent(uFnGateEncountered, &GateEncountered_Params, nullptr);
 };
 
 // Function TAGame.EOSVoiceConfig_TA.__bEnabled__ChangeNotifyFunc
@@ -246472,6 +250014,99 @@ bool U__GameEvent_Soccar_TA__UpdateMaxChallengesIssued_0x1::__GameEvent_Soccar_T
 
 	this->ProcessEvent(uFn__GameEvent_Soccar_TA__UpdateMaxChallengesIssued_0x1, &__GameEvent_Soccar_TA__UpdateMaxChallengesIssued_0x1_Params, nullptr);
 	return __GameEvent_Soccar_TA__UpdateMaxChallengesIssued_0x1_Params.ReturnValue;
+};
+
+// Function TAGame.MatchPointMetrics_TA.MatchPointSummary
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class FString                  MatchGUID                      (CPF_Parm | CPF_NeedCtorLink)
+// class TArray<struct FMatchPointRecord> Records                        (CPF_Parm | CPF_NeedCtorLink)
+void UMatchPointMetrics_TA::MatchPointSummary(const class FString& MatchGUID, const class TArray<struct FMatchPointRecord>& Records)
+{
+    static UFunction* uFnMatchPointSummary = nullptr;
+    if (!uFnMatchPointSummary)
+        uFnMatchPointSummary = UFunction::FindFunction("Function TAGame.MatchPointMetrics_TA.MatchPointSummary");
+
+	UMatchPointMetrics_TA_execMatchPointSummary_Params MatchPointSummary_Params;
+	memset(&MatchPointSummary_Params, 0, sizeof(MatchPointSummary_Params));
+	memcpy_s(&MatchPointSummary_Params.MatchGUID, sizeof(MatchPointSummary_Params.MatchGUID), &MatchGUID, sizeof(MatchGUID));
+	memcpy_s(&MatchPointSummary_Params.Records, sizeof(MatchPointSummary_Params.Records), &Records, sizeof(Records));
+
+	this->ProcessEvent(uFnMatchPointSummary, &MatchPointSummary_Params, nullptr);
+};
+
+// Function TAGame.MatchPointMetrics_TA.HandleMatchEnded
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class AGameEvent_Soccar_TA*    SoccarEvent                    (CPF_Parm)
+void UMatchPointMetrics_TA::HandleMatchEnded(class AGameEvent_Soccar_TA* SoccarEvent)
+{
+    static UFunction* uFnHandleMatchEnded = nullptr;
+    if (!uFnHandleMatchEnded)
+        uFnHandleMatchEnded = UFunction::FindFunction("Function TAGame.MatchPointMetrics_TA.HandleMatchEnded");
+
+	UMatchPointMetrics_TA_execHandleMatchEnded_Params HandleMatchEnded_Params;
+	memset(&HandleMatchEnded_Params, 0, sizeof(HandleMatchEnded_Params));
+	HandleMatchEnded_Params.SoccarEvent = SoccarEvent;
+
+	this->ProcessEvent(uFnHandleMatchEnded, &HandleMatchEnded_Params, nullptr);
+};
+
+// Function TAGame.MatchPointMetrics_TA.RecordMatchPoint
+// [0x00820003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_HasDefaults)
+// Parameter Info:
+// int32_t                        TeamIndex                      (CPF_Parm)
+// int32_t                        SecondsRemaining               (CPF_Parm)
+// int32_t                        Team0Score                     (CPF_Parm)
+// int32_t                        Team1Score                     (CPF_Parm)
+void UMatchPointMetrics_TA::RecordMatchPoint(int32_t TeamIndex, int32_t SecondsRemaining, int32_t Team0Score, int32_t Team1Score)
+{
+    static UFunction* uFnRecordMatchPoint = nullptr;
+    if (!uFnRecordMatchPoint)
+        uFnRecordMatchPoint = UFunction::FindFunction("Function TAGame.MatchPointMetrics_TA.RecordMatchPoint");
+
+	UMatchPointMetrics_TA_execRecordMatchPoint_Params RecordMatchPoint_Params;
+	memset(&RecordMatchPoint_Params, 0, sizeof(RecordMatchPoint_Params));
+	memcpy_s(&RecordMatchPoint_Params.TeamIndex, sizeof(RecordMatchPoint_Params.TeamIndex), &TeamIndex, sizeof(TeamIndex));
+	memcpy_s(&RecordMatchPoint_Params.SecondsRemaining, sizeof(RecordMatchPoint_Params.SecondsRemaining), &SecondsRemaining, sizeof(SecondsRemaining));
+	memcpy_s(&RecordMatchPoint_Params.Team0Score, sizeof(RecordMatchPoint_Params.Team0Score), &Team0Score, sizeof(Team0Score));
+	memcpy_s(&RecordMatchPoint_Params.Team1Score, sizeof(RecordMatchPoint_Params.Team1Score), &Team1Score, sizeof(Team1Score));
+
+	this->ProcessEvent(uFnRecordMatchPoint, &RecordMatchPoint_Params, nullptr);
+};
+
+// Function TAGame.MatchPointMetrics_TA.Construct
+// [0x400020802] (FUNC_Defined | FUNC_Event | FUNC_Public)
+// Parameter Info:
+void UMatchPointMetrics_TA::eventConstruct()
+{
+    static UFunction* uFnConstruct = nullptr;
+    if (!uFnConstruct)
+        uFnConstruct = UFunction::FindFunction("Function TAGame.MatchPointMetrics_TA.Construct");
+
+	UMatchPointMetrics_TA_eventConstruct_Params Construct_Params;
+	memset(&Construct_Params, 0, sizeof(Construct_Params));
+
+	this->ProcessEvent(uFnConstruct, &Construct_Params, nullptr);
+};
+
+// Function TAGame.__GameEvent_Soccar_TA__IsMercyRuleSatisfied_0x1.__GameEvent_Soccar_TA__IsMercyRuleSatisfied_0x1
+// [0x00020103] (FUNC_Final | FUNC_Defined | FUNC_Simulated | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class ATeam_TA*                T                              (CPF_Parm)
+bool U__GameEvent_Soccar_TA__IsMercyRuleSatisfied_0x1::__GameEvent_Soccar_TA__IsMercyRuleSatisfied_0x1(class ATeam_TA* T)
+{
+    static UFunction* uFn__GameEvent_Soccar_TA__IsMercyRuleSatisfied_0x1 = nullptr;
+    if (!uFn__GameEvent_Soccar_TA__IsMercyRuleSatisfied_0x1)
+        uFn__GameEvent_Soccar_TA__IsMercyRuleSatisfied_0x1 = UFunction::FindFunction("Function TAGame.__GameEvent_Soccar_TA__IsMercyRuleSatisfied_0x1.__GameEvent_Soccar_TA__IsMercyRuleSatisfied_0x1");
+
+	U__GameEvent_Soccar_TA__IsMercyRuleSatisfied_0x1_exec__GameEvent_Soccar_TA__IsMercyRuleSatisfied_0x1_Params __GameEvent_Soccar_TA__IsMercyRuleSatisfied_0x1_Params;
+	memset(&__GameEvent_Soccar_TA__IsMercyRuleSatisfied_0x1_Params, 0, sizeof(__GameEvent_Soccar_TA__IsMercyRuleSatisfied_0x1_Params));
+	__GameEvent_Soccar_TA__IsMercyRuleSatisfied_0x1_Params.T = T;
+
+	this->ProcessEvent(uFn__GameEvent_Soccar_TA__IsMercyRuleSatisfied_0x1, &__GameEvent_Soccar_TA__IsMercyRuleSatisfied_0x1_Params, nullptr);
+	return __GameEvent_Soccar_TA__IsMercyRuleSatisfied_0x1_Params.ReturnValue;
 };
 
 // Function TAGame.RPC_RequestHonorDuel_TA.SetPlaylistID
@@ -252616,6 +256251,108 @@ bool UTourServerInfo_TA::IsTourSet(struct FTourServerSettings& TourSettings)
 
 	memcpy_s(&TourSettings, sizeof(TourSettings), &IsTourSet_Params.TourSettings, sizeof(IsTourSet_Params.TourSettings));
 	return IsTourSet_Params.ReturnValue;
+};
+
+// Function TAGame.MannfieldReflection_TA.HandlePostLoadMap
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void UMannfieldReflection_TA::HandlePostLoadMap()
+{
+    static UFunction* uFnHandlePostLoadMap = nullptr;
+    if (!uFnHandlePostLoadMap)
+        uFnHandlePostLoadMap = UFunction::FindFunction("Function TAGame.MannfieldReflection_TA.HandlePostLoadMap");
+
+	UMannfieldReflection_TA_execHandlePostLoadMap_Params HandlePostLoadMap_Params;
+	memset(&HandlePostLoadMap_Params, 0, sizeof(HandlePostLoadMap_Params));
+
+	this->ProcessEvent(uFnHandlePostLoadMap, &HandlePostLoadMap_Params, nullptr);
+};
+
+// Function TAGame.MannfieldReflection_TA.IsLiveReflectionForced
+// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+bool UMannfieldReflection_TA::IsLiveReflectionForced()
+{
+    static UFunction* uFnIsLiveReflectionForced = nullptr;
+    if (!uFnIsLiveReflectionForced)
+        uFnIsLiveReflectionForced = UFunction::FindFunction("Function TAGame.MannfieldReflection_TA.IsLiveReflectionForced");
+
+	UMannfieldReflection_TA_execIsLiveReflectionForced_Params IsLiveReflectionForced_Params;
+	memset(&IsLiveReflectionForced_Params, 0, sizeof(IsLiveReflectionForced_Params));
+
+	UMannfieldReflection_TA::StaticClass()->ProcessEvent(uFnIsLiveReflectionForced, &IsLiveReflectionForced_Params, nullptr);
+	return IsLiveReflectionForced_Params.ReturnValue;
+};
+
+// Function TAGame.MannfieldReflection_TA.FindWorldReflection
+// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
+// Parameter Info:
+// class UTextureRenderTargetCube* ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+class UTextureRenderTargetCube* UMannfieldReflection_TA::FindWorldReflection()
+{
+    static UFunction* uFnFindWorldReflection = nullptr;
+    if (!uFnFindWorldReflection)
+        uFnFindWorldReflection = UFunction::FindFunction("Function TAGame.MannfieldReflection_TA.FindWorldReflection");
+
+	UMannfieldReflection_TA_execFindWorldReflection_Params FindWorldReflection_Params;
+	memset(&FindWorldReflection_Params, 0, sizeof(FindWorldReflection_Params));
+
+	UMannfieldReflection_TA::StaticClass()->ProcessEvent(uFnFindWorldReflection, &FindWorldReflection_Params, nullptr);
+	return FindWorldReflection_Params.ReturnValue;
+};
+
+// Function TAGame.MannfieldReflection_TA.UsesMannfieldReflectionBackground
+// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// EMainMenuBackground            Background                     (CPF_Parm)
+bool UMannfieldReflection_TA::UsesMannfieldReflectionBackground(EMainMenuBackground Background)
+{
+    static UFunction* uFnUsesMannfieldReflectionBackground = nullptr;
+    if (!uFnUsesMannfieldReflectionBackground)
+        uFnUsesMannfieldReflectionBackground = UFunction::FindFunction("Function TAGame.MannfieldReflection_TA.UsesMannfieldReflectionBackground");
+
+	UMannfieldReflection_TA_execUsesMannfieldReflectionBackground_Params UsesMannfieldReflectionBackground_Params;
+	memset(&UsesMannfieldReflectionBackground_Params, 0, sizeof(UsesMannfieldReflectionBackground_Params));
+	memcpy_s(&UsesMannfieldReflectionBackground_Params.Background, sizeof(UsesMannfieldReflectionBackground_Params.Background), &Background, sizeof(Background));
+
+	UMannfieldReflection_TA::StaticClass()->ProcessEvent(uFnUsesMannfieldReflectionBackground, &UsesMannfieldReflectionBackground_Params, nullptr);
+	return UsesMannfieldReflectionBackground_Params.ReturnValue;
+};
+
+// Function TAGame.MannfieldReflection_TA.UsesMannfieldReflectionMap
+// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FName                    MapName                        (CPF_Parm)
+bool UMannfieldReflection_TA::UsesMannfieldReflectionMap(const class FName& MapName)
+{
+    static UFunction* uFnUsesMannfieldReflectionMap = nullptr;
+    if (!uFnUsesMannfieldReflectionMap)
+        uFnUsesMannfieldReflectionMap = UFunction::FindFunction("Function TAGame.MannfieldReflection_TA.UsesMannfieldReflectionMap");
+
+	UMannfieldReflection_TA_execUsesMannfieldReflectionMap_Params UsesMannfieldReflectionMap_Params;
+	memset(&UsesMannfieldReflectionMap_Params, 0, sizeof(UsesMannfieldReflectionMap_Params));
+	memcpy_s(&UsesMannfieldReflectionMap_Params.MapName, sizeof(UsesMannfieldReflectionMap_Params.MapName), &MapName, sizeof(MapName));
+
+	UMannfieldReflection_TA::StaticClass()->ProcessEvent(uFnUsesMannfieldReflectionMap, &UsesMannfieldReflectionMap_Params, nullptr);
+	return UsesMannfieldReflectionMap_Params.ReturnValue;
+};
+
+// Function TAGame.MannfieldReflection_TA.Construct
+// [0x400020802] (FUNC_Defined | FUNC_Event | FUNC_Public)
+// Parameter Info:
+void UMannfieldReflection_TA::eventConstruct()
+{
+    static UFunction* uFnConstruct = nullptr;
+    if (!uFnConstruct)
+        uFnConstruct = UFunction::FindFunction("Function TAGame.MannfieldReflection_TA.Construct");
+
+	UMannfieldReflection_TA_eventConstruct_Params Construct_Params;
+	memset(&Construct_Params, 0, sizeof(Construct_Params));
+
+	this->ProcessEvent(uFnConstruct, &Construct_Params, nullptr);
 };
 
 // Function TAGame.OverlayInteractionEGS_TA.HandleInputChar
@@ -266501,11 +270238,11 @@ void UGFxData_BundleShopPreview_TA::UpdateFromMTXCatalogue(class UMTXGarageCatal
 // Function TAGame.GFxData_BundleShopPreview_TA.RequestBundlePreview
 // [0x08020003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_K2Override)
 // Parameter Info:
-// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class TArray<struct FProductHashID> ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
 // int32_t                        InShopID                       (CPF_Parm)
 // int32_t                        InShopItemID                   (CPF_Parm)
 // int32_t                        InCatalogueID                  (CPF_Parm)
-bool UGFxData_BundleShopPreview_TA::RequestBundlePreview(int32_t InShopID, int32_t InShopItemID, int32_t InCatalogueID)
+class TArray<struct FProductHashID> UGFxData_BundleShopPreview_TA::RequestBundlePreview(int32_t InShopID, int32_t InShopItemID, int32_t InCatalogueID)
 {
     static UFunction* uFnRequestBundlePreview = nullptr;
     if (!uFnRequestBundlePreview)
@@ -266547,10 +270284,11 @@ void UGFxData_BundleShopPreview_TA::UpdateFromShopItem(class UGFxData_ShopCatalo
 // Parameter Info:
 // bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 // class UShopsConfig_TA*         ShopConfig                     (CPF_Parm)
+// struct FKeyedCarColorOverrides ColorOverrides                 (CPF_Parm)
 // class TArray<int32_t>          ShopProductIDs                 (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
 // class TArray<struct FProductHashID> ShopProductHashIDs             (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
 // class TArray<int32_t>          IgnoredProductIDs              (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
-bool UGFxData_BundleShopPreview_TA::UpdateFromProductIDs(class UShopsConfig_TA* ShopConfig, class TArray<int32_t>& ShopProductIDs, class TArray<struct FProductHashID>& ShopProductHashIDs, class TArray<int32_t>& IgnoredProductIDs)
+bool UGFxData_BundleShopPreview_TA::UpdateFromProductIDs(class UShopsConfig_TA* ShopConfig, const struct FKeyedCarColorOverrides& ColorOverrides, class TArray<int32_t>& ShopProductIDs, class TArray<struct FProductHashID>& ShopProductHashIDs, class TArray<int32_t>& IgnoredProductIDs)
 {
     static UFunction* uFnUpdateFromProductIDs = nullptr;
     if (!uFnUpdateFromProductIDs)
@@ -266559,6 +270297,7 @@ bool UGFxData_BundleShopPreview_TA::UpdateFromProductIDs(class UShopsConfig_TA* 
 	UGFxData_BundleShopPreview_TA_execUpdateFromProductIDs_Params UpdateFromProductIDs_Params;
 	memset(&UpdateFromProductIDs_Params, 0, sizeof(UpdateFromProductIDs_Params));
 	UpdateFromProductIDs_Params.ShopConfig = ShopConfig;
+	memcpy_s(&UpdateFromProductIDs_Params.ColorOverrides, sizeof(UpdateFromProductIDs_Params.ColorOverrides), &ColorOverrides, sizeof(ColorOverrides));
 	memcpy_s(&UpdateFromProductIDs_Params.ShopProductIDs, sizeof(UpdateFromProductIDs_Params.ShopProductIDs), &ShopProductIDs, sizeof(ShopProductIDs));
 	memcpy_s(&UpdateFromProductIDs_Params.ShopProductHashIDs, sizeof(UpdateFromProductIDs_Params.ShopProductHashIDs), &ShopProductHashIDs, sizeof(ShopProductHashIDs));
 	memcpy_s(&UpdateFromProductIDs_Params.IgnoredProductIDs, sizeof(UpdateFromProductIDs_Params.IgnoredProductIDs), &IgnoredProductIDs, sizeof(IgnoredProductIDs));
@@ -266569,6 +270308,54 @@ bool UGFxData_BundleShopPreview_TA::UpdateFromProductIDs(class UShopsConfig_TA* 
 	memcpy_s(&ShopProductHashIDs, sizeof(ShopProductHashIDs), &UpdateFromProductIDs_Params.ShopProductHashIDs, sizeof(UpdateFromProductIDs_Params.ShopProductHashIDs));
 	memcpy_s(&IgnoredProductIDs, sizeof(IgnoredProductIDs), &UpdateFromProductIDs_Params.IgnoredProductIDs, sizeof(UpdateFromProductIDs_Params.IgnoredProductIDs));
 	return UpdateFromProductIDs_Params.ReturnValue;
+};
+
+// Function TAGame.GFxData_BundleShopPreview_TA.SetEquippedByPreviewCarFlags
+// [0x00440003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_HasOutParms)
+// Parameter Info:
+// int32_t                        InShopID                       (CPF_Parm)
+// int32_t                        InShopItemID                   (CPF_Parm)
+// int32_t                        InCatalogueID                  (CPF_Parm)
+// class TArray<struct FProductHashID> HashIDs                        (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+void UGFxData_BundleShopPreview_TA::SetEquippedByPreviewCarFlags(int32_t InShopID, int32_t InShopItemID, int32_t InCatalogueID, class TArray<struct FProductHashID>& HashIDs)
+{
+    static UFunction* uFnSetEquippedByPreviewCarFlags = nullptr;
+    if (!uFnSetEquippedByPreviewCarFlags)
+        uFnSetEquippedByPreviewCarFlags = UFunction::FindFunction("Function TAGame.GFxData_BundleShopPreview_TA.SetEquippedByPreviewCarFlags");
+
+	UGFxData_BundleShopPreview_TA_execSetEquippedByPreviewCarFlags_Params SetEquippedByPreviewCarFlags_Params;
+	memset(&SetEquippedByPreviewCarFlags_Params, 0, sizeof(SetEquippedByPreviewCarFlags_Params));
+	memcpy_s(&SetEquippedByPreviewCarFlags_Params.InShopID, sizeof(SetEquippedByPreviewCarFlags_Params.InShopID), &InShopID, sizeof(InShopID));
+	memcpy_s(&SetEquippedByPreviewCarFlags_Params.InShopItemID, sizeof(SetEquippedByPreviewCarFlags_Params.InShopItemID), &InShopItemID, sizeof(InShopItemID));
+	memcpy_s(&SetEquippedByPreviewCarFlags_Params.InCatalogueID, sizeof(SetEquippedByPreviewCarFlags_Params.InCatalogueID), &InCatalogueID, sizeof(InCatalogueID));
+	memcpy_s(&SetEquippedByPreviewCarFlags_Params.HashIDs, sizeof(SetEquippedByPreviewCarFlags_Params.HashIDs), &HashIDs, sizeof(HashIDs));
+
+	this->ProcessEvent(uFnSetEquippedByPreviewCarFlags, &SetEquippedByPreviewCarFlags_Params, nullptr);
+
+	memcpy_s(&HashIDs, sizeof(HashIDs), &SetEquippedByPreviewCarFlags_Params.HashIDs, sizeof(SetEquippedByPreviewCarFlags_Params.HashIDs));
+};
+
+// Function TAGame.GFxData_BundleShopPreview_TA.UpdateEquippedByPreviewCarFlagForProduct
+// [0x08020003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_K2Override)
+// Parameter Info:
+// struct FProductHashID          InHashID                       (CPF_Parm)
+// int32_t                        InShopID                       (CPF_Parm)
+// int32_t                        InShopItemID                   (CPF_Parm)
+// int32_t                        InCatalogueID                  (CPF_Parm)
+void UGFxData_BundleShopPreview_TA::UpdateEquippedByPreviewCarFlagForProduct(const struct FProductHashID& InHashID, int32_t InShopID, int32_t InShopItemID, int32_t InCatalogueID)
+{
+    static UFunction* uFnUpdateEquippedByPreviewCarFlagForProduct = nullptr;
+    if (!uFnUpdateEquippedByPreviewCarFlagForProduct)
+        uFnUpdateEquippedByPreviewCarFlagForProduct = UFunction::FindFunction("Function TAGame.GFxData_BundleShopPreview_TA.UpdateEquippedByPreviewCarFlagForProduct");
+
+	UGFxData_BundleShopPreview_TA_execUpdateEquippedByPreviewCarFlagForProduct_Params UpdateEquippedByPreviewCarFlagForProduct_Params;
+	memset(&UpdateEquippedByPreviewCarFlagForProduct_Params, 0, sizeof(UpdateEquippedByPreviewCarFlagForProduct_Params));
+	memcpy_s(&UpdateEquippedByPreviewCarFlagForProduct_Params.InHashID, sizeof(UpdateEquippedByPreviewCarFlagForProduct_Params.InHashID), &InHashID, sizeof(InHashID));
+	memcpy_s(&UpdateEquippedByPreviewCarFlagForProduct_Params.InShopID, sizeof(UpdateEquippedByPreviewCarFlagForProduct_Params.InShopID), &InShopID, sizeof(InShopID));
+	memcpy_s(&UpdateEquippedByPreviewCarFlagForProduct_Params.InShopItemID, sizeof(UpdateEquippedByPreviewCarFlagForProduct_Params.InShopItemID), &InShopItemID, sizeof(InShopItemID));
+	memcpy_s(&UpdateEquippedByPreviewCarFlagForProduct_Params.InCatalogueID, sizeof(UpdateEquippedByPreviewCarFlagForProduct_Params.InCatalogueID), &InCatalogueID, sizeof(InCatalogueID));
+
+	this->ProcessEvent(uFnUpdateEquippedByPreviewCarFlagForProduct, &UpdateEquippedByPreviewCarFlagForProduct_Params, nullptr);
 };
 
 // Function TAGame.GFxData_BundleShopPreview_TA.DeactivateBundlePreview
@@ -266584,6 +270371,29 @@ void UGFxData_BundleShopPreview_TA::DeactivateBundlePreview()
 	memset(&DeactivateBundlePreview_Params, 0, sizeof(DeactivateBundlePreview_Params));
 
 	this->ProcessEvent(uFnDeactivateBundlePreview, &DeactivateBundlePreview_Params, nullptr);
+};
+
+// Function TAGame.GFxData_BundleShopPreview_TA.GetShopColorOverrides
+// [0x00C40003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_HasOutParms | FUNC_HasDefaults)
+// Parameter Info:
+// struct FKeyedCarColorOverrides ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// int32_t                        LookupID                       (CPF_Parm)
+// class TArray<struct FKeyedCarColorOverrides> ColorOverridesArray            (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+struct FKeyedCarColorOverrides UGFxData_BundleShopPreview_TA::GetShopColorOverrides(int32_t LookupID, class TArray<struct FKeyedCarColorOverrides>& ColorOverridesArray)
+{
+    static UFunction* uFnGetShopColorOverrides = nullptr;
+    if (!uFnGetShopColorOverrides)
+        uFnGetShopColorOverrides = UFunction::FindFunction("Function TAGame.GFxData_BundleShopPreview_TA.GetShopColorOverrides");
+
+	UGFxData_BundleShopPreview_TA_execGetShopColorOverrides_Params GetShopColorOverrides_Params;
+	memset(&GetShopColorOverrides_Params, 0, sizeof(GetShopColorOverrides_Params));
+	memcpy_s(&GetShopColorOverrides_Params.LookupID, sizeof(GetShopColorOverrides_Params.LookupID), &LookupID, sizeof(LookupID));
+	memcpy_s(&GetShopColorOverrides_Params.ColorOverridesArray, sizeof(GetShopColorOverrides_Params.ColorOverridesArray), &ColorOverridesArray, sizeof(ColorOverridesArray));
+
+	this->ProcessEvent(uFnGetShopColorOverrides, &GetShopColorOverrides_Params, nullptr);
+
+	memcpy_s(&ColorOverridesArray, sizeof(ColorOverridesArray), &GetShopColorOverrides_Params.ColorOverridesArray, sizeof(GetShopColorOverrides_Params.ColorOverridesArray));
+	return GetShopColorOverrides_Params.ReturnValue;
 };
 
 // Function TAGame.GFxData_BundleShopPreview_TA.HandlePartyMemberLoadoutChange
@@ -266813,6 +270623,21 @@ void UGFxData_Map_TA::GetMapsForGamemode(class UGameMode_TA* GameMode, class TAr
 	this->ProcessEvent(uFnGetMapsForGamemode, &GetMapsForGamemode_Params, nullptr);
 
 	memcpy_s(&OutMapArray, sizeof(OutMapArray), &GetMapsForGamemode_Params.OutMapArray, sizeof(GetMapsForGamemode_Params.OutMapArray));
+};
+
+// Function TAGame.GFxData_Map_TA.UpdateAerialTargetsMapList
+// [0x08020003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_K2Override)
+// Parameter Info:
+void UGFxData_Map_TA::UpdateAerialTargetsMapList()
+{
+    static UFunction* uFnUpdateAerialTargetsMapList = nullptr;
+    if (!uFnUpdateAerialTargetsMapList)
+        uFnUpdateAerialTargetsMapList = UFunction::FindFunction("Function TAGame.GFxData_Map_TA.UpdateAerialTargetsMapList");
+
+	UGFxData_Map_TA_execUpdateAerialTargetsMapList_Params UpdateAerialTargetsMapList_Params;
+	memset(&UpdateAerialTargetsMapList_Params, 0, sizeof(UpdateAerialTargetsMapList_Params));
+
+	this->ProcessEvent(uFnUpdateAerialTargetsMapList, &UpdateAerialTargetsMapList_Params, nullptr);
 };
 
 // Function TAGame.GFxData_Map_TA.UpdateMapListForMatchHistory
@@ -269152,6 +272977,23 @@ void UGFxData_SaveData_TA::__GFxData_SaveData_TA__OnShellSet_0x1(class UUISavedV
 	this->ProcessEvent(uFn__GFxData_SaveData_TA__OnShellSet_0x1, &__GFxData_SaveData_TA__OnShellSet_0x1_Params, nullptr);
 };
 
+// Function TAGame.GFxData_SaveData_TA.ClearPersistentSaveValue
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// class FName                    Key                            (CPF_Parm)
+void UGFxData_SaveData_TA::ClearPersistentSaveValue(const class FName& Key)
+{
+    static UFunction* uFnClearPersistentSaveValue = nullptr;
+    if (!uFnClearPersistentSaveValue)
+        uFnClearPersistentSaveValue = UFunction::FindFunction("Function TAGame.GFxData_SaveData_TA.ClearPersistentSaveValue");
+
+	UGFxData_SaveData_TA_execClearPersistentSaveValue_Params ClearPersistentSaveValue_Params;
+	memset(&ClearPersistentSaveValue_Params, 0, sizeof(ClearPersistentSaveValue_Params));
+	memcpy_s(&ClearPersistentSaveValue_Params.Key, sizeof(ClearPersistentSaveValue_Params.Key), &Key, sizeof(Key));
+
+	this->ProcessEvent(uFnClearPersistentSaveValue, &ClearPersistentSaveValue_Params, nullptr);
+};
+
 // Function TAGame.GFxData_SaveData_TA.SaveTransientValue
 // [0x08020003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_K2Override)
 // Parameter Info:
@@ -269351,6 +273193,21 @@ void UGFxData_MenuTreeNode_GenericFolder_TA::UpdateQuickMatchButton()
 	memset(&UpdateQuickMatchButton_Params, 0, sizeof(UpdateQuickMatchButton_Params));
 
 	this->ProcessEvent(uFnUpdateQuickMatchButton, &UpdateQuickMatchButton_Params, nullptr);
+};
+
+// Function TAGame.GFxData_MenuTreeNode_Playlist_TA.SyncMicroEventPlaylist
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+void UGFxData_MenuTreeNode_Playlist_TA::SyncMicroEventPlaylist()
+{
+    static UFunction* uFnSyncMicroEventPlaylist = nullptr;
+    if (!uFnSyncMicroEventPlaylist)
+        uFnSyncMicroEventPlaylist = UFunction::FindFunction("Function TAGame.GFxData_MenuTreeNode_Playlist_TA.SyncMicroEventPlaylist");
+
+	UGFxData_MenuTreeNode_Playlist_TA_execSyncMicroEventPlaylist_Params SyncMicroEventPlaylist_Params;
+	memset(&SyncMicroEventPlaylist_Params, 0, sizeof(SyncMicroEventPlaylist_Params));
+
+	this->ProcessEvent(uFnSyncMicroEventPlaylist, &SyncMicroEventPlaylist_Params, nullptr);
 };
 
 // Function TAGame.GFxData_MenuTreeNode_Playlist_TA.SetEnabled
@@ -277010,6 +280867,175 @@ void USoundSettingsControllerSave_TA::__Volume__ChangeNotifyFunc()
 	this->ProcessEvent(uFn__Volume__ChangeNotifyFunc, &__Volume__ChangeNotifyFunc_Params, nullptr);
 };
 
+// Function TAGame.AerialTargetsSave_TA.__BoostFillType__ChangeNotifyFunc
+// [0x00000000] (FUNC_None)
+// Parameter Info:
+void UAerialTargetsSave_TA::__BoostFillType__ChangeNotifyFunc()
+{
+    static UFunction* uFn__BoostFillType__ChangeNotifyFunc = nullptr;
+    if (!uFn__BoostFillType__ChangeNotifyFunc)
+        uFn__BoostFillType__ChangeNotifyFunc = UFunction::FindFunction("Function TAGame.AerialTargetsSave_TA.__BoostFillType__ChangeNotifyFunc");
+
+	UAerialTargetsSave_TA_exec__BoostFillType__ChangeNotifyFunc_Params __BoostFillType__ChangeNotifyFunc_Params;
+	memset(&__BoostFillType__ChangeNotifyFunc_Params, 0, sizeof(__BoostFillType__ChangeNotifyFunc_Params));
+
+	this->ProcessEvent(uFn__BoostFillType__ChangeNotifyFunc, &__BoostFillType__ChangeNotifyFunc_Params, nullptr);
+};
+
+// Function TAGame.AerialTargetsSave_TA.TrySetBestRun
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FName                    MapName                        (CPF_Parm)
+// EBoostFillType                 InBoostMode                    (CPF_Parm)
+// int32_t                        Run                            (CPF_Parm)
+bool UAerialTargetsSave_TA::TrySetBestRun(const class FName& MapName, EBoostFillType InBoostMode, int32_t Run)
+{
+    static UFunction* uFnTrySetBestRun = nullptr;
+    if (!uFnTrySetBestRun)
+        uFnTrySetBestRun = UFunction::FindFunction("Function TAGame.AerialTargetsSave_TA.TrySetBestRun");
+
+	UAerialTargetsSave_TA_execTrySetBestRun_Params TrySetBestRun_Params;
+	memset(&TrySetBestRun_Params, 0, sizeof(TrySetBestRun_Params));
+	memcpy_s(&TrySetBestRun_Params.MapName, sizeof(TrySetBestRun_Params.MapName), &MapName, sizeof(MapName));
+	memcpy_s(&TrySetBestRun_Params.InBoostMode, sizeof(TrySetBestRun_Params.InBoostMode), &InBoostMode, sizeof(InBoostMode));
+	memcpy_s(&TrySetBestRun_Params.Run, sizeof(TrySetBestRun_Params.Run), &Run, sizeof(Run));
+
+	this->ProcessEvent(uFnTrySetBestRun, &TrySetBestRun_Params, nullptr);
+	return TrySetBestRun_Params.ReturnValue;
+};
+
+// Function TAGame.AerialTargetsSave_TA.ClearBestRun
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FName                    MapName                        (CPF_Parm)
+// EBoostFillType                 InBoostMode                    (CPF_Parm)
+bool UAerialTargetsSave_TA::ClearBestRun(const class FName& MapName, EBoostFillType InBoostMode)
+{
+    static UFunction* uFnClearBestRun = nullptr;
+    if (!uFnClearBestRun)
+        uFnClearBestRun = UFunction::FindFunction("Function TAGame.AerialTargetsSave_TA.ClearBestRun");
+
+	UAerialTargetsSave_TA_execClearBestRun_Params ClearBestRun_Params;
+	memset(&ClearBestRun_Params, 0, sizeof(ClearBestRun_Params));
+	memcpy_s(&ClearBestRun_Params.MapName, sizeof(ClearBestRun_Params.MapName), &MapName, sizeof(MapName));
+	memcpy_s(&ClearBestRun_Params.InBoostMode, sizeof(ClearBestRun_Params.InBoostMode), &InBoostMode, sizeof(InBoostMode));
+
+	this->ProcessEvent(uFnClearBestRun, &ClearBestRun_Params, nullptr);
+	return ClearBestRun_Params.ReturnValue;
+};
+
+// Function TAGame.AerialTargetsSave_TA.GetBestRun
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// int32_t                        ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FName                    MapName                        (CPF_Parm)
+// EBoostFillType                 InBoostMode                    (CPF_Parm)
+int32_t UAerialTargetsSave_TA::GetBestRun(const class FName& MapName, EBoostFillType InBoostMode)
+{
+    static UFunction* uFnGetBestRun = nullptr;
+    if (!uFnGetBestRun)
+        uFnGetBestRun = UFunction::FindFunction("Function TAGame.AerialTargetsSave_TA.GetBestRun");
+
+	UAerialTargetsSave_TA_execGetBestRun_Params GetBestRun_Params;
+	memset(&GetBestRun_Params, 0, sizeof(GetBestRun_Params));
+	memcpy_s(&GetBestRun_Params.MapName, sizeof(GetBestRun_Params.MapName), &MapName, sizeof(MapName));
+	memcpy_s(&GetBestRun_Params.InBoostMode, sizeof(GetBestRun_Params.InBoostMode), &InBoostMode, sizeof(InBoostMode));
+
+	this->ProcessEvent(uFnGetBestRun, &GetBestRun_Params, nullptr);
+	return GetBestRun_Params.ReturnValue;
+};
+
+// Function TAGame.AerialTargetsSave_TA.FindRun
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// int32_t                        ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FName                    MapName                        (CPF_Parm)
+// EBoostFillType                 InBoostMode                    (CPF_Parm)
+int32_t UAerialTargetsSave_TA::FindRun(const class FName& MapName, EBoostFillType InBoostMode)
+{
+    static UFunction* uFnFindRun = nullptr;
+    if (!uFnFindRun)
+        uFnFindRun = UFunction::FindFunction("Function TAGame.AerialTargetsSave_TA.FindRun");
+
+	UAerialTargetsSave_TA_execFindRun_Params FindRun_Params;
+	memset(&FindRun_Params, 0, sizeof(FindRun_Params));
+	memcpy_s(&FindRun_Params.MapName, sizeof(FindRun_Params.MapName), &MapName, sizeof(MapName));
+	memcpy_s(&FindRun_Params.InBoostMode, sizeof(FindRun_Params.InBoostMode), &InBoostMode, sizeof(InBoostMode));
+
+	this->ProcessEvent(uFnFindRun, &FindRun_Params, nullptr);
+	return FindRun_Params.ReturnValue;
+};
+
+// Function TAGame.Mutator_AerialTargets_TA.HandleTargetsSave
+// [0x20040003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_EditorOnly)
+// Parameter Info:
+// class UAerialTargetsSave_TA*   TargetsSave                    (CPF_Parm)
+void UMutator_AerialTargets_TA::HandleTargetsSave(class UAerialTargetsSave_TA* TargetsSave)
+{
+    static UFunction* uFnHandleTargetsSave = nullptr;
+    if (!uFnHandleTargetsSave)
+        uFnHandleTargetsSave = UFunction::FindFunction("Function TAGame.Mutator_AerialTargets_TA.HandleTargetsSave");
+
+	UMutator_AerialTargets_TA_execHandleTargetsSave_Params HandleTargetsSave_Params;
+	memset(&HandleTargetsSave_Params, 0, sizeof(HandleTargetsSave_Params));
+	HandleTargetsSave_Params.TargetsSave = TargetsSave;
+
+	this->ProcessEvent(uFnHandleTargetsSave, &HandleTargetsSave_Params, nullptr);
+};
+
+// Function TAGame.Mutator_AerialTargets_TA.SubscribeBoostSettings
+// [0x400080002] (FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+// class UGameplaySettingsSave_TA* instance                       (CPF_Parm)
+void UMutator_AerialTargets_TA::SubscribeBoostSettings(class UGameplaySettingsSave_TA* instance)
+{
+    static UFunction* uFnSubscribeBoostSettings = nullptr;
+    if (!uFnSubscribeBoostSettings)
+        uFnSubscribeBoostSettings = UFunction::FindFunction("Function TAGame.Mutator_AerialTargets_TA.SubscribeBoostSettings");
+
+	UMutator_AerialTargets_TA_execSubscribeBoostSettings_Params SubscribeBoostSettings_Params;
+	memset(&SubscribeBoostSettings_Params, 0, sizeof(SubscribeBoostSettings_Params));
+	SubscribeBoostSettings_Params.instance = instance;
+
+	this->ProcessEvent(uFnSubscribeBoostSettings, &SubscribeBoostSettings_Params, nullptr);
+};
+
+// Function TAGame.Mutator_AerialTargets_TA.HandleLocalPlayerShell
+// [0x420080002] (FUNC_Defined | FUNC_Protected | FUNC_EditorOnly)
+// Parameter Info:
+// class UGFxShell_X*             Shell                          (CPF_Parm)
+void UMutator_AerialTargets_TA::HandleLocalPlayerShell(class UGFxShell_X* Shell)
+{
+    static UFunction* uFnHandleLocalPlayerShell = nullptr;
+    if (!uFnHandleLocalPlayerShell)
+        uFnHandleLocalPlayerShell = UFunction::FindFunction("Function TAGame.Mutator_AerialTargets_TA.HandleLocalPlayerShell");
+
+	UMutator_AerialTargets_TA_execHandleLocalPlayerShell_Params HandleLocalPlayerShell_Params;
+	memset(&HandleLocalPlayerShell_Params, 0, sizeof(HandleLocalPlayerShell_Params));
+	HandleLocalPlayerShell_Params.Shell = Shell;
+
+	this->ProcessEvent(uFnHandleLocalPlayerShell, &HandleLocalPlayerShell_Params, nullptr);
+};
+
+// Function TAGame.Mutator_AerialTargets_TA.Init
+// [0x400020002] (FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// class AGameEvent_TA*           GameEvent                      (CPF_Parm)
+void UMutator_AerialTargets_TA::Init(class AGameEvent_TA* GameEvent)
+{
+    static UFunction* uFnInit = nullptr;
+    if (!uFnInit)
+        uFnInit = UFunction::FindFunction("Function TAGame.Mutator_AerialTargets_TA.Init");
+
+	UMutator_AerialTargets_TA_execInit_Params Init_Params;
+	memset(&Init_Params, 0, sizeof(Init_Params));
+	Init_Params.GameEvent = GameEvent;
+
+	this->ProcessEvent(uFnInit, &Init_Params, nullptr);
+};
+
 // Function TAGame.TargetFindConfig_TA.IsActiveForPlaylist
 // [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
 // Parameter Info:
@@ -277044,6 +281070,410 @@ bool UTargetFindConfig_TA::IsActive()
 
 	this->ProcessEvent(uFnIsActive, &IsActive_Params, nullptr);
 	return IsActive_Params.ReturnValue;
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.ClearCurrentMapBest
+// [0x08020003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_K2Override)
+// Parameter Info:
+void UGFxData_AerialTargets_TA::ClearCurrentMapBest()
+{
+    static UFunction* uFnClearCurrentMapBest = nullptr;
+    if (!uFnClearCurrentMapBest)
+        uFnClearCurrentMapBest = UFunction::FindFunction("Function TAGame.GFxData_AerialTargets_TA.ClearCurrentMapBest");
+
+	UGFxData_AerialTargets_TA_execClearCurrentMapBest_Params ClearCurrentMapBest_Params;
+	memset(&ClearCurrentMapBest_Params, 0, sizeof(ClearCurrentMapBest_Params));
+
+	this->ProcessEvent(uFnClearCurrentMapBest, &ClearCurrentMapBest_Params, nullptr);
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.OnNewBestScore
+// [0x10020003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_K2Pure)
+// Parameter Info:
+// int32_t                        NewBestScore                   (CPF_Parm)
+void UGFxData_AerialTargets_TA::OnNewBestScore(int32_t NewBestScore)
+{
+    static UFunction* uFnOnNewBestScore = nullptr;
+    if (!uFnOnNewBestScore)
+        uFnOnNewBestScore = UFunction::FindFunction("Function TAGame.GFxData_AerialTargets_TA.OnNewBestScore");
+
+	UGFxData_AerialTargets_TA_execOnNewBestScore_Params OnNewBestScore_Params;
+	memset(&OnNewBestScore_Params, 0, sizeof(OnNewBestScore_Params));
+	memcpy_s(&OnNewBestScore_Params.NewBestScore, sizeof(OnNewBestScore_Params.NewBestScore), &NewBestScore, sizeof(NewBestScore));
+
+	this->ProcessEvent(uFnOnNewBestScore, &OnNewBestScore_Params, nullptr);
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.OnTargetCollected
+// [0x10020003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_K2Pure)
+// Parameter Info:
+// int32_t                        NewScore                       (CPF_Parm)
+void UGFxData_AerialTargets_TA::OnTargetCollected(int32_t NewScore)
+{
+    static UFunction* uFnOnTargetCollected = nullptr;
+    if (!uFnOnTargetCollected)
+        uFnOnTargetCollected = UFunction::FindFunction("Function TAGame.GFxData_AerialTargets_TA.OnTargetCollected");
+
+	UGFxData_AerialTargets_TA_execOnTargetCollected_Params OnTargetCollected_Params;
+	memset(&OnTargetCollected_Params, 0, sizeof(OnTargetCollected_Params));
+	memcpy_s(&OnTargetCollected_Params.NewScore, sizeof(OnTargetCollected_Params.NewScore), &NewScore, sizeof(NewScore));
+
+	this->ProcessEvent(uFnOnTargetCollected, &OnTargetCollected_Params, nullptr);
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.EndRun
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void UGFxData_AerialTargets_TA::EndRun()
+{
+    static UFunction* uFnEndRun = nullptr;
+    if (!uFnEndRun)
+        uFnEndRun = UFunction::FindFunction("Function TAGame.GFxData_AerialTargets_TA.EndRun");
+
+	UGFxData_AerialTargets_TA_execEndRun_Params EndRun_Params;
+	memset(&EndRun_Params, 0, sizeof(EndRun_Params));
+
+	this->ProcessEvent(uFnEndRun, &EndRun_Params, nullptr);
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.HandleGameEventDestroyed
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class AGameEvent_TA*           GameEvent                      (CPF_Parm)
+void UGFxData_AerialTargets_TA::HandleGameEventDestroyed(class AGameEvent_TA* GameEvent)
+{
+    static UFunction* uFnHandleGameEventDestroyed = nullptr;
+    if (!uFnHandleGameEventDestroyed)
+        uFnHandleGameEventDestroyed = UFunction::FindFunction("Function TAGame.GFxData_AerialTargets_TA.HandleGameEventDestroyed");
+
+	UGFxData_AerialTargets_TA_execHandleGameEventDestroyed_Params HandleGameEventDestroyed_Params;
+	memset(&HandleGameEventDestroyed_Params, 0, sizeof(HandleGameEventDestroyed_Params));
+	HandleGameEventDestroyed_Params.GameEvent = GameEvent;
+
+	this->ProcessEvent(uFnHandleGameEventDestroyed, &HandleGameEventDestroyed_Params, nullptr);
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.HandleEnabledChanged
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class AAerialTargetSpawner_TA* InSpawner                      (CPF_Parm)
+void UGFxData_AerialTargets_TA::HandleEnabledChanged(class AAerialTargetSpawner_TA* InSpawner)
+{
+    static UFunction* uFnHandleEnabledChanged = nullptr;
+    if (!uFnHandleEnabledChanged)
+        uFnHandleEnabledChanged = UFunction::FindFunction("Function TAGame.GFxData_AerialTargets_TA.HandleEnabledChanged");
+
+	UGFxData_AerialTargets_TA_execHandleEnabledChanged_Params HandleEnabledChanged_Params;
+	memset(&HandleEnabledChanged_Params, 0, sizeof(HandleEnabledChanged_Params));
+	HandleEnabledChanged_Params.InSpawner = InSpawner;
+
+	this->ProcessEvent(uFnHandleEnabledChanged, &HandleEnabledChanged_Params, nullptr);
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.TryEndRun
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class ACar_TA*                 Car                            (CPF_Parm)
+void UGFxData_AerialTargets_TA::TryEndRun(class ACar_TA* Car)
+{
+    static UFunction* uFnTryEndRun = nullptr;
+    if (!uFnTryEndRun)
+        uFnTryEndRun = UFunction::FindFunction("Function TAGame.GFxData_AerialTargets_TA.TryEndRun");
+
+	UGFxData_AerialTargets_TA_execTryEndRun_Params TryEndRun_Params;
+	memset(&TryEndRun_Params, 0, sizeof(TryEndRun_Params));
+	TryEndRun_Params.Car = Car;
+
+	this->ProcessEvent(uFnTryEndRun, &TryEndRun_Params, nullptr);
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.HandleCarHitWorld
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class ACar_TA*                 Car                            (CPF_Parm)
+// class AActor*                  HitActor                       (CPF_Parm)
+// struct FVector                 HitNormal                      (CPF_Parm)
+void UGFxData_AerialTargets_TA::HandleCarHitWorld(class ACar_TA* Car, class AActor* HitActor, const struct FVector& HitNormal)
+{
+    static UFunction* uFnHandleCarHitWorld = nullptr;
+    if (!uFnHandleCarHitWorld)
+        uFnHandleCarHitWorld = UFunction::FindFunction("Function TAGame.GFxData_AerialTargets_TA.HandleCarHitWorld");
+
+	UGFxData_AerialTargets_TA_execHandleCarHitWorld_Params HandleCarHitWorld_Params;
+	memset(&HandleCarHitWorld_Params, 0, sizeof(HandleCarHitWorld_Params));
+	HandleCarHitWorld_Params.Car = Car;
+	HandleCarHitWorld_Params.HitActor = HitActor;
+	memcpy_s(&HandleCarHitWorld_Params.HitNormal, sizeof(HandleCarHitWorld_Params.HitNormal), &HitNormal, sizeof(HitNormal));
+
+	this->ProcessEvent(uFnHandleCarHitWorld, &HandleCarHitWorld_Params, nullptr);
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.HandleCarLanded
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class ACar_TA*                 Car                            (CPF_Parm)
+void UGFxData_AerialTargets_TA::HandleCarLanded(class ACar_TA* Car)
+{
+    static UFunction* uFnHandleCarLanded = nullptr;
+    if (!uFnHandleCarLanded)
+        uFnHandleCarLanded = UFunction::FindFunction("Function TAGame.GFxData_AerialTargets_TA.HandleCarLanded");
+
+	UGFxData_AerialTargets_TA_execHandleCarLanded_Params HandleCarLanded_Params;
+	memset(&HandleCarLanded_Params, 0, sizeof(HandleCarLanded_Params));
+	HandleCarLanded_Params.Car = Car;
+
+	this->ProcessEvent(uFnHandleCarLanded, &HandleCarLanded_Params, nullptr);
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.HandleCarDemolished
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class ACar_TA*                 Car                            (CPF_Parm)
+// struct FDemolishData           Data                           (CPF_Parm)
+void UGFxData_AerialTargets_TA::HandleCarDemolished(class ACar_TA* Car, const struct FDemolishData& Data)
+{
+    static UFunction* uFnHandleCarDemolished = nullptr;
+    if (!uFnHandleCarDemolished)
+        uFnHandleCarDemolished = UFunction::FindFunction("Function TAGame.GFxData_AerialTargets_TA.HandleCarDemolished");
+
+	UGFxData_AerialTargets_TA_execHandleCarDemolished_Params HandleCarDemolished_Params;
+	memset(&HandleCarDemolished_Params, 0, sizeof(HandleCarDemolished_Params));
+	HandleCarDemolished_Params.Car = Car;
+	memcpy_s(&HandleCarDemolished_Params.Data, sizeof(HandleCarDemolished_Params.Data), &Data, sizeof(Data));
+
+	this->ProcessEvent(uFnHandleCarDemolished, &HandleCarDemolished_Params, nullptr);
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.HandleTargetCollected
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class AAerialTargetSpawner_TA* InSpawner                      (CPF_Parm)
+// class ACar_TA*                 InCar                          (CPF_Parm)
+void UGFxData_AerialTargets_TA::HandleTargetCollected(class AAerialTargetSpawner_TA* InSpawner, class ACar_TA* InCar)
+{
+    static UFunction* uFnHandleTargetCollected = nullptr;
+    if (!uFnHandleTargetCollected)
+        uFnHandleTargetCollected = UFunction::FindFunction("Function TAGame.GFxData_AerialTargets_TA.HandleTargetCollected");
+
+	UGFxData_AerialTargets_TA_execHandleTargetCollected_Params HandleTargetCollected_Params;
+	memset(&HandleTargetCollected_Params, 0, sizeof(HandleTargetCollected_Params));
+	HandleTargetCollected_Params.InSpawner = InSpawner;
+	HandleTargetCollected_Params.InCar = InCar;
+
+	this->ProcessEvent(uFnHandleTargetCollected, &HandleTargetCollected_Params, nullptr);
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.PlayMap
+// [0x08020003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_K2Override)
+// Parameter Info:
+// class FName                    Map                            (CPF_Parm)
+void UGFxData_AerialTargets_TA::PlayMap(const class FName& Map)
+{
+    static UFunction* uFnPlayMap = nullptr;
+    if (!uFnPlayMap)
+        uFnPlayMap = UFunction::FindFunction("Function TAGame.GFxData_AerialTargets_TA.PlayMap");
+
+	UGFxData_AerialTargets_TA_execPlayMap_Params PlayMap_Params;
+	memset(&PlayMap_Params, 0, sizeof(PlayMap_Params));
+	memcpy_s(&PlayMap_Params.Map, sizeof(PlayMap_Params.Map), &Map, sizeof(Map));
+
+	this->ProcessEvent(uFnPlayMap, &PlayMap_Params, nullptr);
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.RefreshBestScore
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void UGFxData_AerialTargets_TA::RefreshBestScore()
+{
+    static UFunction* uFnRefreshBestScore = nullptr;
+    if (!uFnRefreshBestScore)
+        uFnRefreshBestScore = UFunction::FindFunction("Function TAGame.GFxData_AerialTargets_TA.RefreshBestScore");
+
+	UGFxData_AerialTargets_TA_execRefreshBestScore_Params RefreshBestScore_Params;
+	memset(&RefreshBestScore_Params, 0, sizeof(RefreshBestScore_Params));
+
+	this->ProcessEvent(uFnRefreshBestScore, &RefreshBestScore_Params, nullptr);
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.GetCurrentMap
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class FName                    ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+class FName UGFxData_AerialTargets_TA::GetCurrentMap()
+{
+    static UFunction* uFnGetCurrentMap = nullptr;
+    if (!uFnGetCurrentMap)
+        uFnGetCurrentMap = UFunction::FindFunction("Function TAGame.GFxData_AerialTargets_TA.GetCurrentMap");
+
+	UGFxData_AerialTargets_TA_execGetCurrentMap_Params GetCurrentMap_Params;
+	memset(&GetCurrentMap_Params, 0, sizeof(GetCurrentMap_Params));
+
+	this->ProcessEvent(uFnGetCurrentMap, &GetCurrentMap_Params, nullptr);
+	return GetCurrentMap_Params.ReturnValue;
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.HandleBoostFillTypeChanged
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void UGFxData_AerialTargets_TA::HandleBoostFillTypeChanged()
+{
+    static UFunction* uFnHandleBoostFillTypeChanged = nullptr;
+    if (!uFnHandleBoostFillTypeChanged)
+        uFnHandleBoostFillTypeChanged = UFunction::FindFunction("Function TAGame.GFxData_AerialTargets_TA.HandleBoostFillTypeChanged");
+
+	UGFxData_AerialTargets_TA_execHandleBoostFillTypeChanged_Params HandleBoostFillTypeChanged_Params;
+	memset(&HandleBoostFillTypeChanged_Params, 0, sizeof(HandleBoostFillTypeChanged_Params));
+
+	this->ProcessEvent(uFnHandleBoostFillTypeChanged, &HandleBoostFillTypeChanged_Params, nullptr);
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.HandleBoostModeChangeDeclined
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class UGFxModal_X*             Modal                          (CPF_Parm)
+void UGFxData_AerialTargets_TA::HandleBoostModeChangeDeclined(class UGFxModal_X* Modal)
+{
+    static UFunction* uFnHandleBoostModeChangeDeclined = nullptr;
+    if (!uFnHandleBoostModeChangeDeclined)
+        uFnHandleBoostModeChangeDeclined = UFunction::FindFunction("Function TAGame.GFxData_AerialTargets_TA.HandleBoostModeChangeDeclined");
+
+	UGFxData_AerialTargets_TA_execHandleBoostModeChangeDeclined_Params HandleBoostModeChangeDeclined_Params;
+	memset(&HandleBoostModeChangeDeclined_Params, 0, sizeof(HandleBoostModeChangeDeclined_Params));
+	HandleBoostModeChangeDeclined_Params.Modal = Modal;
+
+	this->ProcessEvent(uFnHandleBoostModeChangeDeclined, &HandleBoostModeChangeDeclined_Params, nullptr);
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.HandleBoostModeChangeConfirmed
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class UGFxModal_X*             Modal                          (CPF_Parm)
+void UGFxData_AerialTargets_TA::HandleBoostModeChangeConfirmed(class UGFxModal_X* Modal)
+{
+    static UFunction* uFnHandleBoostModeChangeConfirmed = nullptr;
+    if (!uFnHandleBoostModeChangeConfirmed)
+        uFnHandleBoostModeChangeConfirmed = UFunction::FindFunction("Function TAGame.GFxData_AerialTargets_TA.HandleBoostModeChangeConfirmed");
+
+	UGFxData_AerialTargets_TA_execHandleBoostModeChangeConfirmed_Params HandleBoostModeChangeConfirmed_Params;
+	memset(&HandleBoostModeChangeConfirmed_Params, 0, sizeof(HandleBoostModeChangeConfirmed_Params));
+	HandleBoostModeChangeConfirmed_Params.Modal = Modal;
+
+	this->ProcessEvent(uFnHandleBoostModeChangeConfirmed, &HandleBoostModeChangeConfirmed_Params, nullptr);
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.RequestBoostFillType
+// [0x00024003] (FUNC_Final | FUNC_Defined | FUNC_HasOptionalParms | FUNC_Public)
+// Parameter Info:
+// EBoostFillType                 NewBoostFillType               (CPF_Parm)
+// struct FScriptDelegate         OnDeclined                     (CPF_OptionalParm | CPF_Parm | CPF_NeedCtorLink)
+void UGFxData_AerialTargets_TA::RequestBoostFillType(EBoostFillType NewBoostFillType, const struct FScriptDelegate& OnDeclined)
+{
+    static UFunction* uFnRequestBoostFillType = nullptr;
+    if (!uFnRequestBoostFillType)
+        uFnRequestBoostFillType = UFunction::FindFunction("Function TAGame.GFxData_AerialTargets_TA.RequestBoostFillType");
+
+	UGFxData_AerialTargets_TA_execRequestBoostFillType_Params RequestBoostFillType_Params;
+	memset(&RequestBoostFillType_Params, 0, sizeof(RequestBoostFillType_Params));
+	memcpy_s(&RequestBoostFillType_Params.NewBoostFillType, sizeof(RequestBoostFillType_Params.NewBoostFillType), &NewBoostFillType, sizeof(NewBoostFillType));
+	memcpy_s(&RequestBoostFillType_Params.OnDeclined, sizeof(RequestBoostFillType_Params.OnDeclined), &OnDeclined, sizeof(OnDeclined));
+
+	this->ProcessEvent(uFnRequestBoostFillType, &RequestBoostFillType_Params, nullptr);
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.HandleSaveLoaded
+// [0x20040003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_EditorOnly)
+// Parameter Info:
+// class UAerialTargetsSave_TA*   InSave                         (CPF_Parm)
+void UGFxData_AerialTargets_TA::HandleSaveLoaded(class UAerialTargetsSave_TA* InSave)
+{
+    static UFunction* uFnHandleSaveLoaded = nullptr;
+    if (!uFnHandleSaveLoaded)
+        uFnHandleSaveLoaded = UFunction::FindFunction("Function TAGame.GFxData_AerialTargets_TA.HandleSaveLoaded");
+
+	UGFxData_AerialTargets_TA_execHandleSaveLoaded_Params HandleSaveLoaded_Params;
+	memset(&HandleSaveLoaded_Params, 0, sizeof(HandleSaveLoaded_Params));
+	HandleSaveLoaded_Params.InSave = InSave;
+
+	this->ProcessEvent(uFnHandleSaveLoaded, &HandleSaveLoaded_Params, nullptr);
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.HandleSpawnerRemoved
+// [0x20040003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_EditorOnly)
+// Parameter Info:
+// class AAerialTargetSpawner_TA* InSpawner                      (CPF_Parm)
+void UGFxData_AerialTargets_TA::HandleSpawnerRemoved(class AAerialTargetSpawner_TA* InSpawner)
+{
+    static UFunction* uFnHandleSpawnerRemoved = nullptr;
+    if (!uFnHandleSpawnerRemoved)
+        uFnHandleSpawnerRemoved = UFunction::FindFunction("Function TAGame.GFxData_AerialTargets_TA.HandleSpawnerRemoved");
+
+	UGFxData_AerialTargets_TA_execHandleSpawnerRemoved_Params HandleSpawnerRemoved_Params;
+	memset(&HandleSpawnerRemoved_Params, 0, sizeof(HandleSpawnerRemoved_Params));
+	HandleSpawnerRemoved_Params.InSpawner = InSpawner;
+
+	this->ProcessEvent(uFnHandleSpawnerRemoved, &HandleSpawnerRemoved_Params, nullptr);
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.HandleSpawnerAdded
+// [0x20040003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_EditorOnly)
+// Parameter Info:
+// class AAerialTargetSpawner_TA* InSpawner                      (CPF_Parm)
+void UGFxData_AerialTargets_TA::HandleSpawnerAdded(class AAerialTargetSpawner_TA* InSpawner)
+{
+    static UFunction* uFnHandleSpawnerAdded = nullptr;
+    if (!uFnHandleSpawnerAdded)
+        uFnHandleSpawnerAdded = UFunction::FindFunction("Function TAGame.GFxData_AerialTargets_TA.HandleSpawnerAdded");
+
+	UGFxData_AerialTargets_TA_execHandleSpawnerAdded_Params HandleSpawnerAdded_Params;
+	memset(&HandleSpawnerAdded_Params, 0, sizeof(HandleSpawnerAdded_Params));
+	HandleSpawnerAdded_Params.InSpawner = InSpawner;
+
+	this->ProcessEvent(uFnHandleSpawnerAdded, &HandleSpawnerAdded_Params, nullptr);
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.OnRemoved
+// [0x400080802] (FUNC_Defined | FUNC_Event | FUNC_Protected)
+// Parameter Info:
+void UGFxData_AerialTargets_TA::eventOnRemoved()
+{
+    static UFunction* uFnOnRemoved = nullptr;
+    if (!uFnOnRemoved)
+        uFnOnRemoved = UFunction::FindFunction("Function TAGame.GFxData_AerialTargets_TA.OnRemoved");
+
+	UGFxData_AerialTargets_TA_eventOnRemoved_Params OnRemoved_Params;
+	memset(&OnRemoved_Params, 0, sizeof(OnRemoved_Params));
+
+	this->ProcessEvent(uFnOnRemoved, &OnRemoved_Params, nullptr);
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.OnShellSet
+// [0x400080802] (FUNC_Defined | FUNC_Event | FUNC_Protected)
+// Parameter Info:
+void UGFxData_AerialTargets_TA::eventOnShellSet()
+{
+    static UFunction* uFnOnShellSet = nullptr;
+    if (!uFnOnShellSet)
+        uFnOnShellSet = UFunction::FindFunction("Function TAGame.GFxData_AerialTargets_TA.OnShellSet");
+
+	UGFxData_AerialTargets_TA_eventOnShellSet_Params OnShellSet_Params;
+	memset(&OnShellSet_Params, 0, sizeof(OnShellSet_Params));
+
+	this->ProcessEvent(uFnOnShellSet, &OnShellSet_Params, nullptr);
+};
+
+// Function TAGame.GFxData_AerialTargets_TA.OnBoostFillTypeDeclined
+// [0x00120001] (FUNC_Final | FUNC_Public | FUNC_Delegate)
+// Parameter Info:
+void UGFxData_AerialTargets_TA::OnBoostFillTypeDeclined()
+{
+    static UFunction* uFnOnBoostFillTypeDeclined = nullptr;
+    if (!uFnOnBoostFillTypeDeclined)
+        uFnOnBoostFillTypeDeclined = UFunction::FindFunction("Function TAGame.GFxData_AerialTargets_TA.OnBoostFillTypeDeclined");
+
+	UGFxData_AerialTargets_TA_execOnBoostFillTypeDeclined_Params OnBoostFillTypeDeclined_Params;
+	memset(&OnBoostFillTypeDeclined_Params, 0, sizeof(OnBoostFillTypeDeclined_Params));
+
+	this->ProcessEvent(uFnOnBoostFillTypeDeclined, &OnBoostFillTypeDeclined_Params, nullptr);
 };
 
 // Function TAGame.GFxData_ShopAds_TA.HandleConfigChanged
@@ -277740,6 +282170,310 @@ void UGFxData_SplitscreenMatch_TA::StartSearch()
 	this->ProcessEvent(uFnStartSearch, &StartSearch_Params, nullptr);
 };
 
+// Function TAGame.GFxVideoScene_TA.CloseScene
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+void UGFxVideoScene_TA::CloseScene()
+{
+    static UFunction* uFnCloseScene = nullptr;
+    if (!uFnCloseScene)
+        uFnCloseScene = UFunction::FindFunction("Function TAGame.GFxVideoScene_TA.CloseScene");
+
+	UGFxVideoScene_TA_execCloseScene_Params CloseScene_Params;
+	memset(&CloseScene_Params, 0, sizeof(CloseScene_Params));
+
+	this->ProcessEvent(uFnCloseScene, &CloseScene_Params, nullptr);
+};
+
+// Function TAGame.GFxVideoScene_TA.OnClipFinished
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// class UGFxBinkVideo*           FinishedVideo                  (CPF_Parm)
+// uint32_t                       bStopped                       (CPF_Parm)
+void UGFxVideoScene_TA::OnClipFinished(class UGFxBinkVideo* FinishedVideo, bool bStopped)
+{
+    static UFunction* uFnOnClipFinished = nullptr;
+    if (!uFnOnClipFinished)
+        uFnOnClipFinished = UFunction::FindFunction("Function TAGame.GFxVideoScene_TA.OnClipFinished");
+
+	UGFxVideoScene_TA_execOnClipFinished_Params OnClipFinished_Params;
+	memset(&OnClipFinished_Params, 0, sizeof(OnClipFinished_Params));
+	OnClipFinished_Params.FinishedVideo = FinishedVideo;
+	OnClipFinished_Params.bStopped = bStopped;
+
+	this->ProcessEvent(uFnOnClipFinished, &OnClipFinished_Params, nullptr);
+};
+
+// Function TAGame.GFxVideoScene_TA.HandleSceneClosed
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class UGFxMoviePlayer_X*       ClosedScene                    (CPF_Parm)
+void UGFxVideoScene_TA::HandleSceneClosed(class UGFxMoviePlayer_X* ClosedScene)
+{
+    static UFunction* uFnHandleSceneClosed = nullptr;
+    if (!uFnHandleSceneClosed)
+        uFnHandleSceneClosed = UFunction::FindFunction("Function TAGame.GFxVideoScene_TA.HandleSceneClosed");
+
+	UGFxVideoScene_TA_execHandleSceneClosed_Params HandleSceneClosed_Params;
+	memset(&HandleSceneClosed_Params, 0, sizeof(HandleSceneClosed_Params));
+	HandleSceneClosed_Params.ClosedScene = ClosedScene;
+
+	this->ProcessEvent(uFnHandleSceneClosed, &HandleSceneClosed_Params, nullptr);
+};
+
+// Function TAGame.GFxVideoScene_TA.ApplyExternalUIPause
+// [0x00080002] (FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+// uint32_t                       bPaused                        (CPF_Parm)
+void UGFxVideoScene_TA::ApplyExternalUIPause(bool bPaused)
+{
+    static UFunction* uFnApplyExternalUIPause = nullptr;
+    if (!uFnApplyExternalUIPause)
+        uFnApplyExternalUIPause = UFunction::FindFunction("Function TAGame.GFxVideoScene_TA.ApplyExternalUIPause");
+
+	UGFxVideoScene_TA_execApplyExternalUIPause_Params ApplyExternalUIPause_Params;
+	memset(&ApplyExternalUIPause_Params, 0, sizeof(ApplyExternalUIPause_Params));
+	ApplyExternalUIPause_Params.bPaused = bPaused;
+
+	this->ProcessEvent(uFnApplyExternalUIPause, &ApplyExternalUIPause_Params, nullptr);
+};
+
+// Function TAGame.GFxVideoScene_TA.HandleEOSExternalUIChange
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// uint32_t                       bIsOpening                     (CPF_Parm)
+void UGFxVideoScene_TA::HandleEOSExternalUIChange(bool bIsOpening)
+{
+    static UFunction* uFnHandleEOSExternalUIChange = nullptr;
+    if (!uFnHandleEOSExternalUIChange)
+        uFnHandleEOSExternalUIChange = UFunction::FindFunction("Function TAGame.GFxVideoScene_TA.HandleEOSExternalUIChange");
+
+	UGFxVideoScene_TA_execHandleEOSExternalUIChange_Params HandleEOSExternalUIChange_Params;
+	memset(&HandleEOSExternalUIChange_Params, 0, sizeof(HandleEOSExternalUIChange_Params));
+	HandleEOSExternalUIChange_Params.bIsOpening = bIsOpening;
+
+	this->ProcessEvent(uFnHandleEOSExternalUIChange, &HandleEOSExternalUIChange_Params, nullptr);
+};
+
+// Function TAGame.GFxVideoScene_TA.HandlePlatformExternalUIChange
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// uint32_t                       bIsOpening                     (CPF_Parm)
+void UGFxVideoScene_TA::HandlePlatformExternalUIChange(bool bIsOpening)
+{
+    static UFunction* uFnHandlePlatformExternalUIChange = nullptr;
+    if (!uFnHandlePlatformExternalUIChange)
+        uFnHandlePlatformExternalUIChange = UFunction::FindFunction("Function TAGame.GFxVideoScene_TA.HandlePlatformExternalUIChange");
+
+	UGFxVideoScene_TA_execHandlePlatformExternalUIChange_Params HandlePlatformExternalUIChange_Params;
+	memset(&HandlePlatformExternalUIChange_Params, 0, sizeof(HandlePlatformExternalUIChange_Params));
+	HandlePlatformExternalUIChange_Params.bIsOpening = bIsOpening;
+
+	this->ProcessEvent(uFnHandlePlatformExternalUIChange, &HandlePlatformExternalUIChange_Params, nullptr);
+};
+
+// Function TAGame.GFxVideoScene_TA.ClearExternalUIDelegates
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void UGFxVideoScene_TA::ClearExternalUIDelegates()
+{
+    static UFunction* uFnClearExternalUIDelegates = nullptr;
+    if (!uFnClearExternalUIDelegates)
+        uFnClearExternalUIDelegates = UFunction::FindFunction("Function TAGame.GFxVideoScene_TA.ClearExternalUIDelegates");
+
+	UGFxVideoScene_TA_execClearExternalUIDelegates_Params ClearExternalUIDelegates_Params;
+	memset(&ClearExternalUIDelegates_Params, 0, sizeof(ClearExternalUIDelegates_Params));
+
+	this->ProcessEvent(uFnClearExternalUIDelegates, &ClearExternalUIDelegates_Params, nullptr);
+};
+
+// Function TAGame.GFxVideoScene_TA.AddExternalUIDelegates
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void UGFxVideoScene_TA::AddExternalUIDelegates()
+{
+    static UFunction* uFnAddExternalUIDelegates = nullptr;
+    if (!uFnAddExternalUIDelegates)
+        uFnAddExternalUIDelegates = UFunction::FindFunction("Function TAGame.GFxVideoScene_TA.AddExternalUIDelegates");
+
+	UGFxVideoScene_TA_execAddExternalUIDelegates_Params AddExternalUIDelegates_Params;
+	memset(&AddExternalUIDelegates_Params, 0, sizeof(AddExternalUIDelegates_Params));
+
+	this->ProcessEvent(uFnAddExternalUIDelegates, &AddExternalUIDelegates_Params, nullptr);
+};
+
+// Function TAGame.GFxVideoScene_TA.GetEOSSystemInterface
+// [0x00042003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Private)
+// Parameter Info:
+// class UOnlineSystemInterface*  ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+class UOnlineSystemInterface* UGFxVideoScene_TA::GetEOSSystemInterface()
+{
+    static UFunction* uFnGetEOSSystemInterface = nullptr;
+    if (!uFnGetEOSSystemInterface)
+        uFnGetEOSSystemInterface = UFunction::FindFunction("Function TAGame.GFxVideoScene_TA.GetEOSSystemInterface");
+
+	UGFxVideoScene_TA_execGetEOSSystemInterface_Params GetEOSSystemInterface_Params;
+	memset(&GetEOSSystemInterface_Params, 0, sizeof(GetEOSSystemInterface_Params));
+
+	UGFxVideoScene_TA::StaticClass()->ProcessEvent(uFnGetEOSSystemInterface, &GetEOSSystemInterface_Params, nullptr);
+	return GetEOSSystemInterface_Params.ReturnValue;
+};
+
+// Function TAGame.GFxVideoScene_TA.GetPlatformSystemInterface
+// [0x00042003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Private)
+// Parameter Info:
+// class UOnlineSystemInterface*  ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+class UOnlineSystemInterface* UGFxVideoScene_TA::GetPlatformSystemInterface()
+{
+    static UFunction* uFnGetPlatformSystemInterface = nullptr;
+    if (!uFnGetPlatformSystemInterface)
+        uFnGetPlatformSystemInterface = UFunction::FindFunction("Function TAGame.GFxVideoScene_TA.GetPlatformSystemInterface");
+
+	UGFxVideoScene_TA_execGetPlatformSystemInterface_Params GetPlatformSystemInterface_Params;
+	memset(&GetPlatformSystemInterface_Params, 0, sizeof(GetPlatformSystemInterface_Params));
+
+	UGFxVideoScene_TA::StaticClass()->ProcessEvent(uFnGetPlatformSystemInterface, &GetPlatformSystemInterface_Params, nullptr);
+	return GetPlatformSystemInterface_Params.ReturnValue;
+};
+
+// Function TAGame.GFxVideoScene_TA.StopVideo
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void UGFxVideoScene_TA::StopVideo()
+{
+    static UFunction* uFnStopVideo = nullptr;
+    if (!uFnStopVideo)
+        uFnStopVideo = UFunction::FindFunction("Function TAGame.GFxVideoScene_TA.StopVideo");
+
+	UGFxVideoScene_TA_execStopVideo_Params StopVideo_Params;
+	memset(&StopVideo_Params, 0, sizeof(StopVideo_Params));
+
+	this->ProcessEvent(uFnStopVideo, &StopVideo_Params, nullptr);
+};
+
+// Function TAGame.GFxVideoScene_TA.PopUISoundState
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void UGFxVideoScene_TA::PopUISoundState()
+{
+    static UFunction* uFnPopUISoundState = nullptr;
+    if (!uFnPopUISoundState)
+        uFnPopUISoundState = UFunction::FindFunction("Function TAGame.GFxVideoScene_TA.PopUISoundState");
+
+	UGFxVideoScene_TA_execPopUISoundState_Params PopUISoundState_Params;
+	memset(&PopUISoundState_Params, 0, sizeof(PopUISoundState_Params));
+
+	this->ProcessEvent(uFnPopUISoundState, &PopUISoundState_Params, nullptr);
+};
+
+// Function TAGame.GFxVideoScene_TA.PushUISoundState
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class FName                    UISoundState                   (CPF_Parm)
+// class UGFxShell_X*             ForShell                       (CPF_Parm)
+void UGFxVideoScene_TA::PushUISoundState(const class FName& UISoundState, class UGFxShell_X* ForShell)
+{
+    static UFunction* uFnPushUISoundState = nullptr;
+    if (!uFnPushUISoundState)
+        uFnPushUISoundState = UFunction::FindFunction("Function TAGame.GFxVideoScene_TA.PushUISoundState");
+
+	UGFxVideoScene_TA_execPushUISoundState_Params PushUISoundState_Params;
+	memset(&PushUISoundState_Params, 0, sizeof(PushUISoundState_Params));
+	memcpy_s(&PushUISoundState_Params.UISoundState, sizeof(PushUISoundState_Params.UISoundState), &UISoundState, sizeof(UISoundState));
+	PushUISoundState_Params.ForShell = ForShell;
+
+	this->ProcessEvent(uFnPushUISoundState, &PushUISoundState_Params, nullptr);
+};
+
+// Function TAGame.GFxVideoScene_TA.PlayFullscreenVideo
+// [0x00026003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_HasOptionalParms | FUNC_Public)
+// Parameter Info:
+// class UGFxVideoScene_TA*       ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class ULocalPlayer_X*          ForPlayer                      (CPF_Parm)
+// class FString                  VideoName                      (CPF_Parm | CPF_NeedCtorLink)
+// uint32_t                       bLoop                          (CPF_OptionalParm | CPF_Parm)
+// class FName                    UISoundState                   (CPF_OptionalParm | CPF_Parm)
+// uint32_t                       bBeneathShell                  (CPF_OptionalParm | CPF_Parm)
+class UGFxVideoScene_TA* UGFxVideoScene_TA::PlayFullscreenVideo(class ULocalPlayer_X* ForPlayer, const class FString& VideoName, bool bLoop, const class FName& UISoundState, bool bBeneathShell)
+{
+    static UFunction* uFnPlayFullscreenVideo = nullptr;
+    if (!uFnPlayFullscreenVideo)
+        uFnPlayFullscreenVideo = UFunction::FindFunction("Function TAGame.GFxVideoScene_TA.PlayFullscreenVideo");
+
+	UGFxVideoScene_TA_execPlayFullscreenVideo_Params PlayFullscreenVideo_Params;
+	memset(&PlayFullscreenVideo_Params, 0, sizeof(PlayFullscreenVideo_Params));
+	PlayFullscreenVideo_Params.ForPlayer = ForPlayer;
+	memcpy_s(&PlayFullscreenVideo_Params.VideoName, sizeof(PlayFullscreenVideo_Params.VideoName), &VideoName, sizeof(VideoName));
+	PlayFullscreenVideo_Params.bLoop = bLoop;
+	memcpy_s(&PlayFullscreenVideo_Params.UISoundState, sizeof(PlayFullscreenVideo_Params.UISoundState), &UISoundState, sizeof(UISoundState));
+	PlayFullscreenVideo_Params.bBeneathShell = bBeneathShell;
+
+	UGFxVideoScene_TA::StaticClass()->ProcessEvent(uFnPlayFullscreenVideo, &PlayFullscreenVideo_Params, nullptr);
+	return PlayFullscreenVideo_Params.ReturnValue;
+};
+
+// Function TAGame.GFxVideoScene_TA.OnVideoFinished
+// [0x00120001] (FUNC_Final | FUNC_Public | FUNC_Delegate)
+// Parameter Info:
+// class UGFxVideoScene_TA*       Scene                          (CPF_Parm)
+void UGFxVideoScene_TA::OnVideoFinished(class UGFxVideoScene_TA* Scene)
+{
+    static UFunction* uFnOnVideoFinished = nullptr;
+    if (!uFnOnVideoFinished)
+        uFnOnVideoFinished = UFunction::FindFunction("Function TAGame.GFxVideoScene_TA.OnVideoFinished");
+
+	UGFxVideoScene_TA_execOnVideoFinished_Params OnVideoFinished_Params;
+	memset(&OnVideoFinished_Params, 0, sizeof(OnVideoFinished_Params));
+	OnVideoFinished_Params.Scene = Scene;
+
+	this->ProcessEvent(uFnOnVideoFinished, &OnVideoFinished_Params, nullptr);
+};
+
+// Function TAGame.StartupVideoMetrics_TA.Skipped
+// [0x00020002] (FUNC_Defined | FUNC_Public)
+// Parameter Info:
+void UStartupVideoMetrics_TA::Skipped()
+{
+    static UFunction* uFnSkipped = nullptr;
+    if (!uFnSkipped)
+        uFnSkipped = UFunction::FindFunction("Function TAGame.StartupVideoMetrics_TA.Skipped");
+
+	UStartupVideoMetrics_TA_execSkipped_Params Skipped_Params;
+	memset(&Skipped_Params, 0, sizeof(Skipped_Params));
+
+	this->ProcessEvent(uFnSkipped, &Skipped_Params, nullptr);
+};
+
+// Function TAGame.StartupVideoMetrics_TA.Completed
+// [0x00020002] (FUNC_Defined | FUNC_Public)
+// Parameter Info:
+void UStartupVideoMetrics_TA::Completed()
+{
+    static UFunction* uFnCompleted = nullptr;
+    if (!uFnCompleted)
+        uFnCompleted = UFunction::FindFunction("Function TAGame.StartupVideoMetrics_TA.Completed");
+
+	UStartupVideoMetrics_TA_execCompleted_Params Completed_Params;
+	memset(&Completed_Params, 0, sizeof(Completed_Params));
+
+	this->ProcessEvent(uFnCompleted, &Completed_Params, nullptr);
+};
+
+// Function TAGame.StartupVideoMetrics_TA.Impression
+// [0x00020002] (FUNC_Defined | FUNC_Public)
+// Parameter Info:
+void UStartupVideoMetrics_TA::Impression()
+{
+    static UFunction* uFnImpression = nullptr;
+    if (!uFnImpression)
+        uFnImpression = UFunction::FindFunction("Function TAGame.StartupVideoMetrics_TA.Impression");
+
+	UStartupVideoMetrics_TA_execImpression_Params Impression_Params;
+	memset(&Impression_Params, 0, sizeof(Impression_Params));
+
+	this->ProcessEvent(uFnImpression, &Impression_Params, nullptr);
+};
+
 // Function TAGame.GFxData_SupportACreator_TA.__GFxData_SupportACreator_TA__GetSupportedCreator_0x1
 // [0x40040003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_Lambda)
 // Parameter Info:
@@ -278306,21 +283040,21 @@ bool UGFxData_ThankYouMessageManager_TA::IsConfigEnabled()
 	return IsConfigEnabled_Params.ReturnValue;
 };
 
-// Function TAGame.GFxData_OneTimeMainMenuMessage_TA.__GFxData_OneTimeMainMenuMessage_TA__HandleUISaveDataLoaded_0x1
+// Function TAGame.GFxData_OneTimeMainMenuMessage_TA.__GFxData_OneTimeMainMenuMessage_TA__ContinueGating_0x1
 // [0x40040003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_Lambda)
 // Parameter Info:
 // class FName                    instance                       (CPF_Parm)
-void UGFxData_OneTimeMainMenuMessage_TA::__GFxData_OneTimeMainMenuMessage_TA__HandleUISaveDataLoaded_0x1(const class FName& instance)
+void UGFxData_OneTimeMainMenuMessage_TA::__GFxData_OneTimeMainMenuMessage_TA__ContinueGating_0x1(const class FName& instance)
 {
-    static UFunction* uFn__GFxData_OneTimeMainMenuMessage_TA__HandleUISaveDataLoaded_0x1 = nullptr;
-    if (!uFn__GFxData_OneTimeMainMenuMessage_TA__HandleUISaveDataLoaded_0x1)
-        uFn__GFxData_OneTimeMainMenuMessage_TA__HandleUISaveDataLoaded_0x1 = UFunction::FindFunction("Function TAGame.GFxData_OneTimeMainMenuMessage_TA.__GFxData_OneTimeMainMenuMessage_TA__HandleUISaveDataLoaded_0x1");
+    static UFunction* uFn__GFxData_OneTimeMainMenuMessage_TA__ContinueGating_0x1 = nullptr;
+    if (!uFn__GFxData_OneTimeMainMenuMessage_TA__ContinueGating_0x1)
+        uFn__GFxData_OneTimeMainMenuMessage_TA__ContinueGating_0x1 = UFunction::FindFunction("Function TAGame.GFxData_OneTimeMainMenuMessage_TA.__GFxData_OneTimeMainMenuMessage_TA__ContinueGating_0x1");
 
-	UGFxData_OneTimeMainMenuMessage_TA_exec__GFxData_OneTimeMainMenuMessage_TA__HandleUISaveDataLoaded_0x1_Params __GFxData_OneTimeMainMenuMessage_TA__HandleUISaveDataLoaded_0x1_Params;
-	memset(&__GFxData_OneTimeMainMenuMessage_TA__HandleUISaveDataLoaded_0x1_Params, 0, sizeof(__GFxData_OneTimeMainMenuMessage_TA__HandleUISaveDataLoaded_0x1_Params));
-	memcpy_s(&__GFxData_OneTimeMainMenuMessage_TA__HandleUISaveDataLoaded_0x1_Params.instance, sizeof(__GFxData_OneTimeMainMenuMessage_TA__HandleUISaveDataLoaded_0x1_Params.instance), &instance, sizeof(instance));
+	UGFxData_OneTimeMainMenuMessage_TA_exec__GFxData_OneTimeMainMenuMessage_TA__ContinueGating_0x1_Params __GFxData_OneTimeMainMenuMessage_TA__ContinueGating_0x1_Params;
+	memset(&__GFxData_OneTimeMainMenuMessage_TA__ContinueGating_0x1_Params, 0, sizeof(__GFxData_OneTimeMainMenuMessage_TA__ContinueGating_0x1_Params));
+	memcpy_s(&__GFxData_OneTimeMainMenuMessage_TA__ContinueGating_0x1_Params.instance, sizeof(__GFxData_OneTimeMainMenuMessage_TA__ContinueGating_0x1_Params.instance), &instance, sizeof(instance));
 
-	this->ProcessEvent(uFn__GFxData_OneTimeMainMenuMessage_TA__HandleUISaveDataLoaded_0x1, &__GFxData_OneTimeMainMenuMessage_TA__HandleUISaveDataLoaded_0x1_Params, nullptr);
+	this->ProcessEvent(uFn__GFxData_OneTimeMainMenuMessage_TA__ContinueGating_0x1, &__GFxData_OneTimeMainMenuMessage_TA__ContinueGating_0x1_Params, nullptr);
 };
 
 // Function TAGame.GFxData_OneTimeMainMenuMessage_TA.OnShowMessage
@@ -278356,7 +283090,7 @@ class UOneTimeMainMenuMessageQueue_TA* UGFxData_OneTimeMainMenuMessage_TA::GetQu
 };
 
 // Function TAGame.GFxData_OneTimeMainMenuMessage_TA.NotifyMessageDismissed
-// [0x08020003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_K2Override)
+// [0x08020002] (FUNC_Defined | FUNC_Public | FUNC_K2Override)
 // Parameter Info:
 void UGFxData_OneTimeMainMenuMessage_TA::NotifyMessageDismissed()
 {
@@ -278370,8 +283104,23 @@ void UGFxData_OneTimeMainMenuMessage_TA::NotifyMessageDismissed()
 	this->ProcessEvent(uFnNotifyMessageDismissed, &NotifyMessageDismissed_Params, nullptr);
 };
 
+// Function TAGame.GFxData_OneTimeMainMenuMessage_TA.SkipDisplay
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+void UGFxData_OneTimeMainMenuMessage_TA::SkipDisplay()
+{
+    static UFunction* uFnSkipDisplay = nullptr;
+    if (!uFnSkipDisplay)
+        uFnSkipDisplay = UFunction::FindFunction("Function TAGame.GFxData_OneTimeMainMenuMessage_TA.SkipDisplay");
+
+	UGFxData_OneTimeMainMenuMessage_TA_execSkipDisplay_Params SkipDisplay_Params;
+	memset(&SkipDisplay_Params, 0, sizeof(SkipDisplay_Params));
+
+	this->ProcessEvent(uFnSkipDisplay, &SkipDisplay_Params, nullptr);
+};
+
 // Function TAGame.GFxData_OneTimeMainMenuMessage_TA.TriggerDisplay
-// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// [0x00020002] (FUNC_Defined | FUNC_Public)
 // Parameter Info:
 void UGFxData_OneTimeMainMenuMessage_TA::TriggerDisplay()
 {
@@ -278417,6 +283166,42 @@ void UGFxData_OneTimeMainMenuMessage_TA::HandleItemNotificationsFinished(class U
 	this->ProcessEvent(uFnHandleItemNotificationsFinished, &HandleItemNotificationsFinished_Params, nullptr);
 };
 
+// Function TAGame.GFxData_OneTimeMainMenuMessage_TA.TryEnterRootMenu
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void UGFxData_OneTimeMainMenuMessage_TA::TryEnterRootMenu()
+{
+    static UFunction* uFnTryEnterRootMenu = nullptr;
+    if (!uFnTryEnterRootMenu)
+        uFnTryEnterRootMenu = UFunction::FindFunction("Function TAGame.GFxData_OneTimeMainMenuMessage_TA.TryEnterRootMenu");
+
+	UGFxData_OneTimeMainMenuMessage_TA_execTryEnterRootMenu_Params TryEnterRootMenu_Params;
+	memset(&TryEnterRootMenu_Params, 0, sizeof(TryEnterRootMenu_Params));
+
+	this->ProcessEvent(uFnTryEnterRootMenu, &TryEnterRootMenu_Params, nullptr);
+};
+
+// Function TAGame.GFxData_OneTimeMainMenuMessage_TA.HandleTopMenuChanged
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class FName                    PrevMenu                       (CPF_Parm)
+// class FName                    TopMenu                        (CPF_Parm)
+// uint32_t                       bClearingStack                 (CPF_Parm)
+void UGFxData_OneTimeMainMenuMessage_TA::HandleTopMenuChanged(const class FName& PrevMenu, const class FName& TopMenu, bool bClearingStack)
+{
+    static UFunction* uFnHandleTopMenuChanged = nullptr;
+    if (!uFnHandleTopMenuChanged)
+        uFnHandleTopMenuChanged = UFunction::FindFunction("Function TAGame.GFxData_OneTimeMainMenuMessage_TA.HandleTopMenuChanged");
+
+	UGFxData_OneTimeMainMenuMessage_TA_execHandleTopMenuChanged_Params HandleTopMenuChanged_Params;
+	memset(&HandleTopMenuChanged_Params, 0, sizeof(HandleTopMenuChanged_Params));
+	memcpy_s(&HandleTopMenuChanged_Params.PrevMenu, sizeof(HandleTopMenuChanged_Params.PrevMenu), &PrevMenu, sizeof(PrevMenu));
+	memcpy_s(&HandleTopMenuChanged_Params.TopMenu, sizeof(HandleTopMenuChanged_Params.TopMenu), &TopMenu, sizeof(TopMenu));
+	HandleTopMenuChanged_Params.bClearingStack = bClearingStack;
+
+	this->ProcessEvent(uFnHandleTopMenuChanged, &HandleTopMenuChanged_Params, nullptr);
+};
+
 // Function TAGame.GFxData_OneTimeMainMenuMessage_TA.HandleUIStateChanged
 // [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
 // Parameter Info:
@@ -278436,6 +283221,23 @@ void UGFxData_OneTimeMainMenuMessage_TA::HandleUIStateChanged(class AGameInfo_GF
 	this->ProcessEvent(uFnHandleUIStateChanged, &HandleUIStateChanged_Params, nullptr);
 };
 
+// Function TAGame.GFxData_OneTimeMainMenuMessage_TA.IsAtRootMenu
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+bool UGFxData_OneTimeMainMenuMessage_TA::IsAtRootMenu()
+{
+    static UFunction* uFnIsAtRootMenu = nullptr;
+    if (!uFnIsAtRootMenu)
+        uFnIsAtRootMenu = UFunction::FindFunction("Function TAGame.GFxData_OneTimeMainMenuMessage_TA.IsAtRootMenu");
+
+	UGFxData_OneTimeMainMenuMessage_TA_execIsAtRootMenu_Params IsAtRootMenu_Params;
+	memset(&IsAtRootMenu_Params, 0, sizeof(IsAtRootMenu_Params));
+
+	this->ProcessEvent(uFnIsAtRootMenu, &IsAtRootMenu_Params, nullptr);
+	return IsAtRootMenu_Params.ReturnValue;
+};
+
 // Function TAGame.GFxData_OneTimeMainMenuMessage_TA.HandleFTEComplete
 // [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
 // Parameter Info:
@@ -278452,7 +283254,7 @@ void UGFxData_OneTimeMainMenuMessage_TA::HandleFTEComplete()
 };
 
 // Function TAGame.GFxData_OneTimeMainMenuMessage_TA.HandleUISaveDataLoaded
-// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// [0x00080002] (FUNC_Defined | FUNC_Protected)
 // Parameter Info:
 void UGFxData_OneTimeMainMenuMessage_TA::HandleUISaveDataLoaded()
 {
@@ -278504,6 +283306,36 @@ bool UGFxData_OneTimeMainMenuMessage_TA::IsConfigEnabled()
 	return IsConfigEnabled_Params.ReturnValue;
 };
 
+// Function TAGame.GFxData_OneTimeMainMenuMessage_TA.ContinueGating
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+void UGFxData_OneTimeMainMenuMessage_TA::ContinueGating()
+{
+    static UFunction* uFnContinueGating = nullptr;
+    if (!uFnContinueGating)
+        uFnContinueGating = UFunction::FindFunction("Function TAGame.GFxData_OneTimeMainMenuMessage_TA.ContinueGating");
+
+	UGFxData_OneTimeMainMenuMessage_TA_execContinueGating_Params ContinueGating_Params;
+	memset(&ContinueGating_Params, 0, sizeof(ContinueGating_Params));
+
+	this->ProcessEvent(uFnContinueGating, &ContinueGating_Params, nullptr);
+};
+
+// Function TAGame.GFxData_OneTimeMainMenuMessage_TA.RestartGating
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+void UGFxData_OneTimeMainMenuMessage_TA::RestartGating()
+{
+    static UFunction* uFnRestartGating = nullptr;
+    if (!uFnRestartGating)
+        uFnRestartGating = UFunction::FindFunction("Function TAGame.GFxData_OneTimeMainMenuMessage_TA.RestartGating");
+
+	UGFxData_OneTimeMainMenuMessage_TA_execRestartGating_Params RestartGating_Params;
+	memset(&RestartGating_Params, 0, sizeof(RestartGating_Params));
+
+	this->ProcessEvent(uFnRestartGating, &RestartGating_Params, nullptr);
+};
+
 // Function TAGame.GFxData_OneTimeMainMenuMessage_TA.HandlePsyNetConnected
 // [0x00080002] (FUNC_Defined | FUNC_Protected)
 // Parameter Info:
@@ -278536,6 +283368,38 @@ void UGFxData_OneTimeMainMenuMessage_TA::OnMainMenuAddedToStageComplete()
 	this->ProcessEvent(uFnOnMainMenuAddedToStageComplete, &OnMainMenuAddedToStageComplete_Params, nullptr);
 };
 
+// Function TAGame.GFxData_OneTimeMainMenuMessage_TA.GetUISavedValues
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+// class UUISavedValues_TA*       ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+class UUISavedValues_TA* UGFxData_OneTimeMainMenuMessage_TA::GetUISavedValues()
+{
+    static UFunction* uFnGetUISavedValues = nullptr;
+    if (!uFnGetUISavedValues)
+        uFnGetUISavedValues = UFunction::FindFunction("Function TAGame.GFxData_OneTimeMainMenuMessage_TA.GetUISavedValues");
+
+	UGFxData_OneTimeMainMenuMessage_TA_execGetUISavedValues_Params GetUISavedValues_Params;
+	memset(&GetUISavedValues_Params, 0, sizeof(GetUISavedValues_Params));
+
+	this->ProcessEvent(uFnGetUISavedValues, &GetUISavedValues_Params, nullptr);
+	return GetUISavedValues_Params.ReturnValue;
+};
+
+// Function TAGame.GFxData_OneTimeMainMenuMessage_TA.OnRemoved
+// [0x400080802] (FUNC_Defined | FUNC_Event | FUNC_Protected)
+// Parameter Info:
+void UGFxData_OneTimeMainMenuMessage_TA::eventOnRemoved()
+{
+    static UFunction* uFnOnRemoved = nullptr;
+    if (!uFnOnRemoved)
+        uFnOnRemoved = UFunction::FindFunction("Function TAGame.GFxData_OneTimeMainMenuMessage_TA.OnRemoved");
+
+	UGFxData_OneTimeMainMenuMessage_TA_eventOnRemoved_Params OnRemoved_Params;
+	memset(&OnRemoved_Params, 0, sizeof(OnRemoved_Params));
+
+	this->ProcessEvent(uFnOnRemoved, &OnRemoved_Params, nullptr);
+};
+
 // Function TAGame.OneTimeMainMenuMessageQueue_TA.PromoteNext
 // [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
 // Parameter Info:
@@ -278549,6 +283413,23 @@ void UOneTimeMainMenuMessageQueue_TA::PromoteNext()
 	memset(&PromoteNext_Params, 0, sizeof(PromoteNext_Params));
 
 	this->ProcessEvent(uFnPromoteNext, &PromoteNext_Params, nullptr);
+};
+
+// Function TAGame.OneTimeMainMenuMessageQueue_TA.Withdraw
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// class UGFxData_OneTimeMainMenuMessage_TA* Message                        (CPF_Parm)
+void UOneTimeMainMenuMessageQueue_TA::Withdraw(class UGFxData_OneTimeMainMenuMessage_TA* Message)
+{
+    static UFunction* uFnWithdraw = nullptr;
+    if (!uFnWithdraw)
+        uFnWithdraw = UFunction::FindFunction("Function TAGame.OneTimeMainMenuMessageQueue_TA.Withdraw");
+
+	UOneTimeMainMenuMessageQueue_TA_execWithdraw_Params Withdraw_Params;
+	memset(&Withdraw_Params, 0, sizeof(Withdraw_Params));
+	Withdraw_Params.Message = Message;
+
+	this->ProcessEvent(uFnWithdraw, &Withdraw_Params, nullptr);
 };
 
 // Function TAGame.OneTimeMainMenuMessageQueue_TA.NotifyDismissed
@@ -283386,6 +288267,23 @@ void AGRI_TA::eventPostBeginPlay()
 	this->ProcessEvent(uFnPostBeginPlay, &PostBeginPlay_Params, nullptr);
 };
 
+// Function TAGame.GRI_TA.ReplicatedEvent
+// [0x400020902] (FUNC_Defined | FUNC_Simulated | FUNC_Event | FUNC_Public)
+// Parameter Info:
+// class FName                    VarName                        (CPF_Parm)
+void AGRI_TA::eventReplicatedEvent(const class FName& VarName)
+{
+    static UFunction* uFnReplicatedEvent = nullptr;
+    if (!uFnReplicatedEvent)
+        uFnReplicatedEvent = UFunction::FindFunction("Function TAGame.GRI_TA.ReplicatedEvent");
+
+	AGRI_TA_eventReplicatedEvent_Params ReplicatedEvent_Params;
+	memset(&ReplicatedEvent_Params, 0, sizeof(ReplicatedEvent_Params));
+	memcpy_s(&ReplicatedEvent_Params.VarName, sizeof(ReplicatedEvent_Params.VarName), &VarName, sizeof(VarName));
+
+	this->ProcessEvent(uFnReplicatedEvent, &ReplicatedEvent_Params, nullptr);
+};
+
 // Function TAGame.GFxData_DemoSpawnSelection_TA.HandleDemoSpawnDataChanged
 // [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
 // Parameter Info:
@@ -283593,6 +288491,51 @@ void AGFxHUD_Soccar_TA::HandleBallExploded(class ABall_TA* Ball)
 	HandleBallExploded_Params.Ball = Ball;
 
 	this->ProcessEvent(uFnHandleBallExploded, &HandleBallExploded_Params, nullptr);
+};
+
+// Function TAGame.GFxHUD_Soccar_TA.HandleMatchEndReasonChanged
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void AGFxHUD_Soccar_TA::HandleMatchEndReasonChanged()
+{
+    static UFunction* uFnHandleMatchEndReasonChanged = nullptr;
+    if (!uFnHandleMatchEndReasonChanged)
+        uFnHandleMatchEndReasonChanged = UFunction::FindFunction("Function TAGame.GFxHUD_Soccar_TA.HandleMatchEndReasonChanged");
+
+	AGFxHUD_Soccar_TA_execHandleMatchEndReasonChanged_Params HandleMatchEndReasonChanged_Params;
+	memset(&HandleMatchEndReasonChanged_Params, 0, sizeof(HandleMatchEndReasonChanged_Params));
+
+	this->ProcessEvent(uFnHandleMatchEndReasonChanged, &HandleMatchEndReasonChanged_Params, nullptr);
+};
+
+// Function TAGame.GFxHUD_Soccar_TA.HandleMatchPointTeamChanged
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void AGFxHUD_Soccar_TA::HandleMatchPointTeamChanged()
+{
+    static UFunction* uFnHandleMatchPointTeamChanged = nullptr;
+    if (!uFnHandleMatchPointTeamChanged)
+        uFnHandleMatchPointTeamChanged = UFunction::FindFunction("Function TAGame.GFxHUD_Soccar_TA.HandleMatchPointTeamChanged");
+
+	AGFxHUD_Soccar_TA_execHandleMatchPointTeamChanged_Params HandleMatchPointTeamChanged_Params;
+	memset(&HandleMatchPointTeamChanged_Params, 0, sizeof(HandleMatchPointTeamChanged_Params));
+
+	this->ProcessEvent(uFnHandleMatchPointTeamChanged, &HandleMatchPointTeamChanged_Params, nullptr);
+};
+
+// Function TAGame.GFxHUD_Soccar_TA.HandleMercyGoalDifferenceChanged
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void AGFxHUD_Soccar_TA::HandleMercyGoalDifferenceChanged()
+{
+    static UFunction* uFnHandleMercyGoalDifferenceChanged = nullptr;
+    if (!uFnHandleMercyGoalDifferenceChanged)
+        uFnHandleMercyGoalDifferenceChanged = UFunction::FindFunction("Function TAGame.GFxHUD_Soccar_TA.HandleMercyGoalDifferenceChanged");
+
+	AGFxHUD_Soccar_TA_execHandleMercyGoalDifferenceChanged_Params HandleMercyGoalDifferenceChanged_Params;
+	memset(&HandleMercyGoalDifferenceChanged_Params, 0, sizeof(HandleMercyGoalDifferenceChanged_Params));
+
+	this->ProcessEvent(uFnHandleMercyGoalDifferenceChanged, &HandleMercyGoalDifferenceChanged_Params, nullptr);
 };
 
 // Function TAGame.GFxHUD_Soccar_TA.HandleThistleMatch
@@ -285026,6 +289969,920 @@ void UGFxData_HonorDuel_TA::eventOnShellSet()
         uFnOnShellSet = UFunction::FindFunction("Function TAGame.GFxData_HonorDuel_TA.OnShellSet");
 
 	UGFxData_HonorDuel_TA_eventOnShellSet_Params OnShellSet_Params;
+	memset(&OnShellSet_Params, 0, sizeof(OnShellSet_Params));
+
+	this->ProcessEvent(uFnOnShellSet, &OnShellSet_Params, nullptr);
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.__bRemediationActionable__ChangeNotifyFunc
+// [0x00000000] (FUNC_None)
+// Parameter Info:
+void UGFxData_PolicyRemediation_TA::__bRemediationActionable__ChangeNotifyFunc()
+{
+    static UFunction* uFn__bRemediationActionable__ChangeNotifyFunc = nullptr;
+    if (!uFn__bRemediationActionable__ChangeNotifyFunc)
+        uFn__bRemediationActionable__ChangeNotifyFunc = UFunction::FindFunction("Function TAGame.GFxData_PolicyRemediation_TA.__bRemediationActionable__ChangeNotifyFunc");
+
+	UGFxData_PolicyRemediation_TA_exec__bRemediationActionable__ChangeNotifyFunc_Params __bRemediationActionable__ChangeNotifyFunc_Params;
+	memset(&__bRemediationActionable__ChangeNotifyFunc_Params, 0, sizeof(__bRemediationActionable__ChangeNotifyFunc_Params));
+
+	this->ProcessEvent(uFn__bRemediationActionable__ChangeNotifyFunc, &__bRemediationActionable__ChangeNotifyFunc_Params, nullptr);
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.__bPolicyRestricted__ChangeNotifyFunc
+// [0x00000000] (FUNC_None)
+// Parameter Info:
+void UGFxData_PolicyRemediation_TA::__bPolicyRestricted__ChangeNotifyFunc()
+{
+    static UFunction* uFn__bPolicyRestricted__ChangeNotifyFunc = nullptr;
+    if (!uFn__bPolicyRestricted__ChangeNotifyFunc)
+        uFn__bPolicyRestricted__ChangeNotifyFunc = UFunction::FindFunction("Function TAGame.GFxData_PolicyRemediation_TA.__bPolicyRestricted__ChangeNotifyFunc");
+
+	UGFxData_PolicyRemediation_TA_exec__bPolicyRestricted__ChangeNotifyFunc_Params __bPolicyRestricted__ChangeNotifyFunc_Params;
+	memset(&__bPolicyRestricted__ChangeNotifyFunc_Params, 0, sizeof(__bPolicyRestricted__ChangeNotifyFunc_Params));
+
+	this->ProcessEvent(uFn__bPolicyRestricted__ChangeNotifyFunc, &__bPolicyRestricted__ChangeNotifyFunc_Params, nullptr);
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.GetRemediationSettingsData
+// [0x08820003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_HasDefaults | FUNC_K2Override)
+// Parameter Info:
+// struct FRemediationSettingsData ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+struct FRemediationSettingsData UGFxData_PolicyRemediation_TA::GetRemediationSettingsData()
+{
+    static UFunction* uFnGetRemediationSettingsData = nullptr;
+    if (!uFnGetRemediationSettingsData)
+        uFnGetRemediationSettingsData = UFunction::FindFunction("Function TAGame.GFxData_PolicyRemediation_TA.GetRemediationSettingsData");
+
+	UGFxData_PolicyRemediation_TA_execGetRemediationSettingsData_Params GetRemediationSettingsData_Params;
+	memset(&GetRemediationSettingsData_Params, 0, sizeof(GetRemediationSettingsData_Params));
+
+	this->ProcessEvent(uFnGetRemediationSettingsData, &GetRemediationSettingsData_Params, nullptr);
+	return GetRemediationSettingsData_Params.ReturnValue;
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.GetRemediationModalData
+// [0x08820003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_HasDefaults | FUNC_K2Override)
+// Parameter Info:
+// struct FRemediationModalData   ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+struct FRemediationModalData UGFxData_PolicyRemediation_TA::GetRemediationModalData()
+{
+    static UFunction* uFnGetRemediationModalData = nullptr;
+    if (!uFnGetRemediationModalData)
+        uFnGetRemediationModalData = UFunction::FindFunction("Function TAGame.GFxData_PolicyRemediation_TA.GetRemediationModalData");
+
+	UGFxData_PolicyRemediation_TA_execGetRemediationModalData_Params GetRemediationModalData_Params;
+	memset(&GetRemediationModalData_Params, 0, sizeof(GetRemediationModalData_Params));
+
+	this->ProcessEvent(uFnGetRemediationModalData, &GetRemediationModalData_Params, nullptr);
+	return GetRemediationModalData_Params.ReturnValue;
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.RequestNewRemediationCode
+// [0x08020003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_K2Override)
+// Parameter Info:
+void UGFxData_PolicyRemediation_TA::RequestNewRemediationCode()
+{
+    static UFunction* uFnRequestNewRemediationCode = nullptr;
+    if (!uFnRequestNewRemediationCode)
+        uFnRequestNewRemediationCode = UFunction::FindFunction("Function TAGame.GFxData_PolicyRemediation_TA.RequestNewRemediationCode");
+
+	UGFxData_PolicyRemediation_TA_execRequestNewRemediationCode_Params RequestNewRemediationCode_Params;
+	memset(&RequestNewRemediationCode_Params, 0, sizeof(RequestNewRemediationCode_Params));
+
+	this->ProcessEvent(uFnRequestNewRemediationCode, &RequestNewRemediationCode_Params, nullptr);
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.OnRemediationModalDismiss
+// [0x08020003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_K2Override)
+// Parameter Info:
+// uint32_t                       bUserClosed                    (CPF_Parm)
+void UGFxData_PolicyRemediation_TA::OnRemediationModalDismiss(bool bUserClosed)
+{
+    static UFunction* uFnOnRemediationModalDismiss = nullptr;
+    if (!uFnOnRemediationModalDismiss)
+        uFnOnRemediationModalDismiss = UFunction::FindFunction("Function TAGame.GFxData_PolicyRemediation_TA.OnRemediationModalDismiss");
+
+	UGFxData_PolicyRemediation_TA_execOnRemediationModalDismiss_Params OnRemediationModalDismiss_Params;
+	memset(&OnRemediationModalDismiss_Params, 0, sizeof(OnRemediationModalDismiss_Params));
+	OnRemediationModalDismiss_Params.bUserClosed = bUserClosed;
+
+	this->ProcessEvent(uFnOnRemediationModalDismiss, &OnRemediationModalDismiss_Params, nullptr);
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.SetRemediationEntryPoint
+// [0x08020003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_K2Override)
+// Parameter Info:
+// class FString                  EntryPoint                     (CPF_Parm | CPF_NeedCtorLink)
+void UGFxData_PolicyRemediation_TA::SetRemediationEntryPoint(const class FString& EntryPoint)
+{
+    static UFunction* uFnSetRemediationEntryPoint = nullptr;
+    if (!uFnSetRemediationEntryPoint)
+        uFnSetRemediationEntryPoint = UFunction::FindFunction("Function TAGame.GFxData_PolicyRemediation_TA.SetRemediationEntryPoint");
+
+	UGFxData_PolicyRemediation_TA_execSetRemediationEntryPoint_Params SetRemediationEntryPoint_Params;
+	memset(&SetRemediationEntryPoint_Params, 0, sizeof(SetRemediationEntryPoint_Params));
+	memcpy_s(&SetRemediationEntryPoint_Params.EntryPoint, sizeof(SetRemediationEntryPoint_Params.EntryPoint), &EntryPoint, sizeof(EntryPoint));
+
+	this->ProcessEvent(uFnSetRemediationEntryPoint, &SetRemediationEntryPoint_Params, nullptr);
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.OpenRemediation
+// [0x08020003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_K2Override)
+// Parameter Info:
+void UGFxData_PolicyRemediation_TA::OpenRemediation()
+{
+    static UFunction* uFnOpenRemediation = nullptr;
+    if (!uFnOpenRemediation)
+        uFnOpenRemediation = UFunction::FindFunction("Function TAGame.GFxData_PolicyRemediation_TA.OpenRemediation");
+
+	UGFxData_PolicyRemediation_TA_execOpenRemediation_Params OpenRemediation_Params;
+	memset(&OpenRemediation_Params, 0, sizeof(OpenRemediation_Params));
+
+	this->ProcessEvent(uFnOpenRemediation, &OpenRemediation_Params, nullptr);
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.DevShowRollingCode
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// class FString                  Code                           (CPF_Parm | CPF_NeedCtorLink)
+// class FString                  URL                            (CPF_Parm | CPF_NeedCtorLink)
+// int32_t                        Seconds                        (CPF_Parm)
+// EPolicyRemediationCodeState    CodeState                      (CPF_Parm)
+void UGFxData_PolicyRemediation_TA::DevShowRollingCode(const class FString& Code, const class FString& URL, int32_t Seconds, EPolicyRemediationCodeState CodeState)
+{
+    static UFunction* uFnDevShowRollingCode = nullptr;
+    if (!uFnDevShowRollingCode)
+        uFnDevShowRollingCode = UFunction::FindFunction("Function TAGame.GFxData_PolicyRemediation_TA.DevShowRollingCode");
+
+	UGFxData_PolicyRemediation_TA_execDevShowRollingCode_Params DevShowRollingCode_Params;
+	memset(&DevShowRollingCode_Params, 0, sizeof(DevShowRollingCode_Params));
+	memcpy_s(&DevShowRollingCode_Params.Code, sizeof(DevShowRollingCode_Params.Code), &Code, sizeof(Code));
+	memcpy_s(&DevShowRollingCode_Params.URL, sizeof(DevShowRollingCode_Params.URL), &URL, sizeof(URL));
+	memcpy_s(&DevShowRollingCode_Params.Seconds, sizeof(DevShowRollingCode_Params.Seconds), &Seconds, sizeof(Seconds));
+	memcpy_s(&DevShowRollingCode_Params.CodeState, sizeof(DevShowRollingCode_Params.CodeState), &CodeState, sizeof(CodeState));
+
+	this->ProcessEvent(uFnDevShowRollingCode, &DevShowRollingCode_Params, nullptr);
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.FormatRollingCode
+// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
+// Parameter Info:
+// class FString                  ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+// class FString                  Code                           (CPF_Parm | CPF_NeedCtorLink)
+class FString UGFxData_PolicyRemediation_TA::FormatRollingCode(const class FString& Code)
+{
+    static UFunction* uFnFormatRollingCode = nullptr;
+    if (!uFnFormatRollingCode)
+        uFnFormatRollingCode = UFunction::FindFunction("Function TAGame.GFxData_PolicyRemediation_TA.FormatRollingCode");
+
+	UGFxData_PolicyRemediation_TA_execFormatRollingCode_Params FormatRollingCode_Params;
+	memset(&FormatRollingCode_Params, 0, sizeof(FormatRollingCode_Params));
+	memcpy_s(&FormatRollingCode_Params.Code, sizeof(FormatRollingCode_Params.Code), &Code, sizeof(Code));
+
+	UGFxData_PolicyRemediation_TA::StaticClass()->ProcessEvent(uFnFormatRollingCode, &FormatRollingCode_Params, nullptr);
+	return FormatRollingCode_Params.ReturnValue;
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.OnRemediationModalDataChanged
+// [0x10040003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_K2Pure)
+// Parameter Info:
+void UGFxData_PolicyRemediation_TA::OnRemediationModalDataChanged()
+{
+    static UFunction* uFnOnRemediationModalDataChanged = nullptr;
+    if (!uFnOnRemediationModalDataChanged)
+        uFnOnRemediationModalDataChanged = UFunction::FindFunction("Function TAGame.GFxData_PolicyRemediation_TA.OnRemediationModalDataChanged");
+
+	UGFxData_PolicyRemediation_TA_execOnRemediationModalDataChanged_Params OnRemediationModalDataChanged_Params;
+	memset(&OnRemediationModalDataChanged_Params, 0, sizeof(OnRemediationModalDataChanged_Params));
+
+	this->ProcessEvent(uFnOnRemediationModalDataChanged, &OnRemediationModalDataChanged_Params, nullptr);
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.GetRollingCodeSecondsLeft
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// int32_t                        ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+int32_t UGFxData_PolicyRemediation_TA::GetRollingCodeSecondsLeft()
+{
+    static UFunction* uFnGetRollingCodeSecondsLeft = nullptr;
+    if (!uFnGetRollingCodeSecondsLeft)
+        uFnGetRollingCodeSecondsLeft = UFunction::FindFunction("Function TAGame.GFxData_PolicyRemediation_TA.GetRollingCodeSecondsLeft");
+
+	UGFxData_PolicyRemediation_TA_execGetRollingCodeSecondsLeft_Params GetRollingCodeSecondsLeft_Params;
+	memset(&GetRollingCodeSecondsLeft_Params, 0, sizeof(GetRollingCodeSecondsLeft_Params));
+
+	this->ProcessEvent(uFnGetRollingCodeSecondsLeft, &GetRollingCodeSecondsLeft_Params, nullptr);
+	return GetRollingCodeSecondsLeft_Params.ReturnValue;
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.SetRollingCode
+// [0x00044003] (FUNC_Final | FUNC_Defined | FUNC_HasOptionalParms | FUNC_Private)
+// Parameter Info:
+// EPolicyRemediationCodeState    CodeState                      (CPF_Parm)
+// int32_t                        Seconds                        (CPF_Parm)
+// uint32_t                       bAllPlatforms                  (CPF_OptionalParm | CPF_Parm)
+void UGFxData_PolicyRemediation_TA::SetRollingCode(EPolicyRemediationCodeState CodeState, int32_t Seconds, bool bAllPlatforms)
+{
+    static UFunction* uFnSetRollingCode = nullptr;
+    if (!uFnSetRollingCode)
+        uFnSetRollingCode = UFunction::FindFunction("Function TAGame.GFxData_PolicyRemediation_TA.SetRollingCode");
+
+	UGFxData_PolicyRemediation_TA_execSetRollingCode_Params SetRollingCode_Params;
+	memset(&SetRollingCode_Params, 0, sizeof(SetRollingCode_Params));
+	memcpy_s(&SetRollingCode_Params.CodeState, sizeof(SetRollingCode_Params.CodeState), &CodeState, sizeof(CodeState));
+	memcpy_s(&SetRollingCode_Params.Seconds, sizeof(SetRollingCode_Params.Seconds), &Seconds, sizeof(Seconds));
+	SetRollingCode_Params.bAllPlatforms = bAllPlatforms;
+
+	this->ProcessEvent(uFnSetRollingCode, &SetRollingCode_Params, nullptr);
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.DrawQRCode
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class FString                  URL                            (CPF_Parm | CPF_NeedCtorLink)
+void UGFxData_PolicyRemediation_TA::DrawQRCode(const class FString& URL)
+{
+    static UFunction* uFnDrawQRCode = nullptr;
+    if (!uFnDrawQRCode)
+        uFnDrawQRCode = UFunction::FindFunction("Function TAGame.GFxData_PolicyRemediation_TA.DrawQRCode");
+
+	UGFxData_PolicyRemediation_TA_execDrawQRCode_Params DrawQRCode_Params;
+	memset(&DrawQRCode_Params, 0, sizeof(DrawQRCode_Params));
+	memcpy_s(&DrawQRCode_Params.URL, sizeof(DrawQRCode_Params.URL), &URL, sizeof(URL));
+
+	this->ProcessEvent(uFnDrawQRCode, &DrawQRCode_Params, nullptr);
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.ShowRemediationUrl
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void UGFxData_PolicyRemediation_TA::ShowRemediationUrl()
+{
+    static UFunction* uFnShowRemediationUrl = nullptr;
+    if (!uFnShowRemediationUrl)
+        uFnShowRemediationUrl = UFunction::FindFunction("Function TAGame.GFxData_PolicyRemediation_TA.ShowRemediationUrl");
+
+	UGFxData_PolicyRemediation_TA_execShowRemediationUrl_Params ShowRemediationUrl_Params;
+	memset(&ShowRemediationUrl_Params, 0, sizeof(ShowRemediationUrl_Params));
+
+	this->ProcessEvent(uFnShowRemediationUrl, &ShowRemediationUrl_Params, nullptr);
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.HandleSessionUpdated
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class UPolicyRemediationSession_TA* Session                        (CPF_Parm)
+void UGFxData_PolicyRemediation_TA::HandleSessionUpdated(class UPolicyRemediationSession_TA* Session)
+{
+    static UFunction* uFnHandleSessionUpdated = nullptr;
+    if (!uFnHandleSessionUpdated)
+        uFnHandleSessionUpdated = UFunction::FindFunction("Function TAGame.GFxData_PolicyRemediation_TA.HandleSessionUpdated");
+
+	UGFxData_PolicyRemediation_TA_execHandleSessionUpdated_Params HandleSessionUpdated_Params;
+	memset(&HandleSessionUpdated_Params, 0, sizeof(HandleSessionUpdated_Params));
+	HandleSessionUpdated_Params.Session = Session;
+
+	this->ProcessEvent(uFnHandleSessionUpdated, &HandleSessionUpdated_Params, nullptr);
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.StopPolicyRemediationSession
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void UGFxData_PolicyRemediation_TA::StopPolicyRemediationSession()
+{
+    static UFunction* uFnStopPolicyRemediationSession = nullptr;
+    if (!uFnStopPolicyRemediationSession)
+        uFnStopPolicyRemediationSession = UFunction::FindFunction("Function TAGame.GFxData_PolicyRemediation_TA.StopPolicyRemediationSession");
+
+	UGFxData_PolicyRemediation_TA_execStopPolicyRemediationSession_Params StopPolicyRemediationSession_Params;
+	memset(&StopPolicyRemediationSession_Params, 0, sizeof(StopPolicyRemediationSession_Params));
+
+	this->ProcessEvent(uFnStopPolicyRemediationSession, &StopPolicyRemediationSession_Params, nullptr);
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.StartPolicyRemediationSession
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void UGFxData_PolicyRemediation_TA::StartPolicyRemediationSession()
+{
+    static UFunction* uFnStartPolicyRemediationSession = nullptr;
+    if (!uFnStartPolicyRemediationSession)
+        uFnStartPolicyRemediationSession = UFunction::FindFunction("Function TAGame.GFxData_PolicyRemediation_TA.StartPolicyRemediationSession");
+
+	UGFxData_PolicyRemediation_TA_execStartPolicyRemediationSession_Params StartPolicyRemediationSession_Params;
+	memset(&StartPolicyRemediationSession_Params, 0, sizeof(StartPolicyRemediationSession_Params));
+
+	this->ProcessEvent(uFnStartPolicyRemediationSession, &StartPolicyRemediationSession_Params, nullptr);
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.HandleEpicConfigSet
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void UGFxData_PolicyRemediation_TA::HandleEpicConfigSet()
+{
+    static UFunction* uFnHandleEpicConfigSet = nullptr;
+    if (!uFnHandleEpicConfigSet)
+        uFnHandleEpicConfigSet = UFunction::FindFunction("Function TAGame.GFxData_PolicyRemediation_TA.HandleEpicConfigSet");
+
+	UGFxData_PolicyRemediation_TA_execHandleEpicConfigSet_Params HandleEpicConfigSet_Params;
+	memset(&HandleEpicConfigSet_Params, 0, sizeof(HandleEpicConfigSet_Params));
+
+	this->ProcessEvent(uFnHandleEpicConfigSet, &HandleEpicConfigSet_Params, nullptr);
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.HandlePlayerPermissionsChanged
+// [0x00044003] (FUNC_Final | FUNC_Defined | FUNC_HasOptionalParms | FUNC_Private)
+// Parameter Info:
+// ERequestResolvedStatus         Status                         (CPF_OptionalParm | CPF_Parm)
+void UGFxData_PolicyRemediation_TA::HandlePlayerPermissionsChanged(ERequestResolvedStatus Status)
+{
+    static UFunction* uFnHandlePlayerPermissionsChanged = nullptr;
+    if (!uFnHandlePlayerPermissionsChanged)
+        uFnHandlePlayerPermissionsChanged = UFunction::FindFunction("Function TAGame.GFxData_PolicyRemediation_TA.HandlePlayerPermissionsChanged");
+
+	UGFxData_PolicyRemediation_TA_execHandlePlayerPermissionsChanged_Params HandlePlayerPermissionsChanged_Params;
+	memset(&HandlePlayerPermissionsChanged_Params, 0, sizeof(HandlePlayerPermissionsChanged_Params));
+	memcpy_s(&HandlePlayerPermissionsChanged_Params.Status, sizeof(HandlePlayerPermissionsChanged_Params.Status), &Status, sizeof(Status));
+
+	this->ProcessEvent(uFnHandlePlayerPermissionsChanged, &HandlePlayerPermissionsChanged_Params, nullptr);
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.HandleGameplaySaveSet
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class UProfileGameplaySave_TA* GameplaySave                   (CPF_Parm)
+void UGFxData_PolicyRemediation_TA::HandleGameplaySaveSet(class UProfileGameplaySave_TA* GameplaySave)
+{
+    static UFunction* uFnHandleGameplaySaveSet = nullptr;
+    if (!uFnHandleGameplaySaveSet)
+        uFnHandleGameplaySaveSet = UFunction::FindFunction("Function TAGame.GFxData_PolicyRemediation_TA.HandleGameplaySaveSet");
+
+	UGFxData_PolicyRemediation_TA_execHandleGameplaySaveSet_Params HandleGameplaySaveSet_Params;
+	memset(&HandleGameplaySaveSet_Params, 0, sizeof(HandleGameplaySaveSet_Params));
+	HandleGameplaySaveSet_Params.GameplaySave = GameplaySave;
+
+	this->ProcessEvent(uFnHandleGameplaySaveSet, &HandleGameplaySaveSet_Params, nullptr);
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.ShouldTriggerIntroModal
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+bool UGFxData_PolicyRemediation_TA::ShouldTriggerIntroModal()
+{
+    static UFunction* uFnShouldTriggerIntroModal = nullptr;
+    if (!uFnShouldTriggerIntroModal)
+        uFnShouldTriggerIntroModal = UFunction::FindFunction("Function TAGame.GFxData_PolicyRemediation_TA.ShouldTriggerIntroModal");
+
+	UGFxData_PolicyRemediation_TA_execShouldTriggerIntroModal_Params ShouldTriggerIntroModal_Params;
+	memset(&ShouldTriggerIntroModal_Params, 0, sizeof(ShouldTriggerIntroModal_Params));
+
+	this->ProcessEvent(uFnShouldTriggerIntroModal, &ShouldTriggerIntroModal_Params, nullptr);
+	return ShouldTriggerIntroModal_Params.ReturnValue;
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.ShowIntroModal
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+void UGFxData_PolicyRemediation_TA::ShowIntroModal()
+{
+    static UFunction* uFnShowIntroModal = nullptr;
+    if (!uFnShowIntroModal)
+        uFnShowIntroModal = UFunction::FindFunction("Function TAGame.GFxData_PolicyRemediation_TA.ShowIntroModal");
+
+	UGFxData_PolicyRemediation_TA_execShowIntroModal_Params ShowIntroModal_Params;
+	memset(&ShowIntroModal_Params, 0, sizeof(ShowIntroModal_Params));
+
+	this->ProcessEvent(uFnShowIntroModal, &ShowIntroModal_Params, nullptr);
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.GetSession
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class UPolicyRemediationSession_TA* ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+class UPolicyRemediationSession_TA* UGFxData_PolicyRemediation_TA::GetSession()
+{
+    static UFunction* uFnGetSession = nullptr;
+    if (!uFnGetSession)
+        uFnGetSession = UFunction::FindFunction("Function TAGame.GFxData_PolicyRemediation_TA.GetSession");
+
+	UGFxData_PolicyRemediation_TA_execGetSession_Params GetSession_Params;
+	memset(&GetSession_Params, 0, sizeof(GetSession_Params));
+
+	this->ProcessEvent(uFnGetSession, &GetSession_Params, nullptr);
+	return GetSession_Params.ReturnValue;
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.GetCaptureProtection
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class UCaptureProtection_X*    ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+class UCaptureProtection_X* UGFxData_PolicyRemediation_TA::GetCaptureProtection()
+{
+    static UFunction* uFnGetCaptureProtection = nullptr;
+    if (!uFnGetCaptureProtection)
+        uFnGetCaptureProtection = UFunction::FindFunction("Function TAGame.GFxData_PolicyRemediation_TA.GetCaptureProtection");
+
+	UGFxData_PolicyRemediation_TA_execGetCaptureProtection_Params GetCaptureProtection_Params;
+	memset(&GetCaptureProtection_Params, 0, sizeof(GetCaptureProtection_Params));
+
+	this->ProcessEvent(uFnGetCaptureProtection, &GetCaptureProtection_Params, nullptr);
+	return GetCaptureProtection_Params.ReturnValue;
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.GetPolicyMetrics
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class UPolicyRemediationMetrics_TA* ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_EditInline)
+class UPolicyRemediationMetrics_TA* UGFxData_PolicyRemediation_TA::GetPolicyMetrics()
+{
+    static UFunction* uFnGetPolicyMetrics = nullptr;
+    if (!uFnGetPolicyMetrics)
+        uFnGetPolicyMetrics = UFunction::FindFunction("Function TAGame.GFxData_PolicyRemediation_TA.GetPolicyMetrics");
+
+	UGFxData_PolicyRemediation_TA_execGetPolicyMetrics_Params GetPolicyMetrics_Params;
+	memset(&GetPolicyMetrics_Params, 0, sizeof(GetPolicyMetrics_Params));
+
+	this->ProcessEvent(uFnGetPolicyMetrics, &GetPolicyMetrics_Params, nullptr);
+	return GetPolicyMetrics_Params.ReturnValue;
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.OnShowIntroModal
+// [0x10040003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_K2Pure)
+// Parameter Info:
+void UGFxData_PolicyRemediation_TA::OnShowIntroModal()
+{
+    static UFunction* uFnOnShowIntroModal = nullptr;
+    if (!uFnOnShowIntroModal)
+        uFnOnShowIntroModal = UFunction::FindFunction("Function TAGame.GFxData_PolicyRemediation_TA.OnShowIntroModal");
+
+	UGFxData_PolicyRemediation_TA_execOnShowIntroModal_Params OnShowIntroModal_Params;
+	memset(&OnShowIntroModal_Params, 0, sizeof(OnShowIntroModal_Params));
+
+	this->ProcessEvent(uFnOnShowIntroModal, &OnShowIntroModal_Params, nullptr);
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.HandleMainMenuAddedToStage
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void UGFxData_PolicyRemediation_TA::HandleMainMenuAddedToStage()
+{
+    static UFunction* uFnHandleMainMenuAddedToStage = nullptr;
+    if (!uFnHandleMainMenuAddedToStage)
+        uFnHandleMainMenuAddedToStage = UFunction::FindFunction("Function TAGame.GFxData_PolicyRemediation_TA.HandleMainMenuAddedToStage");
+
+	UGFxData_PolicyRemediation_TA_execHandleMainMenuAddedToStage_Params HandleMainMenuAddedToStage_Params;
+	memset(&HandleMainMenuAddedToStage_Params, 0, sizeof(HandleMainMenuAddedToStage_Params));
+
+	this->ProcessEvent(uFnHandleMainMenuAddedToStage, &HandleMainMenuAddedToStage_Params, nullptr);
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.OnRemoved
+// [0x400080802] (FUNC_Defined | FUNC_Event | FUNC_Protected)
+// Parameter Info:
+void UGFxData_PolicyRemediation_TA::eventOnRemoved()
+{
+    static UFunction* uFnOnRemoved = nullptr;
+    if (!uFnOnRemoved)
+        uFnOnRemoved = UFunction::FindFunction("Function TAGame.GFxData_PolicyRemediation_TA.OnRemoved");
+
+	UGFxData_PolicyRemediation_TA_eventOnRemoved_Params OnRemoved_Params;
+	memset(&OnRemoved_Params, 0, sizeof(OnRemoved_Params));
+
+	this->ProcessEvent(uFnOnRemoved, &OnRemoved_Params, nullptr);
+};
+
+// Function TAGame.GFxData_PolicyRemediation_TA.OnShellSet
+// [0x400080802] (FUNC_Defined | FUNC_Event | FUNC_Protected)
+// Parameter Info:
+void UGFxData_PolicyRemediation_TA::eventOnShellSet()
+{
+    static UFunction* uFnOnShellSet = nullptr;
+    if (!uFnOnShellSet)
+        uFnOnShellSet = UFunction::FindFunction("Function TAGame.GFxData_PolicyRemediation_TA.OnShellSet");
+
+	UGFxData_PolicyRemediation_TA_eventOnShellSet_Params OnShellSet_Params;
+	memset(&OnShellSet_Params, 0, sizeof(OnShellSet_Params));
+
+	this->ProcessEvent(uFnOnShellSet, &OnShellSet_Params, nullptr);
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.ApplyFlipSideConfig
+// [0x20020003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_EditorOnly)
+// Parameter Info:
+// class UFlipSideConfig_TA*      InConfigData                   (CPF_Parm)
+void UGFxData_FlipSideManager_TA::ApplyFlipSideConfig(class UFlipSideConfig_TA* InConfigData)
+{
+    static UFunction* uFnApplyFlipSideConfig = nullptr;
+    if (!uFnApplyFlipSideConfig)
+        uFnApplyFlipSideConfig = UFunction::FindFunction("Function TAGame.GFxData_FlipSideManager_TA.ApplyFlipSideConfig");
+
+	UGFxData_FlipSideManager_TA_execApplyFlipSideConfig_Params ApplyFlipSideConfig_Params;
+	memset(&ApplyFlipSideConfig_Params, 0, sizeof(ApplyFlipSideConfig_Params));
+	ApplyFlipSideConfig_Params.InConfigData = InConfigData;
+
+	this->ProcessEvent(uFnApplyFlipSideConfig, &ApplyFlipSideConfig_Params, nullptr);
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.DevSimulateNewContentVersion
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+void UGFxData_FlipSideManager_TA::DevSimulateNewContentVersion()
+{
+    static UFunction* uFnDevSimulateNewContentVersion = nullptr;
+    if (!uFnDevSimulateNewContentVersion)
+        uFnDevSimulateNewContentVersion = UFunction::FindFunction("Function TAGame.GFxData_FlipSideManager_TA.DevSimulateNewContentVersion");
+
+	UGFxData_FlipSideManager_TA_execDevSimulateNewContentVersion_Params DevSimulateNewContentVersion_Params;
+	memset(&DevSimulateNewContentVersion_Params, 0, sizeof(DevSimulateNewContentVersion_Params));
+
+	this->ProcessEvent(uFnDevSimulateNewContentVersion, &DevSimulateNewContentVersion_Params, nullptr);
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.ClearShownState
+// [0x00024003] (FUNC_Final | FUNC_Defined | FUNC_HasOptionalParms | FUNC_Public)
+// Parameter Info:
+// uint32_t                       bApplyConfigData               (CPF_OptionalParm | CPF_Parm)
+void UGFxData_FlipSideManager_TA::ClearShownState(bool bApplyConfigData)
+{
+    static UFunction* uFnClearShownState = nullptr;
+    if (!uFnClearShownState)
+        uFnClearShownState = UFunction::FindFunction("Function TAGame.GFxData_FlipSideManager_TA.ClearShownState");
+
+	UGFxData_FlipSideManager_TA_execClearShownState_Params ClearShownState_Params;
+	memset(&ClearShownState_Params, 0, sizeof(ClearShownState_Params));
+	ClearShownState_Params.bApplyConfigData = bApplyConfigData;
+
+	this->ProcessEvent(uFnClearShownState, &ClearShownState_Params, nullptr);
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.HandleConfigChanged
+// [0x20020003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_EditorOnly)
+// Parameter Info:
+// class UFlipSideConfig_TA*      InConfigData                   (CPF_Parm)
+void UGFxData_FlipSideManager_TA::HandleConfigChanged(class UFlipSideConfig_TA* InConfigData)
+{
+    static UFunction* uFnHandleConfigChanged = nullptr;
+    if (!uFnHandleConfigChanged)
+        uFnHandleConfigChanged = UFunction::FindFunction("Function TAGame.GFxData_FlipSideManager_TA.HandleConfigChanged");
+
+	UGFxData_FlipSideManager_TA_execHandleConfigChanged_Params HandleConfigChanged_Params;
+	memset(&HandleConfigChanged_Params, 0, sizeof(HandleConfigChanged_Params));
+	HandleConfigChanged_Params.InConfigData = InConfigData;
+
+	this->ProcessEvent(uFnHandleConfigChanged, &HandleConfigChanged_Params, nullptr);
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.NotifyGarageDismissed
+// [0x08020003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_K2Override)
+// Parameter Info:
+void UGFxData_FlipSideManager_TA::NotifyGarageDismissed()
+{
+    static UFunction* uFnNotifyGarageDismissed = nullptr;
+    if (!uFnNotifyGarageDismissed)
+        uFnNotifyGarageDismissed = UFunction::FindFunction("Function TAGame.GFxData_FlipSideManager_TA.NotifyGarageDismissed");
+
+	UGFxData_FlipSideManager_TA_execNotifyGarageDismissed_Params NotifyGarageDismissed_Params;
+	memset(&NotifyGarageDismissed_Params, 0, sizeof(NotifyGarageDismissed_Params));
+
+	this->ProcessEvent(uFnNotifyGarageDismissed, &NotifyGarageDismissed_Params, nullptr);
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.CreateGarageRow
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class UFlipSideData_TA*        FlipSideData                   (CPF_Parm)
+void UGFxData_FlipSideManager_TA::CreateGarageRow(class UFlipSideData_TA* FlipSideData)
+{
+    static UFunction* uFnCreateGarageRow = nullptr;
+    if (!uFnCreateGarageRow)
+        uFnCreateGarageRow = UFunction::FindFunction("Function TAGame.GFxData_FlipSideManager_TA.CreateGarageRow");
+
+	UGFxData_FlipSideManager_TA_execCreateGarageRow_Params CreateGarageRow_Params;
+	memset(&CreateGarageRow_Params, 0, sizeof(CreateGarageRow_Params));
+	CreateGarageRow_Params.FlipSideData = FlipSideData;
+
+	this->ProcessEvent(uFnCreateGarageRow, &CreateGarageRow_Params, nullptr);
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.QueueGarageRow
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class UFlipSideData_TA*        FlipSideData                   (CPF_Parm)
+void UGFxData_FlipSideManager_TA::QueueGarageRow(class UFlipSideData_TA* FlipSideData)
+{
+    static UFunction* uFnQueueGarageRow = nullptr;
+    if (!uFnQueueGarageRow)
+        uFnQueueGarageRow = UFunction::FindFunction("Function TAGame.GFxData_FlipSideManager_TA.QueueGarageRow");
+
+	UGFxData_FlipSideManager_TA_execQueueGarageRow_Params QueueGarageRow_Params;
+	memset(&QueueGarageRow_Params, 0, sizeof(QueueGarageRow_Params));
+	QueueGarageRow_Params.FlipSideData = FlipSideData;
+
+	this->ProcessEvent(uFnQueueGarageRow, &QueueGarageRow_Params, nullptr);
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.CreateRow
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class UFlipSideData_TA*        FlipSideData                   (CPF_Parm)
+void UGFxData_FlipSideManager_TA::CreateRow(class UFlipSideData_TA* FlipSideData)
+{
+    static UFunction* uFnCreateRow = nullptr;
+    if (!uFnCreateRow)
+        uFnCreateRow = UFunction::FindFunction("Function TAGame.GFxData_FlipSideManager_TA.CreateRow");
+
+	UGFxData_FlipSideManager_TA_execCreateRow_Params CreateRow_Params;
+	memset(&CreateRow_Params, 0, sizeof(CreateRow_Params));
+	CreateRow_Params.FlipSideData = FlipSideData;
+
+	this->ProcessEvent(uFnCreateRow, &CreateRow_Params, nullptr);
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.HandleMainMenuImagesReady
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class UAsyncTask*              WaitTask                       (CPF_Parm)
+void UGFxData_FlipSideManager_TA::HandleMainMenuImagesReady(class UAsyncTask* WaitTask)
+{
+    static UFunction* uFnHandleMainMenuImagesReady = nullptr;
+    if (!uFnHandleMainMenuImagesReady)
+        uFnHandleMainMenuImagesReady = UFunction::FindFunction("Function TAGame.GFxData_FlipSideManager_TA.HandleMainMenuImagesReady");
+
+	UGFxData_FlipSideManager_TA_execHandleMainMenuImagesReady_Params HandleMainMenuImagesReady_Params;
+	memset(&HandleMainMenuImagesReady_Params, 0, sizeof(HandleMainMenuImagesReady_Params));
+	HandleMainMenuImagesReady_Params.WaitTask = WaitTask;
+
+	this->ProcessEvent(uFnHandleMainMenuImagesReady, &HandleMainMenuImagesReady_Params, nullptr);
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.WatchMainMenuImages
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class TArray<class UAsyncTask*> PageTasks                      (CPF_Parm | CPF_NeedCtorLink)
+void UGFxData_FlipSideManager_TA::WatchMainMenuImages(const class TArray<class UAsyncTask*>& PageTasks)
+{
+    static UFunction* uFnWatchMainMenuImages = nullptr;
+    if (!uFnWatchMainMenuImages)
+        uFnWatchMainMenuImages = UFunction::FindFunction("Function TAGame.GFxData_FlipSideManager_TA.WatchMainMenuImages");
+
+	UGFxData_FlipSideManager_TA_execWatchMainMenuImages_Params WatchMainMenuImages_Params;
+	memset(&WatchMainMenuImages_Params, 0, sizeof(WatchMainMenuImages_Params));
+	memcpy_s(&WatchMainMenuImages_Params.PageTasks, sizeof(WatchMainMenuImages_Params.PageTasks), &PageTasks, sizeof(PageTasks));
+
+	this->ProcessEvent(uFnWatchMainMenuImages, &WatchMainMenuImages_Params, nullptr);
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.CreateFlipSideGFXData
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void UGFxData_FlipSideManager_TA::CreateFlipSideGFXData()
+{
+    static UFunction* uFnCreateFlipSideGFXData = nullptr;
+    if (!uFnCreateFlipSideGFXData)
+        uFnCreateFlipSideGFXData = UFunction::FindFunction("Function TAGame.GFxData_FlipSideManager_TA.CreateFlipSideGFXData");
+
+	UGFxData_FlipSideManager_TA_execCreateFlipSideGFXData_Params CreateFlipSideGFXData_Params;
+	memset(&CreateFlipSideGFXData_Params, 0, sizeof(CreateFlipSideGFXData_Params));
+
+	this->ProcessEvent(uFnCreateFlipSideGFXData, &CreateFlipSideGFXData_Params, nullptr);
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.InitConfigData
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void UGFxData_FlipSideManager_TA::InitConfigData()
+{
+    static UFunction* uFnInitConfigData = nullptr;
+    if (!uFnInitConfigData)
+        uFnInitConfigData = UFunction::FindFunction("Function TAGame.GFxData_FlipSideManager_TA.InitConfigData");
+
+	UGFxData_FlipSideManager_TA_execInitConfigData_Params InitConfigData_Params;
+	memset(&InitConfigData_Params, 0, sizeof(InitConfigData_Params));
+
+	this->ProcessEvent(uFnInitConfigData, &InitConfigData_Params, nullptr);
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.ClearFlipSideRows
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void UGFxData_FlipSideManager_TA::ClearFlipSideRows()
+{
+    static UFunction* uFnClearFlipSideRows = nullptr;
+    if (!uFnClearFlipSideRows)
+        uFnClearFlipSideRows = UFunction::FindFunction("Function TAGame.GFxData_FlipSideManager_TA.ClearFlipSideRows");
+
+	UGFxData_FlipSideManager_TA_execClearFlipSideRows_Params ClearFlipSideRows_Params;
+	memset(&ClearFlipSideRows_Params, 0, sizeof(ClearFlipSideRows_Params));
+
+	this->ProcessEvent(uFnClearFlipSideRows, &ClearFlipSideRows_Params, nullptr);
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.NotifyMessageDismissed
+// [0x408020002] (FUNC_Defined | FUNC_Public | FUNC_K2Override)
+// Parameter Info:
+void UGFxData_FlipSideManager_TA::NotifyMessageDismissed()
+{
+    static UFunction* uFnNotifyMessageDismissed = nullptr;
+    if (!uFnNotifyMessageDismissed)
+        uFnNotifyMessageDismissed = UFunction::FindFunction("Function TAGame.GFxData_FlipSideManager_TA.NotifyMessageDismissed");
+
+	UGFxData_FlipSideManager_TA_execNotifyMessageDismissed_Params NotifyMessageDismissed_Params;
+	memset(&NotifyMessageDismissed_Params, 0, sizeof(NotifyMessageDismissed_Params));
+
+	this->ProcessEvent(uFnNotifyMessageDismissed, &NotifyMessageDismissed_Params, nullptr);
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.OnShowMessage
+// [0x410020002] (FUNC_Defined | FUNC_Public | FUNC_K2Pure)
+// Parameter Info:
+void UGFxData_FlipSideManager_TA::OnShowMessage()
+{
+    static UFunction* uFnOnShowMessage = nullptr;
+    if (!uFnOnShowMessage)
+        uFnOnShowMessage = UFunction::FindFunction("Function TAGame.GFxData_FlipSideManager_TA.OnShowMessage");
+
+	UGFxData_FlipSideManager_TA_execOnShowMessage_Params OnShowMessage_Params;
+	memset(&OnShowMessage_Params, 0, sizeof(OnShowMessage_Params));
+
+	this->ProcessEvent(uFnOnShowMessage, &OnShowMessage_Params, nullptr);
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.FinishImageWait
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class UAsyncTask*              WaitTask                       (CPF_Parm)
+bool UGFxData_FlipSideManager_TA::FinishImageWait(class UAsyncTask* WaitTask)
+{
+    static UFunction* uFnFinishImageWait = nullptr;
+    if (!uFnFinishImageWait)
+        uFnFinishImageWait = UFunction::FindFunction("Function TAGame.GFxData_FlipSideManager_TA.FinishImageWait");
+
+	UGFxData_FlipSideManager_TA_execFinishImageWait_Params FinishImageWait_Params;
+	memset(&FinishImageWait_Params, 0, sizeof(FinishImageWait_Params));
+	FinishImageWait_Params.WaitTask = WaitTask;
+
+	this->ProcessEvent(uFnFinishImageWait, &FinishImageWait_Params, nullptr);
+	return FinishImageWait_Params.ReturnValue;
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.HandleAbandonedImagesReady
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class UAsyncTask*              WaitTask                       (CPF_Parm)
+void UGFxData_FlipSideManager_TA::HandleAbandonedImagesReady(class UAsyncTask* WaitTask)
+{
+    static UFunction* uFnHandleAbandonedImagesReady = nullptr;
+    if (!uFnHandleAbandonedImagesReady)
+        uFnHandleAbandonedImagesReady = UFunction::FindFunction("Function TAGame.GFxData_FlipSideManager_TA.HandleAbandonedImagesReady");
+
+	UGFxData_FlipSideManager_TA_execHandleAbandonedImagesReady_Params HandleAbandonedImagesReady_Params;
+	memset(&HandleAbandonedImagesReady_Params, 0, sizeof(HandleAbandonedImagesReady_Params));
+	HandleAbandonedImagesReady_Params.WaitTask = WaitTask;
+
+	this->ProcessEvent(uFnHandleAbandonedImagesReady, &HandleAbandonedImagesReady_Params, nullptr);
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.HandleImagesTimeout
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+void UGFxData_FlipSideManager_TA::HandleImagesTimeout()
+{
+    static UFunction* uFnHandleImagesTimeout = nullptr;
+    if (!uFnHandleImagesTimeout)
+        uFnHandleImagesTimeout = UFunction::FindFunction("Function TAGame.GFxData_FlipSideManager_TA.HandleImagesTimeout");
+
+	UGFxData_FlipSideManager_TA_execHandleImagesTimeout_Params HandleImagesTimeout_Params;
+	memset(&HandleImagesTimeout_Params, 0, sizeof(HandleImagesTimeout_Params));
+
+	this->ProcessEvent(uFnHandleImagesTimeout, &HandleImagesTimeout_Params, nullptr);
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.RequestDisplayModal
+// [0x08020003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_K2Override)
+// Parameter Info:
+void UGFxData_FlipSideManager_TA::RequestDisplayModal()
+{
+    static UFunction* uFnRequestDisplayModal = nullptr;
+    if (!uFnRequestDisplayModal)
+        uFnRequestDisplayModal = UFunction::FindFunction("Function TAGame.GFxData_FlipSideManager_TA.RequestDisplayModal");
+
+	UGFxData_FlipSideManager_TA_execRequestDisplayModal_Params RequestDisplayModal_Params;
+	memset(&RequestDisplayModal_Params, 0, sizeof(RequestDisplayModal_Params));
+
+	this->ProcessEvent(uFnRequestDisplayModal, &RequestDisplayModal_Params, nullptr);
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.HandleImagesFailed
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class UAsyncTask*              WaitTask                       (CPF_Parm)
+void UGFxData_FlipSideManager_TA::HandleImagesFailed(class UAsyncTask* WaitTask)
+{
+    static UFunction* uFnHandleImagesFailed = nullptr;
+    if (!uFnHandleImagesFailed)
+        uFnHandleImagesFailed = UFunction::FindFunction("Function TAGame.GFxData_FlipSideManager_TA.HandleImagesFailed");
+
+	UGFxData_FlipSideManager_TA_execHandleImagesFailed_Params HandleImagesFailed_Params;
+	memset(&HandleImagesFailed_Params, 0, sizeof(HandleImagesFailed_Params));
+	HandleImagesFailed_Params.WaitTask = WaitTask;
+
+	this->ProcessEvent(uFnHandleImagesFailed, &HandleImagesFailed_Params, nullptr);
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.HandleImagesReady
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class UAsyncTask*              WaitTask                       (CPF_Parm)
+void UGFxData_FlipSideManager_TA::HandleImagesReady(class UAsyncTask* WaitTask)
+{
+    static UFunction* uFnHandleImagesReady = nullptr;
+    if (!uFnHandleImagesReady)
+        uFnHandleImagesReady = UFunction::FindFunction("Function TAGame.GFxData_FlipSideManager_TA.HandleImagesReady");
+
+	UGFxData_FlipSideManager_TA_execHandleImagesReady_Params HandleImagesReady_Params;
+	memset(&HandleImagesReady_Params, 0, sizeof(HandleImagesReady_Params));
+	HandleImagesReady_Params.WaitTask = WaitTask;
+
+	this->ProcessEvent(uFnHandleImagesReady, &HandleImagesReady_Params, nullptr);
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.AreMainMenuImagesReady
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+bool UGFxData_FlipSideManager_TA::AreMainMenuImagesReady()
+{
+    static UFunction* uFnAreMainMenuImagesReady = nullptr;
+    if (!uFnAreMainMenuImagesReady)
+        uFnAreMainMenuImagesReady = UFunction::FindFunction("Function TAGame.GFxData_FlipSideManager_TA.AreMainMenuImagesReady");
+
+	UGFxData_FlipSideManager_TA_execAreMainMenuImagesReady_Params AreMainMenuImagesReady_Params;
+	memset(&AreMainMenuImagesReady_Params, 0, sizeof(AreMainMenuImagesReady_Params));
+
+	this->ProcessEvent(uFnAreMainMenuImagesReady, &AreMainMenuImagesReady_Params, nullptr);
+	return AreMainMenuImagesReady_Params.ReturnValue;
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.TriggerDisplay
+// [0x400020002] (FUNC_Defined | FUNC_Public)
+// Parameter Info:
+void UGFxData_FlipSideManager_TA::TriggerDisplay()
+{
+    static UFunction* uFnTriggerDisplay = nullptr;
+    if (!uFnTriggerDisplay)
+        uFnTriggerDisplay = UFunction::FindFunction("Function TAGame.GFxData_FlipSideManager_TA.TriggerDisplay");
+
+	UGFxData_FlipSideManager_TA_execTriggerDisplay_Params TriggerDisplay_Params;
+	memset(&TriggerDisplay_Params, 0, sizeof(TriggerDisplay_Params));
+
+	this->ProcessEvent(uFnTriggerDisplay, &TriggerDisplay_Params, nullptr);
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.HandleUISaveDataLoaded
+// [0x400080002] (FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+void UGFxData_FlipSideManager_TA::HandleUISaveDataLoaded()
+{
+    static UFunction* uFnHandleUISaveDataLoaded = nullptr;
+    if (!uFnHandleUISaveDataLoaded)
+        uFnHandleUISaveDataLoaded = UFunction::FindFunction("Function TAGame.GFxData_FlipSideManager_TA.HandleUISaveDataLoaded");
+
+	UGFxData_FlipSideManager_TA_execHandleUISaveDataLoaded_Params HandleUISaveDataLoaded_Params;
+	memset(&HandleUISaveDataLoaded_Params, 0, sizeof(HandleUISaveDataLoaded_Params));
+
+	this->ProcessEvent(uFnHandleUISaveDataLoaded, &HandleUISaveDataLoaded_Params, nullptr);
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.IsConfigEnabled
+// [0x400080002] (FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+bool UGFxData_FlipSideManager_TA::IsConfigEnabled()
+{
+    static UFunction* uFnIsConfigEnabled = nullptr;
+    if (!uFnIsConfigEnabled)
+        uFnIsConfigEnabled = UFunction::FindFunction("Function TAGame.GFxData_FlipSideManager_TA.IsConfigEnabled");
+
+	UGFxData_FlipSideManager_TA_execIsConfigEnabled_Params IsConfigEnabled_Params;
+	memset(&IsConfigEnabled_Params, 0, sizeof(IsConfigEnabled_Params));
+
+	this->ProcessEvent(uFnIsConfigEnabled, &IsConfigEnabled_Params, nullptr);
+	return IsConfigEnabled_Params.ReturnValue;
+};
+
+// Function TAGame.GFxData_FlipSideManager_TA.OnShellSet
+// [0x400080802] (FUNC_Defined | FUNC_Event | FUNC_Protected)
+// Parameter Info:
+void UGFxData_FlipSideManager_TA::eventOnShellSet()
+{
+    static UFunction* uFnOnShellSet = nullptr;
+    if (!uFnOnShellSet)
+        uFnOnShellSet = UFunction::FindFunction("Function TAGame.GFxData_FlipSideManager_TA.OnShellSet");
+
+	UGFxData_FlipSideManager_TA_eventOnShellSet_Params OnShellSet_Params;
 	memset(&OnShellSet_Params, 0, sizeof(OnShellSet_Params));
 
 	this->ProcessEvent(uFnOnShellSet, &OnShellSet_Params, nullptr);
@@ -291974,6 +297831,312 @@ void UPlayerActivityTracker_TA::eventConstruct()
 	this->ProcessEvent(uFnConstruct, &Construct_Params, nullptr);
 };
 
+// Function TAGame.PolicyRemediationSession_TA.__PolicyRemediationSession_TA__SendRequest_0x2
+// [0x40040003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_Lambda)
+// Parameter Info:
+// class UWebRequest_X*           Completed                      (CPF_Parm)
+void UPolicyRemediationSession_TA::__PolicyRemediationSession_TA__SendRequest_0x2(class UWebRequest_X* Completed)
+{
+    static UFunction* uFn__PolicyRemediationSession_TA__SendRequest_0x2 = nullptr;
+    if (!uFn__PolicyRemediationSession_TA__SendRequest_0x2)
+        uFn__PolicyRemediationSession_TA__SendRequest_0x2 = UFunction::FindFunction("Function TAGame.PolicyRemediationSession_TA.__PolicyRemediationSession_TA__SendRequest_0x2");
+
+	UPolicyRemediationSession_TA_exec__PolicyRemediationSession_TA__SendRequest_0x2_Params __PolicyRemediationSession_TA__SendRequest_0x2_Params;
+	memset(&__PolicyRemediationSession_TA__SendRequest_0x2_Params, 0, sizeof(__PolicyRemediationSession_TA__SendRequest_0x2_Params));
+	__PolicyRemediationSession_TA__SendRequest_0x2_Params.Completed = Completed;
+
+	this->ProcessEvent(uFn__PolicyRemediationSession_TA__SendRequest_0x2, &__PolicyRemediationSession_TA__SendRequest_0x2_Params, nullptr);
+};
+
+// Function TAGame.PolicyRemediationSession_TA.GetPolicyMetrics
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class UPolicyRemediationMetrics_TA* ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_EditInline)
+class UPolicyRemediationMetrics_TA* UPolicyRemediationSession_TA::GetPolicyMetrics()
+{
+    static UFunction* uFnGetPolicyMetrics = nullptr;
+    if (!uFnGetPolicyMetrics)
+        uFnGetPolicyMetrics = UFunction::FindFunction("Function TAGame.PolicyRemediationSession_TA.GetPolicyMetrics");
+
+	UPolicyRemediationSession_TA_execGetPolicyMetrics_Params GetPolicyMetrics_Params;
+	memset(&GetPolicyMetrics_Params, 0, sizeof(GetPolicyMetrics_Params));
+
+	this->ProcessEvent(uFnGetPolicyMetrics, &GetPolicyMetrics_Params, nullptr);
+	return GetPolicyMetrics_Params.ReturnValue;
+};
+
+// Function TAGame.PolicyRemediationSession_TA.ClearTimers
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void UPolicyRemediationSession_TA::ClearTimers()
+{
+    static UFunction* uFnClearTimers = nullptr;
+    if (!uFnClearTimers)
+        uFnClearTimers = UFunction::FindFunction("Function TAGame.PolicyRemediationSession_TA.ClearTimers");
+
+	UPolicyRemediationSession_TA_execClearTimers_Params ClearTimers_Params;
+	memset(&ClearTimers_Params, 0, sizeof(ClearTimers_Params));
+
+	this->ProcessEvent(uFnClearTimers, &ClearTimers_Params, nullptr);
+};
+
+// Function TAGame.PolicyRemediationSession_TA.Finish
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// uint32_t                       bInFailed                      (CPF_Parm)
+void UPolicyRemediationSession_TA::Finish(bool bInFailed)
+{
+    static UFunction* uFnFinish = nullptr;
+    if (!uFnFinish)
+        uFnFinish = UFunction::FindFunction("Function TAGame.PolicyRemediationSession_TA.Finish");
+
+	UPolicyRemediationSession_TA_execFinish_Params Finish_Params;
+	memset(&Finish_Params, 0, sizeof(Finish_Params));
+	Finish_Params.bInFailed = bInFailed;
+
+	this->ProcessEvent(uFnFinish, &Finish_Params, nullptr);
+};
+
+// Function TAGame.PolicyRemediationSession_TA.GetPollIntervalSeconds
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// float                          ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+float UPolicyRemediationSession_TA::GetPollIntervalSeconds()
+{
+    static UFunction* uFnGetPollIntervalSeconds = nullptr;
+    if (!uFnGetPollIntervalSeconds)
+        uFnGetPollIntervalSeconds = UFunction::FindFunction("Function TAGame.PolicyRemediationSession_TA.GetPollIntervalSeconds");
+
+	UPolicyRemediationSession_TA_execGetPollIntervalSeconds_Params GetPollIntervalSeconds_Params;
+	memset(&GetPollIntervalSeconds_Params, 0, sizeof(GetPollIntervalSeconds_Params));
+
+	this->ProcessEvent(uFnGetPollIntervalSeconds, &GetPollIntervalSeconds_Params, nullptr);
+	return GetPollIntervalSeconds_Params.ReturnValue;
+};
+
+// Function TAGame.PolicyRemediationSession_TA.HandleRequestFailed
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// int32_t                        ResponseCode                   (CPF_Parm)
+void UPolicyRemediationSession_TA::HandleRequestFailed(int32_t ResponseCode)
+{
+    static UFunction* uFnHandleRequestFailed = nullptr;
+    if (!uFnHandleRequestFailed)
+        uFnHandleRequestFailed = UFunction::FindFunction("Function TAGame.PolicyRemediationSession_TA.HandleRequestFailed");
+
+	UPolicyRemediationSession_TA_execHandleRequestFailed_Params HandleRequestFailed_Params;
+	memset(&HandleRequestFailed_Params, 0, sizeof(HandleRequestFailed_Params));
+	memcpy_s(&HandleRequestFailed_Params.ResponseCode, sizeof(HandleRequestFailed_Params.ResponseCode), &ResponseCode, sizeof(ResponseCode));
+
+	this->ProcessEvent(uFnHandleRequestFailed, &HandleRequestFailed_Params, nullptr);
+};
+
+// Function TAGame.PolicyRemediationSession_TA.RenewSession
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void UPolicyRemediationSession_TA::RenewSession()
+{
+    static UFunction* uFnRenewSession = nullptr;
+    if (!uFnRenewSession)
+        uFnRenewSession = UFunction::FindFunction("Function TAGame.PolicyRemediationSession_TA.RenewSession");
+
+	UPolicyRemediationSession_TA_execRenewSession_Params RenewSession_Params;
+	memset(&RenewSession_Params, 0, sizeof(RenewSession_Params));
+
+	this->ProcessEvent(uFnRenewSession, &RenewSession_Params, nullptr);
+};
+
+// Function TAGame.PolicyRemediationSession_TA.HandleResponse
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+// int32_t                        ResponseCode                   (CPF_Parm)
+// class FString                  Body                           (CPF_Parm | CPF_NeedCtorLink)
+void UPolicyRemediationSession_TA::HandleResponse(int32_t ResponseCode, const class FString& Body)
+{
+    static UFunction* uFnHandleResponse = nullptr;
+    if (!uFnHandleResponse)
+        uFnHandleResponse = UFunction::FindFunction("Function TAGame.PolicyRemediationSession_TA.HandleResponse");
+
+	UPolicyRemediationSession_TA_execHandleResponse_Params HandleResponse_Params;
+	memset(&HandleResponse_Params, 0, sizeof(HandleResponse_Params));
+	memcpy_s(&HandleResponse_Params.ResponseCode, sizeof(HandleResponse_Params.ResponseCode), &ResponseCode, sizeof(ResponseCode));
+	memcpy_s(&HandleResponse_Params.Body, sizeof(HandleResponse_Params.Body), &Body, sizeof(Body));
+
+	this->ProcessEvent(uFnHandleResponse, &HandleResponse_Params, nullptr);
+};
+
+// Function TAGame.PolicyRemediationSession_TA.HandleRequestTimeout
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+void UPolicyRemediationSession_TA::HandleRequestTimeout()
+{
+    static UFunction* uFnHandleRequestTimeout = nullptr;
+    if (!uFnHandleRequestTimeout)
+        uFnHandleRequestTimeout = UFunction::FindFunction("Function TAGame.PolicyRemediationSession_TA.HandleRequestTimeout");
+
+	UPolicyRemediationSession_TA_execHandleRequestTimeout_Params HandleRequestTimeout_Params;
+	memset(&HandleRequestTimeout_Params, 0, sizeof(HandleRequestTimeout_Params));
+
+	this->ProcessEvent(uFnHandleRequestTimeout, &HandleRequestTimeout_Params, nullptr);
+};
+
+// Function TAGame.PolicyRemediationSession_TA.SendRequest
+// [0x00880002] (FUNC_Defined | FUNC_Protected | FUNC_HasDefaults)
+// Parameter Info:
+// class FString                  Verb                           (CPF_Parm | CPF_NeedCtorLink)
+// class FString                  URL                            (CPF_Parm | CPF_NeedCtorLink)
+// class FString                  Body                           (CPF_Parm | CPF_NeedCtorLink)
+void UPolicyRemediationSession_TA::SendRequest(const class FString& Verb, const class FString& URL, const class FString& Body)
+{
+    static UFunction* uFnSendRequest = nullptr;
+    if (!uFnSendRequest)
+        uFnSendRequest = UFunction::FindFunction("Function TAGame.PolicyRemediationSession_TA.SendRequest");
+
+	UPolicyRemediationSession_TA_execSendRequest_Params SendRequest_Params;
+	memset(&SendRequest_Params, 0, sizeof(SendRequest_Params));
+	memcpy_s(&SendRequest_Params.Verb, sizeof(SendRequest_Params.Verb), &Verb, sizeof(Verb));
+	memcpy_s(&SendRequest_Params.URL, sizeof(SendRequest_Params.URL), &URL, sizeof(URL));
+	memcpy_s(&SendRequest_Params.Body, sizeof(SendRequest_Params.Body), &Body, sizeof(Body));
+
+	this->ProcessEvent(uFnSendRequest, &SendRequest_Params, nullptr);
+};
+
+// Function TAGame.PolicyRemediationSession_TA.BuildURL
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class FString                  ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+// class FString                  Path                           (CPF_Parm | CPF_NeedCtorLink)
+class FString UPolicyRemediationSession_TA::BuildURL(const class FString& Path)
+{
+    static UFunction* uFnBuildURL = nullptr;
+    if (!uFnBuildURL)
+        uFnBuildURL = UFunction::FindFunction("Function TAGame.PolicyRemediationSession_TA.BuildURL");
+
+	UPolicyRemediationSession_TA_execBuildURL_Params BuildURL_Params;
+	memset(&BuildURL_Params, 0, sizeof(BuildURL_Params));
+	memcpy_s(&BuildURL_Params.Path, sizeof(BuildURL_Params.Path), &Path, sizeof(Path));
+
+	this->ProcessEvent(uFnBuildURL, &BuildURL_Params, nullptr);
+	return BuildURL_Params.ReturnValue;
+};
+
+// Function TAGame.PolicyRemediationSession_TA.Poll
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+void UPolicyRemediationSession_TA::Poll()
+{
+    static UFunction* uFnPoll = nullptr;
+    if (!uFnPoll)
+        uFnPoll = UFunction::FindFunction("Function TAGame.PolicyRemediationSession_TA.Poll");
+
+	UPolicyRemediationSession_TA_execPoll_Params Poll_Params;
+	memset(&Poll_Params, 0, sizeof(Poll_Params));
+
+	this->ProcessEvent(uFnPoll, &Poll_Params, nullptr);
+};
+
+// Function TAGame.PolicyRemediationSession_TA.CreateSession
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void UPolicyRemediationSession_TA::CreateSession()
+{
+    static UFunction* uFnCreateSession = nullptr;
+    if (!uFnCreateSession)
+        uFnCreateSession = UFunction::FindFunction("Function TAGame.PolicyRemediationSession_TA.CreateSession");
+
+	UPolicyRemediationSession_TA_execCreateSession_Params CreateSession_Params;
+	memset(&CreateSession_Params, 0, sizeof(CreateSession_Params));
+
+	this->ProcessEvent(uFnCreateSession, &CreateSession_Params, nullptr);
+};
+
+// Function TAGame.PolicyRemediationSession_TA.GetCodeSecondsRemaining
+// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
+// Parameter Info:
+// int32_t                        ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FString                  codeExpiresAt                  (CPF_Parm | CPF_NeedCtorLink)
+// uint64_t                       Now                            (CPF_Parm)
+int32_t UPolicyRemediationSession_TA::GetCodeSecondsRemaining(const class FString& codeExpiresAt, uint64_t Now)
+{
+    static UFunction* uFnGetCodeSecondsRemaining = nullptr;
+    if (!uFnGetCodeSecondsRemaining)
+        uFnGetCodeSecondsRemaining = UFunction::FindFunction("Function TAGame.PolicyRemediationSession_TA.GetCodeSecondsRemaining");
+
+	UPolicyRemediationSession_TA_execGetCodeSecondsRemaining_Params GetCodeSecondsRemaining_Params;
+	memset(&GetCodeSecondsRemaining_Params, 0, sizeof(GetCodeSecondsRemaining_Params));
+	memcpy_s(&GetCodeSecondsRemaining_Params.codeExpiresAt, sizeof(GetCodeSecondsRemaining_Params.codeExpiresAt), &codeExpiresAt, sizeof(codeExpiresAt));
+	memcpy_s(&GetCodeSecondsRemaining_Params.Now, sizeof(GetCodeSecondsRemaining_Params.Now), &Now, sizeof(Now));
+
+	UPolicyRemediationSession_TA::StaticClass()->ProcessEvent(uFnGetCodeSecondsRemaining, &GetCodeSecondsRemaining_Params, nullptr);
+	return GetCodeSecondsRemaining_Params.ReturnValue;
+};
+
+// Function TAGame.PolicyRemediationSession_TA.ParseState
+// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
+// Parameter Info:
+// EPolicyRemediationSessionState ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FString                  InState                        (CPF_Parm | CPF_NeedCtorLink)
+EPolicyRemediationSessionState UPolicyRemediationSession_TA::ParseState(const class FString& InState)
+{
+    static UFunction* uFnParseState = nullptr;
+    if (!uFnParseState)
+        uFnParseState = UFunction::FindFunction("Function TAGame.PolicyRemediationSession_TA.ParseState");
+
+	UPolicyRemediationSession_TA_execParseState_Params ParseState_Params;
+	memset(&ParseState_Params, 0, sizeof(ParseState_Params));
+	memcpy_s(&ParseState_Params.InState, sizeof(ParseState_Params.InState), &InState, sizeof(InState));
+
+	UPolicyRemediationSession_TA::StaticClass()->ProcessEvent(uFnParseState, &ParseState_Params, nullptr);
+	return static_cast<EPolicyRemediationSessionState>(ParseState_Params.ReturnValue);
+};
+
+// Function TAGame.PolicyRemediationSession_TA.Cancel
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+void UPolicyRemediationSession_TA::Cancel()
+{
+    static UFunction* uFnCancel = nullptr;
+    if (!uFnCancel)
+        uFnCancel = UFunction::FindFunction("Function TAGame.PolicyRemediationSession_TA.Cancel");
+
+	UPolicyRemediationSession_TA_execCancel_Params Cancel_Params;
+	memset(&Cancel_Params, 0, sizeof(Cancel_Params));
+
+	this->ProcessEvent(uFnCancel, &Cancel_Params, nullptr);
+};
+
+// Function TAGame.PolicyRemediationSession_TA.Start
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+void UPolicyRemediationSession_TA::Start()
+{
+    static UFunction* uFnStart = nullptr;
+    if (!uFnStart)
+        uFnStart = UFunction::FindFunction("Function TAGame.PolicyRemediationSession_TA.Start");
+
+	UPolicyRemediationSession_TA_execStart_Params Start_Params;
+	memset(&Start_Params, 0, sizeof(Start_Params));
+
+	this->ProcessEvent(uFnStart, &Start_Params, nullptr);
+};
+
+// Function TAGame.PolicyRemediationSession_TA.EventSessionUpdated
+// [0x00120001] (FUNC_Final | FUNC_Public | FUNC_Delegate)
+// Parameter Info:
+// class UPolicyRemediationSession_TA* Session                        (CPF_Parm)
+void UPolicyRemediationSession_TA::EventSessionUpdated(class UPolicyRemediationSession_TA* Session)
+{
+    static UFunction* uFnEventSessionUpdated = nullptr;
+    if (!uFnEventSessionUpdated)
+        uFnEventSessionUpdated = UFunction::FindFunction("Function TAGame.PolicyRemediationSession_TA.EventSessionUpdated");
+
+	UPolicyRemediationSession_TA_execEventSessionUpdated_Params EventSessionUpdated_Params;
+	memset(&EventSessionUpdated_Params, 0, sizeof(EventSessionUpdated_Params));
+	EventSessionUpdated_Params.Session = Session;
+
+	this->ProcessEvent(uFnEventSessionUpdated, &EventSessionUpdated_Params, nullptr);
+};
+
 // Function TAGame.OnlinePlayerAuthentication_TA.OnLoginSuccessRPC
 // [0x420080002] (FUNC_Defined | FUNC_Protected | FUNC_EditorOnly)
 // Parameter Info:
@@ -292663,6 +298826,27 @@ void AAntiCheatMessenger_TA::HandleIncomingMessagePart(const class FString& Mess
 	memcpy_s(&HandleIncomingMessagePart_Params.MessageId, sizeof(HandleIncomingMessagePart_Params.MessageId), &MessageId, sizeof(MessageId));
 
 	this->ProcessEvent(uFnHandleIncomingMessagePart, &HandleIncomingMessagePart_Params, nullptr);
+};
+
+// Function TAGame.AntiCheatMessenger_TA.IsValidMessagePart
+// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// int32_t                        PartNum                        (CPF_Parm)
+// int32_t                        TotalParts                     (CPF_Parm)
+bool AAntiCheatMessenger_TA::IsValidMessagePart(int32_t PartNum, int32_t TotalParts)
+{
+    static UFunction* uFnIsValidMessagePart = nullptr;
+    if (!uFnIsValidMessagePart)
+        uFnIsValidMessagePart = UFunction::FindFunction("Function TAGame.AntiCheatMessenger_TA.IsValidMessagePart");
+
+	AAntiCheatMessenger_TA_execIsValidMessagePart_Params IsValidMessagePart_Params;
+	memset(&IsValidMessagePart_Params, 0, sizeof(IsValidMessagePart_Params));
+	memcpy_s(&IsValidMessagePart_Params.PartNum, sizeof(IsValidMessagePart_Params.PartNum), &PartNum, sizeof(PartNum));
+	memcpy_s(&IsValidMessagePart_Params.TotalParts, sizeof(IsValidMessagePart_Params.TotalParts), &TotalParts, sizeof(TotalParts));
+
+	AAntiCheatMessenger_TA::StaticClass()->ProcessEvent(uFnIsValidMessagePart, &IsValidMessagePart_Params, nullptr);
+	return IsValidMessagePart_Params.ReturnValue;
 };
 
 // Function TAGame.AntiCheatMessenger_TA.SendPendingOutgoingMessage
@@ -298072,6 +304256,23 @@ int32_t USeqAct_MainMenuSwitch_TA::eventGetObjClassVersion()
 	return GetObjClassVersion_Params.ReturnValue;
 };
 
+// Function TAGame.SeqAct_MainMenuSwitch_TA.GetMainMenuBackground
+// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
+// Parameter Info:
+// EMainMenuBackground            ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+EMainMenuBackground USeqAct_MainMenuSwitch_TA::GetMainMenuBackground()
+{
+    static UFunction* uFnGetMainMenuBackground = nullptr;
+    if (!uFnGetMainMenuBackground)
+        uFnGetMainMenuBackground = UFunction::FindFunction("Function TAGame.SeqAct_MainMenuSwitch_TA.GetMainMenuBackground");
+
+	USeqAct_MainMenuSwitch_TA_execGetMainMenuBackground_Params GetMainMenuBackground_Params;
+	memset(&GetMainMenuBackground_Params, 0, sizeof(GetMainMenuBackground_Params));
+
+	USeqAct_MainMenuSwitch_TA::StaticClass()->ProcessEvent(uFnGetMainMenuBackground, &GetMainMenuBackground_Params, nullptr);
+	return static_cast<EMainMenuBackground>(GetMainMenuBackground_Params.ReturnValue);
+};
+
 // Function TAGame.SeqAct_MainMenuSwitch_TA.Activated
 // [0x400020802] (FUNC_Defined | FUNC_Event | FUNC_Public)
 // Parameter Info:
@@ -303079,6 +309280,25 @@ bool U__MatchStatsExporter_TA__UpdateGameEventState_0x1::__MatchStatsExporter_TA
 	return __MatchStatsExporter_TA__UpdateGameEventState_0x1_Params.ReturnValue;
 };
 
+// Function TAGame.__AerialTargetsSave_TA__FindRun_0x1.__AerialTargetsSave_TA__FindRun_0x1
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// struct FMapBestRun             P                              (CPF_Parm)
+bool U__AerialTargetsSave_TA__FindRun_0x1::__AerialTargetsSave_TA__FindRun_0x1(const struct FMapBestRun& P)
+{
+    static UFunction* uFn__AerialTargetsSave_TA__FindRun_0x1 = nullptr;
+    if (!uFn__AerialTargetsSave_TA__FindRun_0x1)
+        uFn__AerialTargetsSave_TA__FindRun_0x1 = UFunction::FindFunction("Function TAGame.__AerialTargetsSave_TA__FindRun_0x1.__AerialTargetsSave_TA__FindRun_0x1");
+
+	U__AerialTargetsSave_TA__FindRun_0x1_exec__AerialTargetsSave_TA__FindRun_0x1_Params __AerialTargetsSave_TA__FindRun_0x1_Params;
+	memset(&__AerialTargetsSave_TA__FindRun_0x1_Params, 0, sizeof(__AerialTargetsSave_TA__FindRun_0x1_Params));
+	memcpy_s(&__AerialTargetsSave_TA__FindRun_0x1_Params.P, sizeof(__AerialTargetsSave_TA__FindRun_0x1_Params.P), &P, sizeof(P));
+
+	this->ProcessEvent(uFn__AerialTargetsSave_TA__FindRun_0x1, &__AerialTargetsSave_TA__FindRun_0x1_Params, nullptr);
+	return __AerialTargetsSave_TA__FindRun_0x1_Params.ReturnValue;
+};
+
 // Function TAGame.AntiCheatMetrics_TA.MatchTerminated
 // [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
 // Parameter Info:
@@ -303193,152 +309413,196 @@ bool U__AntiCheatMessenger_TA__HandleIncomingMessagePart_0x1::__AntiCheatMesseng
 	return __AntiCheatMessenger_TA__HandleIncomingMessagePart_0x1_Params.ReturnValue;
 };
 
-// Function TAGame.__HonorDuelStatusSync_TA__GetStatus_0x1.__HonorDuelStatusSync_TA__GetStatus_0x1
+// Function TAGame.MannfieldReflectionActor_TA.Destroyed
+// [0x400020902] (FUNC_Defined | FUNC_Simulated | FUNC_Event | FUNC_Public)
+// Parameter Info:
+void AMannfieldReflectionActor_TA::eventDestroyed()
+{
+    static UFunction* uFnDestroyed = nullptr;
+    if (!uFnDestroyed)
+        uFnDestroyed = UFunction::FindFunction("Function TAGame.MannfieldReflectionActor_TA.Destroyed");
+
+	AMannfieldReflectionActor_TA_eventDestroyed_Params Destroyed_Params;
+	memset(&Destroyed_Params, 0, sizeof(Destroyed_Params));
+
+	this->ProcessEvent(uFnDestroyed, &Destroyed_Params, nullptr);
+};
+
+// Function TAGame.MannfieldReflectionActor_TA.Tick
+// [0x400020902] (FUNC_Defined | FUNC_Simulated | FUNC_Event | FUNC_Public)
+// Parameter Info:
+// float                          DeltaTime                      (CPF_Parm)
+void AMannfieldReflectionActor_TA::eventTick(float DeltaTime)
+{
+    static UFunction* uFnTick = nullptr;
+    if (!uFnTick)
+        uFnTick = UFunction::FindFunction("Function TAGame.MannfieldReflectionActor_TA.Tick");
+
+	AMannfieldReflectionActor_TA_eventTick_Params Tick_Params;
+	memset(&Tick_Params, 0, sizeof(Tick_Params));
+	memcpy_s(&Tick_Params.DeltaTime, sizeof(Tick_Params.DeltaTime), &DeltaTime, sizeof(DeltaTime));
+
+	this->ProcessEvent(uFnTick, &Tick_Params, nullptr);
+};
+
+// Function TAGame.MannfieldReflectionActor_TA.PostBeginPlay
+// [0x400020902] (FUNC_Defined | FUNC_Simulated | FUNC_Event | FUNC_Public)
+// Parameter Info:
+void AMannfieldReflectionActor_TA::eventPostBeginPlay()
+{
+    static UFunction* uFnPostBeginPlay = nullptr;
+    if (!uFnPostBeginPlay)
+        uFnPostBeginPlay = UFunction::FindFunction("Function TAGame.MannfieldReflectionActor_TA.PostBeginPlay");
+
+	AMannfieldReflectionActor_TA_eventPostBeginPlay_Params PostBeginPlay_Params;
+	memset(&PostBeginPlay_Params, 0, sizeof(PostBeginPlay_Params));
+
+	this->ProcessEvent(uFnPostBeginPlay, &PostBeginPlay_Params, nullptr);
+};
+
+// Function TAGame.FlipSideData_TA.__FlipSideData_TA__Init_0x2
+// [0x40040003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_Lambda)
+// Parameter Info:
+// class UTexture2DDynamic*       SyncedTexture                  (CPF_Parm)
+void UFlipSideData_TA::__FlipSideData_TA__Init_0x2(class UTexture2DDynamic* SyncedTexture)
+{
+    static UFunction* uFn__FlipSideData_TA__Init_0x2 = nullptr;
+    if (!uFn__FlipSideData_TA__Init_0x2)
+        uFn__FlipSideData_TA__Init_0x2 = UFunction::FindFunction("Function TAGame.FlipSideData_TA.__FlipSideData_TA__Init_0x2");
+
+	UFlipSideData_TA_exec__FlipSideData_TA__Init_0x2_Params __FlipSideData_TA__Init_0x2_Params;
+	memset(&__FlipSideData_TA__Init_0x2_Params, 0, sizeof(__FlipSideData_TA__Init_0x2_Params));
+	__FlipSideData_TA__Init_0x2_Params.SyncedTexture = SyncedTexture;
+
+	this->ProcessEvent(uFn__FlipSideData_TA__Init_0x2, &__FlipSideData_TA__Init_0x2_Params, nullptr);
+};
+
+// Function TAGame.FlipSideData_TA.__FlipSideData_TA__Init_0x1
+// [0x40040003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_Lambda)
+// Parameter Info:
+// class UTexture2DDynamic*       SyncedTexture                  (CPF_Parm)
+void UFlipSideData_TA::__FlipSideData_TA__Init_0x1(class UTexture2DDynamic* SyncedTexture)
+{
+    static UFunction* uFn__FlipSideData_TA__Init_0x1 = nullptr;
+    if (!uFn__FlipSideData_TA__Init_0x1)
+        uFn__FlipSideData_TA__Init_0x1 = UFunction::FindFunction("Function TAGame.FlipSideData_TA.__FlipSideData_TA__Init_0x1");
+
+	UFlipSideData_TA_exec__FlipSideData_TA__Init_0x1_Params __FlipSideData_TA__Init_0x1_Params;
+	memset(&__FlipSideData_TA__Init_0x1_Params, 0, sizeof(__FlipSideData_TA__Init_0x1_Params));
+	__FlipSideData_TA__Init_0x1_Params.SyncedTexture = SyncedTexture;
+
+	this->ProcessEvent(uFn__FlipSideData_TA__Init_0x1, &__FlipSideData_TA__Init_0x1_Params, nullptr);
+};
+
+// Function TAGame.FlipSideData_TA.Init
+// [0x00020002] (FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// class UAsyncTask*              ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+class UAsyncTask* UFlipSideData_TA::Init()
+{
+    static UFunction* uFnInit = nullptr;
+    if (!uFnInit)
+        uFnInit = UFunction::FindFunction("Function TAGame.FlipSideData_TA.Init");
+
+	UFlipSideData_TA_execInit_Params Init_Params;
+	memset(&Init_Params, 0, sizeof(Init_Params));
+
+	this->ProcessEvent(uFnInit, &Init_Params, nullptr);
+	return Init_Params.ReturnValue;
+};
+
+// Function TAGame.__GFxData_FlipSideManager_TA__QueueGarageRow_0x1.__GFxData_FlipSideManager_TA__QueueGarageRow_0x1
 // [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
 // Parameter Info:
-// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-// struct FPlayerStatus           P                              (CPF_Parm | CPF_NeedCtorLink)
-bool U__HonorDuelStatusSync_TA__GetStatus_0x1::__HonorDuelStatusSync_TA__GetStatus_0x1(const struct FPlayerStatus& P)
+void U__GFxData_FlipSideManager_TA__QueueGarageRow_0x1::__GFxData_FlipSideManager_TA__QueueGarageRow_0x1()
 {
-    static UFunction* uFn__HonorDuelStatusSync_TA__GetStatus_0x1 = nullptr;
-    if (!uFn__HonorDuelStatusSync_TA__GetStatus_0x1)
-        uFn__HonorDuelStatusSync_TA__GetStatus_0x1 = UFunction::FindFunction("Function TAGame.__HonorDuelStatusSync_TA__GetStatus_0x1.__HonorDuelStatusSync_TA__GetStatus_0x1");
+    static UFunction* uFn__GFxData_FlipSideManager_TA__QueueGarageRow_0x1 = nullptr;
+    if (!uFn__GFxData_FlipSideManager_TA__QueueGarageRow_0x1)
+        uFn__GFxData_FlipSideManager_TA__QueueGarageRow_0x1 = UFunction::FindFunction("Function TAGame.__GFxData_FlipSideManager_TA__QueueGarageRow_0x1.__GFxData_FlipSideManager_TA__QueueGarageRow_0x1");
 
-	U__HonorDuelStatusSync_TA__GetStatus_0x1_exec__HonorDuelStatusSync_TA__GetStatus_0x1_Params __HonorDuelStatusSync_TA__GetStatus_0x1_Params;
-	memset(&__HonorDuelStatusSync_TA__GetStatus_0x1_Params, 0, sizeof(__HonorDuelStatusSync_TA__GetStatus_0x1_Params));
-	memcpy_s(&__HonorDuelStatusSync_TA__GetStatus_0x1_Params.P, sizeof(__HonorDuelStatusSync_TA__GetStatus_0x1_Params.P), &P, sizeof(P));
+	U__GFxData_FlipSideManager_TA__QueueGarageRow_0x1_exec__GFxData_FlipSideManager_TA__QueueGarageRow_0x1_Params __GFxData_FlipSideManager_TA__QueueGarageRow_0x1_Params;
+	memset(&__GFxData_FlipSideManager_TA__QueueGarageRow_0x1_Params, 0, sizeof(__GFxData_FlipSideManager_TA__QueueGarageRow_0x1_Params));
 
-	this->ProcessEvent(uFn__HonorDuelStatusSync_TA__GetStatus_0x1, &__HonorDuelStatusSync_TA__GetStatus_0x1_Params, nullptr);
-	return __HonorDuelStatusSync_TA__GetStatus_0x1_Params.ReturnValue;
+	this->ProcessEvent(uFn__GFxData_FlipSideManager_TA__QueueGarageRow_0x1, &__GFxData_FlipSideManager_TA__QueueGarageRow_0x1_Params, nullptr);
 };
 
-// Function TAGame.__HonorDuelStatusSync_TA__SetStatus_0x1.__HonorDuelStatusSync_TA__SetStatus_0x1
+// Function TAGame.GFxData_FlipSideData_TA.Init
 // [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
 // Parameter Info:
-// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-// struct FPlayerStatus           P                              (CPF_Parm | CPF_NeedCtorLink)
-bool U__HonorDuelStatusSync_TA__SetStatus_0x1::__HonorDuelStatusSync_TA__SetStatus_0x1(const struct FPlayerStatus& P)
+// class UFlipSideData_TA*        FlipSideData                   (CPF_Parm)
+void UGFxData_FlipSideData_TA::Init(class UFlipSideData_TA* FlipSideData)
 {
-    static UFunction* uFn__HonorDuelStatusSync_TA__SetStatus_0x1 = nullptr;
-    if (!uFn__HonorDuelStatusSync_TA__SetStatus_0x1)
-        uFn__HonorDuelStatusSync_TA__SetStatus_0x1 = UFunction::FindFunction("Function TAGame.__HonorDuelStatusSync_TA__SetStatus_0x1.__HonorDuelStatusSync_TA__SetStatus_0x1");
+    static UFunction* uFnInit = nullptr;
+    if (!uFnInit)
+        uFnInit = UFunction::FindFunction("Function TAGame.GFxData_FlipSideData_TA.Init");
 
-	U__HonorDuelStatusSync_TA__SetStatus_0x1_exec__HonorDuelStatusSync_TA__SetStatus_0x1_Params __HonorDuelStatusSync_TA__SetStatus_0x1_Params;
-	memset(&__HonorDuelStatusSync_TA__SetStatus_0x1_Params, 0, sizeof(__HonorDuelStatusSync_TA__SetStatus_0x1_Params));
-	memcpy_s(&__HonorDuelStatusSync_TA__SetStatus_0x1_Params.P, sizeof(__HonorDuelStatusSync_TA__SetStatus_0x1_Params.P), &P, sizeof(P));
+	UGFxData_FlipSideData_TA_execInit_Params Init_Params;
+	memset(&Init_Params, 0, sizeof(Init_Params));
+	Init_Params.FlipSideData = FlipSideData;
 
-	this->ProcessEvent(uFn__HonorDuelStatusSync_TA__SetStatus_0x1, &__HonorDuelStatusSync_TA__SetStatus_0x1_Params, nullptr);
-	return __HonorDuelStatusSync_TA__SetStatus_0x1_Params.ReturnValue;
+	this->ProcessEvent(uFnInit, &Init_Params, nullptr);
 };
 
-// Function TAGame.__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1.__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1
+// Function TAGame.__GFxData_FlipSideManager_TA__WatchMainMenuImages_0x1.__GFxData_FlipSideManager_TA__WatchMainMenuImages_0x1
 // [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
 // Parameter Info:
-// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-// struct FPlayerStatus           P                              (CPF_Parm | CPF_NeedCtorLink)
-bool U__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1::__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1(const struct FPlayerStatus& P)
+void U__GFxData_FlipSideManager_TA__WatchMainMenuImages_0x1::__GFxData_FlipSideManager_TA__WatchMainMenuImages_0x1()
 {
-    static UFunction* uFn__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1 = nullptr;
-    if (!uFn__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1)
-        uFn__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1 = UFunction::FindFunction("Function TAGame.__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1.__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1");
+    static UFunction* uFn__GFxData_FlipSideManager_TA__WatchMainMenuImages_0x1 = nullptr;
+    if (!uFn__GFxData_FlipSideManager_TA__WatchMainMenuImages_0x1)
+        uFn__GFxData_FlipSideManager_TA__WatchMainMenuImages_0x1 = UFunction::FindFunction("Function TAGame.__GFxData_FlipSideManager_TA__WatchMainMenuImages_0x1.__GFxData_FlipSideManager_TA__WatchMainMenuImages_0x1");
 
-	U__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1_exec__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1_Params __HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1_Params;
-	memset(&__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1_Params, 0, sizeof(__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1_Params));
-	memcpy_s(&__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1_Params.P, sizeof(__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1_Params.P), &P, sizeof(P));
+	U__GFxData_FlipSideManager_TA__WatchMainMenuImages_0x1_exec__GFxData_FlipSideManager_TA__WatchMainMenuImages_0x1_Params __GFxData_FlipSideManager_TA__WatchMainMenuImages_0x1_Params;
+	memset(&__GFxData_FlipSideManager_TA__WatchMainMenuImages_0x1_Params, 0, sizeof(__GFxData_FlipSideManager_TA__WatchMainMenuImages_0x1_Params));
 
-	this->ProcessEvent(uFn__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1, &__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1_Params, nullptr);
-	return __HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1_Params.ReturnValue;
+	this->ProcessEvent(uFn__GFxData_FlipSideManager_TA__WatchMainMenuImages_0x1, &__GFxData_FlipSideManager_TA__WatchMainMenuImages_0x1_Params, nullptr);
 };
 
-// Function TAGame.RPC_GetPlayerStatus_TA.OnSuccess
-// [0x400880802] (FUNC_Defined | FUNC_Event | FUNC_Protected | FUNC_HasDefaults)
-// Parameter Info:
-void URPC_GetPlayerStatus_TA::eventOnSuccess()
-{
-    static UFunction* uFnOnSuccess = nullptr;
-    if (!uFnOnSuccess)
-        uFnOnSuccess = UFunction::FindFunction("Function TAGame.RPC_GetPlayerStatus_TA.OnSuccess");
-
-	URPC_GetPlayerStatus_TA_eventOnSuccess_Params OnSuccess_Params;
-	memset(&OnSuccess_Params, 0, sizeof(OnSuccess_Params));
-
-	this->ProcessEvent(uFnOnSuccess, &OnSuccess_Params, nullptr);
-};
-
-// Function TAGame.RPC_GetPlayerStatus_TA.SetPlayerIDs
+// Function TAGame.__GFxData_FlipSideManager_TA__HandleImagesTimeout_0x1.__GFxData_FlipSideManager_TA__HandleImagesTimeout_0x1
 // [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
 // Parameter Info:
-// class URPC_GetPlayerStatus_TA* ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-// class TArray<struct FUniqueNetId> InIds                          (CPF_Parm | CPF_NeedCtorLink)
-class URPC_GetPlayerStatus_TA* URPC_GetPlayerStatus_TA::SetPlayerIDs(const class TArray<struct FUniqueNetId>& InIds)
+void U__GFxData_FlipSideManager_TA__HandleImagesTimeout_0x1::__GFxData_FlipSideManager_TA__HandleImagesTimeout_0x1()
 {
-    static UFunction* uFnSetPlayerIDs = nullptr;
-    if (!uFnSetPlayerIDs)
-        uFnSetPlayerIDs = UFunction::FindFunction("Function TAGame.RPC_GetPlayerStatus_TA.SetPlayerIDs");
+    static UFunction* uFn__GFxData_FlipSideManager_TA__HandleImagesTimeout_0x1 = nullptr;
+    if (!uFn__GFxData_FlipSideManager_TA__HandleImagesTimeout_0x1)
+        uFn__GFxData_FlipSideManager_TA__HandleImagesTimeout_0x1 = UFunction::FindFunction("Function TAGame.__GFxData_FlipSideManager_TA__HandleImagesTimeout_0x1.__GFxData_FlipSideManager_TA__HandleImagesTimeout_0x1");
 
-	URPC_GetPlayerStatus_TA_execSetPlayerIDs_Params SetPlayerIDs_Params;
-	memset(&SetPlayerIDs_Params, 0, sizeof(SetPlayerIDs_Params));
-	memcpy_s(&SetPlayerIDs_Params.InIds, sizeof(SetPlayerIDs_Params.InIds), &InIds, sizeof(InIds));
+	U__GFxData_FlipSideManager_TA__HandleImagesTimeout_0x1_exec__GFxData_FlipSideManager_TA__HandleImagesTimeout_0x1_Params __GFxData_FlipSideManager_TA__HandleImagesTimeout_0x1_Params;
+	memset(&__GFxData_FlipSideManager_TA__HandleImagesTimeout_0x1_Params, 0, sizeof(__GFxData_FlipSideManager_TA__HandleImagesTimeout_0x1_Params));
 
-	this->ProcessEvent(uFnSetPlayerIDs, &SetPlayerIDs_Params, nullptr);
-	return SetPlayerIDs_Params.ReturnValue;
+	this->ProcessEvent(uFn__GFxData_FlipSideManager_TA__HandleImagesTimeout_0x1, &__GFxData_FlipSideManager_TA__HandleImagesTimeout_0x1_Params, nullptr);
 };
 
-// Function TAGame.__HonorDuelStatusSync_TA__HasStatus_0x1.__HonorDuelStatusSync_TA__HasStatus_0x1
+// Function TAGame.__GFxData_FlipSideManager_TA__TriggerDisplay_0x1.__GFxData_FlipSideManager_TA__TriggerDisplay_0x2
 // [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
 // Parameter Info:
-// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-// struct FPlayerStatus           P                              (CPF_Parm | CPF_NeedCtorLink)
-bool U__HonorDuelStatusSync_TA__HasStatus_0x1::__HonorDuelStatusSync_TA__HasStatus_0x1(const struct FPlayerStatus& P)
+// class UError*                  ImageError                     (CPF_Parm)
+void U__GFxData_FlipSideManager_TA__TriggerDisplay_0x1::__GFxData_FlipSideManager_TA__TriggerDisplay_0x2(class UError* ImageError)
 {
-    static UFunction* uFn__HonorDuelStatusSync_TA__HasStatus_0x1 = nullptr;
-    if (!uFn__HonorDuelStatusSync_TA__HasStatus_0x1)
-        uFn__HonorDuelStatusSync_TA__HasStatus_0x1 = UFunction::FindFunction("Function TAGame.__HonorDuelStatusSync_TA__HasStatus_0x1.__HonorDuelStatusSync_TA__HasStatus_0x1");
+    static UFunction* uFn__GFxData_FlipSideManager_TA__TriggerDisplay_0x2 = nullptr;
+    if (!uFn__GFxData_FlipSideManager_TA__TriggerDisplay_0x2)
+        uFn__GFxData_FlipSideManager_TA__TriggerDisplay_0x2 = UFunction::FindFunction("Function TAGame.__GFxData_FlipSideManager_TA__TriggerDisplay_0x1.__GFxData_FlipSideManager_TA__TriggerDisplay_0x2");
 
-	U__HonorDuelStatusSync_TA__HasStatus_0x1_exec__HonorDuelStatusSync_TA__HasStatus_0x1_Params __HonorDuelStatusSync_TA__HasStatus_0x1_Params;
-	memset(&__HonorDuelStatusSync_TA__HasStatus_0x1_Params, 0, sizeof(__HonorDuelStatusSync_TA__HasStatus_0x1_Params));
-	memcpy_s(&__HonorDuelStatusSync_TA__HasStatus_0x1_Params.P, sizeof(__HonorDuelStatusSync_TA__HasStatus_0x1_Params.P), &P, sizeof(P));
+	U__GFxData_FlipSideManager_TA__TriggerDisplay_0x1_exec__GFxData_FlipSideManager_TA__TriggerDisplay_0x2_Params __GFxData_FlipSideManager_TA__TriggerDisplay_0x2_Params;
+	memset(&__GFxData_FlipSideManager_TA__TriggerDisplay_0x2_Params, 0, sizeof(__GFxData_FlipSideManager_TA__TriggerDisplay_0x2_Params));
+	__GFxData_FlipSideManager_TA__TriggerDisplay_0x2_Params.ImageError = ImageError;
 
-	this->ProcessEvent(uFn__HonorDuelStatusSync_TA__HasStatus_0x1, &__HonorDuelStatusSync_TA__HasStatus_0x1_Params, nullptr);
-	return __HonorDuelStatusSync_TA__HasStatus_0x1_Params.ReturnValue;
+	this->ProcessEvent(uFn__GFxData_FlipSideManager_TA__TriggerDisplay_0x2, &__GFxData_FlipSideManager_TA__TriggerDisplay_0x2_Params, nullptr);
 };
 
-// Function TAGame.__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1.__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1
+// Function TAGame.__GFxData_FlipSideManager_TA__TriggerDisplay_0x1.__GFxData_FlipSideManager_TA__TriggerDisplay_0x1
 // [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
 // Parameter Info:
-// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-// struct FPlayerStatus           P                              (CPF_Parm | CPF_NeedCtorLink)
-bool U__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1::__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1(const struct FPlayerStatus& P)
+void U__GFxData_FlipSideManager_TA__TriggerDisplay_0x1::__GFxData_FlipSideManager_TA__TriggerDisplay_0x1()
 {
-    static UFunction* uFn__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1 = nullptr;
-    if (!uFn__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1)
-        uFn__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1 = UFunction::FindFunction("Function TAGame.__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1.__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1");
+    static UFunction* uFn__GFxData_FlipSideManager_TA__TriggerDisplay_0x1 = nullptr;
+    if (!uFn__GFxData_FlipSideManager_TA__TriggerDisplay_0x1)
+        uFn__GFxData_FlipSideManager_TA__TriggerDisplay_0x1 = UFunction::FindFunction("Function TAGame.__GFxData_FlipSideManager_TA__TriggerDisplay_0x1.__GFxData_FlipSideManager_TA__TriggerDisplay_0x1");
 
-	U__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1_exec__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1_Params __HonorDuelStatusSync_TA__HandlePlayerAdded_0x1_Params;
-	memset(&__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1_Params, 0, sizeof(__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1_Params));
-	memcpy_s(&__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1_Params.P, sizeof(__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1_Params.P), &P, sizeof(P));
+	U__GFxData_FlipSideManager_TA__TriggerDisplay_0x1_exec__GFxData_FlipSideManager_TA__TriggerDisplay_0x1_Params __GFxData_FlipSideManager_TA__TriggerDisplay_0x1_Params;
+	memset(&__GFxData_FlipSideManager_TA__TriggerDisplay_0x1_Params, 0, sizeof(__GFxData_FlipSideManager_TA__TriggerDisplay_0x1_Params));
 
-	this->ProcessEvent(uFn__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1, &__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1_Params, nullptr);
-	return __HonorDuelStatusSync_TA__HandlePlayerAdded_0x1_Params.ReturnValue;
-};
-
-// Function TAGame.ProductStat_CrossbarHits_TA.OnStatEvent
-// [0x400084002] (FUNC_Defined | FUNC_HasOptionalParms | FUNC_Protected)
-// Parameter Info:
-// class UStatEvent_TA*           StatEvent                      (CPF_Parm)
-// int32_t                        Count                          (CPF_OptionalParm | CPF_Parm)
-void UProductStat_CrossbarHits_TA::OnStatEvent(class UStatEvent_TA* StatEvent, int32_t Count)
-{
-    static UFunction* uFnOnStatEvent = nullptr;
-    if (!uFnOnStatEvent)
-        uFnOnStatEvent = UFunction::FindFunction("Function TAGame.ProductStat_CrossbarHits_TA.OnStatEvent");
-
-	UProductStat_CrossbarHits_TA_execOnStatEvent_Params OnStatEvent_Params;
-	memset(&OnStatEvent_Params, 0, sizeof(OnStatEvent_Params));
-	OnStatEvent_Params.StatEvent = StatEvent;
-	memcpy_s(&OnStatEvent_Params.Count, sizeof(OnStatEvent_Params.Count), &Count, sizeof(Count));
-
-	this->ProcessEvent(uFnOnStatEvent, &OnStatEvent_Params, nullptr);
+	this->ProcessEvent(uFn__GFxData_FlipSideManager_TA__TriggerDisplay_0x1, &__GFxData_FlipSideManager_TA__TriggerDisplay_0x1_Params, nullptr);
 };
 
 // Function TAGame.HonorDuelMatchNotification_TA.ClickDeny
@@ -303513,6 +309777,190 @@ bool U__GFxData_HonorDuel_TA__HandleHonorDuelMatchStarted_0x1::__GFxData_HonorDu
 	return __GFxData_HonorDuel_TA__HandleHonorDuelMatchStarted_0x1_Params.ReturnValue;
 };
 
+// Function TAGame.__HonorDuelStatusSync_TA__GetStatus_0x1.__HonorDuelStatusSync_TA__GetStatus_0x1
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// struct FPlayerStatus           P                              (CPF_Parm | CPF_NeedCtorLink)
+bool U__HonorDuelStatusSync_TA__GetStatus_0x1::__HonorDuelStatusSync_TA__GetStatus_0x1(const struct FPlayerStatus& P)
+{
+    static UFunction* uFn__HonorDuelStatusSync_TA__GetStatus_0x1 = nullptr;
+    if (!uFn__HonorDuelStatusSync_TA__GetStatus_0x1)
+        uFn__HonorDuelStatusSync_TA__GetStatus_0x1 = UFunction::FindFunction("Function TAGame.__HonorDuelStatusSync_TA__GetStatus_0x1.__HonorDuelStatusSync_TA__GetStatus_0x1");
+
+	U__HonorDuelStatusSync_TA__GetStatus_0x1_exec__HonorDuelStatusSync_TA__GetStatus_0x1_Params __HonorDuelStatusSync_TA__GetStatus_0x1_Params;
+	memset(&__HonorDuelStatusSync_TA__GetStatus_0x1_Params, 0, sizeof(__HonorDuelStatusSync_TA__GetStatus_0x1_Params));
+	memcpy_s(&__HonorDuelStatusSync_TA__GetStatus_0x1_Params.P, sizeof(__HonorDuelStatusSync_TA__GetStatus_0x1_Params.P), &P, sizeof(P));
+
+	this->ProcessEvent(uFn__HonorDuelStatusSync_TA__GetStatus_0x1, &__HonorDuelStatusSync_TA__GetStatus_0x1_Params, nullptr);
+	return __HonorDuelStatusSync_TA__GetStatus_0x1_Params.ReturnValue;
+};
+
+// Function TAGame.__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1.__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// struct FPlayerStatus           P                              (CPF_Parm | CPF_NeedCtorLink)
+bool U__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1::__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1(const struct FPlayerStatus& P)
+{
+    static UFunction* uFn__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1 = nullptr;
+    if (!uFn__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1)
+        uFn__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1 = UFunction::FindFunction("Function TAGame.__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1.__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1");
+
+	U__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1_exec__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1_Params __HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1_Params;
+	memset(&__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1_Params, 0, sizeof(__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1_Params));
+	memcpy_s(&__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1_Params.P, sizeof(__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1_Params.P), &P, sizeof(P));
+
+	this->ProcessEvent(uFn__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1, &__HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1_Params, nullptr);
+	return __HonorDuelStatusSync_TA__HandlePlayerStatuses_0x1_Params.ReturnValue;
+};
+
+// Function TAGame.RPC_GetPlayerStatus_TA.OnSuccess
+// [0x400880802] (FUNC_Defined | FUNC_Event | FUNC_Protected | FUNC_HasDefaults)
+// Parameter Info:
+void URPC_GetPlayerStatus_TA::eventOnSuccess()
+{
+    static UFunction* uFnOnSuccess = nullptr;
+    if (!uFnOnSuccess)
+        uFnOnSuccess = UFunction::FindFunction("Function TAGame.RPC_GetPlayerStatus_TA.OnSuccess");
+
+	URPC_GetPlayerStatus_TA_eventOnSuccess_Params OnSuccess_Params;
+	memset(&OnSuccess_Params, 0, sizeof(OnSuccess_Params));
+
+	this->ProcessEvent(uFnOnSuccess, &OnSuccess_Params, nullptr);
+};
+
+// Function TAGame.RPC_GetPlayerStatus_TA.SetPlayerIDs
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// class URPC_GetPlayerStatus_TA* ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class TArray<struct FUniqueNetId> InIds                          (CPF_Parm | CPF_NeedCtorLink)
+class URPC_GetPlayerStatus_TA* URPC_GetPlayerStatus_TA::SetPlayerIDs(const class TArray<struct FUniqueNetId>& InIds)
+{
+    static UFunction* uFnSetPlayerIDs = nullptr;
+    if (!uFnSetPlayerIDs)
+        uFnSetPlayerIDs = UFunction::FindFunction("Function TAGame.RPC_GetPlayerStatus_TA.SetPlayerIDs");
+
+	URPC_GetPlayerStatus_TA_execSetPlayerIDs_Params SetPlayerIDs_Params;
+	memset(&SetPlayerIDs_Params, 0, sizeof(SetPlayerIDs_Params));
+	memcpy_s(&SetPlayerIDs_Params.InIds, sizeof(SetPlayerIDs_Params.InIds), &InIds, sizeof(InIds));
+
+	this->ProcessEvent(uFnSetPlayerIDs, &SetPlayerIDs_Params, nullptr);
+	return SetPlayerIDs_Params.ReturnValue;
+};
+
+// Function TAGame.__HonorDuelStatusSync_TA__SetStatus_0x1.__HonorDuelStatusSync_TA__SetStatus_0x1
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// struct FPlayerStatus           P                              (CPF_Parm | CPF_NeedCtorLink)
+bool U__HonorDuelStatusSync_TA__SetStatus_0x1::__HonorDuelStatusSync_TA__SetStatus_0x1(const struct FPlayerStatus& P)
+{
+    static UFunction* uFn__HonorDuelStatusSync_TA__SetStatus_0x1 = nullptr;
+    if (!uFn__HonorDuelStatusSync_TA__SetStatus_0x1)
+        uFn__HonorDuelStatusSync_TA__SetStatus_0x1 = UFunction::FindFunction("Function TAGame.__HonorDuelStatusSync_TA__SetStatus_0x1.__HonorDuelStatusSync_TA__SetStatus_0x1");
+
+	U__HonorDuelStatusSync_TA__SetStatus_0x1_exec__HonorDuelStatusSync_TA__SetStatus_0x1_Params __HonorDuelStatusSync_TA__SetStatus_0x1_Params;
+	memset(&__HonorDuelStatusSync_TA__SetStatus_0x1_Params, 0, sizeof(__HonorDuelStatusSync_TA__SetStatus_0x1_Params));
+	memcpy_s(&__HonorDuelStatusSync_TA__SetStatus_0x1_Params.P, sizeof(__HonorDuelStatusSync_TA__SetStatus_0x1_Params.P), &P, sizeof(P));
+
+	this->ProcessEvent(uFn__HonorDuelStatusSync_TA__SetStatus_0x1, &__HonorDuelStatusSync_TA__SetStatus_0x1_Params, nullptr);
+	return __HonorDuelStatusSync_TA__SetStatus_0x1_Params.ReturnValue;
+};
+
+// Function TAGame.__HonorDuelStatusSync_TA__HasStatus_0x1.__HonorDuelStatusSync_TA__HasStatus_0x1
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// struct FPlayerStatus           P                              (CPF_Parm | CPF_NeedCtorLink)
+bool U__HonorDuelStatusSync_TA__HasStatus_0x1::__HonorDuelStatusSync_TA__HasStatus_0x1(const struct FPlayerStatus& P)
+{
+    static UFunction* uFn__HonorDuelStatusSync_TA__HasStatus_0x1 = nullptr;
+    if (!uFn__HonorDuelStatusSync_TA__HasStatus_0x1)
+        uFn__HonorDuelStatusSync_TA__HasStatus_0x1 = UFunction::FindFunction("Function TAGame.__HonorDuelStatusSync_TA__HasStatus_0x1.__HonorDuelStatusSync_TA__HasStatus_0x1");
+
+	U__HonorDuelStatusSync_TA__HasStatus_0x1_exec__HonorDuelStatusSync_TA__HasStatus_0x1_Params __HonorDuelStatusSync_TA__HasStatus_0x1_Params;
+	memset(&__HonorDuelStatusSync_TA__HasStatus_0x1_Params, 0, sizeof(__HonorDuelStatusSync_TA__HasStatus_0x1_Params));
+	memcpy_s(&__HonorDuelStatusSync_TA__HasStatus_0x1_Params.P, sizeof(__HonorDuelStatusSync_TA__HasStatus_0x1_Params.P), &P, sizeof(P));
+
+	this->ProcessEvent(uFn__HonorDuelStatusSync_TA__HasStatus_0x1, &__HonorDuelStatusSync_TA__HasStatus_0x1_Params, nullptr);
+	return __HonorDuelStatusSync_TA__HasStatus_0x1_Params.ReturnValue;
+};
+
+// Function TAGame.__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1.__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// struct FPlayerStatus           P                              (CPF_Parm | CPF_NeedCtorLink)
+bool U__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1::__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1(const struct FPlayerStatus& P)
+{
+    static UFunction* uFn__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1 = nullptr;
+    if (!uFn__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1)
+        uFn__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1 = UFunction::FindFunction("Function TAGame.__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1.__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1");
+
+	U__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1_exec__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1_Params __HonorDuelStatusSync_TA__HandlePlayerAdded_0x1_Params;
+	memset(&__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1_Params, 0, sizeof(__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1_Params));
+	memcpy_s(&__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1_Params.P, sizeof(__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1_Params.P), &P, sizeof(P));
+
+	this->ProcessEvent(uFn__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1, &__HonorDuelStatusSync_TA__HandlePlayerAdded_0x1_Params, nullptr);
+	return __HonorDuelStatusSync_TA__HandlePlayerAdded_0x1_Params.ReturnValue;
+};
+
+// Function TAGame.ProductStat_CrossbarHits_TA.OnStatEvent
+// [0x400084002] (FUNC_Defined | FUNC_HasOptionalParms | FUNC_Protected)
+// Parameter Info:
+// class UStatEvent_TA*           StatEvent                      (CPF_Parm)
+// int32_t                        Count                          (CPF_OptionalParm | CPF_Parm)
+void UProductStat_CrossbarHits_TA::OnStatEvent(class UStatEvent_TA* StatEvent, int32_t Count)
+{
+    static UFunction* uFnOnStatEvent = nullptr;
+    if (!uFnOnStatEvent)
+        uFnOnStatEvent = UFunction::FindFunction("Function TAGame.ProductStat_CrossbarHits_TA.OnStatEvent");
+
+	UProductStat_CrossbarHits_TA_execOnStatEvent_Params OnStatEvent_Params;
+	memset(&OnStatEvent_Params, 0, sizeof(OnStatEvent_Params));
+	OnStatEvent_Params.StatEvent = StatEvent;
+	memcpy_s(&OnStatEvent_Params.Count, sizeof(OnStatEvent_Params.Count), &Count, sizeof(Count));
+
+	this->ProcessEvent(uFnOnStatEvent, &OnStatEvent_Params, nullptr);
+};
+
+// Function TAGame.__PolicyRemediationSession_TA__SendRequest_0x1.____PolicyRemediationSession_TA__SendRequest_0x1____PolicyRemediationSession_TA__SendRequest_0x1_0x1
+// [0x40040003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_Lambda)
+// Parameter Info:
+// class UWebRequest_X*           Completed                      (CPF_Parm)
+void U__PolicyRemediationSession_TA__SendRequest_0x1::____PolicyRemediationSession_TA__SendRequest_0x1____PolicyRemediationSession_TA__SendRequest_0x1_0x1(class UWebRequest_X* Completed)
+{
+    static UFunction* uFn____PolicyRemediationSession_TA__SendRequest_0x1____PolicyRemediationSession_TA__SendRequest_0x1_0x1 = nullptr;
+    if (!uFn____PolicyRemediationSession_TA__SendRequest_0x1____PolicyRemediationSession_TA__SendRequest_0x1_0x1)
+        uFn____PolicyRemediationSession_TA__SendRequest_0x1____PolicyRemediationSession_TA__SendRequest_0x1_0x1 = UFunction::FindFunction("Function TAGame.__PolicyRemediationSession_TA__SendRequest_0x1.____PolicyRemediationSession_TA__SendRequest_0x1____PolicyRemediationSession_TA__SendRequest_0x1_0x1");
+
+	U__PolicyRemediationSession_TA__SendRequest_0x1_exec____PolicyRemediationSession_TA__SendRequest_0x1____PolicyRemediationSession_TA__SendRequest_0x1_0x1_Params ____PolicyRemediationSession_TA__SendRequest_0x1____PolicyRemediationSession_TA__SendRequest_0x1_0x1_Params;
+	memset(&____PolicyRemediationSession_TA__SendRequest_0x1____PolicyRemediationSession_TA__SendRequest_0x1_0x1_Params, 0, sizeof(____PolicyRemediationSession_TA__SendRequest_0x1____PolicyRemediationSession_TA__SendRequest_0x1_0x1_Params));
+	____PolicyRemediationSession_TA__SendRequest_0x1____PolicyRemediationSession_TA__SendRequest_0x1_0x1_Params.Completed = Completed;
+
+	this->ProcessEvent(uFn____PolicyRemediationSession_TA__SendRequest_0x1____PolicyRemediationSession_TA__SendRequest_0x1_0x1, &____PolicyRemediationSession_TA__SendRequest_0x1____PolicyRemediationSession_TA__SendRequest_0x1_0x1_Params, nullptr);
+};
+
+// Function TAGame.__PolicyRemediationSession_TA__SendRequest_0x1.__PolicyRemediationSession_TA__SendRequest_0x1
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// uint32_t                       bSuccess                       (CPF_Parm)
+// class FString                  EpicAuthTicket                 (CPF_Parm | CPF_NeedCtorLink)
+void U__PolicyRemediationSession_TA__SendRequest_0x1::__PolicyRemediationSession_TA__SendRequest_0x1(bool bSuccess, const class FString& EpicAuthTicket)
+{
+    static UFunction* uFn__PolicyRemediationSession_TA__SendRequest_0x1 = nullptr;
+    if (!uFn__PolicyRemediationSession_TA__SendRequest_0x1)
+        uFn__PolicyRemediationSession_TA__SendRequest_0x1 = UFunction::FindFunction("Function TAGame.__PolicyRemediationSession_TA__SendRequest_0x1.__PolicyRemediationSession_TA__SendRequest_0x1");
+
+	U__PolicyRemediationSession_TA__SendRequest_0x1_exec__PolicyRemediationSession_TA__SendRequest_0x1_Params __PolicyRemediationSession_TA__SendRequest_0x1_Params;
+	memset(&__PolicyRemediationSession_TA__SendRequest_0x1_Params, 0, sizeof(__PolicyRemediationSession_TA__SendRequest_0x1_Params));
+	__PolicyRemediationSession_TA__SendRequest_0x1_Params.bSuccess = bSuccess;
+	memcpy_s(&__PolicyRemediationSession_TA__SendRequest_0x1_Params.EpicAuthTicket, sizeof(__PolicyRemediationSession_TA__SendRequest_0x1_Params.EpicAuthTicket), &EpicAuthTicket, sizeof(EpicAuthTicket));
+
+	this->ProcessEvent(uFn__PolicyRemediationSession_TA__SendRequest_0x1, &__PolicyRemediationSession_TA__SendRequest_0x1_Params, nullptr);
+};
+
 // Function TAGame.__SpecialEvent_TA__SyncImageForIndex_0x1.__SpecialEvent_TA__SyncImageForIndex_0x1
 // [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
 // Parameter Info:
@@ -303528,6 +309976,25 @@ void U__SpecialEvent_TA__SyncImageForIndex_0x1::__SpecialEvent_TA__SyncImageForI
 	__SpecialEvent_TA__SyncImageForIndex_0x1_Params.Texture = Texture;
 
 	this->ProcessEvent(uFn__SpecialEvent_TA__SyncImageForIndex_0x1, &__SpecialEvent_TA__SyncImageForIndex_0x1_Params, nullptr);
+};
+
+// Function TAGame.____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1.____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// struct FPersonaDataId          C                              (CPF_Parm | CPF_NeedCtorLink)
+bool U____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1::____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1(const struct FPersonaDataId& C)
+{
+    static UFunction* uFn____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1 = nullptr;
+    if (!uFn____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1)
+        uFn____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1 = UFunction::FindFunction("Function TAGame.____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1.____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1");
+
+	U____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1_exec____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1_Params ____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1_Params;
+	memset(&____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1_Params, 0, sizeof(____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1_Params));
+	memcpy_s(&____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1_Params.C, sizeof(____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1_Params.C), &C, sizeof(C));
+
+	this->ProcessEvent(uFn____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1, &____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1_Params, nullptr);
+	return ____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1_Params.ReturnValue;
 };
 
 // Function TAGame.__Ball_Blade_TA__UpdateTargetCar_0x5.__Ball_Blade_TA__UpdateTargetCar_0x5
@@ -303566,6 +310033,540 @@ bool U__Ball_Blade_TA__MoveGrabbedPRIAfterGrabber_0x1::__Ball_Blade_TA__MoveGrab
 
 	this->ProcessEvent(uFn__Ball_Blade_TA__MoveGrabbedPRIAfterGrabber_0x1, &__Ball_Blade_TA__MoveGrabbedPRIAfterGrabber_0x1_Params, nullptr);
 	return __Ball_Blade_TA__MoveGrabbedPRIAfterGrabber_0x1_Params.ReturnValue;
+};
+
+// Function TAGame.AerialTargetSpawner_TA.IsPlacementClear
+// [0x00840003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_HasDefaults)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// struct FVector                 TestLocation                   (CPF_Parm)
+bool AAerialTargetSpawner_TA::IsPlacementClear(const struct FVector& TestLocation)
+{
+    static UFunction* uFnIsPlacementClear = nullptr;
+    if (!uFnIsPlacementClear)
+        uFnIsPlacementClear = UFunction::FindFunction("Function TAGame.AerialTargetSpawner_TA.IsPlacementClear");
+
+	AAerialTargetSpawner_TA_execIsPlacementClear_Params IsPlacementClear_Params;
+	memset(&IsPlacementClear_Params, 0, sizeof(IsPlacementClear_Params));
+	memcpy_s(&IsPlacementClear_Params.TestLocation, sizeof(IsPlacementClear_Params.TestLocation), &TestLocation, sizeof(TestLocation));
+
+	this->ProcessEvent(uFnIsPlacementClear, &IsPlacementClear_Params, nullptr);
+	return IsPlacementClear_Params.ReturnValue;
+};
+
+// Function TAGame.AerialTargetSpawner_TA.IsWithinSpawnHeights
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// struct FVector                 TestLocation                   (CPF_Parm)
+// float                          MaxSpawnHeight                 (CPF_Parm)
+bool AAerialTargetSpawner_TA::IsWithinSpawnHeights(const struct FVector& TestLocation, float MaxSpawnHeight)
+{
+    static UFunction* uFnIsWithinSpawnHeights = nullptr;
+    if (!uFnIsWithinSpawnHeights)
+        uFnIsWithinSpawnHeights = UFunction::FindFunction("Function TAGame.AerialTargetSpawner_TA.IsWithinSpawnHeights");
+
+	AAerialTargetSpawner_TA_execIsWithinSpawnHeights_Params IsWithinSpawnHeights_Params;
+	memset(&IsWithinSpawnHeights_Params, 0, sizeof(IsWithinSpawnHeights_Params));
+	memcpy_s(&IsWithinSpawnHeights_Params.TestLocation, sizeof(IsWithinSpawnHeights_Params.TestLocation), &TestLocation, sizeof(TestLocation));
+	memcpy_s(&IsWithinSpawnHeights_Params.MaxSpawnHeight, sizeof(IsWithinSpawnHeights_Params.MaxSpawnHeight), &MaxSpawnHeight, sizeof(MaxSpawnHeight));
+
+	this->ProcessEvent(uFnIsWithinSpawnHeights, &IsWithinSpawnHeights_Params, nullptr);
+	return IsWithinSpawnHeights_Params.ReturnValue;
+};
+
+// Function TAGame.AerialTargetSpawner_TA.IsInsideField
+// [0x00840003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_HasDefaults)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// struct FVector                 TestLocation                   (CPF_Parm)
+// struct FVector                 Extent                         (CPF_Parm)
+bool AAerialTargetSpawner_TA::IsInsideField(const struct FVector& TestLocation, const struct FVector& Extent)
+{
+    static UFunction* uFnIsInsideField = nullptr;
+    if (!uFnIsInsideField)
+        uFnIsInsideField = UFunction::FindFunction("Function TAGame.AerialTargetSpawner_TA.IsInsideField");
+
+	AAerialTargetSpawner_TA_execIsInsideField_Params IsInsideField_Params;
+	memset(&IsInsideField_Params, 0, sizeof(IsInsideField_Params));
+	memcpy_s(&IsInsideField_Params.TestLocation, sizeof(IsInsideField_Params.TestLocation), &TestLocation, sizeof(TestLocation));
+	memcpy_s(&IsInsideField_Params.Extent, sizeof(IsInsideField_Params.Extent), &Extent, sizeof(Extent));
+
+	this->ProcessEvent(uFnIsInsideField, &IsInsideField_Params, nullptr);
+	return IsInsideField_Params.ReturnValue;
+};
+
+// Function TAGame.AerialTargetSpawner_TA.FindPlacementAnywhere
+// [0x00C40003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_HasOutParms | FUNC_HasDefaults)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// struct FVector                 Extent                         (CPF_Parm)
+// float                          MaxSpawnHeight                 (CPF_Parm)
+// struct FVector                 OutLocation                    (CPF_Parm | CPF_OutParm)
+bool AAerialTargetSpawner_TA::FindPlacementAnywhere(const struct FVector& Extent, float MaxSpawnHeight, struct FVector& OutLocation)
+{
+    static UFunction* uFnFindPlacementAnywhere = nullptr;
+    if (!uFnFindPlacementAnywhere)
+        uFnFindPlacementAnywhere = UFunction::FindFunction("Function TAGame.AerialTargetSpawner_TA.FindPlacementAnywhere");
+
+	AAerialTargetSpawner_TA_execFindPlacementAnywhere_Params FindPlacementAnywhere_Params;
+	memset(&FindPlacementAnywhere_Params, 0, sizeof(FindPlacementAnywhere_Params));
+	memcpy_s(&FindPlacementAnywhere_Params.Extent, sizeof(FindPlacementAnywhere_Params.Extent), &Extent, sizeof(Extent));
+	memcpy_s(&FindPlacementAnywhere_Params.MaxSpawnHeight, sizeof(FindPlacementAnywhere_Params.MaxSpawnHeight), &MaxSpawnHeight, sizeof(MaxSpawnHeight));
+	memcpy_s(&FindPlacementAnywhere_Params.OutLocation, sizeof(FindPlacementAnywhere_Params.OutLocation), &OutLocation, sizeof(OutLocation));
+
+	this->ProcessEvent(uFnFindPlacementAnywhere, &FindPlacementAnywhere_Params, nullptr);
+
+	memcpy_s(&OutLocation, sizeof(OutLocation), &FindPlacementAnywhere_Params.OutLocation, sizeof(FindPlacementAnywhere_Params.OutLocation));
+	return FindPlacementAnywhere_Params.ReturnValue;
+};
+
+// Function TAGame.AerialTargetSpawner_TA.FindPlacementNearFieldCenter
+// [0x00C40003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_HasOutParms | FUNC_HasDefaults)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// struct FVector                 Extent                         (CPF_Parm)
+// struct FVector                 OutLocation                    (CPF_Parm | CPF_OutParm)
+bool AAerialTargetSpawner_TA::FindPlacementNearFieldCenter(const struct FVector& Extent, struct FVector& OutLocation)
+{
+    static UFunction* uFnFindPlacementNearFieldCenter = nullptr;
+    if (!uFnFindPlacementNearFieldCenter)
+        uFnFindPlacementNearFieldCenter = UFunction::FindFunction("Function TAGame.AerialTargetSpawner_TA.FindPlacementNearFieldCenter");
+
+	AAerialTargetSpawner_TA_execFindPlacementNearFieldCenter_Params FindPlacementNearFieldCenter_Params;
+	memset(&FindPlacementNearFieldCenter_Params, 0, sizeof(FindPlacementNearFieldCenter_Params));
+	memcpy_s(&FindPlacementNearFieldCenter_Params.Extent, sizeof(FindPlacementNearFieldCenter_Params.Extent), &Extent, sizeof(Extent));
+	memcpy_s(&FindPlacementNearFieldCenter_Params.OutLocation, sizeof(FindPlacementNearFieldCenter_Params.OutLocation), &OutLocation, sizeof(OutLocation));
+
+	this->ProcessEvent(uFnFindPlacementNearFieldCenter, &FindPlacementNearFieldCenter_Params, nullptr);
+
+	memcpy_s(&OutLocation, sizeof(OutLocation), &FindPlacementNearFieldCenter_Params.OutLocation, sizeof(FindPlacementNearFieldCenter_Params.OutLocation));
+	return FindPlacementNearFieldCenter_Params.ReturnValue;
+};
+
+// Function TAGame.AerialTargetSpawner_TA.GetAxisSteer
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// float                          ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// float                          Offset                         (CPF_Parm)
+// float                          AxisExtent                     (CPF_Parm)
+float AAerialTargetSpawner_TA::GetAxisSteer(float Offset, float AxisExtent)
+{
+    static UFunction* uFnGetAxisSteer = nullptr;
+    if (!uFnGetAxisSteer)
+        uFnGetAxisSteer = UFunction::FindFunction("Function TAGame.AerialTargetSpawner_TA.GetAxisSteer");
+
+	AAerialTargetSpawner_TA_execGetAxisSteer_Params GetAxisSteer_Params;
+	memset(&GetAxisSteer_Params, 0, sizeof(GetAxisSteer_Params));
+	memcpy_s(&GetAxisSteer_Params.Offset, sizeof(GetAxisSteer_Params.Offset), &Offset, sizeof(Offset));
+	memcpy_s(&GetAxisSteer_Params.AxisExtent, sizeof(GetAxisSteer_Params.AxisExtent), &AxisExtent, sizeof(AxisExtent));
+
+	this->ProcessEvent(uFnGetAxisSteer, &GetAxisSteer_Params, nullptr);
+	return GetAxisSteer_Params.ReturnValue;
+};
+
+// Function TAGame.AerialTargetSpawner_TA.GetInwardSteer
+// [0x00C40003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_HasOutParms | FUNC_HasDefaults)
+// Parameter Info:
+// float                          ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// struct FVector                 Origin                         (CPF_Parm)
+// struct FVector                 Extent                         (CPF_Parm)
+// struct FVector                 OutInward                      (CPF_Parm | CPF_OutParm)
+float AAerialTargetSpawner_TA::GetInwardSteer(const struct FVector& Origin, const struct FVector& Extent, struct FVector& OutInward)
+{
+    static UFunction* uFnGetInwardSteer = nullptr;
+    if (!uFnGetInwardSteer)
+        uFnGetInwardSteer = UFunction::FindFunction("Function TAGame.AerialTargetSpawner_TA.GetInwardSteer");
+
+	AAerialTargetSpawner_TA_execGetInwardSteer_Params GetInwardSteer_Params;
+	memset(&GetInwardSteer_Params, 0, sizeof(GetInwardSteer_Params));
+	memcpy_s(&GetInwardSteer_Params.Origin, sizeof(GetInwardSteer_Params.Origin), &Origin, sizeof(Origin));
+	memcpy_s(&GetInwardSteer_Params.Extent, sizeof(GetInwardSteer_Params.Extent), &Extent, sizeof(Extent));
+	memcpy_s(&GetInwardSteer_Params.OutInward, sizeof(GetInwardSteer_Params.OutInward), &OutInward, sizeof(OutInward));
+
+	this->ProcessEvent(uFnGetInwardSteer, &GetInwardSteer_Params, nullptr);
+
+	memcpy_s(&OutInward, sizeof(OutInward), &GetInwardSteer_Params.OutInward, sizeof(GetInwardSteer_Params.OutInward));
+	return GetInwardSteer_Params.ReturnValue;
+};
+
+// Function TAGame.AerialTargetSpawner_TA.GetAimYaw
+// [0x00840003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_HasDefaults)
+// Parameter Info:
+// int32_t                        ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// struct FVector                 Origin                         (CPF_Parm)
+// struct FVector                 Extent                         (CPF_Parm)
+int32_t AAerialTargetSpawner_TA::GetAimYaw(const struct FVector& Origin, const struct FVector& Extent)
+{
+    static UFunction* uFnGetAimYaw = nullptr;
+    if (!uFnGetAimYaw)
+        uFnGetAimYaw = UFunction::FindFunction("Function TAGame.AerialTargetSpawner_TA.GetAimYaw");
+
+	AAerialTargetSpawner_TA_execGetAimYaw_Params GetAimYaw_Params;
+	memset(&GetAimYaw_Params, 0, sizeof(GetAimYaw_Params));
+	memcpy_s(&GetAimYaw_Params.Origin, sizeof(GetAimYaw_Params.Origin), &Origin, sizeof(Origin));
+	memcpy_s(&GetAimYaw_Params.Extent, sizeof(GetAimYaw_Params.Extent), &Extent, sizeof(Extent));
+
+	this->ProcessEvent(uFnGetAimYaw, &GetAimYaw_Params, nullptr);
+	return GetAimYaw_Params.ReturnValue;
+};
+
+// Function TAGame.AerialTargetSpawner_TA.FindPlacementNearPoint
+// [0x00C40003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_HasOutParms | FUNC_HasDefaults)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// struct FVector                 Origin                         (CPF_Parm)
+// struct FVector                 Extent                         (CPF_Parm)
+// float                          MaxSpawnHeight                 (CPF_Parm)
+// struct FVector                 OutLocation                    (CPF_Parm | CPF_OutParm)
+bool AAerialTargetSpawner_TA::FindPlacementNearPoint(const struct FVector& Origin, const struct FVector& Extent, float MaxSpawnHeight, struct FVector& OutLocation)
+{
+    static UFunction* uFnFindPlacementNearPoint = nullptr;
+    if (!uFnFindPlacementNearPoint)
+        uFnFindPlacementNearPoint = UFunction::FindFunction("Function TAGame.AerialTargetSpawner_TA.FindPlacementNearPoint");
+
+	AAerialTargetSpawner_TA_execFindPlacementNearPoint_Params FindPlacementNearPoint_Params;
+	memset(&FindPlacementNearPoint_Params, 0, sizeof(FindPlacementNearPoint_Params));
+	memcpy_s(&FindPlacementNearPoint_Params.Origin, sizeof(FindPlacementNearPoint_Params.Origin), &Origin, sizeof(Origin));
+	memcpy_s(&FindPlacementNearPoint_Params.Extent, sizeof(FindPlacementNearPoint_Params.Extent), &Extent, sizeof(Extent));
+	memcpy_s(&FindPlacementNearPoint_Params.MaxSpawnHeight, sizeof(FindPlacementNearPoint_Params.MaxSpawnHeight), &MaxSpawnHeight, sizeof(MaxSpawnHeight));
+	memcpy_s(&FindPlacementNearPoint_Params.OutLocation, sizeof(FindPlacementNearPoint_Params.OutLocation), &OutLocation, sizeof(OutLocation));
+
+	this->ProcessEvent(uFnFindPlacementNearPoint, &FindPlacementNearPoint_Params, nullptr);
+
+	memcpy_s(&OutLocation, sizeof(OutLocation), &FindPlacementNearPoint_Params.OutLocation, sizeof(FindPlacementNearPoint_Params.OutLocation));
+	return FindPlacementNearPoint_Params.ReturnValue;
+};
+
+// Function TAGame.AerialTargetSpawner_TA.GetRandomAirLocation
+// [0x00820003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_HasDefaults)
+// Parameter Info:
+// struct FVector                 ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+struct FVector AAerialTargetSpawner_TA::GetRandomAirLocation()
+{
+    static UFunction* uFnGetRandomAirLocation = nullptr;
+    if (!uFnGetRandomAirLocation)
+        uFnGetRandomAirLocation = UFunction::FindFunction("Function TAGame.AerialTargetSpawner_TA.GetRandomAirLocation");
+
+	AAerialTargetSpawner_TA_execGetRandomAirLocation_Params GetRandomAirLocation_Params;
+	memset(&GetRandomAirLocation_Params, 0, sizeof(GetRandomAirLocation_Params));
+
+	this->ProcessEvent(uFnGetRandomAirLocation, &GetRandomAirLocation_Params, nullptr);
+	return GetRandomAirLocation_Params.ReturnValue;
+};
+
+// Function TAGame.AerialTargetSpawner_TA.HandleTargetCollected
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class AAerialTarget_TA*        Target                         (CPF_Parm)
+// class ACar_TA*                 Car                            (CPF_Parm)
+void AAerialTargetSpawner_TA::HandleTargetCollected(class AAerialTarget_TA* Target, class ACar_TA* Car)
+{
+    static UFunction* uFnHandleTargetCollected = nullptr;
+    if (!uFnHandleTargetCollected)
+        uFnHandleTargetCollected = UFunction::FindFunction("Function TAGame.AerialTargetSpawner_TA.HandleTargetCollected");
+
+	AAerialTargetSpawner_TA_execHandleTargetCollected_Params HandleTargetCollected_Params;
+	memset(&HandleTargetCollected_Params, 0, sizeof(HandleTargetCollected_Params));
+	HandleTargetCollected_Params.Target = Target;
+	HandleTargetCollected_Params.Car = Car;
+
+	this->ProcessEvent(uFnHandleTargetCollected, &HandleTargetCollected_Params, nullptr);
+};
+
+// Function TAGame.AerialTargetSpawner_TA.DespawnPreviews
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void AAerialTargetSpawner_TA::DespawnPreviews()
+{
+    static UFunction* uFnDespawnPreviews = nullptr;
+    if (!uFnDespawnPreviews)
+        uFnDespawnPreviews = UFunction::FindFunction("Function TAGame.AerialTargetSpawner_TA.DespawnPreviews");
+
+	AAerialTargetSpawner_TA_execDespawnPreviews_Params DespawnPreviews_Params;
+	memset(&DespawnPreviews_Params, 0, sizeof(DespawnPreviews_Params));
+
+	this->ProcessEvent(uFnDespawnPreviews, &DespawnPreviews_Params, nullptr);
+};
+
+// Function TAGame.AerialTargetSpawner_TA.DespawnTargets
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void AAerialTargetSpawner_TA::DespawnTargets()
+{
+    static UFunction* uFnDespawnTargets = nullptr;
+    if (!uFnDespawnTargets)
+        uFnDespawnTargets = UFunction::FindFunction("Function TAGame.AerialTargetSpawner_TA.DespawnTargets");
+
+	AAerialTargetSpawner_TA_execDespawnTargets_Params DespawnTargets_Params;
+	memset(&DespawnTargets_Params, 0, sizeof(DespawnTargets_Params));
+
+	this->ProcessEvent(uFnDespawnTargets, &DespawnTargets_Params, nullptr);
+};
+
+// Function TAGame.AerialTargetSpawner_TA.UpdateSpawnHeading
+// [0x00840003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_HasDefaults)
+// Parameter Info:
+// struct FVector                 NewAnchor                      (CPF_Parm)
+void AAerialTargetSpawner_TA::UpdateSpawnHeading(const struct FVector& NewAnchor)
+{
+    static UFunction* uFnUpdateSpawnHeading = nullptr;
+    if (!uFnUpdateSpawnHeading)
+        uFnUpdateSpawnHeading = UFunction::FindFunction("Function TAGame.AerialTargetSpawner_TA.UpdateSpawnHeading");
+
+	AAerialTargetSpawner_TA_execUpdateSpawnHeading_Params UpdateSpawnHeading_Params;
+	memset(&UpdateSpawnHeading_Params, 0, sizeof(UpdateSpawnHeading_Params));
+	memcpy_s(&UpdateSpawnHeading_Params.NewAnchor, sizeof(UpdateSpawnHeading_Params.NewAnchor), &NewAnchor, sizeof(NewAnchor));
+
+	this->ProcessEvent(uFnUpdateSpawnHeading, &UpdateSpawnHeading_Params, nullptr);
+};
+
+// Function TAGame.AerialTargetSpawner_TA.AdvanceSpawnAnchor
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// struct FVector                 NewAnchor                      (CPF_Parm)
+void AAerialTargetSpawner_TA::AdvanceSpawnAnchor(const struct FVector& NewAnchor)
+{
+    static UFunction* uFnAdvanceSpawnAnchor = nullptr;
+    if (!uFnAdvanceSpawnAnchor)
+        uFnAdvanceSpawnAnchor = UFunction::FindFunction("Function TAGame.AerialTargetSpawner_TA.AdvanceSpawnAnchor");
+
+	AAerialTargetSpawner_TA_execAdvanceSpawnAnchor_Params AdvanceSpawnAnchor_Params;
+	memset(&AdvanceSpawnAnchor_Params, 0, sizeof(AdvanceSpawnAnchor_Params));
+	memcpy_s(&AdvanceSpawnAnchor_Params.NewAnchor, sizeof(AdvanceSpawnAnchor_Params.NewAnchor), &NewAnchor, sizeof(NewAnchor));
+
+	this->ProcessEvent(uFnAdvanceSpawnAnchor, &AdvanceSpawnAnchor_Params, nullptr);
+};
+
+// Function TAGame.AerialTargetSpawner_TA.SpawnPreview
+// [0x00840003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_HasDefaults)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+bool AAerialTargetSpawner_TA::SpawnPreview()
+{
+    static UFunction* uFnSpawnPreview = nullptr;
+    if (!uFnSpawnPreview)
+        uFnSpawnPreview = UFunction::FindFunction("Function TAGame.AerialTargetSpawner_TA.SpawnPreview");
+
+	AAerialTargetSpawner_TA_execSpawnPreview_Params SpawnPreview_Params;
+	memset(&SpawnPreview_Params, 0, sizeof(SpawnPreview_Params));
+
+	this->ProcessEvent(uFnSpawnPreview, &SpawnPreview_Params, nullptr);
+	return SpawnPreview_Params.ReturnValue;
+};
+
+// Function TAGame.AerialTargetSpawner_TA.RefreshPreviewStyling
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void AAerialTargetSpawner_TA::RefreshPreviewStyling()
+{
+    static UFunction* uFnRefreshPreviewStyling = nullptr;
+    if (!uFnRefreshPreviewStyling)
+        uFnRefreshPreviewStyling = UFunction::FindFunction("Function TAGame.AerialTargetSpawner_TA.RefreshPreviewStyling");
+
+	AAerialTargetSpawner_TA_execRefreshPreviewStyling_Params RefreshPreviewStyling_Params;
+	memset(&RefreshPreviewStyling_Params, 0, sizeof(RefreshPreviewStyling_Params));
+
+	this->ProcessEvent(uFnRefreshPreviewStyling, &RefreshPreviewStyling_Params, nullptr);
+};
+
+// Function TAGame.AerialTargetSpawner_TA.RefillPreviews
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void AAerialTargetSpawner_TA::RefillPreviews()
+{
+    static UFunction* uFnRefillPreviews = nullptr;
+    if (!uFnRefillPreviews)
+        uFnRefillPreviews = UFunction::FindFunction("Function TAGame.AerialTargetSpawner_TA.RefillPreviews");
+
+	AAerialTargetSpawner_TA_execRefillPreviews_Params RefillPreviews_Params;
+	memset(&RefillPreviews_Params, 0, sizeof(RefillPreviews_Params));
+
+	this->ProcessEvent(uFnRefillPreviews, &RefillPreviews_Params, nullptr);
+};
+
+// Function TAGame.AerialTargetSpawner_TA.ConsumePreviewHead
+// [0x00440003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_HasOutParms)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// struct FVector                 OutLocation                    (CPF_Parm | CPF_OutParm)
+// struct FRotator                OutRotation                    (CPF_Parm | CPF_OutParm)
+bool AAerialTargetSpawner_TA::ConsumePreviewHead(struct FVector& OutLocation, struct FRotator& OutRotation)
+{
+    static UFunction* uFnConsumePreviewHead = nullptr;
+    if (!uFnConsumePreviewHead)
+        uFnConsumePreviewHead = UFunction::FindFunction("Function TAGame.AerialTargetSpawner_TA.ConsumePreviewHead");
+
+	AAerialTargetSpawner_TA_execConsumePreviewHead_Params ConsumePreviewHead_Params;
+	memset(&ConsumePreviewHead_Params, 0, sizeof(ConsumePreviewHead_Params));
+	memcpy_s(&ConsumePreviewHead_Params.OutLocation, sizeof(ConsumePreviewHead_Params.OutLocation), &OutLocation, sizeof(OutLocation));
+	memcpy_s(&ConsumePreviewHead_Params.OutRotation, sizeof(ConsumePreviewHead_Params.OutRotation), &OutRotation, sizeof(OutRotation));
+
+	this->ProcessEvent(uFnConsumePreviewHead, &ConsumePreviewHead_Params, nullptr);
+
+	memcpy_s(&OutLocation, sizeof(OutLocation), &ConsumePreviewHead_Params.OutLocation, sizeof(ConsumePreviewHead_Params.OutLocation));
+	memcpy_s(&OutRotation, sizeof(OutRotation), &ConsumePreviewHead_Params.OutRotation, sizeof(ConsumePreviewHead_Params.OutRotation));
+	return ConsumePreviewHead_Params.ReturnValue;
+};
+
+// Function TAGame.AerialTargetSpawner_TA.SpawnTarget
+// [0x00840003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_HasDefaults)
+// Parameter Info:
+void AAerialTargetSpawner_TA::SpawnTarget()
+{
+    static UFunction* uFnSpawnTarget = nullptr;
+    if (!uFnSpawnTarget)
+        uFnSpawnTarget = UFunction::FindFunction("Function TAGame.AerialTargetSpawner_TA.SpawnTarget");
+
+	AAerialTargetSpawner_TA_execSpawnTarget_Params SpawnTarget_Params;
+	memset(&SpawnTarget_Params, 0, sizeof(SpawnTarget_Params));
+
+	this->ProcessEvent(uFnSpawnTarget, &SpawnTarget_Params, nullptr);
+};
+
+// Function TAGame.AerialTargetSpawner_TA.SetEnabled
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// uint32_t                       bNewEnabled                    (CPF_Parm)
+void AAerialTargetSpawner_TA::SetEnabled(bool bNewEnabled)
+{
+    static UFunction* uFnSetEnabled = nullptr;
+    if (!uFnSetEnabled)
+        uFnSetEnabled = UFunction::FindFunction("Function TAGame.AerialTargetSpawner_TA.SetEnabled");
+
+	AAerialTargetSpawner_TA_execSetEnabled_Params SetEnabled_Params;
+	memset(&SetEnabled_Params, 0, sizeof(SetEnabled_Params));
+	SetEnabled_Params.bNewEnabled = bNewEnabled;
+
+	this->ProcessEvent(uFnSetEnabled, &SetEnabled_Params, nullptr);
+};
+
+// Function TAGame.AerialTargetSpawner_TA.HandleStartNewRound
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class AGameEvent_Soccar_TA*    instance                       (CPF_Parm)
+void AAerialTargetSpawner_TA::HandleStartNewRound(class AGameEvent_Soccar_TA* instance)
+{
+    static UFunction* uFnHandleStartNewRound = nullptr;
+    if (!uFnHandleStartNewRound)
+        uFnHandleStartNewRound = UFunction::FindFunction("Function TAGame.AerialTargetSpawner_TA.HandleStartNewRound");
+
+	AAerialTargetSpawner_TA_execHandleStartNewRound_Params HandleStartNewRound_Params;
+	memset(&HandleStartNewRound_Params, 0, sizeof(HandleStartNewRound_Params));
+	HandleStartNewRound_Params.instance = instance;
+
+	this->ProcessEvent(uFnHandleStartNewRound, &HandleStartNewRound_Params, nullptr);
+};
+
+// Function TAGame.AerialTargetSpawner_TA.HandleGameEventSet
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void AAerialTargetSpawner_TA::HandleGameEventSet()
+{
+    static UFunction* uFnHandleGameEventSet = nullptr;
+    if (!uFnHandleGameEventSet)
+        uFnHandleGameEventSet = UFunction::FindFunction("Function TAGame.AerialTargetSpawner_TA.HandleGameEventSet");
+
+	AAerialTargetSpawner_TA_execHandleGameEventSet_Params HandleGameEventSet_Params;
+	memset(&HandleGameEventSet_Params, 0, sizeof(HandleGameEventSet_Params));
+
+	this->ProcessEvent(uFnHandleGameEventSet, &HandleGameEventSet_Params, nullptr);
+};
+
+// Function TAGame.AerialTargetSpawner_TA.HandlePylonSet
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void AAerialTargetSpawner_TA::HandlePylonSet()
+{
+    static UFunction* uFnHandlePylonSet = nullptr;
+    if (!uFnHandlePylonSet)
+        uFnHandlePylonSet = UFunction::FindFunction("Function TAGame.AerialTargetSpawner_TA.HandlePylonSet");
+
+	AAerialTargetSpawner_TA_execHandlePylonSet_Params HandlePylonSet_Params;
+	memset(&HandlePylonSet_Params, 0, sizeof(HandlePylonSet_Params));
+
+	this->ProcessEvent(uFnHandlePylonSet, &HandlePylonSet_Params, nullptr);
+};
+
+// Function TAGame.AerialTargetSpawner_TA.Destroyed
+// [0x400020902] (FUNC_Defined | FUNC_Simulated | FUNC_Event | FUNC_Public)
+// Parameter Info:
+void AAerialTargetSpawner_TA::eventDestroyed()
+{
+    static UFunction* uFnDestroyed = nullptr;
+    if (!uFnDestroyed)
+        uFnDestroyed = UFunction::FindFunction("Function TAGame.AerialTargetSpawner_TA.Destroyed");
+
+	AAerialTargetSpawner_TA_eventDestroyed_Params Destroyed_Params;
+	memset(&Destroyed_Params, 0, sizeof(Destroyed_Params));
+
+	this->ProcessEvent(uFnDestroyed, &Destroyed_Params, nullptr);
+};
+
+// Function TAGame.AerialTargetSpawner_TA.PreBeginPlay
+// [0x400020902] (FUNC_Defined | FUNC_Simulated | FUNC_Event | FUNC_Public)
+// Parameter Info:
+void AAerialTargetSpawner_TA::eventPreBeginPlay()
+{
+    static UFunction* uFnPreBeginPlay = nullptr;
+    if (!uFnPreBeginPlay)
+        uFnPreBeginPlay = UFunction::FindFunction("Function TAGame.AerialTargetSpawner_TA.PreBeginPlay");
+
+	AAerialTargetSpawner_TA_eventPreBeginPlay_Params PreBeginPlay_Params;
+	memset(&PreBeginPlay_Params, 0, sizeof(PreBeginPlay_Params));
+
+	this->ProcessEvent(uFnPreBeginPlay, &PreBeginPlay_Params, nullptr);
+};
+
+// Function TAGame.AerialTargetSpawner_TA.EventEnabledChanged
+// [0x00120001] (FUNC_Final | FUNC_Public | FUNC_Delegate)
+// Parameter Info:
+// class AAerialTargetSpawner_TA* Spawner                        (CPF_Parm)
+void AAerialTargetSpawner_TA::EventEnabledChanged(class AAerialTargetSpawner_TA* Spawner)
+{
+    static UFunction* uFnEventEnabledChanged = nullptr;
+    if (!uFnEventEnabledChanged)
+        uFnEventEnabledChanged = UFunction::FindFunction("Function TAGame.AerialTargetSpawner_TA.EventEnabledChanged");
+
+	AAerialTargetSpawner_TA_execEventEnabledChanged_Params EventEnabledChanged_Params;
+	memset(&EventEnabledChanged_Params, 0, sizeof(EventEnabledChanged_Params));
+	EventEnabledChanged_Params.Spawner = Spawner;
+
+	this->ProcessEvent(uFnEventEnabledChanged, &EventEnabledChanged_Params, nullptr);
+};
+
+// Function TAGame.AerialTargetSpawner_TA.EventTargetCollected
+// [0x00120001] (FUNC_Final | FUNC_Public | FUNC_Delegate)
+// Parameter Info:
+// class AAerialTargetSpawner_TA* Spawner                        (CPF_Parm)
+// class ACar_TA*                 Car                            (CPF_Parm)
+void AAerialTargetSpawner_TA::EventTargetCollected(class AAerialTargetSpawner_TA* Spawner, class ACar_TA* Car)
+{
+    static UFunction* uFnEventTargetCollected = nullptr;
+    if (!uFnEventTargetCollected)
+        uFnEventTargetCollected = UFunction::FindFunction("Function TAGame.AerialTargetSpawner_TA.EventTargetCollected");
+
+	AAerialTargetSpawner_TA_execEventTargetCollected_Params EventTargetCollected_Params;
+	memset(&EventTargetCollected_Params, 0, sizeof(EventTargetCollected_Params));
+	EventTargetCollected_Params.Spawner = Spawner;
+	EventTargetCollected_Params.Car = Car;
+
+	this->ProcessEvent(uFnEventTargetCollected, &EventTargetCollected_Params, nullptr);
+};
+
+// Function TAGame.__Mutator_AerialTargets_TA__HandleTargetsSave_0x1.__Mutator_AerialTargets_TA__HandleTargetsSave_0x1
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+void U__Mutator_AerialTargets_TA__HandleTargetsSave_0x1::__Mutator_AerialTargets_TA__HandleTargetsSave_0x1()
+{
+    static UFunction* uFn__Mutator_AerialTargets_TA__HandleTargetsSave_0x1 = nullptr;
+    if (!uFn__Mutator_AerialTargets_TA__HandleTargetsSave_0x1)
+        uFn__Mutator_AerialTargets_TA__HandleTargetsSave_0x1 = UFunction::FindFunction("Function TAGame.__Mutator_AerialTargets_TA__HandleTargetsSave_0x1.__Mutator_AerialTargets_TA__HandleTargetsSave_0x1");
+
+	U__Mutator_AerialTargets_TA__HandleTargetsSave_0x1_exec__Mutator_AerialTargets_TA__HandleTargetsSave_0x1_Params __Mutator_AerialTargets_TA__HandleTargetsSave_0x1_Params;
+	memset(&__Mutator_AerialTargets_TA__HandleTargetsSave_0x1_Params, 0, sizeof(__Mutator_AerialTargets_TA__HandleTargetsSave_0x1_Params));
+
+	this->ProcessEvent(uFn__Mutator_AerialTargets_TA__HandleTargetsSave_0x1, &__Mutator_AerialTargets_TA__HandleTargetsSave_0x1_Params, nullptr);
 };
 
 // Function TAGame.__SocketCommandManager_TA__ProcessCommand_0x1.__SocketCommandManager_TA__ProcessCommand_0x1
@@ -303937,23 +310938,593 @@ bool U__TargetFindConfig_TA__IsActiveForPlaylist_0x1::__TargetFindConfig_TA__IsA
 	return __TargetFindConfig_TA__IsActiveForPlaylist_0x1_Params.ReturnValue;
 };
 
-// Function TAGame.____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1.____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1
-// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Function TAGame.AerialTarget_TA.Collect
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+// class ACar_TA*                 Car                            (CPF_Parm)
+void AAerialTarget_TA::Collect(class ACar_TA* Car)
+{
+    static UFunction* uFnCollect = nullptr;
+    if (!uFnCollect)
+        uFnCollect = UFunction::FindFunction("Function TAGame.AerialTarget_TA.Collect");
+
+	AAerialTarget_TA_execCollect_Params Collect_Params;
+	memset(&Collect_Params, 0, sizeof(Collect_Params));
+	Collect_Params.Car = Car;
+
+	this->ProcessEvent(uFnCollect, &Collect_Params, nullptr);
+};
+
+// Function TAGame.AerialTarget_TA.CanCollect
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
 // Parameter Info:
 // bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-// struct FPersonaDataId          C                              (CPF_Parm | CPF_NeedCtorLink)
-bool U____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1::____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1(const struct FPersonaDataId& C)
+// class ACar_TA*                 Car                            (CPF_Parm)
+bool AAerialTarget_TA::CanCollect(class ACar_TA* Car)
 {
-    static UFunction* uFn____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1 = nullptr;
-    if (!uFn____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1)
-        uFn____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1 = UFunction::FindFunction("Function TAGame.____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1.____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1");
+    static UFunction* uFnCanCollect = nullptr;
+    if (!uFnCanCollect)
+        uFnCanCollect = UFunction::FindFunction("Function TAGame.AerialTarget_TA.CanCollect");
 
-	U____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1_exec____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1_Params ____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1_Params;
-	memset(&____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1_Params, 0, sizeof(____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1_Params));
-	memcpy_s(&____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1_Params.C, sizeof(____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1_Params.C), &C, sizeof(C));
+	AAerialTarget_TA_execCanCollect_Params CanCollect_Params;
+	memset(&CanCollect_Params, 0, sizeof(CanCollect_Params));
+	CanCollect_Params.Car = Car;
 
-	this->ProcessEvent(uFn____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1, &____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1_Params, nullptr);
-	return ____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1_Params.ReturnValue;
+	this->ProcessEvent(uFnCanCollect, &CanCollect_Params, nullptr);
+	return CanCollect_Params.ReturnValue;
+};
+
+// Function TAGame.AerialTarget_TA.DrawDebugCollectVolume
+// [0x00840003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_HasDefaults)
+// Parameter Info:
+void AAerialTarget_TA::DrawDebugCollectVolume()
+{
+    static UFunction* uFnDrawDebugCollectVolume = nullptr;
+    if (!uFnDrawDebugCollectVolume)
+        uFnDrawDebugCollectVolume = UFunction::FindFunction("Function TAGame.AerialTarget_TA.DrawDebugCollectVolume");
+
+	AAerialTarget_TA_execDrawDebugCollectVolume_Params DrawDebugCollectVolume_Params;
+	memset(&DrawDebugCollectVolume_Params, 0, sizeof(DrawDebugCollectVolume_Params));
+
+	this->ProcessEvent(uFnDrawDebugCollectVolume, &DrawDebugCollectVolume_Params, nullptr);
+};
+
+// Function TAGame.AerialTarget_TA.ClipToEndCaps
+// [0x00440003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_HasOutParms)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// float                          StartAxial                     (CPF_Parm)
+// float                          DeltaAxial                     (CPF_Parm)
+// float                          HalfDepth                      (CPF_Parm)
+// float                          EnterTime                      (CPF_Parm | CPF_OutParm)
+// float                          ExitTime                       (CPF_Parm | CPF_OutParm)
+bool AAerialTarget_TA::ClipToEndCaps(float StartAxial, float DeltaAxial, float HalfDepth, float& EnterTime, float& ExitTime)
+{
+    static UFunction* uFnClipToEndCaps = nullptr;
+    if (!uFnClipToEndCaps)
+        uFnClipToEndCaps = UFunction::FindFunction("Function TAGame.AerialTarget_TA.ClipToEndCaps");
+
+	AAerialTarget_TA_execClipToEndCaps_Params ClipToEndCaps_Params;
+	memset(&ClipToEndCaps_Params, 0, sizeof(ClipToEndCaps_Params));
+	memcpy_s(&ClipToEndCaps_Params.StartAxial, sizeof(ClipToEndCaps_Params.StartAxial), &StartAxial, sizeof(StartAxial));
+	memcpy_s(&ClipToEndCaps_Params.DeltaAxial, sizeof(ClipToEndCaps_Params.DeltaAxial), &DeltaAxial, sizeof(DeltaAxial));
+	memcpy_s(&ClipToEndCaps_Params.HalfDepth, sizeof(ClipToEndCaps_Params.HalfDepth), &HalfDepth, sizeof(HalfDepth));
+	memcpy_s(&ClipToEndCaps_Params.EnterTime, sizeof(ClipToEndCaps_Params.EnterTime), &EnterTime, sizeof(EnterTime));
+	memcpy_s(&ClipToEndCaps_Params.ExitTime, sizeof(ClipToEndCaps_Params.ExitTime), &ExitTime, sizeof(ExitTime));
+
+	this->ProcessEvent(uFnClipToEndCaps, &ClipToEndCaps_Params, nullptr);
+
+	memcpy_s(&EnterTime, sizeof(EnterTime), &ClipToEndCaps_Params.EnterTime, sizeof(ClipToEndCaps_Params.EnterTime));
+	memcpy_s(&ExitTime, sizeof(ExitTime), &ClipToEndCaps_Params.ExitTime, sizeof(ClipToEndCaps_Params.ExitTime));
+	return ClipToEndCaps_Params.ReturnValue;
+};
+
+// Function TAGame.AerialTarget_TA.ClipToCylinderWall
+// [0x00440003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_HasOutParms)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// struct FVector                 StartRadial                    (CPF_Parm)
+// struct FVector                 DeltaRadial                    (CPF_Parm)
+// float                          Radius                         (CPF_Parm)
+// float                          EnterTime                      (CPF_Parm | CPF_OutParm)
+// float                          ExitTime                       (CPF_Parm | CPF_OutParm)
+bool AAerialTarget_TA::ClipToCylinderWall(const struct FVector& StartRadial, const struct FVector& DeltaRadial, float Radius, float& EnterTime, float& ExitTime)
+{
+    static UFunction* uFnClipToCylinderWall = nullptr;
+    if (!uFnClipToCylinderWall)
+        uFnClipToCylinderWall = UFunction::FindFunction("Function TAGame.AerialTarget_TA.ClipToCylinderWall");
+
+	AAerialTarget_TA_execClipToCylinderWall_Params ClipToCylinderWall_Params;
+	memset(&ClipToCylinderWall_Params, 0, sizeof(ClipToCylinderWall_Params));
+	memcpy_s(&ClipToCylinderWall_Params.StartRadial, sizeof(ClipToCylinderWall_Params.StartRadial), &StartRadial, sizeof(StartRadial));
+	memcpy_s(&ClipToCylinderWall_Params.DeltaRadial, sizeof(ClipToCylinderWall_Params.DeltaRadial), &DeltaRadial, sizeof(DeltaRadial));
+	memcpy_s(&ClipToCylinderWall_Params.Radius, sizeof(ClipToCylinderWall_Params.Radius), &Radius, sizeof(Radius));
+	memcpy_s(&ClipToCylinderWall_Params.EnterTime, sizeof(ClipToCylinderWall_Params.EnterTime), &EnterTime, sizeof(EnterTime));
+	memcpy_s(&ClipToCylinderWall_Params.ExitTime, sizeof(ClipToCylinderWall_Params.ExitTime), &ExitTime, sizeof(ExitTime));
+
+	this->ProcessEvent(uFnClipToCylinderWall, &ClipToCylinderWall_Params, nullptr);
+
+	memcpy_s(&EnterTime, sizeof(EnterTime), &ClipToCylinderWall_Params.EnterTime, sizeof(ClipToCylinderWall_Params.EnterTime));
+	memcpy_s(&ExitTime, sizeof(ExitTime), &ClipToCylinderWall_Params.ExitTime, sizeof(ClipToCylinderWall_Params.ExitTime));
+	return ClipToCylinderWall_Params.ReturnValue;
+};
+
+// Function TAGame.AerialTarget_TA.RadialLength
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// float                          ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// struct FVector                 Direction                      (CPF_Parm)
+// struct FVector                 Axis                           (CPF_Parm)
+float AAerialTarget_TA::RadialLength(const struct FVector& Direction, const struct FVector& Axis)
+{
+    static UFunction* uFnRadialLength = nullptr;
+    if (!uFnRadialLength)
+        uFnRadialLength = UFunction::FindFunction("Function TAGame.AerialTarget_TA.RadialLength");
+
+	AAerialTarget_TA_execRadialLength_Params RadialLength_Params;
+	memset(&RadialLength_Params, 0, sizeof(RadialLength_Params));
+	memcpy_s(&RadialLength_Params.Direction, sizeof(RadialLength_Params.Direction), &Direction, sizeof(Direction));
+	memcpy_s(&RadialLength_Params.Axis, sizeof(RadialLength_Params.Axis), &Axis, sizeof(Axis));
+
+	this->ProcessEvent(uFnRadialLength, &RadialLength_Params, nullptr);
+	return RadialLength_Params.ReturnValue;
+};
+
+// Function TAGame.AerialTarget_TA.InflateForCar
+// [0x00C40003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_HasOutParms | FUNC_HasDefaults)
+// Parameter Info:
+// class ACar_TA*                 Car                            (CPF_Parm)
+// struct FVector                 Axis                           (CPF_Parm)
+// float                          Radius                         (CPF_Parm | CPF_OutParm)
+// float                          HalfDepth                      (CPF_Parm | CPF_OutParm)
+void AAerialTarget_TA::InflateForCar(class ACar_TA* Car, const struct FVector& Axis, float& Radius, float& HalfDepth)
+{
+    static UFunction* uFnInflateForCar = nullptr;
+    if (!uFnInflateForCar)
+        uFnInflateForCar = UFunction::FindFunction("Function TAGame.AerialTarget_TA.InflateForCar");
+
+	AAerialTarget_TA_execInflateForCar_Params InflateForCar_Params;
+	memset(&InflateForCar_Params, 0, sizeof(InflateForCar_Params));
+	InflateForCar_Params.Car = Car;
+	memcpy_s(&InflateForCar_Params.Axis, sizeof(InflateForCar_Params.Axis), &Axis, sizeof(Axis));
+	memcpy_s(&InflateForCar_Params.Radius, sizeof(InflateForCar_Params.Radius), &Radius, sizeof(Radius));
+	memcpy_s(&InflateForCar_Params.HalfDepth, sizeof(InflateForCar_Params.HalfDepth), &HalfDepth, sizeof(HalfDepth));
+
+	this->ProcessEvent(uFnInflateForCar, &InflateForCar_Params, nullptr);
+
+	memcpy_s(&Radius, sizeof(Radius), &InflateForCar_Params.Radius, sizeof(InflateForCar_Params.Radius));
+	memcpy_s(&HalfDepth, sizeof(HalfDepth), &InflateForCar_Params.HalfDepth, sizeof(InflateForCar_Params.HalfDepth));
+};
+
+// Function TAGame.AerialTarget_TA.SweepHitsCollectVolume
+// [0x00840003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_HasDefaults)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// struct FVector                 StartWS                        (CPF_Parm)
+// struct FVector                 EndWS                          (CPF_Parm)
+// class ACar_TA*                 Car                            (CPF_Parm)
+bool AAerialTarget_TA::SweepHitsCollectVolume(const struct FVector& StartWS, const struct FVector& EndWS, class ACar_TA* Car)
+{
+    static UFunction* uFnSweepHitsCollectVolume = nullptr;
+    if (!uFnSweepHitsCollectVolume)
+        uFnSweepHitsCollectVolume = UFunction::FindFunction("Function TAGame.AerialTarget_TA.SweepHitsCollectVolume");
+
+	AAerialTarget_TA_execSweepHitsCollectVolume_Params SweepHitsCollectVolume_Params;
+	memset(&SweepHitsCollectVolume_Params, 0, sizeof(SweepHitsCollectVolume_Params));
+	memcpy_s(&SweepHitsCollectVolume_Params.StartWS, sizeof(SweepHitsCollectVolume_Params.StartWS), &StartWS, sizeof(StartWS));
+	memcpy_s(&SweepHitsCollectVolume_Params.EndWS, sizeof(SweepHitsCollectVolume_Params.EndWS), &EndWS, sizeof(EndWS));
+	SweepHitsCollectVolume_Params.Car = Car;
+
+	this->ProcessEvent(uFnSweepHitsCollectVolume, &SweepHitsCollectVolume_Params, nullptr);
+	return SweepHitsCollectVolume_Params.ReturnValue;
+};
+
+// Function TAGame.AerialTarget_TA.TryCollect
+// [0x00840003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_HasDefaults)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class ACar_TA*                 Car                            (CPF_Parm)
+// float                          DeltaTime                      (CPF_Parm)
+bool AAerialTarget_TA::TryCollect(class ACar_TA* Car, float DeltaTime)
+{
+    static UFunction* uFnTryCollect = nullptr;
+    if (!uFnTryCollect)
+        uFnTryCollect = UFunction::FindFunction("Function TAGame.AerialTarget_TA.TryCollect");
+
+	AAerialTarget_TA_execTryCollect_Params TryCollect_Params;
+	memset(&TryCollect_Params, 0, sizeof(TryCollect_Params));
+	TryCollect_Params.Car = Car;
+	memcpy_s(&TryCollect_Params.DeltaTime, sizeof(TryCollect_Params.DeltaTime), &DeltaTime, sizeof(DeltaTime));
+
+	this->ProcessEvent(uFnTryCollect, &TryCollect_Params, nullptr);
+	return TryCollect_Params.ReturnValue;
+};
+
+// Function TAGame.AerialTarget_TA.Touch
+// [0x400020802] (FUNC_Defined | FUNC_Event | FUNC_Public)
+// Parameter Info:
+// class AActor*                  Other                          (CPF_Parm)
+// class UPrimitiveComponent*     OtherComp                      (CPF_Parm | CPF_EditInline)
+// struct FVector                 HitLocation                    (CPF_Parm)
+// struct FVector                 HitNormal                      (CPF_Parm)
+void AAerialTarget_TA::eventTouch(class AActor* Other, class UPrimitiveComponent* OtherComp, const struct FVector& HitLocation, const struct FVector& HitNormal)
+{
+    static UFunction* uFnTouch = nullptr;
+    if (!uFnTouch)
+        uFnTouch = UFunction::FindFunction("Function TAGame.AerialTarget_TA.Touch");
+
+	AAerialTarget_TA_eventTouch_Params Touch_Params;
+	memset(&Touch_Params, 0, sizeof(Touch_Params));
+	Touch_Params.Other = Other;
+	Touch_Params.OtherComp = OtherComp;
+	memcpy_s(&Touch_Params.HitLocation, sizeof(Touch_Params.HitLocation), &HitLocation, sizeof(HitLocation));
+	memcpy_s(&Touch_Params.HitNormal, sizeof(Touch_Params.HitNormal), &HitNormal, sizeof(HitNormal));
+
+	this->ProcessEvent(uFnTouch, &Touch_Params, nullptr);
+};
+
+// Function TAGame.AerialTarget_TA.Tick
+// [0x400820902] (FUNC_Defined | FUNC_Simulated | FUNC_Event | FUNC_Public | FUNC_HasDefaults)
+// Parameter Info:
+// float                          DeltaTime                      (CPF_Parm)
+void AAerialTarget_TA::eventTick(float DeltaTime)
+{
+    static UFunction* uFnTick = nullptr;
+    if (!uFnTick)
+        uFnTick = UFunction::FindFunction("Function TAGame.AerialTarget_TA.Tick");
+
+	AAerialTarget_TA_eventTick_Params Tick_Params;
+	memset(&Tick_Params, 0, sizeof(Tick_Params));
+	memcpy_s(&Tick_Params.DeltaTime, sizeof(Tick_Params.DeltaTime), &DeltaTime, sizeof(DeltaTime));
+
+	this->ProcessEvent(uFnTick, &Tick_Params, nullptr);
+};
+
+// Function TAGame.AerialTarget_TA.Destroyed
+// [0x400020902] (FUNC_Defined | FUNC_Simulated | FUNC_Event | FUNC_Public)
+// Parameter Info:
+void AAerialTarget_TA::eventDestroyed()
+{
+    static UFunction* uFnDestroyed = nullptr;
+    if (!uFnDestroyed)
+        uFnDestroyed = UFunction::FindFunction("Function TAGame.AerialTarget_TA.Destroyed");
+
+	AAerialTarget_TA_eventDestroyed_Params Destroyed_Params;
+	memset(&Destroyed_Params, 0, sizeof(Destroyed_Params));
+
+	this->ProcessEvent(uFnDestroyed, &Destroyed_Params, nullptr);
+};
+
+// Function TAGame.AerialTarget_TA.PushFocusTowards
+// [0x00820003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_HasDefaults)
+// Parameter Info:
+// struct FVector                 NextLocationWS                 (CPF_Parm)
+void AAerialTarget_TA::PushFocusTowards(const struct FVector& NextLocationWS)
+{
+    static UFunction* uFnPushFocusTowards = nullptr;
+    if (!uFnPushFocusTowards)
+        uFnPushFocusTowards = UFunction::FindFunction("Function TAGame.AerialTarget_TA.PushFocusTowards");
+
+	AAerialTarget_TA_execPushFocusTowards_Params PushFocusTowards_Params;
+	memset(&PushFocusTowards_Params, 0, sizeof(PushFocusTowards_Params));
+	memcpy_s(&PushFocusTowards_Params.NextLocationWS, sizeof(PushFocusTowards_Params.NextLocationWS), &NextLocationWS, sizeof(NextLocationWS));
+
+	this->ProcessEvent(uFnPushFocusTowards, &PushFocusTowards_Params, nullptr);
+};
+
+// Function TAGame.AerialTarget_TA.FaceTowards
+// [0x00820003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_HasDefaults)
+// Parameter Info:
+// struct FVector                 NextLocationWS                 (CPF_Parm)
+void AAerialTarget_TA::FaceTowards(const struct FVector& NextLocationWS)
+{
+    static UFunction* uFnFaceTowards = nullptr;
+    if (!uFnFaceTowards)
+        uFnFaceTowards = UFunction::FindFunction("Function TAGame.AerialTarget_TA.FaceTowards");
+
+	AAerialTarget_TA_execFaceTowards_Params FaceTowards_Params;
+	memset(&FaceTowards_Params, 0, sizeof(FaceTowards_Params));
+	memcpy_s(&FaceTowards_Params.NextLocationWS, sizeof(FaceTowards_Params.NextLocationWS), &NextLocationWS, sizeof(NextLocationWS));
+
+	this->ProcessEvent(uFnFaceTowards, &FaceTowards_Params, nullptr);
+};
+
+// Function TAGame.AerialTarget_TA.GetRingMeshRadius
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// float                          ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+float AAerialTarget_TA::GetRingMeshRadius()
+{
+    static UFunction* uFnGetRingMeshRadius = nullptr;
+    if (!uFnGetRingMeshRadius)
+        uFnGetRingMeshRadius = UFunction::FindFunction("Function TAGame.AerialTarget_TA.GetRingMeshRadius");
+
+	AAerialTarget_TA_execGetRingMeshRadius_Params GetRingMeshRadius_Params;
+	memset(&GetRingMeshRadius_Params, 0, sizeof(GetRingMeshRadius_Params));
+
+	this->ProcessEvent(uFnGetRingMeshRadius, &GetRingMeshRadius_Params, nullptr);
+	return GetRingMeshRadius_Params.ReturnValue;
+};
+
+// Function TAGame.AerialTarget_TA.PostBeginPlay
+// [0x400020902] (FUNC_Defined | FUNC_Simulated | FUNC_Event | FUNC_Public)
+// Parameter Info:
+void AAerialTarget_TA::eventPostBeginPlay()
+{
+    static UFunction* uFnPostBeginPlay = nullptr;
+    if (!uFnPostBeginPlay)
+        uFnPostBeginPlay = UFunction::FindFunction("Function TAGame.AerialTarget_TA.PostBeginPlay");
+
+	AAerialTarget_TA_eventPostBeginPlay_Params PostBeginPlay_Params;
+	memset(&PostBeginPlay_Params, 0, sizeof(PostBeginPlay_Params));
+
+	this->ProcessEvent(uFnPostBeginPlay, &PostBeginPlay_Params, nullptr);
+};
+
+// Function TAGame.AerialTarget_TA.EventCollected
+// [0x00120001] (FUNC_Final | FUNC_Public | FUNC_Delegate)
+// Parameter Info:
+// class AAerialTarget_TA*        Target                         (CPF_Parm)
+// class ACar_TA*                 Car                            (CPF_Parm)
+void AAerialTarget_TA::EventCollected(class AAerialTarget_TA* Target, class ACar_TA* Car)
+{
+    static UFunction* uFnEventCollected = nullptr;
+    if (!uFnEventCollected)
+        uFnEventCollected = UFunction::FindFunction("Function TAGame.AerialTarget_TA.EventCollected");
+
+	AAerialTarget_TA_execEventCollected_Params EventCollected_Params;
+	memset(&EventCollected_Params, 0, sizeof(EventCollected_Params));
+	EventCollected_Params.Target = Target;
+	EventCollected_Params.Car = Car;
+
+	this->ProcessEvent(uFnEventCollected, &EventCollected_Params, nullptr);
+};
+
+// Function TAGame.AerialTargetPreview_TA.GetDashCount
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// int32_t                        ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// float                          TrailLength                    (CPF_Parm)
+int32_t AAerialTargetPreview_TA::GetDashCount(float TrailLength)
+{
+    static UFunction* uFnGetDashCount = nullptr;
+    if (!uFnGetDashCount)
+        uFnGetDashCount = UFunction::FindFunction("Function TAGame.AerialTargetPreview_TA.GetDashCount");
+
+	AAerialTargetPreview_TA_execGetDashCount_Params GetDashCount_Params;
+	memset(&GetDashCount_Params, 0, sizeof(GetDashCount_Params));
+	memcpy_s(&GetDashCount_Params.TrailLength, sizeof(GetDashCount_Params.TrailLength), &TrailLength, sizeof(TrailLength));
+
+	this->ProcessEvent(uFnGetDashCount, &GetDashCount_Params, nullptr);
+	return GetDashCount_Params.ReturnValue;
+};
+
+// Function TAGame.AerialTargetPreview_TA.BuildTrail
+// [0x00840003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_HasDefaults)
+// Parameter Info:
+void AAerialTargetPreview_TA::BuildTrail()
+{
+    static UFunction* uFnBuildTrail = nullptr;
+    if (!uFnBuildTrail)
+        uFnBuildTrail = UFunction::FindFunction("Function TAGame.AerialTargetPreview_TA.BuildTrail");
+
+	AAerialTargetPreview_TA_execBuildTrail_Params BuildTrail_Params;
+	memset(&BuildTrail_Params, 0, sizeof(BuildTrail_Params));
+
+	this->ProcessEvent(uFnBuildTrail, &BuildTrail_Params, nullptr);
+};
+
+// Function TAGame.AerialTargetPreview_TA.FlatDirectionTo
+// [0x00840003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_HasDefaults)
+// Parameter Info:
+// struct FVector                 ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// struct FVector                 FromWS                         (CPF_Parm)
+// struct FVector                 ToWS                           (CPF_Parm)
+struct FVector AAerialTargetPreview_TA::FlatDirectionTo(const struct FVector& FromWS, const struct FVector& ToWS)
+{
+    static UFunction* uFnFlatDirectionTo = nullptr;
+    if (!uFnFlatDirectionTo)
+        uFnFlatDirectionTo = UFunction::FindFunction("Function TAGame.AerialTargetPreview_TA.FlatDirectionTo");
+
+	AAerialTargetPreview_TA_execFlatDirectionTo_Params FlatDirectionTo_Params;
+	memset(&FlatDirectionTo_Params, 0, sizeof(FlatDirectionTo_Params));
+	memcpy_s(&FlatDirectionTo_Params.FromWS, sizeof(FlatDirectionTo_Params.FromWS), &FromWS, sizeof(FromWS));
+	memcpy_s(&FlatDirectionTo_Params.ToWS, sizeof(FlatDirectionTo_Params.ToWS), &ToWS, sizeof(ToWS));
+
+	this->ProcessEvent(uFnFlatDirectionTo, &FlatDirectionTo_Params, nullptr);
+	return FlatDirectionTo_Params.ReturnValue;
+};
+
+// Function TAGame.AerialTargetPreview_TA.GetFacingDirection
+// [0x00840003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_HasDefaults)
+// Parameter Info:
+// struct FVector                 ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// struct FVector                 Incoming                       (CPF_Parm)
+struct FVector AAerialTargetPreview_TA::GetFacingDirection(const struct FVector& Incoming)
+{
+    static UFunction* uFnGetFacingDirection = nullptr;
+    if (!uFnGetFacingDirection)
+        uFnGetFacingDirection = UFunction::FindFunction("Function TAGame.AerialTargetPreview_TA.GetFacingDirection");
+
+	AAerialTargetPreview_TA_execGetFacingDirection_Params GetFacingDirection_Params;
+	memset(&GetFacingDirection_Params, 0, sizeof(GetFacingDirection_Params));
+	memcpy_s(&GetFacingDirection_Params.Incoming, sizeof(GetFacingDirection_Params.Incoming), &Incoming, sizeof(Incoming));
+
+	this->ProcessEvent(uFnGetFacingDirection, &GetFacingDirection_Params, nullptr);
+	return GetFacingDirection_Params.ReturnValue;
+};
+
+// Function TAGame.AerialTargetPreview_TA.RefreshFacing
+// [0x00840003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_HasDefaults)
+// Parameter Info:
+void AAerialTargetPreview_TA::RefreshFacing()
+{
+    static UFunction* uFnRefreshFacing = nullptr;
+    if (!uFnRefreshFacing)
+        uFnRefreshFacing = UFunction::FindFunction("Function TAGame.AerialTargetPreview_TA.RefreshFacing");
+
+	AAerialTargetPreview_TA_execRefreshFacing_Params RefreshFacing_Params;
+	memset(&RefreshFacing_Params, 0, sizeof(RefreshFacing_Params));
+
+	this->ProcessEvent(uFnRefreshFacing, &RefreshFacing_Params, nullptr);
+};
+
+// Function TAGame.AerialTargetPreview_TA.SetNextTarget
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// struct FVector                 NextLocationWS                 (CPF_Parm)
+void AAerialTargetPreview_TA::SetNextTarget(const struct FVector& NextLocationWS)
+{
+    static UFunction* uFnSetNextTarget = nullptr;
+    if (!uFnSetNextTarget)
+        uFnSetNextTarget = UFunction::FindFunction("Function TAGame.AerialTargetPreview_TA.SetNextTarget");
+
+	AAerialTargetPreview_TA_execSetNextTarget_Params SetNextTarget_Params;
+	memset(&SetNextTarget_Params, 0, sizeof(SetNextTarget_Params));
+	memcpy_s(&SetNextTarget_Params.NextLocationWS, sizeof(SetNextTarget_Params.NextLocationWS), &NextLocationWS, sizeof(NextLocationWS));
+
+	this->ProcessEvent(uFnSetNextTarget, &SetNextTarget_Params, nullptr);
+};
+
+// Function TAGame.AerialTargetPreview_TA.SetPreviousTarget
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// struct FVector                 PreviousLocationWS             (CPF_Parm)
+void AAerialTargetPreview_TA::SetPreviousTarget(const struct FVector& PreviousLocationWS)
+{
+    static UFunction* uFnSetPreviousTarget = nullptr;
+    if (!uFnSetPreviousTarget)
+        uFnSetPreviousTarget = UFunction::FindFunction("Function TAGame.AerialTargetPreview_TA.SetPreviousTarget");
+
+	AAerialTargetPreview_TA_execSetPreviousTarget_Params SetPreviousTarget_Params;
+	memset(&SetPreviousTarget_Params, 0, sizeof(SetPreviousTarget_Params));
+	memcpy_s(&SetPreviousTarget_Params.PreviousLocationWS, sizeof(SetPreviousTarget_Params.PreviousLocationWS), &PreviousLocationWS, sizeof(PreviousLocationWS));
+
+	this->ProcessEvent(uFnSetPreviousTarget, &SetPreviousTarget_Params, nullptr);
+};
+
+// Function TAGame.AerialTargetPreview_TA.ApplyTrailColor
+// [0x00840003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_HasDefaults)
+// Parameter Info:
+void AAerialTargetPreview_TA::ApplyTrailColor()
+{
+    static UFunction* uFnApplyTrailColor = nullptr;
+    if (!uFnApplyTrailColor)
+        uFnApplyTrailColor = UFunction::FindFunction("Function TAGame.AerialTargetPreview_TA.ApplyTrailColor");
+
+	AAerialTargetPreview_TA_execApplyTrailColor_Params ApplyTrailColor_Params;
+	memset(&ApplyTrailColor_Params, 0, sizeof(ApplyTrailColor_Params));
+
+	this->ProcessEvent(uFnApplyTrailColor, &ApplyTrailColor_Params, nullptr);
+};
+
+// Function TAGame.AerialTargetPreview_TA.SetLead
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// uint32_t                       bIsLead                        (CPF_Parm)
+void AAerialTargetPreview_TA::SetLead(bool bIsLead)
+{
+    static UFunction* uFnSetLead = nullptr;
+    if (!uFnSetLead)
+        uFnSetLead = UFunction::FindFunction("Function TAGame.AerialTargetPreview_TA.SetLead");
+
+	AAerialTargetPreview_TA_execSetLead_Params SetLead_Params;
+	memset(&SetLead_Params, 0, sizeof(SetLead_Params));
+	SetLead_Params.bIsLead = bIsLead;
+
+	this->ProcessEvent(uFnSetLead, &SetLead_Params, nullptr);
+};
+
+// Function TAGame.AerialTargetPreview_TA.InitDashTrail
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void AAerialTargetPreview_TA::InitDashTrail()
+{
+    static UFunction* uFnInitDashTrail = nullptr;
+    if (!uFnInitDashTrail)
+        uFnInitDashTrail = UFunction::FindFunction("Function TAGame.AerialTargetPreview_TA.InitDashTrail");
+
+	AAerialTargetPreview_TA_execInitDashTrail_Params InitDashTrail_Params;
+	memset(&InitDashTrail_Params, 0, sizeof(InitDashTrail_Params));
+
+	this->ProcessEvent(uFnInitDashTrail, &InitDashTrail_Params, nullptr);
+};
+
+// Function TAGame.AerialTargetPreview_TA.ApplyFade
+// [0x00840003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_HasDefaults)
+// Parameter Info:
+void AAerialTargetPreview_TA::ApplyFade()
+{
+    static UFunction* uFnApplyFade = nullptr;
+    if (!uFnApplyFade)
+        uFnApplyFade = UFunction::FindFunction("Function TAGame.AerialTargetPreview_TA.ApplyFade");
+
+	AAerialTargetPreview_TA_execApplyFade_Params ApplyFade_Params;
+	memset(&ApplyFade_Params, 0, sizeof(ApplyFade_Params));
+
+	this->ProcessEvent(uFnApplyFade, &ApplyFade_Params, nullptr);
+};
+
+// Function TAGame.AerialTargetPreview_TA.SetFade
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// float                          Alpha                          (CPF_Parm)
+void AAerialTargetPreview_TA::SetFade(float Alpha)
+{
+    static UFunction* uFnSetFade = nullptr;
+    if (!uFnSetFade)
+        uFnSetFade = UFunction::FindFunction("Function TAGame.AerialTargetPreview_TA.SetFade");
+
+	AAerialTargetPreview_TA_execSetFade_Params SetFade_Params;
+	memset(&SetFade_Params, 0, sizeof(SetFade_Params));
+	memcpy_s(&SetFade_Params.Alpha, sizeof(SetFade_Params.Alpha), &Alpha, sizeof(Alpha));
+
+	this->ProcessEvent(uFnSetFade, &SetFade_Params, nullptr);
+};
+
+// Function TAGame.AerialTargetPreview_TA.InstancePreviewMaterials
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+void AAerialTargetPreview_TA::InstancePreviewMaterials()
+{
+    static UFunction* uFnInstancePreviewMaterials = nullptr;
+    if (!uFnInstancePreviewMaterials)
+        uFnInstancePreviewMaterials = UFunction::FindFunction("Function TAGame.AerialTargetPreview_TA.InstancePreviewMaterials");
+
+	AAerialTargetPreview_TA_execInstancePreviewMaterials_Params InstancePreviewMaterials_Params;
+	memset(&InstancePreviewMaterials_Params, 0, sizeof(InstancePreviewMaterials_Params));
+
+	this->ProcessEvent(uFnInstancePreviewMaterials, &InstancePreviewMaterials_Params, nullptr);
+};
+
+// Function TAGame.AerialTargetPreview_TA.PostBeginPlay
+// [0x400020902] (FUNC_Defined | FUNC_Simulated | FUNC_Event | FUNC_Public)
+// Parameter Info:
+void AAerialTargetPreview_TA::eventPostBeginPlay()
+{
+    static UFunction* uFnPostBeginPlay = nullptr;
+    if (!uFnPostBeginPlay)
+        uFnPostBeginPlay = UFunction::FindFunction("Function TAGame.AerialTargetPreview_TA.PostBeginPlay");
+
+	AAerialTargetPreview_TA_eventPostBeginPlay_Params PostBeginPlay_Params;
+	memset(&PostBeginPlay_Params, 0, sizeof(PostBeginPlay_Params));
+
+	this->ProcessEvent(uFnPostBeginPlay, &PostBeginPlay_Params, nullptr);
+};
+
+// Function TAGame.AerialTargetPreview_TA.PreBeginPlay
+// [0x400020902] (FUNC_Defined | FUNC_Simulated | FUNC_Event | FUNC_Public)
+// Parameter Info:
+void AAerialTargetPreview_TA::eventPreBeginPlay()
+{
+    static UFunction* uFnPreBeginPlay = nullptr;
+    if (!uFnPreBeginPlay)
+        uFnPreBeginPlay = UFunction::FindFunction("Function TAGame.AerialTargetPreview_TA.PreBeginPlay");
+
+	AAerialTargetPreview_TA_eventPreBeginPlay_Params PreBeginPlay_Params;
+	memset(&PreBeginPlay_Params, 0, sizeof(PreBeginPlay_Params));
+
+	this->ProcessEvent(uFnPreBeginPlay, &PreBeginPlay_Params, nullptr);
 };
 
 // Function TAGame.__RPC_NewsSendInteractionEvents_TA__SetInteractionEvents_0x1.__RPC_NewsSendInteractionEvents_TA__SetInteractionEvents_0x1
@@ -304385,6 +311956,93 @@ void UGFxData_DevMenu_TA::HandleClearUISavedValueKey(const class FString& InKey,
 	this->ProcessEvent(uFnHandleClearUISavedValueKey, &HandleClearUISavedValueKey_Params, nullptr);
 };
 
+// Function TAGame.GFxData_DevMenu_TA.ExecuteCheat
+// [0x08020003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_K2Override)
+// Parameter Info:
+// int32_t                        Index                          (CPF_Parm)
+void UGFxData_DevMenu_TA::ExecuteCheat(int32_t Index)
+{
+    static UFunction* uFnExecuteCheat = nullptr;
+    if (!uFnExecuteCheat)
+        uFnExecuteCheat = UFunction::FindFunction("Function TAGame.GFxData_DevMenu_TA.ExecuteCheat");
+
+	UGFxData_DevMenu_TA_execExecuteCheat_Params ExecuteCheat_Params;
+	memset(&ExecuteCheat_Params, 0, sizeof(ExecuteCheat_Params));
+	memcpy_s(&ExecuteCheat_Params.Index, sizeof(ExecuteCheat_Params.Index), &Index, sizeof(Index));
+
+	this->ProcessEvent(uFnExecuteCheat, &ExecuteCheat_Params, nullptr);
+};
+
+// Function TAGame.GFxData_DevMenu_TA.GetCheatButtons
+// [0x08020003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_K2Override)
+// Parameter Info:
+// class TArray<struct FDevCheatButton> ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+class TArray<struct FDevCheatButton> UGFxData_DevMenu_TA::GetCheatButtons()
+{
+    static UFunction* uFnGetCheatButtons = nullptr;
+    if (!uFnGetCheatButtons)
+        uFnGetCheatButtons = UFunction::FindFunction("Function TAGame.GFxData_DevMenu_TA.GetCheatButtons");
+
+	UGFxData_DevMenu_TA_execGetCheatButtons_Params GetCheatButtons_Params;
+	memset(&GetCheatButtons_Params, 0, sizeof(GetCheatButtons_Params));
+
+	this->ProcessEvent(uFnGetCheatButtons, &GetCheatButtons_Params, nullptr);
+	return GetCheatButtons_Params.ReturnValue;
+};
+
+// Function TAGame.GFxData_DevMenu_TA.ExecuteAction
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class FName                    Action                         (CPF_Parm)
+void UGFxData_DevMenu_TA::ExecuteAction(const class FName& Action)
+{
+    static UFunction* uFnExecuteAction = nullptr;
+    if (!uFnExecuteAction)
+        uFnExecuteAction = UFunction::FindFunction("Function TAGame.GFxData_DevMenu_TA.ExecuteAction");
+
+	UGFxData_DevMenu_TA_execExecuteAction_Params ExecuteAction_Params;
+	memset(&ExecuteAction_Params, 0, sizeof(ExecuteAction_Params));
+	memcpy_s(&ExecuteAction_Params.Action, sizeof(ExecuteAction_Params.Action), &Action, sizeof(Action));
+
+	this->ProcessEvent(uFnExecuteAction, &ExecuteAction_Params, nullptr);
+};
+
+// Function TAGame.GFxData_DevMenu_TA.AddCheatButton
+// [0x00840003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_HasDefaults)
+// Parameter Info:
+// class FString                  Label                          (CPF_Parm | CPF_NeedCtorLink)
+// class FString                  Desc                           (CPF_Parm | CPF_NeedCtorLink)
+// class FName                    Action                         (CPF_Parm)
+void UGFxData_DevMenu_TA::AddCheatButton(const class FString& Label, const class FString& Desc, const class FName& Action)
+{
+    static UFunction* uFnAddCheatButton = nullptr;
+    if (!uFnAddCheatButton)
+        uFnAddCheatButton = UFunction::FindFunction("Function TAGame.GFxData_DevMenu_TA.AddCheatButton");
+
+	UGFxData_DevMenu_TA_execAddCheatButton_Params AddCheatButton_Params;
+	memset(&AddCheatButton_Params, 0, sizeof(AddCheatButton_Params));
+	memcpy_s(&AddCheatButton_Params.Label, sizeof(AddCheatButton_Params.Label), &Label, sizeof(Label));
+	memcpy_s(&AddCheatButton_Params.Desc, sizeof(AddCheatButton_Params.Desc), &Desc, sizeof(Desc));
+	memcpy_s(&AddCheatButton_Params.Action, sizeof(AddCheatButton_Params.Action), &Action, sizeof(Action));
+
+	this->ProcessEvent(uFnAddCheatButton, &AddCheatButton_Params, nullptr);
+};
+
+// Function TAGame.GFxData_DevMenu_TA.OnShellSet
+// [0x400080802] (FUNC_Defined | FUNC_Event | FUNC_Protected)
+// Parameter Info:
+void UGFxData_DevMenu_TA::eventOnShellSet()
+{
+    static UFunction* uFnOnShellSet = nullptr;
+    if (!uFnOnShellSet)
+        uFnOnShellSet = UFunction::FindFunction("Function TAGame.GFxData_DevMenu_TA.OnShellSet");
+
+	UGFxData_DevMenu_TA_eventOnShellSet_Params OnShellSet_Params;
+	memset(&OnShellSet_Params, 0, sizeof(OnShellSet_Params));
+
+	this->ProcessEvent(uFnOnShellSet, &OnShellSet_Params, nullptr);
+};
+
 // Function TAGame.GFxData_DevMenu_TA.OpenClearUISavedValueKey
 // [0x08020003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_K2Override)
 // Parameter Info:
@@ -304430,6 +312088,23 @@ void UGFxData_SpecialEventManager_TA::eventOnShellSet()
 	memset(&OnShellSet_Params, 0, sizeof(OnShellSet_Params));
 
 	this->ProcessEvent(uFnOnShellSet, &OnShellSet_Params, nullptr);
+};
+
+// Function TAGame.Mutator_SpawnTargets_TA.Init
+// [0x400020002] (FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// class AGameEvent_TA*           GameEvent                      (CPF_Parm)
+void UMutator_SpawnTargets_TA::Init(class AGameEvent_TA* GameEvent)
+{
+    static UFunction* uFnInit = nullptr;
+    if (!uFnInit)
+        uFnInit = UFunction::FindFunction("Function TAGame.Mutator_SpawnTargets_TA.Init");
+
+	UMutator_SpawnTargets_TA_execInit_Params Init_Params;
+	memset(&Init_Params, 0, sizeof(Init_Params));
+	Init_Params.GameEvent = GameEvent;
+
+	this->ProcessEvent(uFnInit, &Init_Params, nullptr);
 };
 
 // Function TAGame.RPC_DebugResetWorldCup26Country_TA.SetPlayerID

@@ -1,12 +1,12 @@
 /*
 #############################################################################################
-# Rocket League SDK (RLSDK) Season 24 (v2.79)
-# Generated with RLSDKGenerator v1.1.5 on 12/13/2026 08:21PM
+# Rocket League SDK (RLSDK) Season 25 (v2.80)
+# Generated with RLSDKGenerator v1.1.5 on 12/15/2026 04:40PM
 # ========================================================================================= #
 # File: GFxUI_classes.hpp
 # ========================================================================================= #
-# Psyonix Build ID: 261031.63733.533021
-# Build Date: Oct 31 2026 18:08:23
+# Psyonix Build ID: 261208.8323.537086
+# Build Date: Dec 15 2026 09:33:18
 # ========================================================================================= #
 # Credits: ItsBranK, TheFeckless, SSLow
 # Links: www.github.com/smallest-cock/RLSDK-Generator, discord.gg/d5ahhQmJbJ
@@ -148,6 +148,27 @@ enum class EWeatherVariant : uint8_t
         return uClassPointer;                                                                                                              \
     }
 #endif 
+
+// Class GFxUI.GFxBinkVideo
+// 0x0028 (0x0060 - 0x0088)
+class UGFxBinkVideo : public UObject
+{
+public:
+	struct FPointer                                    pVideo;                                        // 0x0060 (0x0008) [0x0000000000003002] (CPF_Const | CPF_Native | CPF_Transient)
+	struct FScriptDelegate                             __OnFinished__Delegate;                        // 0x0068 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class GFxUI.GFxBinkVideo"))
+	float GetPosition();
+	float GetDuration();
+	bool IsPlaying();
+	static void SetMasterVolume(float Volume);
+	void SetClipVolume(float Volume);
+	void SetPaused(bool bPaused);
+	void Stop();
+	bool Play(const class FString& MovieName, bool optionalBLoop);
+	void OnFinished(class UGFxBinkVideo* video, bool bStopped);
+};
 
 // Class GFxUI.GFxEngine
 // 0x00C8 (0x0060 - 0x0128)
@@ -324,6 +345,7 @@ public:
 	class UGameViewportClient* GetGameViewportClient();
 	void RequestGarbageCollection(EGFxCollectionMode optionalMode, bool optionalBImmediate);
 	void SetPriority(uint8_t NewPriority);
+	bool SetExternalVideo(const class FString& Resource, class UGFxBinkVideo* video);
 	bool SetExternalTexture(const class FString& Resource, class UTexture* Texture);
 	void SetExternalInterface(class UObject* H);
 	void SetTimingMode(EGFxTimingMode Mode);
