@@ -1,12 +1,12 @@
 /*
 #############################################################################################
-# Rocket League SDK (RLSDK) Season 25 (v2.80)
-# Generated with RLSDKGenerator v1.1.5 on 12/15/2026 04:40PM
+# Rocket League SDK (RLSDK) Season 25
+# Generated with RLSDKGenerator v1.1.5 on 12/19/2026 04:27AM
+# ========================================================================================= #
+# Psyonix Build ID: 261215.33795.537503
+# Build Date: Dec 15 2026 10:03:49
 # ========================================================================================= #
 # File: TAGame_structs.hpp
-# ========================================================================================= #
-# Psyonix Build ID: 261208.8323.537086
-# Build Date: Dec 15 2026 09:33:18
 # ========================================================================================= #
 # Credits: ItsBranK, TheFeckless, SSLow
 # Links: www.github.com/smallest-cock/RLSDK-Generator, discord.gg/d5ahhQmJbJ
@@ -7449,6 +7449,14 @@ struct FRemediationModalData
 	uint8_t                                          MinAlignmentPadding[0x3];                      // 0x00FD (0x0003) PADDING FOR MINALIGNMENT
 };
 
+// ScriptStruct TAGame.CustomScoreboardConfig_TA.ScoreboardGameModeDef
+// Size: 0x0010
+struct FScoreboardGameModeDef
+{
+	class FName                                        ModeID;                                        // 0x0000 (0x0008) [0x0001000000000000]               
+	class UClass*                                      GameInfoClass;                                 // 0x0008 (0x0008) [0x0001000000000000]               
+};
+
 // ScriptStruct TAGame.CustomScoreboardConfig_TA.ScoreboardStatRestriction
 // Size: 0x0018
 struct FScoreboardStatRestriction
@@ -7456,14 +7464,6 @@ struct FScoreboardStatRestriction
 	uint8_t                                            Stat;                                          // 0x0000 (0x0001) [0x0001000000000000]               
 	uint8_t                                          UnknownData00[0x7];                            // 0x0001 (0x0007) MISSED OFFSET
 	class TArray<class FName>                          ModeIDs;                                       // 0x0008 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
-};
-
-// ScriptStruct TAGame.CustomScoreboardConfig_TA.ScoreboardGameModeDef
-// Size: 0x0010
-struct FScoreboardGameModeDef
-{
-	class FName                                        ModeID;                                        // 0x0000 (0x0008) [0x0001000000000000]               
-	class UClass*                                      GameInfoClass;                                 // 0x0008 (0x0008) [0x0001000000000000]               
 };
 
 // ScriptStruct TAGame.DemoSpawnSelectMetrics_TA.DemoSpawnEvent

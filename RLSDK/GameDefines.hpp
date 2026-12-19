@@ -1,12 +1,12 @@
 /*
 #############################################################################################
-# Rocket League SDK (RLSDK) Season 25 (v2.80)
-# Generated with RLSDKGenerator v1.1.5 on 12/15/2026 04:40PM
+# Rocket League SDK (RLSDK) Season 25
+# Generated with RLSDKGenerator v1.1.5 on 12/19/2026 04:27AM
+# ========================================================================================= #
+# Psyonix Build ID: 261215.33795.537503
+# Build Date: Dec 15 2026 10:03:49
 # ========================================================================================= #
 # File: GameDefines.hpp
-# ========================================================================================= #
-# Psyonix Build ID: 261208.8323.537086
-# Build Date: Dec 15 2026 09:33:18
 # ========================================================================================= #
 # Credits: ItsBranK, TheFeckless, SSLow
 # Links: www.github.com/smallest-cock/RLSDK-Generator, discord.gg/d5ahhQmJbJ
@@ -339,13 +339,13 @@ enum EClassCastFlag : uint32_t
 
 #define BUILDDATE_OFFSET         static_cast<uintptr_t>(0x02280198)
 #define GPSYONIXBUILDID_OFFSET   static_cast<uintptr_t>(0x02280188)
-#define GMALLOC_OFFSET           static_cast<uintptr_t>(0x02391380)
+#define GMALLOC_OFFSET           static_cast<uintptr_t>(0x02388AD0)
 #define GNAMES_OFFSET            static_cast<uintptr_t>(0x024C1E88)
 #define GOBJECTS_OFFSET          static_cast<uintptr_t>(0x024C1ED0)
 
 // Game Build Info
-#define GPSYONIXBUILDID_STRING "261208.8323.537086"
-#define BUILDDATE_STRING       "Dec 15 2026 09:33:18"
+#define GPSYONIXBUILDID_STRING "261215.33795.537503"
+#define BUILDDATE_STRING       "Dec 15 2026 10:03:49"
 
 // Process Event
 #define ProcessEvent_Pattern	(const uint8_t*)""

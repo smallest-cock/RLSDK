@@ -1,12 +1,12 @@
 /*
 #############################################################################################
-# Rocket League SDK (RLSDK) Season 25 (v2.80)
-# Generated with RLSDKGenerator v1.1.5 on 12/15/2026 04:40PM
+# Rocket League SDK (RLSDK) Season 25
+# Generated with RLSDKGenerator v1.1.5 on 12/19/2026 04:27AM
+# ========================================================================================= #
+# Psyonix Build ID: 261215.33795.537503
+# Build Date: Dec 15 2026 10:03:49
 # ========================================================================================= #
 # File: GFxUI_structs.hpp
-# ========================================================================================= #
-# Psyonix Build ID: 261208.8323.537086
-# Build Date: Dec 15 2026 09:33:18
 # ========================================================================================= #
 # Credits: ItsBranK, TheFeckless, SSLow
 # Links: www.github.com/smallest-cock/RLSDK-Generator, discord.gg/d5ahhQmJbJ

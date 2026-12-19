@@ -1,12 +1,12 @@
 /*
 #############################################################################################
-# Rocket League SDK (RLSDK) Season 25 (v2.80)
-# Generated with RLSDKGenerator v1.1.5 on 12/15/2026 04:40PM
+# Rocket League SDK (RLSDK) Season 25
+# Generated with RLSDKGenerator v1.1.5 on 12/19/2026 04:27AM
+# ========================================================================================= #
+# Psyonix Build ID: 261215.33795.537503
+# Build Date: Dec 15 2026 10:03:49
 # ========================================================================================= #
 # File: ProjectX_classes.hpp
-# ========================================================================================= #
-# Psyonix Build ID: 261208.8323.537086
-# Build Date: Dec 15 2026 09:33:18
 # ========================================================================================= #
 # Credits: ItsBranK, TheFeckless, SSLow
 # Links: www.github.com/smallest-cock/RLSDK-Generator, discord.gg/d5ahhQmJbJ
@@ -5691,6 +5691,12 @@ public:
 
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class ProjectX.LanBrowser_X"))
+	class UAsyncTask* OpenServer(const class FString& ServerId, const class FString& Options);
+	static class UAsyncTask* CreateInvalidServerTask();
+	static bool CanOpenServer(const class FString& ServerId, const class FString& Options);
+	static bool HasCommandSeparator(const class FString& Text);
+	static bool IsCanonicalNumber(const class FString& Digits);
+	static bool IsServerIDValid(const class FString& ServerId);
 	class UAsyncTask* JoinServer(const class FString& ServerId, const class FString& Options);
 	class UTAsyncResult__array_LanServerRecord_X* GetServerList();
 	void DestroyServer();
@@ -7714,6 +7720,8 @@ public:
 	void HandleInternetConnectionChanged(bool bConnected);
 	void OnAllPlayersJoined();
 	void HandleCancelPrivateMatch();
+	void FailInvalidServerAddress(const class FString& Address);
+	static class FString GetValidPingAddress(const class FString& PingAddress);
 	void MigrateToNewServer(const struct FServerConnectionInfo& ConnectionInfo);
 	void PrintDebugInfo(class UDebugDrawer* Drawer);
 	bool IsInTransition();
@@ -10531,6 +10539,40 @@ public:
 	class UAddReservationMessagePublic_X* SetSettings(struct FJoinMatchSettings& outInSettings);
 };
 
+// Class ProjectX.URLValidator_X
+// 0x0000 (0x0060 - 0x0060)
+class UURLValidator_X : public UObject
+{
+public:
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class ProjectX.URLValidator_X"))
+	static bool AreCharsUrlSafe(const class FString& Str);
+	static bool IsQueryValid(const class FString& Query);
+	static bool IsCharUrlSafe(const class FString& Char);
+	static bool IsPathValid(const class FString& Path);
+	static bool IsAlpha(const class FString& Char);
+	static bool IsHexChar(const class FString& Char);
+	static bool IsHostnameValid(const class FString& Host);
+	static bool IsHostnameAndPortValid(const class FString& HostnameAndPort);
+	static bool AreAllHex(const class FString& Str);
+	static bool IsIPv6GroupValid(const class FString& GroupStr);
+	static bool AreAllIPv6GroupsValid(const class TArray<class FString>& GroupsArray);
+	static bool IsIPv6AddressValid(const class FString& Host);
+	static bool IsIPv6AndPortValid(const class FString& HostAndPort);
+	static bool IsDigit(const class FString& Char);
+	static bool AreAllDigits(const class FString& Str);
+	static bool IsPortValid(const class FString& PortStr);
+	static bool IsIPv4OctetValid(const class FString& OctetStr);
+	static bool IsIPv4AddressValid(const class FString& Host);
+	static bool IsCanonicalNumber(const class FString& Digits);
+	static bool IsCanonicalIPv4AndPortValid(const class FString& HostAndPort);
+	static bool IsIPv4AndPortValid(const class FString& HostAndPort);
+	static bool HostLooksLikeIPv4(const class FString& HostAndPort);
+	static bool IsSchemeValid(const class FString& Scheme);
+	static bool IsURLValid(const class FString& URL);
+};
+
 // Class ProjectX.AgeGateRequiredResponse
 // 0x0004 (0x0060 - 0x0064)
 class UAgeGateRequiredResponse : public UObject
@@ -11203,38 +11245,6 @@ public:
 	void SendDDoSServiceStart(const class FString& ServicePort, const class FString& GamePort, const class TArray<class FString>& ClientIPs, const class FString& DedicatedServerInstanceId);
 	void ResetDDoSServiceCacheState();
 	void Init();
-};
-
-// Class ProjectX.URLValidator_X
-// 0x0000 (0x0060 - 0x0060)
-class UURLValidator_X : public UObject
-{
-public:
-
-public:
-    STATIC_CLASS_GETTER(UObject::FindClass("Class ProjectX.URLValidator_X"))
-	static bool AreCharsUrlSafe(const class FString& Str);
-	static bool IsQueryValid(const class FString& Query);
-	static bool IsCharUrlSafe(const class FString& Char);
-	static bool IsPathValid(const class FString& Path);
-	static bool IsAlpha(const class FString& Char);
-	static bool IsHexChar(const class FString& Char);
-	static bool IsHostnameValid(const class FString& Host);
-	static bool IsHostnameAndPortValid(const class FString& HostnameAndPort);
-	static bool AreAllHex(const class FString& Str);
-	static bool IsIPv6GroupValid(const class FString& GroupStr);
-	static bool AreAllIPv6GroupsValid(const class TArray<class FString>& GroupsArray);
-	static bool IsIPv6AddressValid(const class FString& Host);
-	static bool IsIPv6AndPortValid(const class FString& HostAndPort);
-	static bool IsDigit(const class FString& Char);
-	static bool AreAllDigits(const class FString& Str);
-	static bool IsPortValid(const class FString& PortStr);
-	static bool IsIPv4OctetValid(const class FString& OctetStr);
-	static bool IsIPv4AddressValid(const class FString& Host);
-	static bool IsIPv4AndPortValid(const class FString& HostAndPort);
-	static bool HostLooksLikeIPv4(const class FString& HostAndPort);
-	static bool IsSchemeValid(const class FString& Scheme);
-	static bool IsURLValid(const class FString& URL);
 };
 
 // Class ProjectX.DebugDrawer_X
@@ -13049,6 +13059,7 @@ public:
 	void DsrConnectionTimeoutError();
 	void DsrClientFailedDeserializeError(const class FString& MessageType);
 	void DsrUnreservedServerError(const class FString& MessageType);
+	void DsrPlayerSentServerMessageError(const struct FUniqueNetId& PlayerID, const class FString& MessageType);
 	void DsrServerFailedDeserializeError(const struct FUniqueNetId& PlayerID, const class FString& MessageType);
 	void DsrMissingReservationError(const struct FUniqueNetId& PlayerID);
 	void DsrMissingConnectionError();

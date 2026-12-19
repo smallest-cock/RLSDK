@@ -1,12 +1,12 @@
 /*
 #############################################################################################
-# Rocket League SDK (RLSDK) Season 25 (v2.80)
-# Generated with RLSDKGenerator v1.1.5 on 12/15/2026 04:40PM
+# Rocket League SDK (RLSDK) Season 25
+# Generated with RLSDKGenerator v1.1.5 on 12/19/2026 04:27AM
+# ========================================================================================= #
+# Psyonix Build ID: 261215.33795.537503
+# Build Date: Dec 15 2026 10:03:49
 # ========================================================================================= #
 # File: ProjectX_classes.cpp
-# ========================================================================================= #
-# Psyonix Build ID: 261208.8323.537086
-# Build Date: Dec 15 2026 09:33:18
 # ========================================================================================= #
 # Credits: ItsBranK, TheFeckless, SSLow
 # Links: www.github.com/smallest-cock/RLSDK-Generator, discord.gg/d5ahhQmJbJ
@@ -32259,6 +32259,122 @@ class UAsyncTask* UAdHocBrowser_X::CreateServer(const class FString& MetaData)
 	return CreateServer_Params.ReturnValue;
 };
 
+// Function ProjectX.LanBrowser_X.OpenServer
+// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+// class UAsyncTask*              ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FString                  ServerId                       (CPF_Parm | CPF_NeedCtorLink)
+// class FString                  Options                        (CPF_Parm | CPF_NeedCtorLink)
+class UAsyncTask* ULanBrowser_X::OpenServer(const class FString& ServerId, const class FString& Options)
+{
+    static UFunction* uFnOpenServer = nullptr;
+    if (!uFnOpenServer)
+        uFnOpenServer = UFunction::FindFunction("Function ProjectX.LanBrowser_X.OpenServer");
+
+	ULanBrowser_X_execOpenServer_Params OpenServer_Params;
+	memset(&OpenServer_Params, 0, sizeof(OpenServer_Params));
+	memcpy_s(&OpenServer_Params.ServerId, sizeof(OpenServer_Params.ServerId), &ServerId, sizeof(ServerId));
+	memcpy_s(&OpenServer_Params.Options, sizeof(OpenServer_Params.Options), &Options, sizeof(Options));
+
+	this->ProcessEvent(uFnOpenServer, &OpenServer_Params, nullptr);
+	return OpenServer_Params.ReturnValue;
+};
+
+// Function ProjectX.LanBrowser_X.CreateInvalidServerTask
+// [0x00082003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Protected)
+// Parameter Info:
+// class UAsyncTask*              ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+class UAsyncTask* ULanBrowser_X::CreateInvalidServerTask()
+{
+    static UFunction* uFnCreateInvalidServerTask = nullptr;
+    if (!uFnCreateInvalidServerTask)
+        uFnCreateInvalidServerTask = UFunction::FindFunction("Function ProjectX.LanBrowser_X.CreateInvalidServerTask");
+
+	ULanBrowser_X_execCreateInvalidServerTask_Params CreateInvalidServerTask_Params;
+	memset(&CreateInvalidServerTask_Params, 0, sizeof(CreateInvalidServerTask_Params));
+
+	ULanBrowser_X::StaticClass()->ProcessEvent(uFnCreateInvalidServerTask, &CreateInvalidServerTask_Params, nullptr);
+	return CreateInvalidServerTask_Params.ReturnValue;
+};
+
+// Function ProjectX.LanBrowser_X.CanOpenServer
+// [0x00082003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Protected)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FString                  ServerId                       (CPF_Parm | CPF_NeedCtorLink)
+// class FString                  Options                        (CPF_Parm | CPF_NeedCtorLink)
+bool ULanBrowser_X::CanOpenServer(const class FString& ServerId, const class FString& Options)
+{
+    static UFunction* uFnCanOpenServer = nullptr;
+    if (!uFnCanOpenServer)
+        uFnCanOpenServer = UFunction::FindFunction("Function ProjectX.LanBrowser_X.CanOpenServer");
+
+	ULanBrowser_X_execCanOpenServer_Params CanOpenServer_Params;
+	memset(&CanOpenServer_Params, 0, sizeof(CanOpenServer_Params));
+	memcpy_s(&CanOpenServer_Params.ServerId, sizeof(CanOpenServer_Params.ServerId), &ServerId, sizeof(ServerId));
+	memcpy_s(&CanOpenServer_Params.Options, sizeof(CanOpenServer_Params.Options), &Options, sizeof(Options));
+
+	ULanBrowser_X::StaticClass()->ProcessEvent(uFnCanOpenServer, &CanOpenServer_Params, nullptr);
+	return CanOpenServer_Params.ReturnValue;
+};
+
+// Function ProjectX.LanBrowser_X.HasCommandSeparator
+// [0x00042003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Private)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FString                  Text                           (CPF_Parm | CPF_NeedCtorLink)
+bool ULanBrowser_X::HasCommandSeparator(const class FString& Text)
+{
+    static UFunction* uFnHasCommandSeparator = nullptr;
+    if (!uFnHasCommandSeparator)
+        uFnHasCommandSeparator = UFunction::FindFunction("Function ProjectX.LanBrowser_X.HasCommandSeparator");
+
+	ULanBrowser_X_execHasCommandSeparator_Params HasCommandSeparator_Params;
+	memset(&HasCommandSeparator_Params, 0, sizeof(HasCommandSeparator_Params));
+	memcpy_s(&HasCommandSeparator_Params.Text, sizeof(HasCommandSeparator_Params.Text), &Text, sizeof(Text));
+
+	ULanBrowser_X::StaticClass()->ProcessEvent(uFnHasCommandSeparator, &HasCommandSeparator_Params, nullptr);
+	return HasCommandSeparator_Params.ReturnValue;
+};
+
+// Function ProjectX.LanBrowser_X.IsCanonicalNumber
+// [0x00042003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Private)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FString                  Digits                         (CPF_Parm | CPF_NeedCtorLink)
+bool ULanBrowser_X::IsCanonicalNumber(const class FString& Digits)
+{
+    static UFunction* uFnIsCanonicalNumber = nullptr;
+    if (!uFnIsCanonicalNumber)
+        uFnIsCanonicalNumber = UFunction::FindFunction("Function ProjectX.LanBrowser_X.IsCanonicalNumber");
+
+	ULanBrowser_X_execIsCanonicalNumber_Params IsCanonicalNumber_Params;
+	memset(&IsCanonicalNumber_Params, 0, sizeof(IsCanonicalNumber_Params));
+	memcpy_s(&IsCanonicalNumber_Params.Digits, sizeof(IsCanonicalNumber_Params.Digits), &Digits, sizeof(Digits));
+
+	ULanBrowser_X::StaticClass()->ProcessEvent(uFnIsCanonicalNumber, &IsCanonicalNumber_Params, nullptr);
+	return IsCanonicalNumber_Params.ReturnValue;
+};
+
+// Function ProjectX.LanBrowser_X.IsServerIDValid
+// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FString                  ServerId                       (CPF_Parm | CPF_NeedCtorLink)
+bool ULanBrowser_X::IsServerIDValid(const class FString& ServerId)
+{
+    static UFunction* uFnIsServerIDValid = nullptr;
+    if (!uFnIsServerIDValid)
+        uFnIsServerIDValid = UFunction::FindFunction("Function ProjectX.LanBrowser_X.IsServerIDValid");
+
+	ULanBrowser_X_execIsServerIDValid_Params IsServerIDValid_Params;
+	memset(&IsServerIDValid_Params, 0, sizeof(IsServerIDValid_Params));
+	memcpy_s(&IsServerIDValid_Params.ServerId, sizeof(IsServerIDValid_Params.ServerId), &ServerId, sizeof(ServerId));
+
+	ULanBrowser_X::StaticClass()->ProcessEvent(uFnIsServerIDValid, &IsServerIDValid_Params, nullptr);
+	return IsServerIDValid_Params.ReturnValue;
+};
+
 // Function ProjectX.LanBrowser_X.JoinServer
 // [0x00020002] (FUNC_Defined | FUNC_Public)
 // Parameter Info:
@@ -43201,6 +43317,42 @@ void UOnlineGameJoinGame_X::HandleCancelPrivateMatch()
 	memset(&HandleCancelPrivateMatch_Params, 0, sizeof(HandleCancelPrivateMatch_Params));
 
 	this->ProcessEvent(uFnHandleCancelPrivateMatch, &HandleCancelPrivateMatch_Params, nullptr);
+};
+
+// Function ProjectX.OnlineGameJoinGame_X.FailInvalidServerAddress
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class FString                  Address                        (CPF_Parm | CPF_NeedCtorLink)
+void UOnlineGameJoinGame_X::FailInvalidServerAddress(const class FString& Address)
+{
+    static UFunction* uFnFailInvalidServerAddress = nullptr;
+    if (!uFnFailInvalidServerAddress)
+        uFnFailInvalidServerAddress = UFunction::FindFunction("Function ProjectX.OnlineGameJoinGame_X.FailInvalidServerAddress");
+
+	UOnlineGameJoinGame_X_execFailInvalidServerAddress_Params FailInvalidServerAddress_Params;
+	memset(&FailInvalidServerAddress_Params, 0, sizeof(FailInvalidServerAddress_Params));
+	memcpy_s(&FailInvalidServerAddress_Params.Address, sizeof(FailInvalidServerAddress_Params.Address), &Address, sizeof(Address));
+
+	this->ProcessEvent(uFnFailInvalidServerAddress, &FailInvalidServerAddress_Params, nullptr);
+};
+
+// Function ProjectX.OnlineGameJoinGame_X.GetValidPingAddress
+// [0x00042003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Private)
+// Parameter Info:
+// class FString                  ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+// class FString                  PingAddress                    (CPF_Parm | CPF_NeedCtorLink)
+class FString UOnlineGameJoinGame_X::GetValidPingAddress(const class FString& PingAddress)
+{
+    static UFunction* uFnGetValidPingAddress = nullptr;
+    if (!uFnGetValidPingAddress)
+        uFnGetValidPingAddress = UFunction::FindFunction("Function ProjectX.OnlineGameJoinGame_X.GetValidPingAddress");
+
+	UOnlineGameJoinGame_X_execGetValidPingAddress_Params GetValidPingAddress_Params;
+	memset(&GetValidPingAddress_Params, 0, sizeof(GetValidPingAddress_Params));
+	memcpy_s(&GetValidPingAddress_Params.PingAddress, sizeof(GetValidPingAddress_Params.PingAddress), &PingAddress, sizeof(PingAddress));
+
+	UOnlineGameJoinGame_X::StaticClass()->ProcessEvent(uFnGetValidPingAddress, &GetValidPingAddress_Params, nullptr);
+	return GetValidPingAddress_Params.ReturnValue;
 };
 
 // Function ProjectX.OnlineGameJoinGame_X.MigrateToNewServer
@@ -57835,6 +57987,462 @@ class UAddReservationMessagePublic_X* UAddReservationMessagePublic_X::SetSetting
 	return SetSettings_Params.ReturnValue;
 };
 
+// Function ProjectX.URLValidator_X.AreCharsUrlSafe
+// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FString                  Str                            (CPF_Parm | CPF_NeedCtorLink)
+bool UURLValidator_X::AreCharsUrlSafe(const class FString& Str)
+{
+    static UFunction* uFnAreCharsUrlSafe = nullptr;
+    if (!uFnAreCharsUrlSafe)
+        uFnAreCharsUrlSafe = UFunction::FindFunction("Function ProjectX.URLValidator_X.AreCharsUrlSafe");
+
+	UURLValidator_X_execAreCharsUrlSafe_Params AreCharsUrlSafe_Params;
+	memset(&AreCharsUrlSafe_Params, 0, sizeof(AreCharsUrlSafe_Params));
+	memcpy_s(&AreCharsUrlSafe_Params.Str, sizeof(AreCharsUrlSafe_Params.Str), &Str, sizeof(Str));
+
+	UURLValidator_X::StaticClass()->ProcessEvent(uFnAreCharsUrlSafe, &AreCharsUrlSafe_Params, nullptr);
+	return AreCharsUrlSafe_Params.ReturnValue;
+};
+
+// Function ProjectX.URLValidator_X.IsQueryValid
+// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FString                  Query                          (CPF_Parm | CPF_NeedCtorLink)
+bool UURLValidator_X::IsQueryValid(const class FString& Query)
+{
+    static UFunction* uFnIsQueryValid = nullptr;
+    if (!uFnIsQueryValid)
+        uFnIsQueryValid = UFunction::FindFunction("Function ProjectX.URLValidator_X.IsQueryValid");
+
+	UURLValidator_X_execIsQueryValid_Params IsQueryValid_Params;
+	memset(&IsQueryValid_Params, 0, sizeof(IsQueryValid_Params));
+	memcpy_s(&IsQueryValid_Params.Query, sizeof(IsQueryValid_Params.Query), &Query, sizeof(Query));
+
+	UURLValidator_X::StaticClass()->ProcessEvent(uFnIsQueryValid, &IsQueryValid_Params, nullptr);
+	return IsQueryValid_Params.ReturnValue;
+};
+
+// Function ProjectX.URLValidator_X.IsCharUrlSafe
+// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FString                  Char                           (CPF_Parm | CPF_NeedCtorLink)
+bool UURLValidator_X::IsCharUrlSafe(const class FString& Char)
+{
+    static UFunction* uFnIsCharUrlSafe = nullptr;
+    if (!uFnIsCharUrlSafe)
+        uFnIsCharUrlSafe = UFunction::FindFunction("Function ProjectX.URLValidator_X.IsCharUrlSafe");
+
+	UURLValidator_X_execIsCharUrlSafe_Params IsCharUrlSafe_Params;
+	memset(&IsCharUrlSafe_Params, 0, sizeof(IsCharUrlSafe_Params));
+	memcpy_s(&IsCharUrlSafe_Params.Char, sizeof(IsCharUrlSafe_Params.Char), &Char, sizeof(Char));
+
+	UURLValidator_X::StaticClass()->ProcessEvent(uFnIsCharUrlSafe, &IsCharUrlSafe_Params, nullptr);
+	return IsCharUrlSafe_Params.ReturnValue;
+};
+
+// Function ProjectX.URLValidator_X.IsPathValid
+// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FString                  Path                           (CPF_Parm | CPF_NeedCtorLink)
+bool UURLValidator_X::IsPathValid(const class FString& Path)
+{
+    static UFunction* uFnIsPathValid = nullptr;
+    if (!uFnIsPathValid)
+        uFnIsPathValid = UFunction::FindFunction("Function ProjectX.URLValidator_X.IsPathValid");
+
+	UURLValidator_X_execIsPathValid_Params IsPathValid_Params;
+	memset(&IsPathValid_Params, 0, sizeof(IsPathValid_Params));
+	memcpy_s(&IsPathValid_Params.Path, sizeof(IsPathValid_Params.Path), &Path, sizeof(Path));
+
+	UURLValidator_X::StaticClass()->ProcessEvent(uFnIsPathValid, &IsPathValid_Params, nullptr);
+	return IsPathValid_Params.ReturnValue;
+};
+
+// Function ProjectX.URLValidator_X.IsAlpha
+// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FString                  Char                           (CPF_Parm | CPF_NeedCtorLink)
+bool UURLValidator_X::IsAlpha(const class FString& Char)
+{
+    static UFunction* uFnIsAlpha = nullptr;
+    if (!uFnIsAlpha)
+        uFnIsAlpha = UFunction::FindFunction("Function ProjectX.URLValidator_X.IsAlpha");
+
+	UURLValidator_X_execIsAlpha_Params IsAlpha_Params;
+	memset(&IsAlpha_Params, 0, sizeof(IsAlpha_Params));
+	memcpy_s(&IsAlpha_Params.Char, sizeof(IsAlpha_Params.Char), &Char, sizeof(Char));
+
+	UURLValidator_X::StaticClass()->ProcessEvent(uFnIsAlpha, &IsAlpha_Params, nullptr);
+	return IsAlpha_Params.ReturnValue;
+};
+
+// Function ProjectX.URLValidator_X.IsHexChar
+// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FString                  Char                           (CPF_Parm | CPF_NeedCtorLink)
+bool UURLValidator_X::IsHexChar(const class FString& Char)
+{
+    static UFunction* uFnIsHexChar = nullptr;
+    if (!uFnIsHexChar)
+        uFnIsHexChar = UFunction::FindFunction("Function ProjectX.URLValidator_X.IsHexChar");
+
+	UURLValidator_X_execIsHexChar_Params IsHexChar_Params;
+	memset(&IsHexChar_Params, 0, sizeof(IsHexChar_Params));
+	memcpy_s(&IsHexChar_Params.Char, sizeof(IsHexChar_Params.Char), &Char, sizeof(Char));
+
+	UURLValidator_X::StaticClass()->ProcessEvent(uFnIsHexChar, &IsHexChar_Params, nullptr);
+	return IsHexChar_Params.ReturnValue;
+};
+
+// Function ProjectX.URLValidator_X.IsHostnameValid
+// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FString                  Host                           (CPF_Parm | CPF_NeedCtorLink)
+bool UURLValidator_X::IsHostnameValid(const class FString& Host)
+{
+    static UFunction* uFnIsHostnameValid = nullptr;
+    if (!uFnIsHostnameValid)
+        uFnIsHostnameValid = UFunction::FindFunction("Function ProjectX.URLValidator_X.IsHostnameValid");
+
+	UURLValidator_X_execIsHostnameValid_Params IsHostnameValid_Params;
+	memset(&IsHostnameValid_Params, 0, sizeof(IsHostnameValid_Params));
+	memcpy_s(&IsHostnameValid_Params.Host, sizeof(IsHostnameValid_Params.Host), &Host, sizeof(Host));
+
+	UURLValidator_X::StaticClass()->ProcessEvent(uFnIsHostnameValid, &IsHostnameValid_Params, nullptr);
+	return IsHostnameValid_Params.ReturnValue;
+};
+
+// Function ProjectX.URLValidator_X.IsHostnameAndPortValid
+// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FString                  HostnameAndPort                (CPF_Parm | CPF_NeedCtorLink)
+bool UURLValidator_X::IsHostnameAndPortValid(const class FString& HostnameAndPort)
+{
+    static UFunction* uFnIsHostnameAndPortValid = nullptr;
+    if (!uFnIsHostnameAndPortValid)
+        uFnIsHostnameAndPortValid = UFunction::FindFunction("Function ProjectX.URLValidator_X.IsHostnameAndPortValid");
+
+	UURLValidator_X_execIsHostnameAndPortValid_Params IsHostnameAndPortValid_Params;
+	memset(&IsHostnameAndPortValid_Params, 0, sizeof(IsHostnameAndPortValid_Params));
+	memcpy_s(&IsHostnameAndPortValid_Params.HostnameAndPort, sizeof(IsHostnameAndPortValid_Params.HostnameAndPort), &HostnameAndPort, sizeof(HostnameAndPort));
+
+	UURLValidator_X::StaticClass()->ProcessEvent(uFnIsHostnameAndPortValid, &IsHostnameAndPortValid_Params, nullptr);
+	return IsHostnameAndPortValid_Params.ReturnValue;
+};
+
+// Function ProjectX.URLValidator_X.AreAllHex
+// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FString                  Str                            (CPF_Parm | CPF_NeedCtorLink)
+bool UURLValidator_X::AreAllHex(const class FString& Str)
+{
+    static UFunction* uFnAreAllHex = nullptr;
+    if (!uFnAreAllHex)
+        uFnAreAllHex = UFunction::FindFunction("Function ProjectX.URLValidator_X.AreAllHex");
+
+	UURLValidator_X_execAreAllHex_Params AreAllHex_Params;
+	memset(&AreAllHex_Params, 0, sizeof(AreAllHex_Params));
+	memcpy_s(&AreAllHex_Params.Str, sizeof(AreAllHex_Params.Str), &Str, sizeof(Str));
+
+	UURLValidator_X::StaticClass()->ProcessEvent(uFnAreAllHex, &AreAllHex_Params, nullptr);
+	return AreAllHex_Params.ReturnValue;
+};
+
+// Function ProjectX.URLValidator_X.IsIPv6GroupValid
+// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FString                  GroupStr                       (CPF_Parm | CPF_NeedCtorLink)
+bool UURLValidator_X::IsIPv6GroupValid(const class FString& GroupStr)
+{
+    static UFunction* uFnIsIPv6GroupValid = nullptr;
+    if (!uFnIsIPv6GroupValid)
+        uFnIsIPv6GroupValid = UFunction::FindFunction("Function ProjectX.URLValidator_X.IsIPv6GroupValid");
+
+	UURLValidator_X_execIsIPv6GroupValid_Params IsIPv6GroupValid_Params;
+	memset(&IsIPv6GroupValid_Params, 0, sizeof(IsIPv6GroupValid_Params));
+	memcpy_s(&IsIPv6GroupValid_Params.GroupStr, sizeof(IsIPv6GroupValid_Params.GroupStr), &GroupStr, sizeof(GroupStr));
+
+	UURLValidator_X::StaticClass()->ProcessEvent(uFnIsIPv6GroupValid, &IsIPv6GroupValid_Params, nullptr);
+	return IsIPv6GroupValid_Params.ReturnValue;
+};
+
+// Function ProjectX.URLValidator_X.AreAllIPv6GroupsValid
+// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class TArray<class FString>    GroupsArray                    (CPF_Parm | CPF_NeedCtorLink)
+bool UURLValidator_X::AreAllIPv6GroupsValid(const class TArray<class FString>& GroupsArray)
+{
+    static UFunction* uFnAreAllIPv6GroupsValid = nullptr;
+    if (!uFnAreAllIPv6GroupsValid)
+        uFnAreAllIPv6GroupsValid = UFunction::FindFunction("Function ProjectX.URLValidator_X.AreAllIPv6GroupsValid");
+
+	UURLValidator_X_execAreAllIPv6GroupsValid_Params AreAllIPv6GroupsValid_Params;
+	memset(&AreAllIPv6GroupsValid_Params, 0, sizeof(AreAllIPv6GroupsValid_Params));
+	memcpy_s(&AreAllIPv6GroupsValid_Params.GroupsArray, sizeof(AreAllIPv6GroupsValid_Params.GroupsArray), &GroupsArray, sizeof(GroupsArray));
+
+	UURLValidator_X::StaticClass()->ProcessEvent(uFnAreAllIPv6GroupsValid, &AreAllIPv6GroupsValid_Params, nullptr);
+	return AreAllIPv6GroupsValid_Params.ReturnValue;
+};
+
+// Function ProjectX.URLValidator_X.IsIPv6AddressValid
+// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FString                  Host                           (CPF_Parm | CPF_NeedCtorLink)
+bool UURLValidator_X::IsIPv6AddressValid(const class FString& Host)
+{
+    static UFunction* uFnIsIPv6AddressValid = nullptr;
+    if (!uFnIsIPv6AddressValid)
+        uFnIsIPv6AddressValid = UFunction::FindFunction("Function ProjectX.URLValidator_X.IsIPv6AddressValid");
+
+	UURLValidator_X_execIsIPv6AddressValid_Params IsIPv6AddressValid_Params;
+	memset(&IsIPv6AddressValid_Params, 0, sizeof(IsIPv6AddressValid_Params));
+	memcpy_s(&IsIPv6AddressValid_Params.Host, sizeof(IsIPv6AddressValid_Params.Host), &Host, sizeof(Host));
+
+	UURLValidator_X::StaticClass()->ProcessEvent(uFnIsIPv6AddressValid, &IsIPv6AddressValid_Params, nullptr);
+	return IsIPv6AddressValid_Params.ReturnValue;
+};
+
+// Function ProjectX.URLValidator_X.IsIPv6AndPortValid
+// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FString                  HostAndPort                    (CPF_Parm | CPF_NeedCtorLink)
+bool UURLValidator_X::IsIPv6AndPortValid(const class FString& HostAndPort)
+{
+    static UFunction* uFnIsIPv6AndPortValid = nullptr;
+    if (!uFnIsIPv6AndPortValid)
+        uFnIsIPv6AndPortValid = UFunction::FindFunction("Function ProjectX.URLValidator_X.IsIPv6AndPortValid");
+
+	UURLValidator_X_execIsIPv6AndPortValid_Params IsIPv6AndPortValid_Params;
+	memset(&IsIPv6AndPortValid_Params, 0, sizeof(IsIPv6AndPortValid_Params));
+	memcpy_s(&IsIPv6AndPortValid_Params.HostAndPort, sizeof(IsIPv6AndPortValid_Params.HostAndPort), &HostAndPort, sizeof(HostAndPort));
+
+	UURLValidator_X::StaticClass()->ProcessEvent(uFnIsIPv6AndPortValid, &IsIPv6AndPortValid_Params, nullptr);
+	return IsIPv6AndPortValid_Params.ReturnValue;
+};
+
+// Function ProjectX.URLValidator_X.IsDigit
+// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FString                  Char                           (CPF_Parm | CPF_NeedCtorLink)
+bool UURLValidator_X::IsDigit(const class FString& Char)
+{
+    static UFunction* uFnIsDigit = nullptr;
+    if (!uFnIsDigit)
+        uFnIsDigit = UFunction::FindFunction("Function ProjectX.URLValidator_X.IsDigit");
+
+	UURLValidator_X_execIsDigit_Params IsDigit_Params;
+	memset(&IsDigit_Params, 0, sizeof(IsDigit_Params));
+	memcpy_s(&IsDigit_Params.Char, sizeof(IsDigit_Params.Char), &Char, sizeof(Char));
+
+	UURLValidator_X::StaticClass()->ProcessEvent(uFnIsDigit, &IsDigit_Params, nullptr);
+	return IsDigit_Params.ReturnValue;
+};
+
+// Function ProjectX.URLValidator_X.AreAllDigits
+// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FString                  Str                            (CPF_Parm | CPF_NeedCtorLink)
+bool UURLValidator_X::AreAllDigits(const class FString& Str)
+{
+    static UFunction* uFnAreAllDigits = nullptr;
+    if (!uFnAreAllDigits)
+        uFnAreAllDigits = UFunction::FindFunction("Function ProjectX.URLValidator_X.AreAllDigits");
+
+	UURLValidator_X_execAreAllDigits_Params AreAllDigits_Params;
+	memset(&AreAllDigits_Params, 0, sizeof(AreAllDigits_Params));
+	memcpy_s(&AreAllDigits_Params.Str, sizeof(AreAllDigits_Params.Str), &Str, sizeof(Str));
+
+	UURLValidator_X::StaticClass()->ProcessEvent(uFnAreAllDigits, &AreAllDigits_Params, nullptr);
+	return AreAllDigits_Params.ReturnValue;
+};
+
+// Function ProjectX.URLValidator_X.IsPortValid
+// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FString                  PortStr                        (CPF_Parm | CPF_NeedCtorLink)
+bool UURLValidator_X::IsPortValid(const class FString& PortStr)
+{
+    static UFunction* uFnIsPortValid = nullptr;
+    if (!uFnIsPortValid)
+        uFnIsPortValid = UFunction::FindFunction("Function ProjectX.URLValidator_X.IsPortValid");
+
+	UURLValidator_X_execIsPortValid_Params IsPortValid_Params;
+	memset(&IsPortValid_Params, 0, sizeof(IsPortValid_Params));
+	memcpy_s(&IsPortValid_Params.PortStr, sizeof(IsPortValid_Params.PortStr), &PortStr, sizeof(PortStr));
+
+	UURLValidator_X::StaticClass()->ProcessEvent(uFnIsPortValid, &IsPortValid_Params, nullptr);
+	return IsPortValid_Params.ReturnValue;
+};
+
+// Function ProjectX.URLValidator_X.IsIPv4OctetValid
+// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FString                  OctetStr                       (CPF_Parm | CPF_NeedCtorLink)
+bool UURLValidator_X::IsIPv4OctetValid(const class FString& OctetStr)
+{
+    static UFunction* uFnIsIPv4OctetValid = nullptr;
+    if (!uFnIsIPv4OctetValid)
+        uFnIsIPv4OctetValid = UFunction::FindFunction("Function ProjectX.URLValidator_X.IsIPv4OctetValid");
+
+	UURLValidator_X_execIsIPv4OctetValid_Params IsIPv4OctetValid_Params;
+	memset(&IsIPv4OctetValid_Params, 0, sizeof(IsIPv4OctetValid_Params));
+	memcpy_s(&IsIPv4OctetValid_Params.OctetStr, sizeof(IsIPv4OctetValid_Params.OctetStr), &OctetStr, sizeof(OctetStr));
+
+	UURLValidator_X::StaticClass()->ProcessEvent(uFnIsIPv4OctetValid, &IsIPv4OctetValid_Params, nullptr);
+	return IsIPv4OctetValid_Params.ReturnValue;
+};
+
+// Function ProjectX.URLValidator_X.IsIPv4AddressValid
+// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FString                  Host                           (CPF_Parm | CPF_NeedCtorLink)
+bool UURLValidator_X::IsIPv4AddressValid(const class FString& Host)
+{
+    static UFunction* uFnIsIPv4AddressValid = nullptr;
+    if (!uFnIsIPv4AddressValid)
+        uFnIsIPv4AddressValid = UFunction::FindFunction("Function ProjectX.URLValidator_X.IsIPv4AddressValid");
+
+	UURLValidator_X_execIsIPv4AddressValid_Params IsIPv4AddressValid_Params;
+	memset(&IsIPv4AddressValid_Params, 0, sizeof(IsIPv4AddressValid_Params));
+	memcpy_s(&IsIPv4AddressValid_Params.Host, sizeof(IsIPv4AddressValid_Params.Host), &Host, sizeof(Host));
+
+	UURLValidator_X::StaticClass()->ProcessEvent(uFnIsIPv4AddressValid, &IsIPv4AddressValid_Params, nullptr);
+	return IsIPv4AddressValid_Params.ReturnValue;
+};
+
+// Function ProjectX.URLValidator_X.IsCanonicalNumber
+// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FString                  Digits                         (CPF_Parm | CPF_NeedCtorLink)
+bool UURLValidator_X::IsCanonicalNumber(const class FString& Digits)
+{
+    static UFunction* uFnIsCanonicalNumber = nullptr;
+    if (!uFnIsCanonicalNumber)
+        uFnIsCanonicalNumber = UFunction::FindFunction("Function ProjectX.URLValidator_X.IsCanonicalNumber");
+
+	UURLValidator_X_execIsCanonicalNumber_Params IsCanonicalNumber_Params;
+	memset(&IsCanonicalNumber_Params, 0, sizeof(IsCanonicalNumber_Params));
+	memcpy_s(&IsCanonicalNumber_Params.Digits, sizeof(IsCanonicalNumber_Params.Digits), &Digits, sizeof(Digits));
+
+	UURLValidator_X::StaticClass()->ProcessEvent(uFnIsCanonicalNumber, &IsCanonicalNumber_Params, nullptr);
+	return IsCanonicalNumber_Params.ReturnValue;
+};
+
+// Function ProjectX.URLValidator_X.IsCanonicalIPv4AndPortValid
+// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FString                  HostAndPort                    (CPF_Parm | CPF_NeedCtorLink)
+bool UURLValidator_X::IsCanonicalIPv4AndPortValid(const class FString& HostAndPort)
+{
+    static UFunction* uFnIsCanonicalIPv4AndPortValid = nullptr;
+    if (!uFnIsCanonicalIPv4AndPortValid)
+        uFnIsCanonicalIPv4AndPortValid = UFunction::FindFunction("Function ProjectX.URLValidator_X.IsCanonicalIPv4AndPortValid");
+
+	UURLValidator_X_execIsCanonicalIPv4AndPortValid_Params IsCanonicalIPv4AndPortValid_Params;
+	memset(&IsCanonicalIPv4AndPortValid_Params, 0, sizeof(IsCanonicalIPv4AndPortValid_Params));
+	memcpy_s(&IsCanonicalIPv4AndPortValid_Params.HostAndPort, sizeof(IsCanonicalIPv4AndPortValid_Params.HostAndPort), &HostAndPort, sizeof(HostAndPort));
+
+	UURLValidator_X::StaticClass()->ProcessEvent(uFnIsCanonicalIPv4AndPortValid, &IsCanonicalIPv4AndPortValid_Params, nullptr);
+	return IsCanonicalIPv4AndPortValid_Params.ReturnValue;
+};
+
+// Function ProjectX.URLValidator_X.IsIPv4AndPortValid
+// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FString                  HostAndPort                    (CPF_Parm | CPF_NeedCtorLink)
+bool UURLValidator_X::IsIPv4AndPortValid(const class FString& HostAndPort)
+{
+    static UFunction* uFnIsIPv4AndPortValid = nullptr;
+    if (!uFnIsIPv4AndPortValid)
+        uFnIsIPv4AndPortValid = UFunction::FindFunction("Function ProjectX.URLValidator_X.IsIPv4AndPortValid");
+
+	UURLValidator_X_execIsIPv4AndPortValid_Params IsIPv4AndPortValid_Params;
+	memset(&IsIPv4AndPortValid_Params, 0, sizeof(IsIPv4AndPortValid_Params));
+	memcpy_s(&IsIPv4AndPortValid_Params.HostAndPort, sizeof(IsIPv4AndPortValid_Params.HostAndPort), &HostAndPort, sizeof(HostAndPort));
+
+	UURLValidator_X::StaticClass()->ProcessEvent(uFnIsIPv4AndPortValid, &IsIPv4AndPortValid_Params, nullptr);
+	return IsIPv4AndPortValid_Params.ReturnValue;
+};
+
+// Function ProjectX.URLValidator_X.HostLooksLikeIPv4
+// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FString                  HostAndPort                    (CPF_Parm | CPF_NeedCtorLink)
+bool UURLValidator_X::HostLooksLikeIPv4(const class FString& HostAndPort)
+{
+    static UFunction* uFnHostLooksLikeIPv4 = nullptr;
+    if (!uFnHostLooksLikeIPv4)
+        uFnHostLooksLikeIPv4 = UFunction::FindFunction("Function ProjectX.URLValidator_X.HostLooksLikeIPv4");
+
+	UURLValidator_X_execHostLooksLikeIPv4_Params HostLooksLikeIPv4_Params;
+	memset(&HostLooksLikeIPv4_Params, 0, sizeof(HostLooksLikeIPv4_Params));
+	memcpy_s(&HostLooksLikeIPv4_Params.HostAndPort, sizeof(HostLooksLikeIPv4_Params.HostAndPort), &HostAndPort, sizeof(HostAndPort));
+
+	UURLValidator_X::StaticClass()->ProcessEvent(uFnHostLooksLikeIPv4, &HostLooksLikeIPv4_Params, nullptr);
+	return HostLooksLikeIPv4_Params.ReturnValue;
+};
+
+// Function ProjectX.URLValidator_X.IsSchemeValid
+// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FString                  Scheme                         (CPF_Parm | CPF_NeedCtorLink)
+bool UURLValidator_X::IsSchemeValid(const class FString& Scheme)
+{
+    static UFunction* uFnIsSchemeValid = nullptr;
+    if (!uFnIsSchemeValid)
+        uFnIsSchemeValid = UFunction::FindFunction("Function ProjectX.URLValidator_X.IsSchemeValid");
+
+	UURLValidator_X_execIsSchemeValid_Params IsSchemeValid_Params;
+	memset(&IsSchemeValid_Params, 0, sizeof(IsSchemeValid_Params));
+	memcpy_s(&IsSchemeValid_Params.Scheme, sizeof(IsSchemeValid_Params.Scheme), &Scheme, sizeof(Scheme));
+
+	UURLValidator_X::StaticClass()->ProcessEvent(uFnIsSchemeValid, &IsSchemeValid_Params, nullptr);
+	return IsSchemeValid_Params.ReturnValue;
+};
+
+// Function ProjectX.URLValidator_X.IsURLValid
+// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// class FString                  URL                            (CPF_Parm | CPF_NeedCtorLink)
+bool UURLValidator_X::IsURLValid(const class FString& URL)
+{
+    static UFunction* uFnIsURLValid = nullptr;
+    if (!uFnIsURLValid)
+        uFnIsURLValid = UFunction::FindFunction("Function ProjectX.URLValidator_X.IsURLValid");
+
+	UURLValidator_X_execIsURLValid_Params IsURLValid_Params;
+	memset(&IsURLValid_Params, 0, sizeof(IsURLValid_Params));
+	memcpy_s(&IsURLValid_Params.URL, sizeof(IsURLValid_Params.URL), &URL, sizeof(URL));
+
+	UURLValidator_X::StaticClass()->ProcessEvent(uFnIsURLValid, &IsURLValid_Params, nullptr);
+	return IsURLValid_Params.ReturnValue;
+};
+
 // Function ProjectX.AppConfig_X.Undo
 // [0x400020002] (FUNC_Defined | FUNC_Public)
 // Parameter Info:
@@ -60630,424 +61238,6 @@ void UDDoSService_X::Init()
 	memset(&Init_Params, 0, sizeof(Init_Params));
 
 	this->ProcessEvent(uFnInit, &Init_Params, nullptr);
-};
-
-// Function ProjectX.URLValidator_X.AreCharsUrlSafe
-// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
-// Parameter Info:
-// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-// class FString                  Str                            (CPF_Parm | CPF_NeedCtorLink)
-bool UURLValidator_X::AreCharsUrlSafe(const class FString& Str)
-{
-    static UFunction* uFnAreCharsUrlSafe = nullptr;
-    if (!uFnAreCharsUrlSafe)
-        uFnAreCharsUrlSafe = UFunction::FindFunction("Function ProjectX.URLValidator_X.AreCharsUrlSafe");
-
-	UURLValidator_X_execAreCharsUrlSafe_Params AreCharsUrlSafe_Params;
-	memset(&AreCharsUrlSafe_Params, 0, sizeof(AreCharsUrlSafe_Params));
-	memcpy_s(&AreCharsUrlSafe_Params.Str, sizeof(AreCharsUrlSafe_Params.Str), &Str, sizeof(Str));
-
-	UURLValidator_X::StaticClass()->ProcessEvent(uFnAreCharsUrlSafe, &AreCharsUrlSafe_Params, nullptr);
-	return AreCharsUrlSafe_Params.ReturnValue;
-};
-
-// Function ProjectX.URLValidator_X.IsQueryValid
-// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
-// Parameter Info:
-// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-// class FString                  Query                          (CPF_Parm | CPF_NeedCtorLink)
-bool UURLValidator_X::IsQueryValid(const class FString& Query)
-{
-    static UFunction* uFnIsQueryValid = nullptr;
-    if (!uFnIsQueryValid)
-        uFnIsQueryValid = UFunction::FindFunction("Function ProjectX.URLValidator_X.IsQueryValid");
-
-	UURLValidator_X_execIsQueryValid_Params IsQueryValid_Params;
-	memset(&IsQueryValid_Params, 0, sizeof(IsQueryValid_Params));
-	memcpy_s(&IsQueryValid_Params.Query, sizeof(IsQueryValid_Params.Query), &Query, sizeof(Query));
-
-	UURLValidator_X::StaticClass()->ProcessEvent(uFnIsQueryValid, &IsQueryValid_Params, nullptr);
-	return IsQueryValid_Params.ReturnValue;
-};
-
-// Function ProjectX.URLValidator_X.IsCharUrlSafe
-// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
-// Parameter Info:
-// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-// class FString                  Char                           (CPF_Parm | CPF_NeedCtorLink)
-bool UURLValidator_X::IsCharUrlSafe(const class FString& Char)
-{
-    static UFunction* uFnIsCharUrlSafe = nullptr;
-    if (!uFnIsCharUrlSafe)
-        uFnIsCharUrlSafe = UFunction::FindFunction("Function ProjectX.URLValidator_X.IsCharUrlSafe");
-
-	UURLValidator_X_execIsCharUrlSafe_Params IsCharUrlSafe_Params;
-	memset(&IsCharUrlSafe_Params, 0, sizeof(IsCharUrlSafe_Params));
-	memcpy_s(&IsCharUrlSafe_Params.Char, sizeof(IsCharUrlSafe_Params.Char), &Char, sizeof(Char));
-
-	UURLValidator_X::StaticClass()->ProcessEvent(uFnIsCharUrlSafe, &IsCharUrlSafe_Params, nullptr);
-	return IsCharUrlSafe_Params.ReturnValue;
-};
-
-// Function ProjectX.URLValidator_X.IsPathValid
-// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
-// Parameter Info:
-// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-// class FString                  Path                           (CPF_Parm | CPF_NeedCtorLink)
-bool UURLValidator_X::IsPathValid(const class FString& Path)
-{
-    static UFunction* uFnIsPathValid = nullptr;
-    if (!uFnIsPathValid)
-        uFnIsPathValid = UFunction::FindFunction("Function ProjectX.URLValidator_X.IsPathValid");
-
-	UURLValidator_X_execIsPathValid_Params IsPathValid_Params;
-	memset(&IsPathValid_Params, 0, sizeof(IsPathValid_Params));
-	memcpy_s(&IsPathValid_Params.Path, sizeof(IsPathValid_Params.Path), &Path, sizeof(Path));
-
-	UURLValidator_X::StaticClass()->ProcessEvent(uFnIsPathValid, &IsPathValid_Params, nullptr);
-	return IsPathValid_Params.ReturnValue;
-};
-
-// Function ProjectX.URLValidator_X.IsAlpha
-// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
-// Parameter Info:
-// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-// class FString                  Char                           (CPF_Parm | CPF_NeedCtorLink)
-bool UURLValidator_X::IsAlpha(const class FString& Char)
-{
-    static UFunction* uFnIsAlpha = nullptr;
-    if (!uFnIsAlpha)
-        uFnIsAlpha = UFunction::FindFunction("Function ProjectX.URLValidator_X.IsAlpha");
-
-	UURLValidator_X_execIsAlpha_Params IsAlpha_Params;
-	memset(&IsAlpha_Params, 0, sizeof(IsAlpha_Params));
-	memcpy_s(&IsAlpha_Params.Char, sizeof(IsAlpha_Params.Char), &Char, sizeof(Char));
-
-	UURLValidator_X::StaticClass()->ProcessEvent(uFnIsAlpha, &IsAlpha_Params, nullptr);
-	return IsAlpha_Params.ReturnValue;
-};
-
-// Function ProjectX.URLValidator_X.IsHexChar
-// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
-// Parameter Info:
-// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-// class FString                  Char                           (CPF_Parm | CPF_NeedCtorLink)
-bool UURLValidator_X::IsHexChar(const class FString& Char)
-{
-    static UFunction* uFnIsHexChar = nullptr;
-    if (!uFnIsHexChar)
-        uFnIsHexChar = UFunction::FindFunction("Function ProjectX.URLValidator_X.IsHexChar");
-
-	UURLValidator_X_execIsHexChar_Params IsHexChar_Params;
-	memset(&IsHexChar_Params, 0, sizeof(IsHexChar_Params));
-	memcpy_s(&IsHexChar_Params.Char, sizeof(IsHexChar_Params.Char), &Char, sizeof(Char));
-
-	UURLValidator_X::StaticClass()->ProcessEvent(uFnIsHexChar, &IsHexChar_Params, nullptr);
-	return IsHexChar_Params.ReturnValue;
-};
-
-// Function ProjectX.URLValidator_X.IsHostnameValid
-// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
-// Parameter Info:
-// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-// class FString                  Host                           (CPF_Parm | CPF_NeedCtorLink)
-bool UURLValidator_X::IsHostnameValid(const class FString& Host)
-{
-    static UFunction* uFnIsHostnameValid = nullptr;
-    if (!uFnIsHostnameValid)
-        uFnIsHostnameValid = UFunction::FindFunction("Function ProjectX.URLValidator_X.IsHostnameValid");
-
-	UURLValidator_X_execIsHostnameValid_Params IsHostnameValid_Params;
-	memset(&IsHostnameValid_Params, 0, sizeof(IsHostnameValid_Params));
-	memcpy_s(&IsHostnameValid_Params.Host, sizeof(IsHostnameValid_Params.Host), &Host, sizeof(Host));
-
-	UURLValidator_X::StaticClass()->ProcessEvent(uFnIsHostnameValid, &IsHostnameValid_Params, nullptr);
-	return IsHostnameValid_Params.ReturnValue;
-};
-
-// Function ProjectX.URLValidator_X.IsHostnameAndPortValid
-// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
-// Parameter Info:
-// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-// class FString                  HostnameAndPort                (CPF_Parm | CPF_NeedCtorLink)
-bool UURLValidator_X::IsHostnameAndPortValid(const class FString& HostnameAndPort)
-{
-    static UFunction* uFnIsHostnameAndPortValid = nullptr;
-    if (!uFnIsHostnameAndPortValid)
-        uFnIsHostnameAndPortValid = UFunction::FindFunction("Function ProjectX.URLValidator_X.IsHostnameAndPortValid");
-
-	UURLValidator_X_execIsHostnameAndPortValid_Params IsHostnameAndPortValid_Params;
-	memset(&IsHostnameAndPortValid_Params, 0, sizeof(IsHostnameAndPortValid_Params));
-	memcpy_s(&IsHostnameAndPortValid_Params.HostnameAndPort, sizeof(IsHostnameAndPortValid_Params.HostnameAndPort), &HostnameAndPort, sizeof(HostnameAndPort));
-
-	UURLValidator_X::StaticClass()->ProcessEvent(uFnIsHostnameAndPortValid, &IsHostnameAndPortValid_Params, nullptr);
-	return IsHostnameAndPortValid_Params.ReturnValue;
-};
-
-// Function ProjectX.URLValidator_X.AreAllHex
-// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
-// Parameter Info:
-// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-// class FString                  Str                            (CPF_Parm | CPF_NeedCtorLink)
-bool UURLValidator_X::AreAllHex(const class FString& Str)
-{
-    static UFunction* uFnAreAllHex = nullptr;
-    if (!uFnAreAllHex)
-        uFnAreAllHex = UFunction::FindFunction("Function ProjectX.URLValidator_X.AreAllHex");
-
-	UURLValidator_X_execAreAllHex_Params AreAllHex_Params;
-	memset(&AreAllHex_Params, 0, sizeof(AreAllHex_Params));
-	memcpy_s(&AreAllHex_Params.Str, sizeof(AreAllHex_Params.Str), &Str, sizeof(Str));
-
-	UURLValidator_X::StaticClass()->ProcessEvent(uFnAreAllHex, &AreAllHex_Params, nullptr);
-	return AreAllHex_Params.ReturnValue;
-};
-
-// Function ProjectX.URLValidator_X.IsIPv6GroupValid
-// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
-// Parameter Info:
-// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-// class FString                  GroupStr                       (CPF_Parm | CPF_NeedCtorLink)
-bool UURLValidator_X::IsIPv6GroupValid(const class FString& GroupStr)
-{
-    static UFunction* uFnIsIPv6GroupValid = nullptr;
-    if (!uFnIsIPv6GroupValid)
-        uFnIsIPv6GroupValid = UFunction::FindFunction("Function ProjectX.URLValidator_X.IsIPv6GroupValid");
-
-	UURLValidator_X_execIsIPv6GroupValid_Params IsIPv6GroupValid_Params;
-	memset(&IsIPv6GroupValid_Params, 0, sizeof(IsIPv6GroupValid_Params));
-	memcpy_s(&IsIPv6GroupValid_Params.GroupStr, sizeof(IsIPv6GroupValid_Params.GroupStr), &GroupStr, sizeof(GroupStr));
-
-	UURLValidator_X::StaticClass()->ProcessEvent(uFnIsIPv6GroupValid, &IsIPv6GroupValid_Params, nullptr);
-	return IsIPv6GroupValid_Params.ReturnValue;
-};
-
-// Function ProjectX.URLValidator_X.AreAllIPv6GroupsValid
-// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
-// Parameter Info:
-// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-// class TArray<class FString>    GroupsArray                    (CPF_Parm | CPF_NeedCtorLink)
-bool UURLValidator_X::AreAllIPv6GroupsValid(const class TArray<class FString>& GroupsArray)
-{
-    static UFunction* uFnAreAllIPv6GroupsValid = nullptr;
-    if (!uFnAreAllIPv6GroupsValid)
-        uFnAreAllIPv6GroupsValid = UFunction::FindFunction("Function ProjectX.URLValidator_X.AreAllIPv6GroupsValid");
-
-	UURLValidator_X_execAreAllIPv6GroupsValid_Params AreAllIPv6GroupsValid_Params;
-	memset(&AreAllIPv6GroupsValid_Params, 0, sizeof(AreAllIPv6GroupsValid_Params));
-	memcpy_s(&AreAllIPv6GroupsValid_Params.GroupsArray, sizeof(AreAllIPv6GroupsValid_Params.GroupsArray), &GroupsArray, sizeof(GroupsArray));
-
-	UURLValidator_X::StaticClass()->ProcessEvent(uFnAreAllIPv6GroupsValid, &AreAllIPv6GroupsValid_Params, nullptr);
-	return AreAllIPv6GroupsValid_Params.ReturnValue;
-};
-
-// Function ProjectX.URLValidator_X.IsIPv6AddressValid
-// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
-// Parameter Info:
-// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-// class FString                  Host                           (CPF_Parm | CPF_NeedCtorLink)
-bool UURLValidator_X::IsIPv6AddressValid(const class FString& Host)
-{
-    static UFunction* uFnIsIPv6AddressValid = nullptr;
-    if (!uFnIsIPv6AddressValid)
-        uFnIsIPv6AddressValid = UFunction::FindFunction("Function ProjectX.URLValidator_X.IsIPv6AddressValid");
-
-	UURLValidator_X_execIsIPv6AddressValid_Params IsIPv6AddressValid_Params;
-	memset(&IsIPv6AddressValid_Params, 0, sizeof(IsIPv6AddressValid_Params));
-	memcpy_s(&IsIPv6AddressValid_Params.Host, sizeof(IsIPv6AddressValid_Params.Host), &Host, sizeof(Host));
-
-	UURLValidator_X::StaticClass()->ProcessEvent(uFnIsIPv6AddressValid, &IsIPv6AddressValid_Params, nullptr);
-	return IsIPv6AddressValid_Params.ReturnValue;
-};
-
-// Function ProjectX.URLValidator_X.IsIPv6AndPortValid
-// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
-// Parameter Info:
-// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-// class FString                  HostAndPort                    (CPF_Parm | CPF_NeedCtorLink)
-bool UURLValidator_X::IsIPv6AndPortValid(const class FString& HostAndPort)
-{
-    static UFunction* uFnIsIPv6AndPortValid = nullptr;
-    if (!uFnIsIPv6AndPortValid)
-        uFnIsIPv6AndPortValid = UFunction::FindFunction("Function ProjectX.URLValidator_X.IsIPv6AndPortValid");
-
-	UURLValidator_X_execIsIPv6AndPortValid_Params IsIPv6AndPortValid_Params;
-	memset(&IsIPv6AndPortValid_Params, 0, sizeof(IsIPv6AndPortValid_Params));
-	memcpy_s(&IsIPv6AndPortValid_Params.HostAndPort, sizeof(IsIPv6AndPortValid_Params.HostAndPort), &HostAndPort, sizeof(HostAndPort));
-
-	UURLValidator_X::StaticClass()->ProcessEvent(uFnIsIPv6AndPortValid, &IsIPv6AndPortValid_Params, nullptr);
-	return IsIPv6AndPortValid_Params.ReturnValue;
-};
-
-// Function ProjectX.URLValidator_X.IsDigit
-// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
-// Parameter Info:
-// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-// class FString                  Char                           (CPF_Parm | CPF_NeedCtorLink)
-bool UURLValidator_X::IsDigit(const class FString& Char)
-{
-    static UFunction* uFnIsDigit = nullptr;
-    if (!uFnIsDigit)
-        uFnIsDigit = UFunction::FindFunction("Function ProjectX.URLValidator_X.IsDigit");
-
-	UURLValidator_X_execIsDigit_Params IsDigit_Params;
-	memset(&IsDigit_Params, 0, sizeof(IsDigit_Params));
-	memcpy_s(&IsDigit_Params.Char, sizeof(IsDigit_Params.Char), &Char, sizeof(Char));
-
-	UURLValidator_X::StaticClass()->ProcessEvent(uFnIsDigit, &IsDigit_Params, nullptr);
-	return IsDigit_Params.ReturnValue;
-};
-
-// Function ProjectX.URLValidator_X.AreAllDigits
-// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
-// Parameter Info:
-// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-// class FString                  Str                            (CPF_Parm | CPF_NeedCtorLink)
-bool UURLValidator_X::AreAllDigits(const class FString& Str)
-{
-    static UFunction* uFnAreAllDigits = nullptr;
-    if (!uFnAreAllDigits)
-        uFnAreAllDigits = UFunction::FindFunction("Function ProjectX.URLValidator_X.AreAllDigits");
-
-	UURLValidator_X_execAreAllDigits_Params AreAllDigits_Params;
-	memset(&AreAllDigits_Params, 0, sizeof(AreAllDigits_Params));
-	memcpy_s(&AreAllDigits_Params.Str, sizeof(AreAllDigits_Params.Str), &Str, sizeof(Str));
-
-	UURLValidator_X::StaticClass()->ProcessEvent(uFnAreAllDigits, &AreAllDigits_Params, nullptr);
-	return AreAllDigits_Params.ReturnValue;
-};
-
-// Function ProjectX.URLValidator_X.IsPortValid
-// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
-// Parameter Info:
-// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-// class FString                  PortStr                        (CPF_Parm | CPF_NeedCtorLink)
-bool UURLValidator_X::IsPortValid(const class FString& PortStr)
-{
-    static UFunction* uFnIsPortValid = nullptr;
-    if (!uFnIsPortValid)
-        uFnIsPortValid = UFunction::FindFunction("Function ProjectX.URLValidator_X.IsPortValid");
-
-	UURLValidator_X_execIsPortValid_Params IsPortValid_Params;
-	memset(&IsPortValid_Params, 0, sizeof(IsPortValid_Params));
-	memcpy_s(&IsPortValid_Params.PortStr, sizeof(IsPortValid_Params.PortStr), &PortStr, sizeof(PortStr));
-
-	UURLValidator_X::StaticClass()->ProcessEvent(uFnIsPortValid, &IsPortValid_Params, nullptr);
-	return IsPortValid_Params.ReturnValue;
-};
-
-// Function ProjectX.URLValidator_X.IsIPv4OctetValid
-// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
-// Parameter Info:
-// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-// class FString                  OctetStr                       (CPF_Parm | CPF_NeedCtorLink)
-bool UURLValidator_X::IsIPv4OctetValid(const class FString& OctetStr)
-{
-    static UFunction* uFnIsIPv4OctetValid = nullptr;
-    if (!uFnIsIPv4OctetValid)
-        uFnIsIPv4OctetValid = UFunction::FindFunction("Function ProjectX.URLValidator_X.IsIPv4OctetValid");
-
-	UURLValidator_X_execIsIPv4OctetValid_Params IsIPv4OctetValid_Params;
-	memset(&IsIPv4OctetValid_Params, 0, sizeof(IsIPv4OctetValid_Params));
-	memcpy_s(&IsIPv4OctetValid_Params.OctetStr, sizeof(IsIPv4OctetValid_Params.OctetStr), &OctetStr, sizeof(OctetStr));
-
-	UURLValidator_X::StaticClass()->ProcessEvent(uFnIsIPv4OctetValid, &IsIPv4OctetValid_Params, nullptr);
-	return IsIPv4OctetValid_Params.ReturnValue;
-};
-
-// Function ProjectX.URLValidator_X.IsIPv4AddressValid
-// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
-// Parameter Info:
-// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-// class FString                  Host                           (CPF_Parm | CPF_NeedCtorLink)
-bool UURLValidator_X::IsIPv4AddressValid(const class FString& Host)
-{
-    static UFunction* uFnIsIPv4AddressValid = nullptr;
-    if (!uFnIsIPv4AddressValid)
-        uFnIsIPv4AddressValid = UFunction::FindFunction("Function ProjectX.URLValidator_X.IsIPv4AddressValid");
-
-	UURLValidator_X_execIsIPv4AddressValid_Params IsIPv4AddressValid_Params;
-	memset(&IsIPv4AddressValid_Params, 0, sizeof(IsIPv4AddressValid_Params));
-	memcpy_s(&IsIPv4AddressValid_Params.Host, sizeof(IsIPv4AddressValid_Params.Host), &Host, sizeof(Host));
-
-	UURLValidator_X::StaticClass()->ProcessEvent(uFnIsIPv4AddressValid, &IsIPv4AddressValid_Params, nullptr);
-	return IsIPv4AddressValid_Params.ReturnValue;
-};
-
-// Function ProjectX.URLValidator_X.IsIPv4AndPortValid
-// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
-// Parameter Info:
-// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-// class FString                  HostAndPort                    (CPF_Parm | CPF_NeedCtorLink)
-bool UURLValidator_X::IsIPv4AndPortValid(const class FString& HostAndPort)
-{
-    static UFunction* uFnIsIPv4AndPortValid = nullptr;
-    if (!uFnIsIPv4AndPortValid)
-        uFnIsIPv4AndPortValid = UFunction::FindFunction("Function ProjectX.URLValidator_X.IsIPv4AndPortValid");
-
-	UURLValidator_X_execIsIPv4AndPortValid_Params IsIPv4AndPortValid_Params;
-	memset(&IsIPv4AndPortValid_Params, 0, sizeof(IsIPv4AndPortValid_Params));
-	memcpy_s(&IsIPv4AndPortValid_Params.HostAndPort, sizeof(IsIPv4AndPortValid_Params.HostAndPort), &HostAndPort, sizeof(HostAndPort));
-
-	UURLValidator_X::StaticClass()->ProcessEvent(uFnIsIPv4AndPortValid, &IsIPv4AndPortValid_Params, nullptr);
-	return IsIPv4AndPortValid_Params.ReturnValue;
-};
-
-// Function ProjectX.URLValidator_X.HostLooksLikeIPv4
-// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
-// Parameter Info:
-// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-// class FString                  HostAndPort                    (CPF_Parm | CPF_NeedCtorLink)
-bool UURLValidator_X::HostLooksLikeIPv4(const class FString& HostAndPort)
-{
-    static UFunction* uFnHostLooksLikeIPv4 = nullptr;
-    if (!uFnHostLooksLikeIPv4)
-        uFnHostLooksLikeIPv4 = UFunction::FindFunction("Function ProjectX.URLValidator_X.HostLooksLikeIPv4");
-
-	UURLValidator_X_execHostLooksLikeIPv4_Params HostLooksLikeIPv4_Params;
-	memset(&HostLooksLikeIPv4_Params, 0, sizeof(HostLooksLikeIPv4_Params));
-	memcpy_s(&HostLooksLikeIPv4_Params.HostAndPort, sizeof(HostLooksLikeIPv4_Params.HostAndPort), &HostAndPort, sizeof(HostAndPort));
-
-	UURLValidator_X::StaticClass()->ProcessEvent(uFnHostLooksLikeIPv4, &HostLooksLikeIPv4_Params, nullptr);
-	return HostLooksLikeIPv4_Params.ReturnValue;
-};
-
-// Function ProjectX.URLValidator_X.IsSchemeValid
-// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
-// Parameter Info:
-// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-// class FString                  Scheme                         (CPF_Parm | CPF_NeedCtorLink)
-bool UURLValidator_X::IsSchemeValid(const class FString& Scheme)
-{
-    static UFunction* uFnIsSchemeValid = nullptr;
-    if (!uFnIsSchemeValid)
-        uFnIsSchemeValid = UFunction::FindFunction("Function ProjectX.URLValidator_X.IsSchemeValid");
-
-	UURLValidator_X_execIsSchemeValid_Params IsSchemeValid_Params;
-	memset(&IsSchemeValid_Params, 0, sizeof(IsSchemeValid_Params));
-	memcpy_s(&IsSchemeValid_Params.Scheme, sizeof(IsSchemeValid_Params.Scheme), &Scheme, sizeof(Scheme));
-
-	UURLValidator_X::StaticClass()->ProcessEvent(uFnIsSchemeValid, &IsSchemeValid_Params, nullptr);
-	return IsSchemeValid_Params.ReturnValue;
-};
-
-// Function ProjectX.URLValidator_X.IsURLValid
-// [0x00022003] (FUNC_Final | FUNC_Defined | FUNC_Static | FUNC_Public)
-// Parameter Info:
-// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-// class FString                  URL                            (CPF_Parm | CPF_NeedCtorLink)
-bool UURLValidator_X::IsURLValid(const class FString& URL)
-{
-    static UFunction* uFnIsURLValid = nullptr;
-    if (!uFnIsURLValid)
-        uFnIsURLValid = UFunction::FindFunction("Function ProjectX.URLValidator_X.IsURLValid");
-
-	UURLValidator_X_execIsURLValid_Params IsURLValid_Params;
-	memset(&IsURLValid_Params, 0, sizeof(IsURLValid_Params));
-	memcpy_s(&IsURLValid_Params.URL, sizeof(IsURLValid_Params.URL), &URL, sizeof(URL));
-
-	UURLValidator_X::StaticClass()->ProcessEvent(uFnIsURLValid, &IsURLValid_Params, nullptr);
-	return IsURLValid_Params.ReturnValue;
 };
 
 // Function ProjectX.DebugDrawer_X.DrawHeader
@@ -67397,6 +67587,25 @@ void UReservationsMetrics_X::DsrUnreservedServerError(const class FString& Messa
 	memcpy_s(&DsrUnreservedServerError_Params.MessageType, sizeof(DsrUnreservedServerError_Params.MessageType), &MessageType, sizeof(MessageType));
 
 	this->ProcessEvent(uFnDsrUnreservedServerError, &DsrUnreservedServerError_Params, nullptr);
+};
+
+// Function ProjectX.ReservationsMetrics_X.DsrPlayerSentServerMessageError
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// struct FUniqueNetId            PlayerID                       (CPF_Parm | CPF_NeedCtorLink)
+// class FString                  MessageType                    (CPF_Parm | CPF_NeedCtorLink)
+void UReservationsMetrics_X::DsrPlayerSentServerMessageError(const struct FUniqueNetId& PlayerID, const class FString& MessageType)
+{
+    static UFunction* uFnDsrPlayerSentServerMessageError = nullptr;
+    if (!uFnDsrPlayerSentServerMessageError)
+        uFnDsrPlayerSentServerMessageError = UFunction::FindFunction("Function ProjectX.ReservationsMetrics_X.DsrPlayerSentServerMessageError");
+
+	UReservationsMetrics_X_execDsrPlayerSentServerMessageError_Params DsrPlayerSentServerMessageError_Params;
+	memset(&DsrPlayerSentServerMessageError_Params, 0, sizeof(DsrPlayerSentServerMessageError_Params));
+	memcpy_s(&DsrPlayerSentServerMessageError_Params.PlayerID, sizeof(DsrPlayerSentServerMessageError_Params.PlayerID), &PlayerID, sizeof(PlayerID));
+	memcpy_s(&DsrPlayerSentServerMessageError_Params.MessageType, sizeof(DsrPlayerSentServerMessageError_Params.MessageType), &MessageType, sizeof(MessageType));
+
+	this->ProcessEvent(uFnDsrPlayerSentServerMessageError, &DsrPlayerSentServerMessageError_Params, nullptr);
 };
 
 // Function ProjectX.ReservationsMetrics_X.DsrServerFailedDeserializeError

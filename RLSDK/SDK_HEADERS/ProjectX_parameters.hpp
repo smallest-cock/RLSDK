@@ -1,12 +1,12 @@
 /*
 #############################################################################################
-# Rocket League SDK (RLSDK) Season 25 (v2.80)
-# Generated with RLSDKGenerator v1.1.5 on 12/15/2026 04:40PM
+# Rocket League SDK (RLSDK) Season 25
+# Generated with RLSDKGenerator v1.1.5 on 12/19/2026 04:27AM
+# ========================================================================================= #
+# Psyonix Build ID: 261215.33795.537503
+# Build Date: Dec 15 2026 10:03:49
 # ========================================================================================= #
 # File: ProjectX_parameters.hpp
-# ========================================================================================= #
-# Psyonix Build ID: 261208.8323.537086
-# Build Date: Dec 15 2026 09:33:18
 # ========================================================================================= #
 # Credits: ItsBranK, TheFeckless, SSLow
 # Links: www.github.com/smallest-cock/RLSDK-Generator, discord.gg/d5ahhQmJbJ
@@ -14026,6 +14026,58 @@ struct UAdHocBrowser_X_execCreateServer_Params
 	// class U__AdHocBrowser_X__CreateServer_0x1*      _0x1;                                             // 0x0018 (0x0008) [0x0000000000000000]               
 };
 
+// Function ProjectX.LanBrowser_X.OpenServer
+// [0x00080003] 
+struct ULanBrowser_X_execOpenServer_Params
+{
+	class FString                                      ServerId;                                         // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	class FString                                      Options;                                          // 0x0010 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	class UAsyncTask*                                  ReturnValue;                                      // 0x0020 (0x0008) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function ProjectX.LanBrowser_X.CreateInvalidServerTask
+// [0x00082003] 
+struct ULanBrowser_X_execCreateInvalidServerTask_Params
+{
+	class UAsyncTask*                                  ReturnValue;                                      // 0x0000 (0x0008) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function ProjectX.LanBrowser_X.CanOpenServer
+// [0x00082003] 
+struct ULanBrowser_X_execCanOpenServer_Params
+{
+	class FString                                      ServerId;                                         // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	class FString                                      Options;                                          // 0x0010 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0020 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function ProjectX.LanBrowser_X.HasCommandSeparator
+// [0x00042003] 
+struct ULanBrowser_X_execHasCommandSeparator_Params
+{
+	class FString                                      Text;                                             // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function ProjectX.LanBrowser_X.IsCanonicalNumber
+// [0x00042003] 
+struct ULanBrowser_X_execIsCanonicalNumber_Params
+{
+	class FString                                      Digits;                                           // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function ProjectX.LanBrowser_X.IsServerIDValid
+// [0x00022003] 
+struct ULanBrowser_X_execIsServerIDValid_Params
+{
+	class FString                                      ServerId;                                         // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// class TArray<class FString>                     AddressAndPort;                                   // 0x0018 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class TArray<class FString>                     Octets;                                           // 0x0028 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class FString                                   Octet;                                            // 0x0038 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
 // Function ProjectX.LanBrowser_X.JoinServer
 // [0x00020002] 
 struct ULanBrowser_X_execJoinServer_Params
@@ -18934,6 +18986,22 @@ struct UOnlineGameJoinGame_X_execOnAllPlayersJoined_Params
 // [0x00020003] 
 struct UOnlineGameJoinGame_X_execHandleCancelPrivateMatch_Params
 {
+};
+
+// Function ProjectX.OnlineGameJoinGame_X.FailInvalidServerAddress
+// [0x00040003] 
+struct UOnlineGameJoinGame_X_execFailInvalidServerAddress_Params
+{
+	class FString                                      Address;                                          // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	// class FString                                   AddressStart;                                     // 0x0010 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
+// Function ProjectX.OnlineGameJoinGame_X.GetValidPingAddress
+// [0x00042003] 
+struct UOnlineGameJoinGame_X_execGetValidPingAddress_Params
+{
+	class FString                                      PingAddress;                                      // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	class FString                                      ReturnValue;                                      // 0x0010 (0x0010) [0x0000000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
 };
 
 // Function ProjectX.OnlineGameJoinGame_X.MigrateToNewServer
@@ -25465,6 +25533,237 @@ struct UAddReservationMessagePublic_X_execSetSettings_Params
 	class UAddReservationMessagePublic_X*              ReturnValue;                                      // 0x0020 (0x0008) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
+// Function ProjectX.URLValidator_X.AreCharsUrlSafe
+// [0x00022003] 
+struct UURLValidator_X_execAreCharsUrlSafe_Params
+{
+	class FString                                      Str;                                              // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// int32_t                                         I;                                                // 0x0014 (0x0004) [0x0000000000000000]               
+};
+
+// Function ProjectX.URLValidator_X.IsQueryValid
+// [0x00022003] 
+struct UURLValidator_X_execIsQueryValid_Params
+{
+	class FString                                      Query;                                            // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// class FString                                   Pair;                                             // 0x0018 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class FString                                   Key;                                              // 0x0028 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class FString                                   Value;                                            // 0x0038 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// int32_t                                         EqualPos;                                         // 0x0048 (0x0004) [0x0000000000000000]               
+	// class FString                                   KVPs;                                             // 0x0050 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class TArray<class FString>                     Params;                                           // 0x0060 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
+// Function ProjectX.URLValidator_X.IsCharUrlSafe
+// [0x00022003] 
+struct UURLValidator_X_execIsCharUrlSafe_Params
+{
+	class FString                                      Char;                                             // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function ProjectX.URLValidator_X.IsPathValid
+// [0x00022003] 
+struct UURLValidator_X_execIsPathValid_Params
+{
+	class FString                                      Path;                                             // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// class FString                                   Char;                                             // 0x0018 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// int32_t                                         I;                                                // 0x0028 (0x0004) [0x0000000000000000]               
+};
+
+// Function ProjectX.URLValidator_X.IsAlpha
+// [0x00022003] 
+struct UURLValidator_X_execIsAlpha_Params
+{
+	class FString                                      Char;                                             // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function ProjectX.URLValidator_X.IsHexChar
+// [0x00022003] 
+struct UURLValidator_X_execIsHexChar_Params
+{
+	class FString                                      Char;                                             // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function ProjectX.URLValidator_X.IsHostnameValid
+// [0x00022003] 
+struct UURLValidator_X_execIsHostnameValid_Params
+{
+	class FString                                      Host;                                             // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// int32_t                                         I;                                                // 0x0014 (0x0004) [0x0000000000000000]               
+	// class FString                                   Char;                                             // 0x0018 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
+// Function ProjectX.URLValidator_X.IsHostnameAndPortValid
+// [0x00022003] 
+struct UURLValidator_X_execIsHostnameAndPortValid_Params
+{
+	class FString                                      HostnameAndPort;                                  // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// class TArray<class FString>                     HostnameAndPortArray;                             // 0x0018 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
+// Function ProjectX.URLValidator_X.AreAllHex
+// [0x00022003] 
+struct UURLValidator_X_execAreAllHex_Params
+{
+	class FString                                      Str;                                              // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// int32_t                                         I;                                                // 0x0014 (0x0004) [0x0000000000000000]               
+};
+
+// Function ProjectX.URLValidator_X.IsIPv6GroupValid
+// [0x00022003] 
+struct UURLValidator_X_execIsIPv6GroupValid_Params
+{
+	class FString                                      GroupStr;                                         // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function ProjectX.URLValidator_X.AreAllIPv6GroupsValid
+// [0x00022003] 
+struct UURLValidator_X_execAreAllIPv6GroupsValid_Params
+{
+	class TArray<class FString>                        GroupsArray;                                      // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// class FString                                   Group;                                            // 0x0018 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
+// Function ProjectX.URLValidator_X.IsIPv6AddressValid
+// [0x00022003] 
+struct UURLValidator_X_execIsIPv6AddressValid_Params
+{
+	class FString                                      Host;                                             // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// class TArray<class FString>                     ConsecutiveGroupsArray;                           // 0x0018 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class TArray<class FString>                     GroupsArray;                                      // 0x0028 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class TArray<class FString>                     LHSConsecutiveGroupsArray;                        // 0x0038 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class TArray<class FString>                     RHSConsecutiveGroupsArray;                        // 0x0048 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// int32_t                                         TotalNumGroups;                                   // 0x0058 (0x0004) [0x0000000000000000]               
+};
+
+// Function ProjectX.URLValidator_X.IsIPv6AndPortValid
+// [0x00022003] 
+struct UURLValidator_X_execIsIPv6AndPortValid_Params
+{
+	class FString                                      HostAndPort;                                      // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// int32_t                                         pos;                                              // 0x0014 (0x0004) [0x0000000000000000]               
+	// class FString                                   Host;                                             // 0x0018 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class FString                                   PortStr;                                          // 0x0028 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
+// Function ProjectX.URLValidator_X.IsDigit
+// [0x00022003] 
+struct UURLValidator_X_execIsDigit_Params
+{
+	class FString                                      Char;                                             // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function ProjectX.URLValidator_X.AreAllDigits
+// [0x00022003] 
+struct UURLValidator_X_execAreAllDigits_Params
+{
+	class FString                                      Str;                                              // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// int32_t                                         I;                                                // 0x0014 (0x0004) [0x0000000000000000]               
+};
+
+// Function ProjectX.URLValidator_X.IsPortValid
+// [0x00022003] 
+struct UURLValidator_X_execIsPortValid_Params
+{
+	class FString                                      PortStr;                                          // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// int32_t                                         Port;                                             // 0x0014 (0x0004) [0x0000000000000000]               
+};
+
+// Function ProjectX.URLValidator_X.IsIPv4OctetValid
+// [0x00022003] 
+struct UURLValidator_X_execIsIPv4OctetValid_Params
+{
+	class FString                                      OctetStr;                                         // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// int32_t                                         Value;                                            // 0x0014 (0x0004) [0x0000000000000000]               
+};
+
+// Function ProjectX.URLValidator_X.IsIPv4AddressValid
+// [0x00022003] 
+struct UURLValidator_X_execIsIPv4AddressValid_Params
+{
+	class FString                                      Host;                                             // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// class TArray<class FString>                     Octets;                                           // 0x0018 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
+// Function ProjectX.URLValidator_X.IsCanonicalNumber
+// [0x00022003] 
+struct UURLValidator_X_execIsCanonicalNumber_Params
+{
+	class FString                                      Digits;                                           // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function ProjectX.URLValidator_X.IsCanonicalIPv4AndPortValid
+// [0x00022003] 
+struct UURLValidator_X_execIsCanonicalIPv4AndPortValid_Params
+{
+	class FString                                      HostAndPort;                                      // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// class TArray<class FString>                     HostAndPortArray;                                 // 0x0018 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class TArray<class FString>                     Octets;                                           // 0x0028 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class FString                                   Octet;                                            // 0x0038 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
+// Function ProjectX.URLValidator_X.IsIPv4AndPortValid
+// [0x00022003] 
+struct UURLValidator_X_execIsIPv4AndPortValid_Params
+{
+	class FString                                      HostAndPort;                                      // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// class TArray<class FString>                     HostAndPortArray;                                 // 0x0018 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
+// Function ProjectX.URLValidator_X.HostLooksLikeIPv4
+// [0x00022003] 
+struct UURLValidator_X_execHostLooksLikeIPv4_Params
+{
+	class FString                                      HostAndPort;                                      // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// class TArray<class FString>                     HostAndPortArray;                                 // 0x0018 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class TArray<class FString>                     Octets;                                           // 0x0028 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class FString                                   Octet;                                            // 0x0038 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
+// Function ProjectX.URLValidator_X.IsSchemeValid
+// [0x00022003] 
+struct UURLValidator_X_execIsSchemeValid_Params
+{
+	class FString                                      Scheme;                                           // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function ProjectX.URLValidator_X.IsURLValid
+// [0x00022003] 
+struct UURLValidator_X_execIsURLValid_Params
+{
+	class FString                                      URL;                                              // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// class FString                                   HostAndPort;                                      // 0x0018 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class FString                                   Path;                                             // 0x0028 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class FString                                   Query;                                            // 0x0038 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// int32_t                                         pos;                                              // 0x0048 (0x0004) [0x0000000000000000]               
+	// class FString                                   Scheme;                                           // 0x0050 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class FString                                   Rest;                                             // 0x0060 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
 // Function ProjectX.AppConfig_X.Undo
 // [0x400020002] 
 struct UAppConfig_X_execUndo_Params
@@ -26674,218 +26973,6 @@ struct UDDoSService_X_execResetDDoSServiceCacheState_Params
 // [0x00020003] 
 struct UDDoSService_X_execInit_Params
 {
-};
-
-// Function ProjectX.URLValidator_X.AreCharsUrlSafe
-// [0x00022003] 
-struct UURLValidator_X_execAreCharsUrlSafe_Params
-{
-	class FString                                      Str;                                              // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-	// int32_t                                         I;                                                // 0x0014 (0x0004) [0x0000000000000000]               
-};
-
-// Function ProjectX.URLValidator_X.IsQueryValid
-// [0x00022003] 
-struct UURLValidator_X_execIsQueryValid_Params
-{
-	class FString                                      Query;                                            // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-	// class FString                                   Pair;                                             // 0x0018 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	// class FString                                   Key;                                              // 0x0028 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	// class FString                                   Value;                                            // 0x0038 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	// int32_t                                         EqualPos;                                         // 0x0048 (0x0004) [0x0000000000000000]               
-	// class FString                                   KVPs;                                             // 0x0050 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	// class TArray<class FString>                     Params;                                           // 0x0060 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-};
-
-// Function ProjectX.URLValidator_X.IsCharUrlSafe
-// [0x00022003] 
-struct UURLValidator_X_execIsCharUrlSafe_Params
-{
-	class FString                                      Char;                                             // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-};
-
-// Function ProjectX.URLValidator_X.IsPathValid
-// [0x00022003] 
-struct UURLValidator_X_execIsPathValid_Params
-{
-	class FString                                      Path;                                             // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-	// class FString                                   Char;                                             // 0x0018 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	// int32_t                                         I;                                                // 0x0028 (0x0004) [0x0000000000000000]               
-};
-
-// Function ProjectX.URLValidator_X.IsAlpha
-// [0x00022003] 
-struct UURLValidator_X_execIsAlpha_Params
-{
-	class FString                                      Char;                                             // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-};
-
-// Function ProjectX.URLValidator_X.IsHexChar
-// [0x00022003] 
-struct UURLValidator_X_execIsHexChar_Params
-{
-	class FString                                      Char;                                             // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-};
-
-// Function ProjectX.URLValidator_X.IsHostnameValid
-// [0x00022003] 
-struct UURLValidator_X_execIsHostnameValid_Params
-{
-	class FString                                      Host;                                             // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-	// int32_t                                         I;                                                // 0x0014 (0x0004) [0x0000000000000000]               
-	// class FString                                   Char;                                             // 0x0018 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-};
-
-// Function ProjectX.URLValidator_X.IsHostnameAndPortValid
-// [0x00022003] 
-struct UURLValidator_X_execIsHostnameAndPortValid_Params
-{
-	class FString                                      HostnameAndPort;                                  // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-	// class TArray<class FString>                     HostnameAndPortArray;                             // 0x0018 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-};
-
-// Function ProjectX.URLValidator_X.AreAllHex
-// [0x00022003] 
-struct UURLValidator_X_execAreAllHex_Params
-{
-	class FString                                      Str;                                              // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-	// int32_t                                         I;                                                // 0x0014 (0x0004) [0x0000000000000000]               
-};
-
-// Function ProjectX.URLValidator_X.IsIPv6GroupValid
-// [0x00022003] 
-struct UURLValidator_X_execIsIPv6GroupValid_Params
-{
-	class FString                                      GroupStr;                                         // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-};
-
-// Function ProjectX.URLValidator_X.AreAllIPv6GroupsValid
-// [0x00022003] 
-struct UURLValidator_X_execAreAllIPv6GroupsValid_Params
-{
-	class TArray<class FString>                        GroupsArray;                                      // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-	// class FString                                   Group;                                            // 0x0018 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-};
-
-// Function ProjectX.URLValidator_X.IsIPv6AddressValid
-// [0x00022003] 
-struct UURLValidator_X_execIsIPv6AddressValid_Params
-{
-	class FString                                      Host;                                             // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-	// class TArray<class FString>                     ConsecutiveGroupsArray;                           // 0x0018 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	// class TArray<class FString>                     GroupsArray;                                      // 0x0028 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	// class TArray<class FString>                     LHSConsecutiveGroupsArray;                        // 0x0038 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	// class TArray<class FString>                     RHSConsecutiveGroupsArray;                        // 0x0048 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	// int32_t                                         TotalNumGroups;                                   // 0x0058 (0x0004) [0x0000000000000000]               
-};
-
-// Function ProjectX.URLValidator_X.IsIPv6AndPortValid
-// [0x00022003] 
-struct UURLValidator_X_execIsIPv6AndPortValid_Params
-{
-	class FString                                      HostAndPort;                                      // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-	// int32_t                                         pos;                                              // 0x0014 (0x0004) [0x0000000000000000]               
-	// class FString                                   Host;                                             // 0x0018 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	// class FString                                   PortStr;                                          // 0x0028 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-};
-
-// Function ProjectX.URLValidator_X.IsDigit
-// [0x00022003] 
-struct UURLValidator_X_execIsDigit_Params
-{
-	class FString                                      Char;                                             // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-};
-
-// Function ProjectX.URLValidator_X.AreAllDigits
-// [0x00022003] 
-struct UURLValidator_X_execAreAllDigits_Params
-{
-	class FString                                      Str;                                              // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-	// int32_t                                         I;                                                // 0x0014 (0x0004) [0x0000000000000000]               
-};
-
-// Function ProjectX.URLValidator_X.IsPortValid
-// [0x00022003] 
-struct UURLValidator_X_execIsPortValid_Params
-{
-	class FString                                      PortStr;                                          // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-	// int32_t                                         Port;                                             // 0x0014 (0x0004) [0x0000000000000000]               
-};
-
-// Function ProjectX.URLValidator_X.IsIPv4OctetValid
-// [0x00022003] 
-struct UURLValidator_X_execIsIPv4OctetValid_Params
-{
-	class FString                                      OctetStr;                                         // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-	// int32_t                                         Value;                                            // 0x0014 (0x0004) [0x0000000000000000]               
-};
-
-// Function ProjectX.URLValidator_X.IsIPv4AddressValid
-// [0x00022003] 
-struct UURLValidator_X_execIsIPv4AddressValid_Params
-{
-	class FString                                      Host;                                             // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-	// class TArray<class FString>                     Octets;                                           // 0x0018 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-};
-
-// Function ProjectX.URLValidator_X.IsIPv4AndPortValid
-// [0x00022003] 
-struct UURLValidator_X_execIsIPv4AndPortValid_Params
-{
-	class FString                                      HostAndPort;                                      // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-	// class TArray<class FString>                     HostAndPortArray;                                 // 0x0018 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-};
-
-// Function ProjectX.URLValidator_X.HostLooksLikeIPv4
-// [0x00022003] 
-struct UURLValidator_X_execHostLooksLikeIPv4_Params
-{
-	class FString                                      HostAndPort;                                      // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-	// class TArray<class FString>                     HostAndPortArray;                                 // 0x0018 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	// class TArray<class FString>                     Octets;                                           // 0x0028 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	// class FString                                   Octet;                                            // 0x0038 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-};
-
-// Function ProjectX.URLValidator_X.IsSchemeValid
-// [0x00022003] 
-struct UURLValidator_X_execIsSchemeValid_Params
-{
-	class FString                                      Scheme;                                           // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-};
-
-// Function ProjectX.URLValidator_X.IsURLValid
-// [0x00022003] 
-struct UURLValidator_X_execIsURLValid_Params
-{
-	class FString                                      URL;                                              // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-	// class FString                                   HostAndPort;                                      // 0x0018 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	// class FString                                   Path;                                             // 0x0028 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	// class FString                                   Query;                                            // 0x0038 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	// int32_t                                         pos;                                              // 0x0048 (0x0004) [0x0000000000000000]               
-	// class FString                                   Scheme;                                           // 0x0050 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	// class FString                                   Rest;                                             // 0x0060 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
 };
 
 // Function ProjectX.DebugDrawer_X.DrawHeader
@@ -28934,7 +29021,6 @@ struct UUdpLanBrowser_X_execJoinServer_Params
 	class FString                                      ServerId;                                         // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 	class FString                                      Options;                                          // 0x0010 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 	class UAsyncTask*                                  ReturnValue;                                      // 0x0020 (0x0008) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-	// class FString                                   URL;                                              // 0x0028 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
 };
 
 // Function ProjectX.UdpLanBrowser_X.HandleSearchTimeout
@@ -29673,6 +29759,14 @@ struct UReservationsMetrics_X_execDsrClientFailedDeserializeError_Params
 struct UReservationsMetrics_X_execDsrUnreservedServerError_Params
 {
 	class FString                                      MessageType;                                      // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+};
+
+// Function ProjectX.ReservationsMetrics_X.DsrPlayerSentServerMessageError
+// [0x00020003] 
+struct UReservationsMetrics_X_execDsrPlayerSentServerMessageError_Params
+{
+	struct FUniqueNetId                                PlayerID;                                         // 0x0000 (0x0048) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	class FString                                      MessageType;                                      // 0x0048 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 };
 
 // Function ProjectX.ReservationsMetrics_X.DsrServerFailedDeserializeError

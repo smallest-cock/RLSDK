@@ -1,12 +1,12 @@
 /*
 #############################################################################################
-# Rocket League SDK (RLSDK) Season 25 (v2.80)
-# Generated with RLSDKGenerator v1.1.5 on 12/15/2026 04:40PM
+# Rocket League SDK (RLSDK) Season 25
+# Generated with RLSDKGenerator v1.1.5 on 12/19/2026 04:27AM
+# ========================================================================================= #
+# Psyonix Build ID: 261215.33795.537503
+# Build Date: Dec 15 2026 10:03:49
 # ========================================================================================= #
 # File: TAGame_classes.cpp
-# ========================================================================================= #
-# Psyonix Build ID: 261208.8323.537086
-# Build Date: Dec 15 2026 09:33:18
 # ========================================================================================= #
 # Credits: ItsBranK, TheFeckless, SSLow
 # Links: www.github.com/smallest-cock/RLSDK-Generator, discord.gg/d5ahhQmJbJ
@@ -117783,7 +117783,7 @@ void AGameInfo_TA::RestartLevel()
 };
 
 // Function TAGame.GameInfo_TA.NotifyClientsServerShutdown
-// [0x00080003] (FUNC_Final | FUNC_Defined | FUNC_Protected)
+// [0x00880003] (FUNC_Final | FUNC_Defined | FUNC_Protected | FUNC_HasDefaults)
 // Parameter Info:
 void AGameInfo_TA::NotifyClientsServerShutdown()
 {
@@ -253840,6 +253840,129 @@ void UProductAssetCache_TA::Clear()
 	this->ProcessEvent(uFnClear, &Clear_Params, nullptr);
 };
 
+// Function TAGame.PlayerReportComponent_TA.HandleDestroyed
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class AGameEvent_TA*           InGameEvent                    (CPF_Parm)
+void UPlayerReportComponent_TA::HandleDestroyed(class AGameEvent_TA* InGameEvent)
+{
+    static UFunction* uFnHandleDestroyed = nullptr;
+    if (!uFnHandleDestroyed)
+        uFnHandleDestroyed = UFunction::FindFunction("Function TAGame.PlayerReportComponent_TA.HandleDestroyed");
+
+	UPlayerReportComponent_TA_execHandleDestroyed_Params HandleDestroyed_Params;
+	memset(&HandleDestroyed_Params, 0, sizeof(HandleDestroyed_Params));
+	HandleDestroyed_Params.InGameEvent = InGameEvent;
+
+	this->ProcessEvent(uFnHandleDestroyed, &HandleDestroyed_Params, nullptr);
+};
+
+// Function TAGame.PlayerReportComponent_TA.SubmitReportedPlayers
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+void UPlayerReportComponent_TA::SubmitReportedPlayers()
+{
+    static UFunction* uFnSubmitReportedPlayers = nullptr;
+    if (!uFnSubmitReportedPlayers)
+        uFnSubmitReportedPlayers = UFunction::FindFunction("Function TAGame.PlayerReportComponent_TA.SubmitReportedPlayers");
+
+	UPlayerReportComponent_TA_execSubmitReportedPlayers_Params SubmitReportedPlayers_Params;
+	memset(&SubmitReportedPlayers_Params, 0, sizeof(SubmitReportedPlayers_Params));
+
+	this->ProcessEvent(uFnSubmitReportedPlayers, &SubmitReportedPlayers_Params, nullptr);
+};
+
+// Function TAGame.PlayerReportComponent_TA.IsOfferedReason
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// int32_t                        ReasonID                       (CPF_Parm)
+bool UPlayerReportComponent_TA::IsOfferedReason(int32_t ReasonID)
+{
+    static UFunction* uFnIsOfferedReason = nullptr;
+    if (!uFnIsOfferedReason)
+        uFnIsOfferedReason = UFunction::FindFunction("Function TAGame.PlayerReportComponent_TA.IsOfferedReason");
+
+	UPlayerReportComponent_TA_execIsOfferedReason_Params IsOfferedReason_Params;
+	memset(&IsOfferedReason_Params, 0, sizeof(IsOfferedReason_Params));
+	memcpy_s(&IsOfferedReason_Params.ReasonID, sizeof(IsOfferedReason_Params.ReasonID), &ReasonID, sizeof(ReasonID));
+
+	this->ProcessEvent(uFnIsOfferedReason, &IsOfferedReason_Params, nullptr);
+	return IsOfferedReason_Params.ReturnValue;
+};
+
+// Function TAGame.PlayerReportComponent_TA.AddReportedPlayer
+// [0x00C20003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_HasOutParms | FUNC_HasDefaults)
+// Parameter Info:
+// struct FReportedPlayerInfo     ReportedPlayer                 (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+void UPlayerReportComponent_TA::AddReportedPlayer(struct FReportedPlayerInfo& ReportedPlayer)
+{
+    static UFunction* uFnAddReportedPlayer = nullptr;
+    if (!uFnAddReportedPlayer)
+        uFnAddReportedPlayer = UFunction::FindFunction("Function TAGame.PlayerReportComponent_TA.AddReportedPlayer");
+
+	UPlayerReportComponent_TA_execAddReportedPlayer_Params AddReportedPlayer_Params;
+	memset(&AddReportedPlayer_Params, 0, sizeof(AddReportedPlayer_Params));
+	memcpy_s(&AddReportedPlayer_Params.ReportedPlayer, sizeof(AddReportedPlayer_Params.ReportedPlayer), &ReportedPlayer, sizeof(ReportedPlayer));
+
+	this->ProcessEvent(uFnAddReportedPlayer, &AddReportedPlayer_Params, nullptr);
+
+	memcpy_s(&ReportedPlayer, sizeof(ReportedPlayer), &AddReportedPlayer_Params.ReportedPlayer, sizeof(AddReportedPlayer_Params.ReportedPlayer));
+};
+
+// Function TAGame.PlayerReportComponent_TA.HandlePlayerAdded
+// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
+// Parameter Info:
+// class AGameEvent_TA*           InGameEvent                    (CPF_Parm)
+// class APRI_TA*                 PRI                            (CPF_Parm)
+void UPlayerReportComponent_TA::HandlePlayerAdded(class AGameEvent_TA* InGameEvent, class APRI_TA* PRI)
+{
+    static UFunction* uFnHandlePlayerAdded = nullptr;
+    if (!uFnHandlePlayerAdded)
+        uFnHandlePlayerAdded = UFunction::FindFunction("Function TAGame.PlayerReportComponent_TA.HandlePlayerAdded");
+
+	UPlayerReportComponent_TA_execHandlePlayerAdded_Params HandlePlayerAdded_Params;
+	memset(&HandlePlayerAdded_Params, 0, sizeof(HandlePlayerAdded_Params));
+	HandlePlayerAdded_Params.InGameEvent = InGameEvent;
+	HandlePlayerAdded_Params.PRI = PRI;
+
+	this->ProcessEvent(uFnHandlePlayerAdded, &HandlePlayerAdded_Params, nullptr);
+};
+
+// Function TAGame.PlayerReportComponent_TA.Construct
+// [0x400020802] (FUNC_Defined | FUNC_Event | FUNC_Public)
+// Parameter Info:
+void UPlayerReportComponent_TA::eventConstruct()
+{
+    static UFunction* uFnConstruct = nullptr;
+    if (!uFnConstruct)
+        uFnConstruct = UFunction::FindFunction("Function TAGame.PlayerReportComponent_TA.Construct");
+
+	UPlayerReportComponent_TA_eventConstruct_Params Construct_Params;
+	memset(&Construct_Params, 0, sizeof(Construct_Params));
+
+	this->ProcessEvent(uFnConstruct, &Construct_Params, nullptr);
+};
+
+// Function TAGame.PlayerReportComponent_TA.SubmitReports
+// [0x00520003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_Delegate | FUNC_HasOutParms)
+// Parameter Info:
+// class TArray<struct FReportedPlayerInfo> SubmittedPlayers               (CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+void UPlayerReportComponent_TA::SubmitReports(class TArray<struct FReportedPlayerInfo>& SubmittedPlayers)
+{
+    static UFunction* uFnSubmitReports = nullptr;
+    if (!uFnSubmitReports)
+        uFnSubmitReports = UFunction::FindFunction("Function TAGame.PlayerReportComponent_TA.SubmitReports");
+
+	UPlayerReportComponent_TA_execSubmitReports_Params SubmitReports_Params;
+	memset(&SubmitReports_Params, 0, sizeof(SubmitReports_Params));
+	memcpy_s(&SubmitReports_Params.SubmittedPlayers, sizeof(SubmitReports_Params.SubmittedPlayers), &SubmittedPlayers, sizeof(SubmittedPlayers));
+
+	this->ProcessEvent(uFnSubmitReports, &SubmitReports_Params, nullptr);
+
+	memcpy_s(&SubmittedPlayers, sizeof(SubmittedPlayers), &SubmitReports_Params.SubmittedPlayers, sizeof(SubmitReports_Params.SubmittedPlayers));
+};
+
 // Function TAGame.MapSelector_TA.__MapSelector_TA__GetNextMap_0x1
 // [0x40040003] (FUNC_Final | FUNC_Defined | FUNC_Private | FUNC_Lambda)
 // Parameter Info:
@@ -266852,6 +266975,23 @@ void UAntiCheatManager_TA::HandleReportComplete(const class FString& ProductUser
 	HandleReportComplete_Params.bSuccess = bSuccess;
 
 	this->ProcessEvent(uFnHandleReportComplete, &HandleReportComplete_Params, nullptr);
+};
+
+// Function TAGame.AntiCheatManager_TA.SendCheaterReportToEAC
+// [0x00080002] (FUNC_Defined | FUNC_Protected)
+// Parameter Info:
+// class FString                  ProductUserId                  (CPF_Parm | CPF_NeedCtorLink)
+void UAntiCheatManager_TA::SendCheaterReportToEAC(const class FString& ProductUserId)
+{
+    static UFunction* uFnSendCheaterReportToEAC = nullptr;
+    if (!uFnSendCheaterReportToEAC)
+        uFnSendCheaterReportToEAC = UFunction::FindFunction("Function TAGame.AntiCheatManager_TA.SendCheaterReportToEAC");
+
+	UAntiCheatManager_TA_execSendCheaterReportToEAC_Params SendCheaterReportToEAC_Params;
+	memset(&SendCheaterReportToEAC_Params, 0, sizeof(SendCheaterReportToEAC_Params));
+	memcpy_s(&SendCheaterReportToEAC_Params.ProductUserId, sizeof(SendCheaterReportToEAC_Params.ProductUserId), &ProductUserId, sizeof(ProductUserId));
+
+	this->ProcessEvent(uFnSendCheaterReportToEAC, &SendCheaterReportToEAC_Params, nullptr);
 };
 
 // Function TAGame.AntiCheatManager_TA.ReportPlayer
@@ -299277,95 +299417,6 @@ bool U__PlayerController_TA__ReportPlayer_0x1::__PlayerController_TA__ReportPlay
 	return __PlayerController_TA__ReportPlayer_0x1_Params.ReturnValue;
 };
 
-// Function TAGame.PlayerReportComponent_TA.HandleDestroyed
-// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
-// Parameter Info:
-// class AGameEvent_TA*           InGameEvent                    (CPF_Parm)
-void UPlayerReportComponent_TA::HandleDestroyed(class AGameEvent_TA* InGameEvent)
-{
-    static UFunction* uFnHandleDestroyed = nullptr;
-    if (!uFnHandleDestroyed)
-        uFnHandleDestroyed = UFunction::FindFunction("Function TAGame.PlayerReportComponent_TA.HandleDestroyed");
-
-	UPlayerReportComponent_TA_execHandleDestroyed_Params HandleDestroyed_Params;
-	memset(&HandleDestroyed_Params, 0, sizeof(HandleDestroyed_Params));
-	HandleDestroyed_Params.InGameEvent = InGameEvent;
-
-	this->ProcessEvent(uFnHandleDestroyed, &HandleDestroyed_Params, nullptr);
-};
-
-// Function TAGame.PlayerReportComponent_TA.AddReportedPlayer
-// [0x00C20003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_HasOutParms | FUNC_HasDefaults)
-// Parameter Info:
-// struct FReportedPlayerInfo     ReportedPlayer                 (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
-void UPlayerReportComponent_TA::AddReportedPlayer(struct FReportedPlayerInfo& ReportedPlayer)
-{
-    static UFunction* uFnAddReportedPlayer = nullptr;
-    if (!uFnAddReportedPlayer)
-        uFnAddReportedPlayer = UFunction::FindFunction("Function TAGame.PlayerReportComponent_TA.AddReportedPlayer");
-
-	UPlayerReportComponent_TA_execAddReportedPlayer_Params AddReportedPlayer_Params;
-	memset(&AddReportedPlayer_Params, 0, sizeof(AddReportedPlayer_Params));
-	memcpy_s(&AddReportedPlayer_Params.ReportedPlayer, sizeof(AddReportedPlayer_Params.ReportedPlayer), &ReportedPlayer, sizeof(ReportedPlayer));
-
-	this->ProcessEvent(uFnAddReportedPlayer, &AddReportedPlayer_Params, nullptr);
-
-	memcpy_s(&ReportedPlayer, sizeof(ReportedPlayer), &AddReportedPlayer_Params.ReportedPlayer, sizeof(AddReportedPlayer_Params.ReportedPlayer));
-};
-
-// Function TAGame.PlayerReportComponent_TA.HandlePlayerAdded
-// [0x00040003] (FUNC_Final | FUNC_Defined | FUNC_Private)
-// Parameter Info:
-// class AGameEvent_TA*           InGameEvent                    (CPF_Parm)
-// class APRI_TA*                 PRI                            (CPF_Parm)
-void UPlayerReportComponent_TA::HandlePlayerAdded(class AGameEvent_TA* InGameEvent, class APRI_TA* PRI)
-{
-    static UFunction* uFnHandlePlayerAdded = nullptr;
-    if (!uFnHandlePlayerAdded)
-        uFnHandlePlayerAdded = UFunction::FindFunction("Function TAGame.PlayerReportComponent_TA.HandlePlayerAdded");
-
-	UPlayerReportComponent_TA_execHandlePlayerAdded_Params HandlePlayerAdded_Params;
-	memset(&HandlePlayerAdded_Params, 0, sizeof(HandlePlayerAdded_Params));
-	HandlePlayerAdded_Params.InGameEvent = InGameEvent;
-	HandlePlayerAdded_Params.PRI = PRI;
-
-	this->ProcessEvent(uFnHandlePlayerAdded, &HandlePlayerAdded_Params, nullptr);
-};
-
-// Function TAGame.PlayerReportComponent_TA.Construct
-// [0x400020802] (FUNC_Defined | FUNC_Event | FUNC_Public)
-// Parameter Info:
-void UPlayerReportComponent_TA::eventConstruct()
-{
-    static UFunction* uFnConstruct = nullptr;
-    if (!uFnConstruct)
-        uFnConstruct = UFunction::FindFunction("Function TAGame.PlayerReportComponent_TA.Construct");
-
-	UPlayerReportComponent_TA_eventConstruct_Params Construct_Params;
-	memset(&Construct_Params, 0, sizeof(Construct_Params));
-
-	this->ProcessEvent(uFnConstruct, &Construct_Params, nullptr);
-};
-
-// Function TAGame.PlayerReportComponent_TA.SubmitReports
-// [0x00520003] (FUNC_Final | FUNC_Defined | FUNC_Public | FUNC_Delegate | FUNC_HasOutParms)
-// Parameter Info:
-// class TArray<struct FReportedPlayerInfo> SubmittedPlayers               (CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
-void UPlayerReportComponent_TA::SubmitReports(class TArray<struct FReportedPlayerInfo>& SubmittedPlayers)
-{
-    static UFunction* uFnSubmitReports = nullptr;
-    if (!uFnSubmitReports)
-        uFnSubmitReports = UFunction::FindFunction("Function TAGame.PlayerReportComponent_TA.SubmitReports");
-
-	UPlayerReportComponent_TA_execSubmitReports_Params SubmitReports_Params;
-	memset(&SubmitReports_Params, 0, sizeof(SubmitReports_Params));
-	memcpy_s(&SubmitReports_Params.SubmittedPlayers, sizeof(SubmitReports_Params.SubmittedPlayers), &SubmittedPlayers, sizeof(SubmittedPlayers));
-
-	this->ProcessEvent(uFnSubmitReports, &SubmitReports_Params, nullptr);
-
-	memcpy_s(&SubmittedPlayers, sizeof(SubmittedPlayers), &SubmitReports_Params.SubmittedPlayers, sizeof(SubmitReports_Params.SubmittedPlayers));
-};
-
 // Function TAGame.__PlayerController_TA__ClientNotifyHonorDuelCancelled_0x1.__PlayerController_TA__ClientNotifyHonorDuelCancelled_0x2
 // [0x00020103] (FUNC_Final | FUNC_Defined | FUNC_Simulated | FUNC_Public)
 // Parameter Info:
@@ -309299,6 +309350,53 @@ bool U__AerialTargetsSave_TA__FindRun_0x1::__AerialTargetsSave_TA__FindRun_0x1(c
 	return __AerialTargetsSave_TA__FindRun_0x1_Params.ReturnValue;
 };
 
+// Function TAGame.MannfieldReflectionActor_TA.Destroyed
+// [0x400020902] (FUNC_Defined | FUNC_Simulated | FUNC_Event | FUNC_Public)
+// Parameter Info:
+void AMannfieldReflectionActor_TA::eventDestroyed()
+{
+    static UFunction* uFnDestroyed = nullptr;
+    if (!uFnDestroyed)
+        uFnDestroyed = UFunction::FindFunction("Function TAGame.MannfieldReflectionActor_TA.Destroyed");
+
+	AMannfieldReflectionActor_TA_eventDestroyed_Params Destroyed_Params;
+	memset(&Destroyed_Params, 0, sizeof(Destroyed_Params));
+
+	this->ProcessEvent(uFnDestroyed, &Destroyed_Params, nullptr);
+};
+
+// Function TAGame.MannfieldReflectionActor_TA.Tick
+// [0x400020902] (FUNC_Defined | FUNC_Simulated | FUNC_Event | FUNC_Public)
+// Parameter Info:
+// float                          DeltaTime                      (CPF_Parm)
+void AMannfieldReflectionActor_TA::eventTick(float DeltaTime)
+{
+    static UFunction* uFnTick = nullptr;
+    if (!uFnTick)
+        uFnTick = UFunction::FindFunction("Function TAGame.MannfieldReflectionActor_TA.Tick");
+
+	AMannfieldReflectionActor_TA_eventTick_Params Tick_Params;
+	memset(&Tick_Params, 0, sizeof(Tick_Params));
+	memcpy_s(&Tick_Params.DeltaTime, sizeof(Tick_Params.DeltaTime), &DeltaTime, sizeof(DeltaTime));
+
+	this->ProcessEvent(uFnTick, &Tick_Params, nullptr);
+};
+
+// Function TAGame.MannfieldReflectionActor_TA.PostBeginPlay
+// [0x400020902] (FUNC_Defined | FUNC_Simulated | FUNC_Event | FUNC_Public)
+// Parameter Info:
+void AMannfieldReflectionActor_TA::eventPostBeginPlay()
+{
+    static UFunction* uFnPostBeginPlay = nullptr;
+    if (!uFnPostBeginPlay)
+        uFnPostBeginPlay = UFunction::FindFunction("Function TAGame.MannfieldReflectionActor_TA.PostBeginPlay");
+
+	AMannfieldReflectionActor_TA_eventPostBeginPlay_Params PostBeginPlay_Params;
+	memset(&PostBeginPlay_Params, 0, sizeof(PostBeginPlay_Params));
+
+	this->ProcessEvent(uFnPostBeginPlay, &PostBeginPlay_Params, nullptr);
+};
+
 // Function TAGame.AntiCheatMetrics_TA.MatchTerminated
 // [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
 // Parameter Info:
@@ -309411,53 +309509,6 @@ bool U__AntiCheatMessenger_TA__HandleIncomingMessagePart_0x1::__AntiCheatMesseng
 
 	this->ProcessEvent(uFn__AntiCheatMessenger_TA__HandleIncomingMessagePart_0x1, &__AntiCheatMessenger_TA__HandleIncomingMessagePart_0x1_Params, nullptr);
 	return __AntiCheatMessenger_TA__HandleIncomingMessagePart_0x1_Params.ReturnValue;
-};
-
-// Function TAGame.MannfieldReflectionActor_TA.Destroyed
-// [0x400020902] (FUNC_Defined | FUNC_Simulated | FUNC_Event | FUNC_Public)
-// Parameter Info:
-void AMannfieldReflectionActor_TA::eventDestroyed()
-{
-    static UFunction* uFnDestroyed = nullptr;
-    if (!uFnDestroyed)
-        uFnDestroyed = UFunction::FindFunction("Function TAGame.MannfieldReflectionActor_TA.Destroyed");
-
-	AMannfieldReflectionActor_TA_eventDestroyed_Params Destroyed_Params;
-	memset(&Destroyed_Params, 0, sizeof(Destroyed_Params));
-
-	this->ProcessEvent(uFnDestroyed, &Destroyed_Params, nullptr);
-};
-
-// Function TAGame.MannfieldReflectionActor_TA.Tick
-// [0x400020902] (FUNC_Defined | FUNC_Simulated | FUNC_Event | FUNC_Public)
-// Parameter Info:
-// float                          DeltaTime                      (CPF_Parm)
-void AMannfieldReflectionActor_TA::eventTick(float DeltaTime)
-{
-    static UFunction* uFnTick = nullptr;
-    if (!uFnTick)
-        uFnTick = UFunction::FindFunction("Function TAGame.MannfieldReflectionActor_TA.Tick");
-
-	AMannfieldReflectionActor_TA_eventTick_Params Tick_Params;
-	memset(&Tick_Params, 0, sizeof(Tick_Params));
-	memcpy_s(&Tick_Params.DeltaTime, sizeof(Tick_Params.DeltaTime), &DeltaTime, sizeof(DeltaTime));
-
-	this->ProcessEvent(uFnTick, &Tick_Params, nullptr);
-};
-
-// Function TAGame.MannfieldReflectionActor_TA.PostBeginPlay
-// [0x400020902] (FUNC_Defined | FUNC_Simulated | FUNC_Event | FUNC_Public)
-// Parameter Info:
-void AMannfieldReflectionActor_TA::eventPostBeginPlay()
-{
-    static UFunction* uFnPostBeginPlay = nullptr;
-    if (!uFnPostBeginPlay)
-        uFnPostBeginPlay = UFunction::FindFunction("Function TAGame.MannfieldReflectionActor_TA.PostBeginPlay");
-
-	AMannfieldReflectionActor_TA_eventPostBeginPlay_Params PostBeginPlay_Params;
-	memset(&PostBeginPlay_Params, 0, sizeof(PostBeginPlay_Params));
-
-	this->ProcessEvent(uFnPostBeginPlay, &PostBeginPlay_Params, nullptr);
 };
 
 // Function TAGame.FlipSideData_TA.__FlipSideData_TA__Init_0x2
@@ -309978,25 +310029,6 @@ void U__SpecialEvent_TA__SyncImageForIndex_0x1::__SpecialEvent_TA__SyncImageForI
 	this->ProcessEvent(uFn__SpecialEvent_TA__SyncImageForIndex_0x1, &__SpecialEvent_TA__SyncImageForIndex_0x1_Params, nullptr);
 };
 
-// Function TAGame.____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1.____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1
-// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
-// Parameter Info:
-// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-// struct FPersonaDataId          C                              (CPF_Parm | CPF_NeedCtorLink)
-bool U____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1::____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1(const struct FPersonaDataId& C)
-{
-    static UFunction* uFn____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1 = nullptr;
-    if (!uFn____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1)
-        uFn____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1 = UFunction::FindFunction("Function TAGame.____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1.____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1");
-
-	U____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1_exec____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1_Params ____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1_Params;
-	memset(&____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1_Params, 0, sizeof(____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1_Params));
-	memcpy_s(&____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1_Params.C, sizeof(____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1_Params.C), &C, sizeof(C));
-
-	this->ProcessEvent(uFn____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1, &____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1_Params, nullptr);
-	return ____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1_Params.ReturnValue;
-};
-
 // Function TAGame.__Ball_Blade_TA__UpdateTargetCar_0x5.__Ball_Blade_TA__UpdateTargetCar_0x5
 // [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
 // Parameter Info:
@@ -310033,6 +310065,25 @@ bool U__Ball_Blade_TA__MoveGrabbedPRIAfterGrabber_0x1::__Ball_Blade_TA__MoveGrab
 
 	this->ProcessEvent(uFn__Ball_Blade_TA__MoveGrabbedPRIAfterGrabber_0x1, &__Ball_Blade_TA__MoveGrabbedPRIAfterGrabber_0x1_Params, nullptr);
 	return __Ball_Blade_TA__MoveGrabbedPRIAfterGrabber_0x1_Params.ReturnValue;
+};
+
+// Function TAGame.____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1.____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1
+// [0x00020003] (FUNC_Final | FUNC_Defined | FUNC_Public)
+// Parameter Info:
+// bool                           ReturnValue                    (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+// struct FPersonaDataId          C                              (CPF_Parm | CPF_NeedCtorLink)
+bool U____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1::____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1(const struct FPersonaDataId& C)
+{
+    static UFunction* uFn____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1 = nullptr;
+    if (!uFn____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1)
+        uFn____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1 = UFunction::FindFunction("Function TAGame.____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1.____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1");
+
+	U____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1_exec____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1_Params ____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1_Params;
+	memset(&____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1_Params, 0, sizeof(____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1_Params));
+	memcpy_s(&____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1_Params.C, sizeof(____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1_Params.C), &C, sizeof(C));
+
+	this->ProcessEvent(uFn____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1, &____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1_Params, nullptr);
+	return ____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1_Params.ReturnValue;
 };
 
 // Function TAGame.AerialTargetSpawner_TA.IsPlacementClear

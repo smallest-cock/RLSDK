@@ -1,12 +1,12 @@
 /*
 #############################################################################################
-# Rocket League SDK (RLSDK) Season 25 (v2.80)
-# Generated with RLSDKGenerator v1.1.5 on 12/15/2026 04:40PM
+# Rocket League SDK (RLSDK) Season 25
+# Generated with RLSDKGenerator v1.1.5 on 12/19/2026 04:27AM
+# ========================================================================================= #
+# Psyonix Build ID: 261215.33795.537503
+# Build Date: Dec 15 2026 10:03:49
 # ========================================================================================= #
 # File: TAGame_classes.hpp
-# ========================================================================================= #
-# Psyonix Build ID: 261208.8323.537086
-# Build Date: Dec 15 2026 09:33:18
 # ========================================================================================= #
 # Credits: ItsBranK, TheFeckless, SSLow
 # Links: www.github.com/smallest-cock/RLSDK-Generator, discord.gg/d5ahhQmJbJ
@@ -46839,6 +46839,30 @@ public:
 	void Clear();
 };
 
+// Class TAGame.PlayerReportComponent_TA
+// 0x0053 (0x009D - 0x00F0)
+class UPlayerReportComponent_TA : public UActorComponent
+{
+public:
+	uint8_t                                          UnknownData00[0x3];                            // 0x009D (0x0003) MISSED OFFSET
+	class TArray<struct FUniqueNetId>                  ReportablePlayers;                             // 0x00A0 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
+	class TArray<struct FReportedPlayerInfo>           ReportedPlayers;                               // 0x00B0 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
+	class UPlayerReportConfig_TA*                      PlayerReportConfig;                            // 0x00C0 (0x0008) [0x0000800000002000] (CPF_Transient)
+	uint32_t                                           bLoggedUnknownReason : 1;                      // 0x00C8 (0x0004) [0x0000000000002000] [0x00000001] (CPF_Transient)
+	uint8_t                                          UnknownData01[0x4];                            // 0x00CC (0x0004) MISSED OFFSET
+	struct FScriptDelegate                             __SubmitReports__Delegate;                     // 0x00D0 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.PlayerReportComponent_TA"))
+	void HandleDestroyed(class AGameEvent_TA* InGameEvent);
+	void SubmitReportedPlayers();
+	bool IsOfferedReason(int32_t ReasonID);
+	void AddReportedPlayer(struct FReportedPlayerInfo& outReportedPlayer);
+	void HandlePlayerAdded(class AGameEvent_TA* InGameEvent, class APRI_TA* PRI);
+	void eventConstruct();
+	void SubmitReports(class TArray<struct FReportedPlayerInfo>& outSubmittedPlayers);
+};
+
 // Class TAGame.MapSelector_TA
 // 0x0098 (0x0070 - 0x0108)
 class UMapSelector_TA : public UComponent
@@ -49515,6 +49539,7 @@ public:
 	void HandleClientActionRequired(const struct FUniqueNetId& PlayerID, EClientActionCode ActionCode, EClientActionReason ActionReason, const class FString& Message);
 	void HandleMessageGenerated(const class FString& Message, const struct FUniqueNetId& PlayerID);
 	void HandleReportComplete(const class FString& ProductUserId, bool bSuccess);
+	void SendCheaterReportToEAC(const class FString& ProductUserId);
 	void ReportPlayer(const class FString& ProductUserId);
 	static bool ReportContainsCheatingIdInt(const class TArray<int32_t>& ReasonIDs);
 	static bool ReportContainsCheatingId(const class TArray<uint8_t>& ReasonIDs);
@@ -50561,6 +50586,7 @@ class UAntiCheatConfig_TA : public UOnlineConfig_X
 public:
 	uint32_t                                           bEnforceAntiCheat : 1;                         // 0x0078 (0x0004) [0x0001000000000000] [0x00000001] 
 	uint32_t                                           bDisplayDisabledModal : 1;                     // 0x0078 (0x0004) [0x0001000000000000] [0x00000002] 
+	uint32_t                                           bReportCheatersThroughPsyNet : 1;              // 0x0078 (0x0004) [0x0001000000000000] [0x00000004] 
 	float                                              RegisterTimeoutSeconds;                        // 0x007C (0x0004) [0x0001000000000000]               
 	class TArray<EOnlinePlatform>                      EnforcedPlatforms;                             // 0x0080 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
 	class TArray<EClientActionReason>                  UnrecoverableActions;                          // 0x0090 (0x0010) [0x0001000000400000] (CPF_NeedCtorLink)
@@ -57180,25 +57206,6 @@ public:
 	bool __PlayerController_TA__ReportPlayer_0x1(class APlayerReplicationInfo* P);
 };
 
-// Class TAGame.PlayerReportComponent_TA
-// 0x0043 (0x009D - 0x00E0)
-class UPlayerReportComponent_TA : public UActorComponent
-{
-public:
-	uint8_t                                          UnknownData00[0x3];                            // 0x009D (0x0003) MISSED OFFSET
-	class TArray<struct FUniqueNetId>                  ReportablePlayers;                             // 0x00A0 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
-	class TArray<struct FReportedPlayerInfo>           ReportedPlayers;                               // 0x00B0 (0x0010) [0x0000000000402000] (CPF_Transient | CPF_NeedCtorLink)
-	struct FScriptDelegate                             __SubmitReports__Delegate;                     // 0x00C0 (0x0020) [0x0000000000400000] (CPF_NeedCtorLink)
-
-public:
-    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.PlayerReportComponent_TA"))
-	void HandleDestroyed(class AGameEvent_TA* InGameEvent);
-	void AddReportedPlayer(struct FReportedPlayerInfo& outReportedPlayer);
-	void HandlePlayerAdded(class AGameEvent_TA* InGameEvent, class APRI_TA* PRI);
-	void eventConstruct();
-	void SubmitReports(class TArray<struct FReportedPlayerInfo>& outSubmittedPlayers);
-};
-
 // Class TAGame.__PlayerController_TA__ClientNotifyHonorDuelCancelled_0x1
 // 0x0048 (0x0060 - 0x00A8)
 class U__PlayerController_TA__ClientNotifyHonorDuelCancelled_0x1 : public UObject
@@ -61247,6 +61254,23 @@ public:
 	bool __AerialTargetsSave_TA__FindRun_0x1(const struct FMapBestRun& P);
 };
 
+// Class TAGame.MannfieldReflectionActor_TA
+// 0x0014 (0x0268 - 0x027C)
+class AMannfieldReflectionActor_TA : public AActor
+{
+public:
+	class UWorldReflectionHold_TA*                     Hold;                                          // 0x0268 (0x0008) [0x0000000000002000] (CPF_Transient)
+	uint32_t                                           bStarted : 1;                                  // 0x0270 (0x0004) [0x0000000000002000] [0x00000001] (CPF_Transient)
+	float                                              RescanCountdown;                               // 0x0274 (0x0004) [0x0000000000002000] (CPF_Transient)
+	float                                              RescanInterval;                                // 0x0278 (0x0004) [0x0000000000000002] (CPF_Const)   
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.MannfieldReflectionActor_TA"))
+	void eventDestroyed();
+	void eventTick(float DeltaTime);
+	void eventPostBeginPlay();
+};
+
 // Class TAGame.AntiCheatMetrics_TA
 // 0x0000 (0x0080 - 0x0080)
 class UAntiCheatMetrics_TA : public UMetricsGroup_X
@@ -61272,23 +61296,6 @@ public:
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.__AntiCheatMessenger_TA__HandleIncomingMessagePart_0x1"))
 	bool __AntiCheatMessenger_TA__HandleIncomingMessagePart_0x1(const struct FAntiCheatMessage& P);
-};
-
-// Class TAGame.MannfieldReflectionActor_TA
-// 0x0014 (0x0268 - 0x027C)
-class AMannfieldReflectionActor_TA : public AActor
-{
-public:
-	class UWorldReflectionHold_TA*                     Hold;                                          // 0x0268 (0x0008) [0x0000000000002000] (CPF_Transient)
-	uint32_t                                           bStarted : 1;                                  // 0x0270 (0x0004) [0x0000000000002000] [0x00000001] (CPF_Transient)
-	float                                              RescanCountdown;                               // 0x0274 (0x0004) [0x0000000000002000] (CPF_Transient)
-	float                                              RescanInterval;                                // 0x0278 (0x0004) [0x0000000000000002] (CPF_Const)   
-
-public:
-    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.MannfieldReflectionActor_TA"))
-	void eventDestroyed();
-	void eventTick(float DeltaTime);
-	void eventPostBeginPlay();
 };
 
 // Class TAGame.MMRRefundNotification_TA
@@ -61659,18 +61666,6 @@ public:
 	void __SpecialEvent_TA__SyncImageForIndex_0x1(class UTexture2DDynamic* Texture);
 };
 
-// Class TAGame.____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1
-// 0x0058 (0x0060 - 0x00B8)
-class U____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1 : public UObject
-{
-public:
-	struct FPersonaDataId                              P;                                             // 0x0060 (0x0058) [0x0000000000400000] (CPF_NeedCtorLink)
-
-public:
-    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1"))
-	bool ____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1(const struct FPersonaDataId& C);
-};
-
 // Class TAGame.__Ball_Blade_TA__UpdateTargetCar_0x5
 // 0x0008 (0x0060 - 0x0068)
 class U__Ball_Blade_TA__UpdateTargetCar_0x5 : public UObject
@@ -61693,6 +61688,18 @@ public:
 public:
     STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.__Ball_Blade_TA__MoveGrabbedPRIAfterGrabber_0x1"))
 	bool __Ball_Blade_TA__MoveGrabbedPRIAfterGrabber_0x1(class APRI_TA* P);
+};
+
+// Class TAGame.____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1
+// 0x0058 (0x0060 - 0x00B8)
+class U____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1 : public UObject
+{
+public:
+	struct FPersonaDataId                              P;                                             // 0x0060 (0x0058) [0x0000000000400000] (CPF_NeedCtorLink)
+
+public:
+    STATIC_CLASS_GETTER(UObject::FindClass("Class TAGame.____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1"))
+	bool ____RecentPlayers_TA__UpdateFromOnline_0x2____RecentPlayers_TA__UpdateFromOnline_0x2_0x1(const struct FPersonaDataId& C);
 };
 
 // Class TAGame.AerialTargetSpawner_TA
